@@ -7,18 +7,31 @@
 
 export const PROTOCOL={
  id:'KOMO_MOTION',
- version:'2.5.0',
- code:'KOMO_MOTION_V2',
- mode:'CORE',
- label:'KŌMØ Motion · consultation supervisée',
- effective_date:'2026-11-24',
+ version:'3.0.0',
+ code:'KOMO_MOTION_V3',
+ mode:'TRACKS',
+ label:'KŌMØ Motion · consultation supervisée · Longévité & Performance',
+ effective_date:'2026-12-02',
  device_set:[
+  {id:'humantrak',label:'VALD HumanTrak (caméra 3D)',count:1},
   {id:'forcedecks_mini',label:'VALD ForceDecks Mini',count:2},
-  {id:'dynamo_plus',label:'VALD DynaMo Plus',count:1},
+  {id:'dynamo_plus',label:'VALD DynaMo Plus · poignée de préhension',count:1},
   {id:'stopwatch',label:'Chronomètre PULSE',count:1},
-  {id:'tape',label:'Toise ou mètre ruban (taille, couloir de 4 m)',count:1}
+  {id:'tape',label:'Toise ou mètre ruban (taille, couloir de 4 m)',count:1},
+  {id:'box',label:'Box de 30 cm (parcours Performance)',count:1}
  ]
 };
+// Parcours (v3.0.0, 02/12/2026) : chaque étape déclare les parcours qui la contiennent. Les étapes hors du
+// parcours choisi sont enregistrées « non réalisées · hors du parcours choisi » dès la préparation (serveur).
+export const TRACKS={
+ longevity:{id:'longevity',label:'Longévité',duration:'≈ 50 min',
+  lead:'Marche, équilibre, force et mobilité : les capacités les plus liées à une vie longue et autonome.'},
+ performance:{id:'performance',label:'Performance',duration:'≈ 50 min',
+  lead:'Puissance, réactivité, symétries et mobilité : le profil athlétique et les signaux de blessure.'},
+ complete:{id:'complete',label:'Complet',duration:'≈ 80 min',
+  lead:'Tous les tests réunis : longévité et performance, pour un premier bilan de référence.'}
+};
+export const TRACK_IDS=Object.keys(TRACKS);
 // Identifiant historique conservé dans les résultats et le PDF.
 export const MOTION_PROTOCOL_VERSION=PROTOCOL.code;
 
@@ -30,7 +43,8 @@ export const SKIP_REASONS=[
  ['refusal','Refus du patient'],
  ['device_unavailable','Appareil indisponible'],
  ['technical_error','Erreur technique'],
- ['other','Autre motif']
+ ['other','Autre motif'],
+ ['not_in_track','Hors du parcours choisi']
 ];
 export const POSTURE_OPTIONS=[
  ['neutral','Alignement apparent neutre'],
@@ -40,42 +54,45 @@ export const POSTURE_OPTIONS=[
 const FOOTWEAR=[['barefoot','Pieds nus'],['socks','Chaussettes'],['shoes','Chaussures']];
 const WALKING_AID=[['none','Aucune'],['cane','Canne'],['walker','Déambulateur'],['other','Autre']];
 
-// Stations de la consultation (v2.4, 22/11/2026) : SANS CAMÉRA. Tout vient des plateformes ForceDecks, du DynaMo
-// et du chrono PULSE. D'abord la force assise (patient reposé), puis les plateformes (poids, taille, debout,
-// Sit to Stand, un pied), la marche, et le lever de chaise 30 s, le plus fatigant, en dernier.
-// camera : placement d'une caméra pendant la station (null partout depuis v2.4 ; gardé pour Human Track).
+// Stations de la consultation (v3.0.0, 02/12/2026) : A force assise (DynaMo), H mobilité (HumanTrak), B plateformes
+// (ForceDecks), C marche et lever de chaise. Ordre : du moins fatigant au plus fatigant, le lever 30 s en dernier.
+// camera : réservé à l'ancienne caméra iPhone (null partout depuis v2.4).
 export const STATIONS={
- A:{label:'Force · DynaMo, tout assis',camera:null,
-  place:'Patient assis au bord de la table d’examen, pieds sans contact avec le sol, du début à la fin de la station : flexion de hanche, extension puis flexion de genou, abduction de hanche, puis flexion du coude. Ouvre l’app DynaMo, profil au code PULSE.'},
- B:{label:'Plateformes ForceDecks · équilibre',camera:null,
-  place:'Chaise contre le mur, plateformes juste devant, un appui (mur ou dossier) à portée de main. Pesée sur les plateformes, taille au mur, équilibre debout (yeux ouverts puis fermés), Sit to Stand assis, appui sur un pied, puis saut vertical si le patient est à l’aise. App ForceDecks ouverte, profil au code PULSE.'},
- C:{label:'Marche 4 m',camera:null,
-  place:'Couloir droit : ligne de départ, ligne à 4 m, repère à 6 m (scotch au sol). Chrono PULSE sur l’ordinateur, ou console PULSE ouverte sur ton téléphone pour marcher derrière le patient.'},
- D:{label:'Lever de chaise 30 s',camera:null,
-  place:'Chaise de 43 cm sans accoudoirs contre le mur, plateformes retirées. Tu comptes les levers avec le bouton « +1 lever » de PULSE.'}
+ A:{label:'Force · DynaMo assis',camera:null,
+  place:'Patient assis au bord de la table d’examen, du début à la fin de la station : préhension, extension puis flexion de genou, abduction de hanche (et, en parcours complet, flexion de hanche et du coude). App DynaMo ouverte, profil au code PULSE.'},
+ H:{label:'Mobilité · HumanTrak',camera:null,
+  place:'HumanTrak allumé, profil au code PULSE. Zone de capture dégagée d’environ 3 × 3 m, lumière sans contre-jour, tenue près du corps, pieds nus ou en chaussettes. Tabouret pour les rotations de hanche.'},
+ B:{label:'Plateformes · ForceDecks',camera:null,
+  place:'Chaise contre le mur, plateformes juste devant, un appui (mur ou dossier) à portée de main. Pesée, taille, équilibre debout, Sit to Stand, appui sur un pied, puis sauts. Box de 30 cm pour le drop jump. App ForceDecks ouverte, profil au code PULSE.'},
+ C:{label:'Marche & endurance',camera:null,
+  place:'Couloir de 4 m balisé pour la marche chronométrée ; couloir parallèle à la caméra HumanTrak pour la marche 3D ; chaise de 43 cm sans accoudoirs dans la zone HumanTrak pour le lever de chaise 30 s, en dernier.'}
 };
 export const CAMERA_USED=Object.values(STATIONS).some(s=>s.camera);
 export const CAMERA_LABELS={profile:'iPhone de profil',front:'iPhone de face',three_quarter:'iPhone de trois-quarts'};
 export const BLOCKS=Object.fromEntries(Object.entries(STATIONS).map(([k,v])=>[k,v.label]));
 
-// Les 14 étapes, dans l'ordre officiel v2.4 (sans caméra) : regroupées par station, la force maximale assise d'abord
+// Étapes v3.0.0 (02/12/2026), dans l'ordre de la consultation : DynaMo assis, HumanTrak, ForceDecks, marche et lever de chaise.
+// Ancien commentaire v2.4 : (sans caméra) : regroupées par station, la force maximale assise d'abord
 // (patient reposé), le statique avant l'effort, et le lever de chaise 30 s, le plus fatigant, en dernier.
 // kind : fields (saisie d'appareil) · count (chrono + compteur « +1 » de l'opérateur). Anciens : two_step · balance · observation.
 // fields[].decimals = précision acceptée par le serveur ; fields[].vald = libellé affiché par l'app VALD.
 // choices = listes fermées ; vald (étape) = test à lancer et réglages dans l'app VALD.
 export const STEPS=[
- {id:'dynamo_hip_flex',block:'A',kind:'fields',title:'Flexion de hanche · DynaMo',short:'Flexion hanche',
-  device:'DynaMo Plus · pad',trials:'1 essai à 50 % + 3 maximaux par côté',duration:0,dynamo:true,
-  setup:'Assis au bord de la table, hanches et genoux à 90°, pieds sans contact avec le sol, mains posées à plat sur la table sans tirer. Pad sur le dessus de la cuisse, juste au-dessus du genou, même point à chaque séance ; le praticien bloque le DynaMo vers le bas.',
-  script:'« 3, 2, 1 — montez le genou vers le plafond, poussez, poussez… et relâchez. »',
-  instruction:'Un essai à 50 % pour apprendre le geste, puis 3 essais de 3 à 5 s par côté, 30 s de repos. Saisir le meilleur. Le bassin reste posé : refaire l’essai si le patient se penche en arrière ; arrêt immédiat si douleur.',
-  vald:{app:'DynaMo',test:'Hip Flexion (flexion de hanche)',settings:'Assis 90° · 3 essais par côté'},
-  pair:['hip_flex_left_n','hip_flex_right_n'],
+ // v3.0.0 (02/12/2026) : retour de la préhension avec la poignée DynaMo (protocole VALD « Hand Strength »).
+ // Repères publiés : force basse EWGSOP2 (27 kg homme, 16 kg femme), centiles par âge (Dodds 2014).
+ {id:'dynamo_grip',block:'A',tracks:['longevity','performance','complete'],kind:'fields',title:'Préhension · DynaMo',short:'Préhension',anim:'grip',
+  device:'DynaMo Plus · poignée de préhension',trials:'1 essai à 50 % + 3 maximaux par côté, en alternant',duration:0,dynamo:true,
+  setup:'Assis au bord de la table, dos droit, pieds à plat au sol. Bras le long du corps, épaule relâchée, coude fléchi à 90°, avant-bras et poignet en position neutre (pouce vers le haut). DynaMo Plus équipé de la poignée de préhension dans la main testée ; ta main soutient l’appareil sans le serrer.',
+  script:'« 3, 2, 1 — serrez, serrez, serrez… et relâchez. »',
+  instruction:'Un essai à 50 % pour apprendre le geste, puis 3 essais maximaux de 3 à 5 s par côté en alternant droite et gauche, 30 s de repos. Le coude reste à 90° contre le corps et le poignet ne plie pas. Saisir le meilleur essai de chaque côté. Arrêt immédiat si douleur de la main ou du poignet.',
+  vald:{app:'DynaMo',test:'Grip (préhension) · poignée',settings:'Assis, coude à 90° · 3 essais par côté',
+   tip:'Si l’écran DynaMo affiche des kg, utilise la bascule N / kg : PULSE enregistre toujours en newtons.'},
+  pair:['grip_left_n','grip_right_n'],
   fields:[
-   {key:'hip_flex_left_n',label:'Gauche · meilleur essai',unit:'N',min:0,max:2000,decimals:1,vald:'Force max · gauche'},
-   {key:'hip_flex_right_n',label:'Droite · meilleur essai',unit:'N',min:0,max:2000,decimals:1,vald:'Force max · droite'}
+   {key:'grip_left_n',label:'Gauche · meilleur essai',unit:'N',min:0,max:1300,decimals:1,vald:'Max Force · gauche'},
+   {key:'grip_right_n',label:'Droite · meilleur essai',unit:'N',min:0,max:1300,decimals:1,vald:'Max Force · droite'}
   ]},
- {id:'dynamo_knee_ext',block:'A',kind:'fields',title:'Extension de genou · DynaMo',short:'Extension genou',
+ {id:'dynamo_knee_ext',block:'A',tracks:['longevity','performance','complete'],kind:'fields',title:'Extension de genou · DynaMo',short:'Extension genou',anim:'knee_ext',
   device:'DynaMo Plus · pad',trials:'1 essai à 50 % + 3 maximaux par côté',duration:0,dynamo:true,
   setup:'Assis au bord de la table, hanches et genoux à 90°, pieds sans contact avec le sol, bras croisés. Pad sur la face antérieure du tibia.',
   script:'« 3, 2, 1 — poussez, poussez, poussez… et relâchez. »',
@@ -88,7 +105,7 @@ export const STEPS=[
    {key:'knee_pad_distance_cm',label:'Distance pad – malléole',unit:'cm',min:0,max:60,decimals:1,optional:true}
   ]},
  // Flexion de genou assise (v2.4) : même position que l'extension, pad déplacé derrière la jambe.
- {id:'dynamo_knee_flex',block:'A',kind:'fields',title:'Flexion de genou assise · DynaMo',short:'Flexion genou',
+ {id:'dynamo_knee_flex',block:'A',tracks:['performance','complete'],kind:'fields',title:'Flexion de genou assise · DynaMo',short:'Flexion genou',anim:'knee_flex',
   device:'DynaMo Plus · pad',trials:'1 essai à 50 % + 3 maximaux par côté',duration:0,dynamo:true,
   setup:'Même position que l’extension : assis au bord de la table, hanches et genoux à 90°, pieds sans contact avec le sol, mains à plat sur la table. Pad derrière la jambe, juste au-dessus du talon, à la même hauteur que pour l’extension ; le praticien tient le DynaMo et résiste vers l’avant.',
   script:'« 3, 2, 1 — ramenez le talon vers la table, tirez, tirez… et relâchez. »',
@@ -101,7 +118,7 @@ export const STEPS=[
   ]},
  // Abduction de hanche assise (v2.4) : même position que la flexion, pas de changement d'installation.
  // Méthode distincte de l'ancienne mesure allongée (avant v2.4) : valeurs non comparables entre elles.
- {id:'dynamo_hip_abd',block:'A',kind:'fields',title:'Abduction de hanche assise · DynaMo',short:'Abduction',
+ {id:'dynamo_hip_abd',block:'A',tracks:['longevity','performance','complete'],kind:'fields',title:'Abduction de hanche assise · DynaMo',short:'Abduction',anim:'hip_abd',
   device:'DynaMo Plus · pad',trials:'1 essai à 50 % + 3 maximaux par côté',duration:0,dynamo:true,
   method:'HIP_ABD_SEATED_90',
   setup:'Assis au bord de la table, hanches et genoux à 90°, pieds sans contact avec le sol, mains posées à plat sur la table sans tirer. Pad sur la face externe de la cuisse, juste au-dessus du genou, même point à chaque séance ; le praticien bloque le DynaMo vers l’intérieur.',
@@ -113,11 +130,22 @@ export const STEPS=[
    {key:'hip_abd_left_n',label:'Gauche · meilleur essai',unit:'N',min:0,max:2000,decimals:1,vald:'Force max · gauche'},
    {key:'hip_abd_right_n',label:'Droite · meilleur essai',unit:'N',min:0,max:2000,decimals:1,vald:'Force max · droite'}
   ]},
+ {id:'dynamo_hip_flex',block:'A',tracks:['complete'],kind:'fields',title:'Flexion de hanche · DynaMo',short:'Flexion hanche',anim:'hip_flex',
+  device:'DynaMo Plus · pad',trials:'1 essai à 50 % + 3 maximaux par côté',duration:0,dynamo:true,
+  setup:'Assis au bord de la table, hanches et genoux à 90°, pieds sans contact avec le sol, mains posées à plat sur la table sans tirer. Pad sur le dessus de la cuisse, juste au-dessus du genou, même point à chaque séance ; le praticien bloque le DynaMo vers le bas.',
+  script:'« 3, 2, 1 — montez le genou vers le plafond, poussez, poussez… et relâchez. »',
+  instruction:'Un essai à 50 % pour apprendre le geste, puis 3 essais de 3 à 5 s par côté, 30 s de repos. Saisir le meilleur. Le bassin reste posé : refaire l’essai si le patient se penche en arrière ; arrêt immédiat si douleur.',
+  vald:{app:'DynaMo',test:'Hip Flexion (flexion de hanche)',settings:'Assis 90° · 3 essais par côté'},
+  pair:['hip_flex_left_n','hip_flex_right_n'],
+  fields:[
+   {key:'hip_flex_left_n',label:'Gauche · meilleur essai',unit:'N',min:0,max:2000,decimals:1,vald:'Force max · gauche'},
+   {key:'hip_flex_right_n',label:'Droite · meilleur essai',unit:'N',min:0,max:2000,decimals:1,vald:'Force max · droite'}
+  ]},
  // v2.5.0 (24/11/2026) : la flexion du coude au DynaMo (palme + pad courbe, protocole VALD « 90° Elbow Flexion –
  // Wrist Supinated – Seated – Compression ») remplace la préhension, faute de poignée de préhension. Pas de repère
  // de longévité publié pour ce test : force et symétrie suivies d'une séance à l'autre. La préhension reste lue
  // dans les anciens bilans.
- {id:'dynamo_elbow_flex',block:'A',kind:'fields',title:'Flexion du coude · DynaMo',short:'Flexion du coude',
+ {id:'dynamo_elbow_flex',block:'A',tracks:['complete'],kind:'fields',title:'Flexion du coude · DynaMo',short:'Flexion du coude',anim:'elbow',
   device:'DynaMo Plus · palme et pad courbe',trials:'1 essai à 50 % + 3 maximaux par côté',duration:0,dynamo:true,
   setup:'Toujours assis au bord de la table, bras le long du corps, coude à 90°, avant-bras en supination (paume vers le haut). DynaMo Plus vertical : pad courbe sur la face antérieure de l’avant-bras, juste au-dessus du poignet ; ta main sur la palme. Assis à côté du patient : une main appuie le DynaMo vers le bas, l’autre maintient le bras contre le corps.',
   script:'« 3, 2, 1 — poussez vers le haut contre le pad, poussez, poussez… et relâchez. »',
@@ -128,7 +156,78 @@ export const STEPS=[
    {key:'elbow_flex_left_n',label:'Gauche · meilleur essai',unit:'N',min:0,max:1500,decimals:1,vald:'Force max · gauche'},
    {key:'elbow_flex_right_n',label:'Droite · meilleur essai',unit:'N',min:0,max:1500,decimals:1,vald:'Force max · droite'}
   ]},
- {id:'anthropometry',block:'B',kind:'fields',title:'Masse et taille',short:'Poids et taille',
+ // HumanTrak (v3.0.0, 02/12/2026) : caméra 3D sans marqueur VALD. Profil HumanTrak créé au code PULSE (comme dans
+ // VALD Hub). PULSE recopie le pic affiché par HumanTrak (ou le reçoit par la synchronisation VALD) ; l'angle
+ // HumanTrak peut différer de quelques degrés d'une mesure à l'inclinomètre : on suit surtout son évolution.
+ {id:'ht_dorsiflexion',block:'H',tracks:['longevity','performance','complete'],kind:'fields',title:'Dorsiflexion de cheville en charge · HumanTrak',short:'Dorsiflexion',anim:'lunge',
+  device:'HumanTrak · caméra 3D',trials:'3 répétitions par jambe, la meilleure retenue',duration:0,humantrak:true,
+  setup:'Face à la caméra, au centre du cercle de position, pieds à largeur de hanches, mains sur les hanches, pieds nus ou en chaussettes. Rester immobile pendant la calibration demandée à l’écran.',
+  script:'« Avancez une jambe, pied bien à plat. Poussez doucement le genou vers l’avant, au-dessus des orteils, le plus loin possible sans décoller le talon. Tenez une seconde, puis revenez. »',
+  instruction:'3 répétitions par jambe ; si le talon avant décolle, la répétition est refaite. HumanTrak détecte les répétitions et affiche le pic de chaque côté : recopier le meilleur. Moins de 35° ou plus de 5° d’écart entre les deux chevilles : à signaler.',
+  vald:{app:'HumanTrak',test:'Weight Bearing Dorsiflexion',settings:'Face à la caméra · 3 répétitions par jambe'},
+  pair:['ht_df_left_deg','ht_df_right_deg'],
+  fields:[
+   {key:'ht_df_left_deg',label:'Gauche · pic',unit:'°',min:0,max:75,decimals:1,vald:'Ankle Dorsiflexion · gauche (pic)'},
+   {key:'ht_df_right_deg',label:'Droite · pic',unit:'°',min:0,max:75,decimals:1,vald:'Ankle Dorsiflexion · droite (pic)'}
+  ]},
+ {id:'ht_hip_rotation',block:'H',tracks:['performance','complete'],kind:'fields',title:'Rotations de hanche assis · HumanTrak',short:'Rotations hanche',anim:'hip_rot',
+  device:'HumanTrak · caméra 3D · tabouret',trials:'3 répétitions par mouvement et par côté',duration:0,humantrak:true,
+  setup:'Assis sur un tabouret sans dossier, face à la caméra, hanches et genoux à 90°, cuisses parallèles, mains posées sur le tabouret. Le bassin reste à plat du début à la fin.',
+  script:'« La cuisse ne bouge pas. Faites pivoter le pied vers l’extérieur, le plus loin possible, puis revenez. Maintenant vers l’intérieur. »',
+  instruction:'Rotation interne d’abord (le pied part vers l’extérieur), puis rotation externe (le pied part vers l’intérieur), de chaque côté. Si le bassin bascule ou si la cuisse glisse, la répétition est refaite. Recopier le pic de chaque mouvement.',
+  vald:{app:'HumanTrak',test:'Seated Hip Internal Rotation · Seated Hip External Rotation',settings:'Face à la caméra · 3 répétitions par côté'},
+  pair:['ht_hip_ir_left_deg','ht_hip_ir_right_deg'],
+  fields:[
+   {key:'ht_hip_ir_left_deg',label:'Rotation interne · gauche',unit:'°',min:0,max:90,decimals:1,vald:'Hip Internal Rotation · gauche (pic)'},
+   {key:'ht_hip_ir_right_deg',label:'Rotation interne · droite',unit:'°',min:0,max:90,decimals:1,vald:'Hip Internal Rotation · droite (pic)'},
+   {key:'ht_hip_er_left_deg',label:'Rotation externe · gauche',unit:'°',min:0,max:90,decimals:1,vald:'Hip External Rotation · gauche (pic)'},
+   {key:'ht_hip_er_right_deg',label:'Rotation externe · droite',unit:'°',min:0,max:90,decimals:1,vald:'Hip External Rotation · droite (pic)'}
+  ]},
+ {id:'ht_squat',block:'H',tracks:['longevity','complete'],kind:'fields',title:'Squat · HumanTrak',short:'Squat',anim:'squat',
+  device:'HumanTrak · caméra 3D',trials:'5 répétitions',duration:0,humantrak:true,
+  setup:'Face à la caméra, pieds à largeur d’épaules, pointes légèrement ouvertes, bras tendus devant soi. Une chaise derrière le patient pour la sécurité, sans s’y asseoir.',
+  script:'« Descendez comme pour vous asseoir, aussi bas que vous le pouvez confortablement, talons au sol, puis remontez. Cinq fois, à votre rythme. »',
+  instruction:'5 répétitions contrôlées. HumanTrak mesure la profondeur (flexion des genoux), l’inclinaison du tronc et le genou qui part vers l’intérieur. Recopier les pics affichés. Douleur ou perte d’équilibre : arrêt.',
+  vald:{app:'HumanTrak',test:'Squat',settings:'Face à la caméra · 5 répétitions'},
+  pair:['sq_knee_left_deg','sq_knee_right_deg'],
+  fields:[
+   {key:'sq_knee_left_deg',label:'Flexion du genou gauche · pic',unit:'°',min:0,max:170,decimals:1,vald:'Knee Flexion · gauche (pic)'},
+   {key:'sq_knee_right_deg',label:'Flexion du genou droit · pic',unit:'°',min:0,max:170,decimals:1,vald:'Knee Flexion · droite (pic)'},
+   {key:'sq_trunk_deg',label:'Inclinaison du tronc · pic',unit:'°',min:0,max:90,decimals:1,vald:'Trunk Flexion / Spine Tilt (pic)'},
+   {key:'sq_valgus_left_deg',label:'Genou gauche vers l’intérieur · pic',unit:'°',min:-30,max:45,decimals:1,optional:true,vald:'Knee Valgus · gauche (pic)'},
+   {key:'sq_valgus_right_deg',label:'Genou droit vers l’intérieur · pic',unit:'°',min:-30,max:45,decimals:1,optional:true,vald:'Knee Valgus · droite (pic)'}
+  ]},
+ {id:'ht_overhead_squat',block:'H',tracks:['performance','complete'],kind:'fields',title:'Squat bras levés · HumanTrak',short:'Squat bras levés',anim:'ohs',
+  device:'HumanTrak · caméra 3D · bâton léger',trials:'5 répétitions',duration:0,humantrak:true,
+  setup:'Face à la caméra, pieds à largeur d’épaules, bras tendus au-dessus de la tête (bâton léger si besoin, prises larges).',
+  script:'« Bras tendus au-dessus de la tête. Descendez le plus bas possible en gardant les bras alignés avec le corps, talons au sol, puis remontez. Cinq fois. »',
+  instruction:'5 répétitions. Recopier la profondeur (flexion des genoux), l’inclinaison du tronc, le genou qui part vers l’intérieur et la flexion des épaules si elle est affichée. Les bras qui tombent vers l’avant et le tronc qui se penche signalent un manque de mobilité de cheville, de hanche ou de dos.',
+  vald:{app:'HumanTrak',test:'Overhead Squat',settings:'Face à la caméra · 5 répétitions'},
+  pair:['ohs_knee_left_deg','ohs_knee_right_deg'],
+  fields:[
+   {key:'ohs_knee_left_deg',label:'Flexion du genou gauche · pic',unit:'°',min:0,max:170,decimals:1,vald:'Knee Flexion · gauche (pic)'},
+   {key:'ohs_knee_right_deg',label:'Flexion du genou droit · pic',unit:'°',min:0,max:170,decimals:1,vald:'Knee Flexion · droite (pic)'},
+   {key:'ohs_trunk_deg',label:'Inclinaison du tronc · pic',unit:'°',min:0,max:90,decimals:1,vald:'Trunk Flexion / Spine Tilt (pic)'},
+   {key:'ohs_valgus_left_deg',label:'Genou gauche vers l’intérieur · pic',unit:'°',min:-30,max:45,decimals:1,optional:true,vald:'Knee Valgus · gauche (pic)'},
+   {key:'ohs_valgus_right_deg',label:'Genou droit vers l’intérieur · pic',unit:'°',min:-30,max:45,decimals:1,optional:true,vald:'Knee Valgus · droite (pic)'},
+   {key:'ohs_shoulder_deg',label:'Flexion des épaules · pic',unit:'°',min:0,max:200,decimals:1,optional:true,vald:'Shoulder Flexion (pic)'}
+  ]},
+ {id:'ht_single_leg_squat',block:'H',tracks:['performance','complete'],kind:'fields',title:'Squat sur une jambe · HumanTrak',short:'Squat 1 jambe',anim:'sl_squat',
+  device:'HumanTrak · caméra 3D',trials:'3 répétitions par jambe',duration:0,humantrak:true,optionalTest:true,
+  setup:'Face à la caméra, debout sur la jambe testée, mains sur les hanches ; l’autre jambe levée devant, hanche et genou fléchis à 45°. Appui à portée de main.',
+  script:'« Sur une jambe, descendez lentement aussi bas que vous contrôlez, puis remontez. Trois fois, puis on change de jambe. »',
+  instruction:'3 répétitions par jambe. Pied posé ou main lâchée : la répétition ne compte pas. Recopier la profondeur (flexion du genou), le genou qui part vers l’intérieur et la bascule du bassin, de chaque côté. Douleur de genou : test non réalisé, motif Douleur.',
+  vald:{app:'HumanTrak',test:'Single Leg Squat',settings:'Face à la caméra · 3 répétitions par jambe'},
+  pair:['slsq_knee_left_deg','slsq_knee_right_deg'],
+  fields:[
+   {key:'slsq_knee_left_deg',label:'Flexion du genou gauche · pic',unit:'°',min:0,max:150,decimals:1,vald:'Knee Flexion · gauche (pic)'},
+   {key:'slsq_knee_right_deg',label:'Flexion du genou droit · pic',unit:'°',min:0,max:150,decimals:1,vald:'Knee Flexion · droite (pic)'},
+   {key:'slsq_valgus_left_deg',label:'Genou gauche vers l’intérieur · pic',unit:'°',min:-30,max:45,decimals:1,vald:'Knee Deviation · gauche (pic)'},
+   {key:'slsq_valgus_right_deg',label:'Genou droit vers l’intérieur · pic',unit:'°',min:-30,max:45,decimals:1,vald:'Knee Deviation · droite (pic)'},
+   {key:'slsq_pelvis_left_deg',label:'Bascule du bassin, appui gauche · pic',unit:'°',min:-30,max:30,decimals:1,optional:true,vald:'Hip Balance · gauche (pic)'},
+   {key:'slsq_pelvis_right_deg',label:'Bascule du bassin, appui droit · pic',unit:'°',min:-30,max:30,decimals:1,optional:true,vald:'Hip Balance · droite (pic)'}
+  ]},
+ {id:'anthropometry',block:'B',tracks:['longevity','performance','complete'],kind:'fields',title:'Masse et taille',short:'Poids et taille',anim:'weigh',
   device:'Toise murale · pesée ForceDecks',trials:'1 mesure',duration:0,
   setup:'Masse d’abord : dans l’app ForceDecks, choisir le test Quiet Stand, mettre à zéro sans personne sur les plateformes, puis le patient monte un pied sur chaque et reste immobile : l’app le pèse. Taille ensuite : pieds nus ou en chaussettes, talons, fesses et épaules contre le mur, regard horizontal.',
   script:'« Montez sur les deux plateformes, un pied sur chaque, et restez immobile. Maintenant, dos au mur, je mesure votre taille. »',
@@ -142,7 +241,7 @@ export const STEPS=[
    {key:'footwear',label:'Chaussage pendant le bilan',options:FOOTWEAR},
    {key:'walking_aid',label:'Aide de marche',options:WALKING_AID,default:'none'}
   ]},
- {id:'fd_quiet_stand',block:'B',kind:'fields',title:'Quiet Stand 30 s · ForceDecks',short:'Quiet Stand',
+ {id:'fd_quiet_stand',block:'B',tracks:['longevity','complete'],kind:'fields',title:'Quiet Stand 30 s · ForceDecks',short:'Quiet Stand',anim:'stand',
   device:'2 ForceDecks Mini',trials:'1 essai de 30 s',duration:0,
   setup:'Le patient remonte sur les plateformes après la taille : un pied sur chaque, à largeur d’épaules, mains sur les hanches, buste droit, regard devant. La chaise est derrière lui.',
   script:'« Mains sur les hanches, regardez devant vous. Gardez les pieds fixes et restez aussi immobile que possible pendant 30 secondes. »',
@@ -156,7 +255,7 @@ export const STEPS=[
    {key:'fd_qs_asym_pct',label:'Asymétrie de charge',unit:'%',min:0,max:100,decimals:1,vald:'Mean Force – Asymmetry'}
   ],
   choices:[{key:'fd_qs_asym_side',label:'Côté le plus chargé (force la plus haute)',options:SIDE_OPTIONS}]},
- {id:'fd_quiet_stand_ec',block:'B',kind:'fields',title:'Quiet Stand yeux fermés · ForceDecks',short:'Yeux fermés',
+ {id:'fd_quiet_stand_ec',block:'B',tracks:['longevity','complete'],kind:'fields',title:'Quiet Stand yeux fermés · ForceDecks',short:'Yeux fermés',anim:'stand_ec',
   device:'2 ForceDecks Mini',trials:'1 essai de 30 s',duration:0,
   setup:'Même position que le Quiet Stand : un pied sur chaque plateforme, mains sur les hanches. Praticien tout près, mains prêtes, sans toucher.',
   script:'« Même position. Fermez les yeux et restez aussi immobile que possible pendant 30 secondes. Je suis juste à côté de vous. »',
@@ -167,7 +266,7 @@ export const STEPS=[
    {key:'fd_qsec_cop_ap_mm',label:'Oscillation avant-arrière',unit:'mm',min:0,max:1000,decimals:1,vald:'CoP Range, Anterior-Posterior – Bilateral'},
    {key:'fd_qsec_velocity_mms',label:'Vitesse moyenne du centre de pression',unit:'mm/s',min:0,max:1000,decimals:1,vald:'Mean Velocity'}
   ]},
- {id:'fd_sts',block:'B',kind:'fields',title:'Sit to Stand to Sit · ForceDecks',short:'STS plateformes',
+ {id:'fd_sts',block:'B',tracks:['longevity','complete'],kind:'fields',title:'Sit to Stand to Sit · ForceDecks',short:'STS plateformes',anim:'sts',
   device:'2 ForceDecks Mini · chaise',trials:'3 répétitions',duration:0,
   setup:'Après les tests debout, le patient descend des plateformes pour la mise à zéro. Chaise d’environ 43 cm, sans accoudoirs, contre le mur ; plateformes juste devant sans la toucher. Pesée debout sur les plateformes, puis assis, un pied sur chaque, bras croisés sur la poitrine.',
   script:'« Bras croisés. Restez immobile. Penchez-vous en avant, levez-vous, restez debout une seconde, rasseyez-vous, puis restez immobile. On le fait trois fois. »',
@@ -178,7 +277,7 @@ export const STEPS=[
    {key:'fd_sts_asym_pct',label:'Asymétrie de force au lever',unit:'%',min:0,max:100,decimals:1,vald:'Mean Standing Force – Asymmetry'}
   ],
   choices:[{key:'fd_sts_asym_side',label:'Côté le plus chargé (force la plus haute)',options:SIDE_OPTIONS}]},
- {id:'unipodal_left',block:'B',kind:'fields',title:'Appui pied gauche · ForceDecks',short:'Appui G',
+ {id:'unipodal_left',block:'B',tracks:['longevity','complete'],kind:'fields',title:'Appui pied gauche · ForceDecks',short:'Appui G',anim:'sls_left',
   device:'1 ForceDecks Mini',trials:'1 à 2 essais, 30 s max, le meilleur retenu',duration:0,holdTimer:true,
   value_field:'sls_left_hold_s',method:'SLS_FORCEDECKS_EO_30S_BEST_OF_2',
   setup:'Après le Sit to Stand, le patient se lève et se place debout sur la plateforme gauche, pied gauche seul au centre, mains sur les hanches, regard devant. Appui stable à portée de main, praticien à côté.',
@@ -192,7 +291,7 @@ export const STEPS=[
    {key:'sls_left_cop_ml_mm',label:'Oscillation latérale',unit:'mm',min:0,max:1000,decimals:1,optional:true,vald:'CoP Range - Medial-Lateral'},
    {key:'sls_left_cop_ap_mm',label:'Oscillation avant-arrière',unit:'mm',min:0,max:1000,decimals:1,optional:true,vald:'CoP Range - Anterior-Posterior'}
   ]},
- {id:'unipodal_right',block:'B',kind:'fields',title:'Appui pied droit · ForceDecks',short:'Appui D',
+ {id:'unipodal_right',block:'B',tracks:['longevity','complete'],kind:'fields',title:'Appui pied droit · ForceDecks',short:'Appui D',anim:'sls_right',
   device:'1 ForceDecks Mini',trials:'1 à 2 essais, 30 s max, le meilleur retenu',duration:0,holdTimer:true,
   value_field:'sls_right_hold_s',method:'SLS_FORCEDECKS_EO_30S_BEST_OF_2',
   setup:'Debout sur la plateforme droite, pied droit seul au centre, mains sur les hanches, regard devant. Appui stable à portée de main, praticien à côté.',
@@ -208,7 +307,7 @@ export const STEPS=[
   ]},
  // Saut vertical (CMJ, v2.4) : puissance des jambes mesurée directement par les plateformes. Seulement si le
  // patient est à l'aise ; sinon « Test non réalisé », motif Sécurité. Test fiable et sûr chez l'adulte âgé autonome.
- {id:'fd_cmj',block:'B',kind:'fields',title:'Saut vertical (CMJ) · ForceDecks',short:'Saut CMJ',
+ {id:'fd_cmj',block:'B',tracks:['longevity','performance','complete'],kind:'fields',title:'Saut vertical (CMJ) · ForceDecks',short:'Saut CMJ',anim:'cmj',
   device:'2 ForceDecks Mini',trials:'3 sauts, le meilleur retenu',duration:0,optionalTest:true,
   setup:'Seulement si le patient est à l’aise : aucune douleur de hanche, de genou ou de cheville, et appui sur un pied tenu au moins 10 s de chaque côté. Un pied sur chaque plateforme, mains sur les hanches, praticien à côté.',
   script:'« Mains sur les hanches. Pliez rapidement les genoux et sautez le plus haut possible, puis atterrissez sur les plateformes, genoux souples. »',
@@ -218,9 +317,34 @@ export const STEPS=[
   fields:[
    {key:'cmj_height_cm',label:'Hauteur de saut',unit:'cm',min:0,max:80,decimals:1,vald:'Jump Height (Imp-Mom)'},
    {key:'cmj_peak_power_wkg',label:'Puissance maximale rapportée au poids',unit:'W/kg',min:0,max:100,decimals:1,vald:'Peak Power / BM'},
+   {key:'cmj_rsimod',label:'RSI modifié · hauteur / temps de contraction',unit:'m/s',min:0,max:3,decimals:2,optional:true,vald:'RSI-modified'},
    {key:'cmj_asym_pct',label:'Asymétrie gauche-droite',unit:'%',min:0,max:100,decimals:1,optional:true,vald:'Asymétrie de l’impulsion concentrique, si affichée'}
   ]},
- {id:'gait_4m',block:'C',kind:'fields',title:'Marche 4 m · départ arrêté',short:'Marche 4 m',
+ // Performance (v3.0.0) : saut sur une jambe et drop jump, seulement si le CMJ s'est fait sans douleur.
+ {id:'fd_sl_jump',block:'B',tracks:['performance','complete'],kind:'fields',title:'Saut sur une jambe · ForceDecks',short:'Saut 1 jambe',anim:'sl_jump',
+  device:'1 ForceDecks Mini',trials:'3 sauts par jambe, le meilleur retenu',duration:0,optionalTest:true,
+  setup:'Seulement si le CMJ s’est fait sans douleur. Debout sur une plateforme, sur la jambe testée, mains sur les hanches, l’autre genou fléchi, pied en l’air.',
+  script:'« Sur une jambe, pliez rapidement et sautez le plus haut possible, puis atterrissez sur la même jambe et tenez. »',
+  instruction:'Mise à zéro, pesée sur une jambe, puis 3 sauts par jambe en alternant, 30 s de repos. Mains sur les hanches et réception stable sur la même jambe : sinon le saut est refait. Recopier la hauteur du meilleur saut de chaque jambe.',
+  vald:{app:'ForceDecks',test:'Jump › Single Leg Jump (SLJ)',settings:'Mains sur les hanches · 3 répétitions par jambe'},
+  pair:['slj_left_cm','slj_right_cm'],
+  fields:[
+   {key:'slj_left_cm',label:'Gauche · hauteur du meilleur saut',unit:'cm',min:0,max:60,decimals:1,vald:'Jump Height (Imp-Mom) · gauche'},
+   {key:'slj_right_cm',label:'Droite · hauteur du meilleur saut',unit:'cm',min:0,max:60,decimals:1,vald:'Jump Height (Imp-Mom) · droite'}
+  ]},
+ {id:'fd_drop_jump',block:'B',tracks:['performance','complete'],kind:'fields',title:'Drop jump · ForceDecks',short:'Drop jump',anim:'drop_jump',
+  device:'2 ForceDecks Mini · box de 30 cm',trials:'3 sauts, celui au meilleur RSI retenu',duration:0,optionalTest:true,
+  setup:'Box stable de 30 cm (20 cm pour une première fois), posée juste derrière les plateformes. Debout sur la box, mains sur les hanches.',
+  script:'« Laissez-vous tomber de la box, sans sauter vers le haut. Dès que vos pieds touchent, rebondissez le plus haut et le plus vite possible. Contact court, comme sur des braises. »',
+  instruction:'3 sauts, 30 s de repos, mains sur les hanches. Le pied quitte la box sans impulsion ; réception sur les deux plateformes. Recopier les valeurs du saut au meilleur RSI et la hauteur de box, la même à chaque contrôle.',
+  vald:{app:'ForceDecks',test:'Jump › Drop Jump (DJ)',settings:'Hauteur de box saisie · 3 répétitions'},
+  fields:[
+   {key:'dj_rsi',label:'RSI · hauteur / temps de contact',unit:'m/s',min:0,max:5,decimals:2,vald:'RSI (JH (Flight Time)/Contact Time)'},
+   {key:'dj_height_cm',label:'Hauteur de saut',unit:'cm',min:0,max:80,decimals:1,vald:'Jump Height (Flight Time)'},
+   {key:'dj_contact_ms',label:'Temps de contact',unit:'ms',min:80,max:1500,decimals:0,vald:'Contact Time'}
+  ],
+  choices:[{key:'dj_box',label:'Hauteur de la box',options:[['20','20 cm'],['30','30 cm'],['40','40 cm']]}]},
+ {id:'gait_4m',block:'C',tracks:['longevity','complete'],kind:'fields',title:'Marche 4 m · départ arrêté',short:'Marche 4 m',anim:'walk',
   device:'Chronomètre PULSE · couloir balisé',trials:'2 passages, le plus rapide retenu',duration:0,walkway:true,
   method:'GAIT_4M_STANDING_START_BEST_OF_2',
   setup:'Couloir droit et dégagé : ligne de départ à 0 m, ligne d’arrivée à 4 m, un repère 2 m plus loin (6 m) pour que le patient ne ralentisse pas avant l’arrivée. Chaussage et aide de marche identiques au début du bilan.',
@@ -230,13 +354,33 @@ export const STEPS=[
    {key:'gait_4m_s_1',label:'Passage 1',unit:'s',min:1,max:30,decimals:2},
    {key:'gait_4m_s_2',label:'Passage 2',unit:'s',min:1,max:30,decimals:2}
   ]},
- {id:'sts',block:'D',kind:'count',title:'Lever de chaise 30 s',short:'Chaise 30 s',
-  device:'Chaise de 43 cm · compteur PULSE',trials:'1 essai de 30 s',duration:30,unit:'repetitions',ui_unit:'répétitions',
+ // Marche HumanTrak (v3.0.0) : HumanTrak n'a pas de test de marche natif. Test PERSONNALISÉ « KŌMØ · Marche de
+ // profil », créé une fois dans HumanTrak (Test Library › Custom : de profil, deux images, mesures en degrés), mesuré
+ // avec « Test Now, Measure Later ». Valeurs indicatives, comparables d'une séance à l'autre dans les mêmes
+ // conditions ; ce n'est pas une analyse quantifiée de laboratoire.
+ {id:'ht_gait',block:'C',tracks:['longevity','performance','complete'],kind:'fields',title:'Analyse de la marche · HumanTrak',short:'Marche 3D',anim:'walk3d',
+  device:'HumanTrak · test personnalisé « KŌMØ · Marche de profil »',trials:'4 passages de profil (2 par côté)',duration:0,humantrak:true,method:'HT_CUSTOM_GAIT_SIDE_V1',
+  setup:'Couloir de 4 à 5 m parallèle à la caméra, à environ 3 m d’elle, repères au sol à chaque bout. Mêmes chaussures que pour la marche chronométrée. Dans HumanTrak : test personnalisé « KŌMØ · Marche de profil ».',
+  script:'« Marchez naturellement d’un repère à l’autre, comme dans la rue, sans regarder la caméra. On fait quatre passages. »',
+  instruction:'4 passages enregistrés : 2 avec le côté gauche face à la caméra, 2 avec le côté droit. Avec « Test Now, Measure Later », mesurer sur les images clés : l’extension de hanche en fin d’appui (jambe arrière, juste avant que les orteils quittent le sol) et la flexion maximale du genou pendant l’oscillation. Saisir la moyenne des deux passages de chaque côté.',
+  vald:{app:'HumanTrak',test:'Test personnalisé · KŌMØ · Marche de profil',settings:'De profil · 2 images · degrés',
+   tip:'À créer une seule fois : Test Library › Create custom test. Mesure 1 « Extension de hanche fin d’appui » (Hip, degrés). Mesure 2 « Flexion du genou en oscillation » (Knee, degrés).'},
+  pair:['htg_knee_left_deg','htg_knee_right_deg'],
+  fields:[
+   {key:'htg_hip_ext_left_deg',label:'Extension de hanche en fin d’appui · gauche',unit:'°',min:-30,max:45,decimals:1},
+   {key:'htg_hip_ext_right_deg',label:'Extension de hanche en fin d’appui · droite',unit:'°',min:-30,max:45,decimals:1},
+   {key:'htg_knee_left_deg',label:'Flexion du genou en oscillation · gauche',unit:'°',min:0,max:100,decimals:1},
+   {key:'htg_knee_right_deg',label:'Flexion du genou en oscillation · droite',unit:'°',min:0,max:100,decimals:1}
+  ],
+  choices:[{key:'htg_pattern',label:'Observation globale',options:[['regular','Marche régulière et symétrique'],['asymmetric','Asymétrie visible'],['cautious','Marche prudente, pas courts'],['not_interpretable','Images non interprétables']]}]},
+ {id:'sts',block:'C',tracks:['longevity','complete'],kind:'count',title:'Lever de chaise 30 s',short:'Chaise 30 s',anim:'chair30',
+  device:'HumanTrak · 30-second Sit to Stand · chaise de 43 cm',trials:'1 essai de 30 s',duration:30,unit:'repetitions',ui_unit:'répétitions',
   max:100,integer:true,tapCounter:true,
-  setup:'Chaise d’environ 43 cm sans accoudoirs, contre le mur, plateformes retirées. Assis au milieu de l’assise, pieds à plat, bras croisés sur la poitrine.',
+  setup:'Chaise d’environ 43 cm sans accoudoirs, calée contre un mur, dans la zone HumanTrak, de face. Assis au milieu de l’assise, pieds à plat, bras croisés sur la poitrine.',
   script:'« Levez-vous complètement et rasseyez-vous, le plus de fois possible en 30 secondes, bras croisés. Prêt ? Partez. »',
-  instruction:'Avant le chrono, 1 à 2 levers d’essai pour montrer le geste (ils ne comptent pas). Démarrer le chronomètre au « Partez », puis appuyer sur « +1 lever » à chaque lever complet (debout, hanches et genoux tendus). Si le patient est à plus de mi-hauteur à la fin des 30 s, le lever compte. PULSE en calcule la puissance des jambes avec la taille.',
-  label:'Nombre de levers complets'}
+  instruction:'Avant le test, 1 à 2 levers d’essai pour montrer le geste (ils ne comptent pas). HumanTrak compte les levers complets et arrête le test seul à 30 s : recopier le nombre affiché. Sans HumanTrak : chrono PULSE et bouton « +1 lever » à chaque lever complet (debout, hanches et genoux tendus). Un lever commencé mais non fini à 30 s ne compte pas.',
+  label:'Nombre de levers complets',
+  vald:{app:'HumanTrak',test:'Sit to Stand – 30-second',settings:'Face à la caméra · arrêt automatique à 30 s'}}
 ];
 // Compléments (23/11/2026) : mesures hors des 14 étapes ; elles ne comptent pas dans « tests réalisés » et ne
 // bloquent ni la fin de la consultation ni l'envoi au patient.
@@ -264,10 +408,10 @@ export const complementById=id=>COMPLEMENTS.find(s=>s.id===id)||null;
 // Consentement électronique (23/11/2026) : donné par le patient sur son téléphone (page « Mon bilan », après le QR),
 // ou sur l'iPhone du praticien s'il n'a pas de smartphone. Horodaté dans la consultation. Même texte que la fiche papier.
 export const CONSENT={
- version:'KOMO_CONSENT_V1',
+ version:'KOMO_CONSENT_V2',
  info:[
-  'Le bilan KŌMØ Motion mesure la force, l’équilibre et la marche (plateformes de force, dynamomètre, chronomètre) et, si vous l’acceptez, votre posture sur une photo de profil qui n’est pas conservée. Les résultats sont situés par rapport à des repères publiés : ce n’est pas un diagnostic. Vous pouvez interrompre un test à tout moment.',
-  'Vos résultats sont conservés dans votre dossier KŌMØ PULSE ; dans l’application VALD, seulement sous un code. Les mesures et la photo sont analysées sous ce code avec un outil d’intelligence artificielle (Claude, Anthropic). Votre bilan vous est envoyé par e-mail : un lien personnel, sans résultat dans le message. Responsable du traitement : Dr Renan Chapon (KŌMØ). Accès, rectification, effacement, opposition : contact@komolongevity.com ; vous pouvez aussi saisir la CNIL.'
+  'Le bilan KŌMØ Motion mesure la force, l’équilibre, la mobilité et la marche (plateformes de force, dynamomètre, caméra 3D HumanTrak, chronomètre) et, si vous l’acceptez, votre posture sur une photo de profil qui n’est pas conservée. La caméra HumanTrak mesure les angles de vos articulations ; ses vidéos restent dans le logiciel VALD, sous votre code. Les résultats sont situés par rapport à des repères publiés : ce n’est pas un diagnostic. Vous pouvez interrompre un test à tout moment.',
+  'Vos résultats sont conservés dans votre dossier KŌMØ PULSE ; dans les applications VALD (VALD Hub, HumanTrak), seulement sous un code. Les mesures et la photo sont analysées sous ce code avec un outil d’intelligence artificielle (Claude, Anthropic). Votre bilan vous est envoyé par e-mail : un lien personnel, sans résultat dans le message. Responsable du traitement : Dr Renan Chapon (KŌMØ). Accès, rectification, effacement, opposition : contact@komolongevity.com ; vous pouvez aussi saisir la CNIL.'
  ],
  items:[
   {key:'assessment',required:true,label:'J’ai lu ces informations, j’ai pu poser mes questions et j’accepte de réaliser le bilan.'},
@@ -289,6 +433,12 @@ export const SAFETY_QUESTIONS=[
 ];
 export const consentSummary=c=>!c?'':[c.choices?.photo?'photo ✓':'photo ✗',c.choices?.email?'e-mail ✓':'e-mail ✗',c.choices?.retention?'conservation ✓':'conservation ✗'].join(' · ');
 export const STEP_IDS=STEPS.map(s=>s.id);
+// Parcours : étapes d'un parcours, dans l'ordre de la consultation. Ancien dossier sans parcours = complet.
+export const stepTracks=s=>Array.isArray(s?.tracks)&&s.tracks.length?s.tracks:TRACK_IDS;
+export const stepsForTrack=track=>STEPS.filter(s=>stepTracks(s).includes(TRACKS[track]?track:'complete'));
+export const inTrack=(stepId,track)=>stepTracks(stepById(stepId)).includes(TRACKS[track]?track:'complete');
+// Un test « hors du parcours choisi » n'est ni affiché ni compté : il n'a pas été proposé.
+export const outOfTrack=r=>r?.status==='skipped'&&r?.reason==='not_in_track';
 export const V2_ORDER=STEP_IDS;
 export const stepById=id=>STEPS.find(s=>s.id===id)||null;
 // Étapes à saisie d'appareil (VALD, mètre, chrono) : forme historique INSTRUMENTED_STEPS.
@@ -395,6 +545,24 @@ export function plausibilityWarnings(stepId,f={}){
   w.push('Oscillations bien plus grandes qu’un appui immobile (en général 10 à 20 mm/s et quelques centimètres) : l’enregistrement contient sans doute un mouvement (montée sur les plateformes, parole, bras, regard vers l’écran). Refais l’essai, patient immobile avant de lancer.');
  if(stepId==='fd_cmj'&&((finite(f.cmj_height_cm)&&f.cmj_height_cm>60)||(finite(f.cmj_peak_power_wkg)&&f.cmj_peak_power_wkg>75)))
   w.push('Valeur de saut inhabituelle : vérifie la métrique recopiée (hauteur en cm, puissance en W/kg).');
+ // HumanTrak et performance (v3.0.0) : contrôles de saisie, jamais des normes.
+ if(stepId==='ht_dorsiflexion'&&['ht_df_left_deg','ht_df_right_deg'].some(k=>finite(f[k])&&f[k]>60))
+  w.push('Dorsiflexion au-delà de 60° : le talon est-il resté au sol ? Vérifie aussi que tu as recopié l’angle de la cheville.');
+ if(stepId==='ht_gait'&&['htg_knee_left_deg','htg_knee_right_deg'].some(k=>finite(f[k])&&f[k]<30))
+  w.push('Flexion du genou en oscillation sous 30° : vérifie l’image mesurée (pic de l’oscillation, pas le contact du talon).');
+ if(stepId==='ht_gait'&&['htg_hip_ext_left_deg','htg_hip_ext_right_deg'].some(k=>finite(f[k])&&f[k]<-15))
+  w.push('Extension de hanche très négative : vérifie le signe (extension = jambe en arrière du tronc, valeur positive).');
+ if(['ht_squat','ht_overhead_squat'].includes(stepId)){
+  const pre=stepId==='ht_squat'?'sq':'ohs';
+  if([pre+'_knee_left_deg',pre+'_knee_right_deg'].some(k=>finite(f[k])&&f[k]<40))
+   w.push('Flexion des genoux sous 40° : squat très peu profond ou valeur de départ recopiée ; vérifie le pic.');
+ }
+ if(stepId==='fd_drop_jump'&&((finite(f.dj_contact_ms)&&f.dj_contact_ms<120)||(finite(f.dj_rsi)&&f.dj_rsi>3.5)))
+  w.push('Drop jump inhabituel : vérifie le temps de contact (en millisecondes) et le RSI.');
+ if(stepId==='fd_drop_jump'&&finite(f.dj_rsi)&&finite(f.dj_height_cm)&&finite(f.dj_contact_ms)&&f.dj_contact_ms>0){
+  const calc=(f.dj_height_cm/100)/(f.dj_contact_ms/1000);
+  if(Math.abs(calc-f.dj_rsi)>0.25)w.push('Le RSI ne correspond pas à hauteur ÷ temps de contact ('+String(Math.round(calc*100)/100).replace('.',',')+') : vérifie les trois valeurs.');
+ }
  if(spec?.dynamo&&spec.pair){
   const low=DYNAMO_LOW_N[stepId]||0;
   if(spec.pair.some(k=>finite(f[k])&&f[k]>0&&f[k]<low))
@@ -418,6 +586,7 @@ export function instrumentedRows(results={}){
   const id=spec.id,r=results[id];
   // Complément absent (ex. pas de photo de profil) : rien à afficher.
   if(!r&&COMPLEMENT_IDS.includes(id))continue;
+  if(outOfTrack(r))continue;
   if(!r){rows.push({id,name:spec.title,device:spec.device,status:'missing',lines:[]});continue;}
   if(r.status==='skipped'){rows.push({id,name:spec.title,device:spec.device,status:'skipped',
    reason:r.reason||'',note:r.note||'',lines:[skippedText(r.reason)]});continue;}
@@ -456,7 +625,7 @@ export const CONDITION_LABELS={
 
 // Spécification transmise au serveur (générée, jamais éditée à la main côté serveur).
 function serverStep(s){
- const out={id:s.id,kind:s.kind,duration:s.duration||0};
+ const out={id:s.id,kind:s.kind,duration:s.duration||0,...(s.tracks?{tracks:s.tracks}:{})};
  if(s.kind==='fields'){
   out.fields=s.fields.map(f=>({key:f.key,min:f.min,max:f.max,decimals:f.decimals,...(f.optional?{optional:true}:{})}));
   out.choices=(s.choices||[]).map(c=>({key:c.key,options:c.options.map(([k])=>k)}));
@@ -474,6 +643,7 @@ export function serverSpec(){
    device_set:PROTOCOL.device_set.map(d=>d.id)},
   steps:STEPS.map(serverStep),
   complements:COMPLEMENTS.map(serverStep),
-  skip_reasons:SKIP_REASONS.map(([k])=>k)
+  skip_reasons:SKIP_REASONS.map(([k])=>k),
+  tracks:TRACK_IDS
  };
 }

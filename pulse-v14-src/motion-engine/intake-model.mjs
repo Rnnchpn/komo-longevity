@@ -63,7 +63,71 @@ export const INTAKE_GROUPS=[
  // réponses reste sur le formulaire officiel. Score = total / (5 × rubriques renseignées) × 100, calculé à partir de 8 rubriques.
  {id:'odi',title:'Oswestry (ODI)',subtitle:'Retentissement d’une douleur du dos ou de la jambe : 10 rubriques notées de 0 à 5, d’après le formulaire officiel rempli par le patient.',credit:'Oswestry Disability Index © Jeremy Fairbank, 1980 · version française validée, utilisée sous licence Mapi Research Trust.',note:'Formulaire ODI officiel, version française validée, utilisé sous licence Mapi Research Trust. Score en % : 0–20 incapacité minime, 21–40 modérée, 41–60 sévère, au-delà de 60 très sévère. Changement réel : 10 points.',scored:false,optional:true,practitionerOnly:true,odi:true,
   questions:['Intensité de la douleur','Soins personnels (se laver, s’habiller)','Soulever des charges','Marche','Position assise','Position debout','Sommeil','Vie sexuelle','Vie sociale','Déplacements et voyages']
-   .map((label,i)=>({id:'odi'+(i+1),label,options:ODI_OPTIONS}))}
+   .map((label,i)=>({id:'odi'+(i+1),label,options:ODI_OPTIONS}))},
+ // ── Questionnaires v3.0.0 (02/12/2026) ── FACULTATIFS, hors des 22 réponses attendues et hors de l'indice KŌMØ.
+ // tracks : parcours dans lesquels le questionnaire est proposé (Longévité, Performance, Complet).
+ {id:'laterality',title:'Votre côté dominant',subtitle:'Pour interpréter les écarts entre la droite et la gauche.',note:'Réponses descriptives.',scored:false,optional:true,
+  tracks:['longevity','performance','complete'],questions:[
+  {id:'handDominant',label:'Main dominante (celle qui écrit)',options:[['right','Droite'],['left','Gauche'],['both','Les deux']]},
+  {id:'footDominant',label:'Pied dominant (celui qui frappe un ballon)',options:[['right','Droit'],['left','Gauche'],['both','Les deux']]}
+ ]},
+ // SARC-F (Malmstrom & Morley, J Am Med Dir Assoc 2013) : dépistage du risque de sarcopénie, recommandé par
+ // l'EWGSOP2. 5 items notés 0 à 2 ; total ≥ 4 = risque, à confirmer par la force (préhension) et la performance.
+ {id:'sarcf',title:'SARC-F · force au quotidien',subtitle:'Cinq questions sur la force dans la vie de tous les jours.',
+  note:'Questionnaire SARC-F (Malmstrom et Morley, 2013), libre d’utilisation. Total de 0 à 10 ; 4 ou plus signale un risque de sarcopénie, à confirmer par les tests.',
+  scored:false,optional:true,tracks:['longevity','complete'],instrument:'SARC-F',questions:[
+  {id:'sarcf_strength',label:'Quelle difficulté avez-vous à soulever et porter une charge de 4,5 kg (un pack de six bouteilles d’eau de 75 cl) ?',options:[['0','Aucune'],['1','Quelques difficultés'],['2','Beaucoup de difficultés, ou impossible']]},
+  {id:'sarcf_walk',label:'Quelle difficulté avez-vous à traverser une pièce à pied ?',options:[['0','Aucune'],['1','Quelques difficultés'],['2','Beaucoup de difficultés, besoin d’une aide, ou impossible']]},
+  {id:'sarcf_chair',label:'Quelle difficulté avez-vous à vous lever d’une chaise ou d’un lit ?',options:[['0','Aucune'],['1','Quelques difficultés'],['2','Beaucoup de difficultés, ou impossible sans aide']]},
+  {id:'sarcf_stairs',label:'Quelle difficulté avez-vous à monter un escalier de 10 marches ?',options:[['0','Aucune'],['1','Quelques difficultés'],['2','Beaucoup de difficultés, ou impossible']]},
+  {id:'sarcf_falls',label:'Combien de fois êtes-vous tombé(e) au cours de l’année écoulée ?',options:[['0','Aucune fois'],['1','1 à 3 fois'],['2','4 fois ou plus']]}
+ ]},
+ // Short FES-I (Kempen et al., Age Ageing 2008) : inquiétude de chuter, 7 items notés 1 à 4, total 7 à 28.
+ // Niveaux (Delbaere 2010) : 7–8 faible, 9–13 modérée, 14–28 élevée. Libellés traduits par KŌMØ.
+ {id:'fesi',title:'Short FES-I · confiance dans l’équilibre',subtitle:'Êtes-vous inquiet(e) à l’idée de tomber quand vous…',
+  note:'D’après la Short FES-I (Kempen et al., 2008), traduction KŌMØ. Total de 7 à 28 : 7–8 inquiétude faible, 9–13 modérée, 14 ou plus élevée.',
+  scored:false,optional:true,tracks:['longevity','complete'],instrument:'Short FES-I',questions:[
+  ['fesi_dress','vous habillez ou vous déshabillez'],['fesi_bath','prenez un bain ou une douche'],
+  ['fesi_chair','vous asseyez sur une chaise ou vous en relevez'],['fesi_stairs','montez ou descendez un escalier'],
+  ['fesi_reach','attrapez un objet au-dessus de votre tête ou par terre'],['fesi_slope','montez ou descendez une pente'],
+  ['fesi_social','sortez pour une activité sociale (repas, réunion de famille, office)']
+ ].map(([id,label])=>({id,label:'… '+label,options:[['1','Pas du tout inquiet(e)'],['2','Un peu inquiet(e)'],['3','Assez inquiet(e)'],['4','Très inquiet(e)']]}))},
+ // FRAIL (Morley et al., J Nutr Health Aging 2012) : 5 items, 0 robuste, 1–2 préfragile, 3–5 fragile.
+ {id:'frail',title:'FRAIL · réserve physique',subtitle:'Cinq repères simples de fragilité.',
+  note:'Échelle FRAIL (Morley et al., 2012), libre d’utilisation. 0 point : robuste ; 1 à 2 : préfragile ; 3 à 5 : fragile.',
+  scored:false,optional:true,tracks:['longevity','complete'],instrument:'FRAIL',questions:[
+  {id:'frail_fatigue',label:'Au cours des 4 dernières semaines, vous êtes-vous senti(e) fatigué(e)…',options:[['all','Tout le temps'],['most','La plupart du temps'],['some','Parfois'],['little','Rarement'],['none','Jamais']]},
+  {id:'frail_resistance',label:'Avez-vous du mal à monter seul(e) un étage (10 marches) sans vous arrêter ni vous aider ?',options:[['yes','Oui'],['no','Non']]},
+  {id:'frail_ambulation',label:'Avez-vous du mal à marcher seul(e) quelques centaines de mètres sans aide ?',options:[['yes','Oui'],['no','Non']]},
+  {id:'frail_illness',label:'Parmi ces maladies, combien un médecin vous en a-t-il diagnostiqué ? Hypertension, diabète, cancer, maladie pulmonaire chronique, infarctus, insuffisance cardiaque, angine de poitrine, asthme, arthrose, AVC, maladie rénale.',options:[['0to4','Aucune à 4'],['5plus','5 ou plus']]},
+  {id:'frail_weight',label:'Avez-vous perdu plus de 5 % de votre poids au cours de l’année écoulée, sans le vouloir ?',options:[['yes','Oui'],['no','Non']]}
+ ]},
+ // Exercise Vital Sign (Coleman et al., 2012) : jours × minutes d'activité modérée à soutenue = minutes par semaine.
+ {id:'evs',title:'Activité physique',subtitle:'Activité d’intensité modérée à soutenue : marche rapide, vélo, natation, sport…',
+  note:'D’après l’Exercise Vital Sign (Coleman et al., 2012). Repère OMS : au moins 150 minutes par semaine.',
+  scored:false,optional:true,tracks:['longevity','performance','complete'],instrument:'EVS',questions:[
+  {id:'evs_days',label:'En moyenne, combien de jours par semaine faites-vous ce type d’activité ?',options:['0','1','2','3','4','5','6','7'].map(d=>[d,d==='0'?'Aucun':d+' jour'+(d==='1'?'':'s')])},
+  {id:'evs_minutes',label:'Ces jours-là, combien de minutes en moyenne ?',options:['0','10','20','30','45','60','90','120','150'].map(m=>[m,m==='150'?'150 min ou plus':m+' min'])}
+ ]},
+ // Profil sportif (questions originales KŌMØ, parcours Performance).
+ {id:'sport',title:'Votre pratique sportive',subtitle:'Pour adapter les repères et le programme à votre sport.',note:'Questions originales KŌMØ, descriptives.',
+  scored:false,optional:true,tracks:['performance','complete'],questions:[
+  {id:'sportMain',label:'Sport principal',options:[['running','Course à pied'],['football','Football'],['tennis','Tennis, padel'],['golf','Golf'],['cycling','Cyclisme'],['swimming','Natation'],['rugby','Rugby'],['basketball','Basket, hand, volley'],['combat','Sports de combat'],['ski','Ski, sports de glisse'],['strength','Musculation, CrossFit'],['other','Autre']]},
+  {id:'sportLevel',label:'Niveau',options:[['leisure','Loisir'],['regional','Compétition régionale'],['national','Compétition nationale'],['elite','International, professionnel']]},
+  {id:'sportVolume',label:'Entraînement par semaine',options:[['lt3','Moins de 3 h'],['3to6','3 à 6 h'],['6to10','6 à 10 h'],['gt10','Plus de 10 h']]},
+  {id:'sportInjury12',label:'Blessure ayant arrêté ou limité l’entraînement au cours des 12 derniers mois',options:[['0','Aucune'],['1','Une'],['2plus','Deux ou plus']]},
+  {id:'sportInjurySite',label:'Si oui, zone de la blessure principale',options:[['none','Aucune'],['ankle','Cheville, pied'],['knee','Genou'],['thigh','Cuisse (ischio-jambiers, quadriceps)'],['hip','Hanche, aine'],['back','Dos'],['shoulder','Épaule'],['other','Autre']]},
+  {id:'sportGoal',label:'Objectif principal',options:[['performance','Gagner en performance'],['return','Revenir de blessure'],['prevention','Prévenir les blessures'],['longevity','Durer dans mon sport']]}
+ ]},
+ // Indice de Hooper (Hooper & Mackinnon, Sports Med 1995) : sommeil, stress, fatigue, courbatures, de 1 à 7.
+ {id:'hooper',title:'Forme du jour · indice de Hooper',subtitle:'Comment vous sentez-vous aujourd’hui ? De 1 (excellent) à 7 (très mauvais).',
+  note:'Indice de Hooper (Hooper et Mackinnon, 1995). Total de 4 à 28 : plus il est bas, plus vous êtes frais. Il conditionne l’interprétation des sauts et des forces du jour.',
+  scored:false,optional:true,tracks:['performance','complete'],instrument:'Hooper',questions:[
+  ['hooper_sleep','Qualité du sommeil de la nuit dernière','Excellente','Très mauvaise'],
+  ['hooper_stress','Niveau de stress','Très bas','Très élevé'],
+  ['hooper_fatigue','Niveau de fatigue','Très frais','Épuisé'],
+  ['hooper_soreness','Courbatures, douleurs musculaires','Aucune','Très fortes']
+ ].map(([id,label,lo,hi])=>({id,label,scale7:true,options:['1','2','3','4','5','6','7'].map(v=>[v,v==='1'?'1 · '+lo:v==='7'?'7 · '+hi:v])}))}
 ];
 // Questions attendues (les groupes facultatifs n'entrent ni dans la complétude ni dans l'indice).
 export const REQUIRED_GROUPS=INTAKE_GROUPS.filter(g=>!g.optional);
@@ -132,3 +196,40 @@ export function odiScore(answers={}){
 }
 // EVA (0–10) : valeur entière ou null.
 export const evaValue=(answers,id)=>typeof answers?.[id]==='string'&&/^(10|[0-9])$/.test(answers[id])?Number(answers[id]):null;
+
+// ── Scores des questionnaires v3.0.0 : seulement si toutes les réponses de l'instrument sont présentes ──
+const pick=(a,ids)=>{const v=ids.map(id=>typeof a?.[id]==='string'?a[id]:null);return v.every(x=>x!==null)?v:null;};
+export function sarcfScore(a={}){
+ const v=pick(a,['sarcf_strength','sarcf_walk','sarcf_chair','sarcf_stairs','sarcf_falls']);
+ if(!v)return null;const score=v.reduce((s,x)=>s+Number(x),0);
+ return {score,max:10,risk:score>=4,label:score>=4?'Risque de sarcopénie (≥ 4)':'Pas de signal (< 4)'};
+}
+export function fesiScore(a={}){
+ const v=pick(a,['fesi_dress','fesi_bath','fesi_chair','fesi_stairs','fesi_reach','fesi_slope','fesi_social']);
+ if(!v)return null;const score=v.reduce((s,x)=>s+Number(x),0);
+ const level=score<=8?'low':score<=13?'moderate':'high';
+ return {score,min:7,max:28,level,label:{low:'Inquiétude faible',moderate:'Inquiétude modérée',high:'Inquiétude élevée'}[level]};
+}
+export function frailScore(a={}){
+ const v=pick(a,['frail_fatigue','frail_resistance','frail_ambulation','frail_illness','frail_weight']);
+ if(!v)return null;
+ const score=(['all','most'].includes(v[0])?1:0)+(v[1]==='yes'?1:0)+(v[2]==='yes'?1:0)+(v[3]==='5plus'?1:0)+(v[4]==='yes'?1:0);
+ const level=score===0?'robust':score<=2?'prefrail':'frail';
+ return {score,max:5,level,label:{robust:'Robuste',prefrail:'Préfragile',frail:'Fragile'}[level]};
+}
+export function evsMinutes(a={}){
+ const v=pick(a,['evs_days','evs_minutes']);if(!v)return null;
+ const minutes=Number(v[0])*Number(v[1]);
+ return {minutes,meets:minutes>=150,label:minutes>=150?'Repère OMS atteint (≥ 150 min)':'Sous le repère OMS de 150 min'};
+}
+export function hooperScore(a={}){
+ const v=pick(a,['hooper_sleep','hooper_stress','hooper_fatigue','hooper_soreness']);
+ if(!v)return null;const score=v.reduce((s,x)=>s+Number(x),0);
+ return {score,min:4,max:28,label:score<=12?'Frais':score<=18?'Fatigue modérée':'Fatigue marquée',items:v.map(Number)};
+}
+// Groupes de questionnaires proposés dans un parcours (les groupes sans « tracks » le sont partout).
+export const groupsForTrack=track=>INTAKE_GROUPS.filter(g=>!g.tracks||g.tracks.includes(track||'complete'));
+export function questionnaireScores(a={}){
+ return {sarcf:sarcfScore(a),fesi:fesiScore(a),frail:frailScore(a),evs:evsMinutes(a),hooper:hooperScore(a),odi:odiScore(a),
+  eva:{back:evaValue(a,'evaBack'),leg:evaValue(a,'evaLeg'),general:evaValue(a,'evaGeneral')}};
+}

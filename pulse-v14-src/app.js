@@ -1,5 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
-import { STEPS as PROTOCOL_STEPS } from './motion-protocol.mjs?v=20261125-flash-bilingue-v1';
+import { STEPS as PROTOCOL_STEPS } from './motion-protocol.mjs?v=20261202-consultation-ipad-v3';
 
 const SUPABASE_URL='https://uqlolefsiktbznnymriy.supabase.co';
 const SUPABASE_KEY='sb_publishable_3sUsinfJ_nMFI44OXozkKQ_jmGG8w7n';
@@ -798,7 +798,7 @@ async function motionLiveAPI(body){
 }
 async function openOperatorCamera(sessionId,containerId){
   try{
-    const camera=await import('./motion-live-operator-video-v1.js?v=20261125-flash-bilingue-v1');
+    const camera=await import('./motion-live-operator-video-v1.js?v=20261202-consultation-ipad-v3');
     await camera.openMotionOperatorVideo({sessionId,signal:motionLiveAPI,containerId});
   }catch(error){console.error('[Operator camera]',error);toast(error.message||'Connexion caméra momentanément indisponible.')}
 }
@@ -824,6 +824,7 @@ function motionLiveMonitor(){
   heading('Consultation',isProductionCenter()?'Consultation réelle':'Démonstration');
   const real=isProductionCenter();
   $('#view').innerHTML=`<div class="op-live-dashboard" data-live-state="start">
+    <a class="op-ipad-entry" href="./consultation/"><span><b>Consultation iPad · protocole 3.0</b><small>HumanTrak, DynaMo et ForceDecks, parcours Longévité, Performance ou Complet, questionnaires sur l’iPad et rapport complet.</small></span><span class="button primary">Ouvrir</span></a>
     <ol class="op-journey" aria-label="Étapes de la consultation">
       <li data-journey="patient"><b>1</b><span>Patient</span></li>
       <li data-journey="tests"><b>2</b><span>Tests</span></li>
@@ -1128,7 +1129,7 @@ async function operator(){
   $('#view').innerHTML='<div id="motionConsultRoot"></div>';
   const root=$('#motionConsultRoot');
   try{
-    motionConsultModule=await import('./motion-live-operator-consult-v1.js?v=20261125-flash-bilingue-v1');
+    motionConsultModule=await import('./motion-live-operator-consult-v1.js?v=20261202-consultation-ipad-v3');
     if(root?.isConnected&&S.mode==='pro'&&location.hash==='#operator')
       await motionConsultModule.mountOperatorConsultation({root,patient:S.patient,api:motionLiveAPI,
         practitioner:String(S.profile?.display_name||[S.profile?.first_name,S.profile?.last_name].filter(Boolean).join(' ')||'').trim(),

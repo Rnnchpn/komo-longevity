@@ -6,8 +6,8 @@
 // aucune valeur n'existe pour nos appareils). En dessous, la mesure est « stable ».
 // mdc : en unité de la mesure · mdcPct : en % de la valeur de départ · cross : seuil dont le franchissement compte.
 // mdcBySex : marge propre au sexe (options.sex), mdc sinon.
-import {stsPowerOf} from './motion-protocol.mjs?v=20261125-flash-bilingue-v1';
-import {odiScore,evaValue} from './motion-engine/intake-model.mjs?v=20261125-flash-bilingue-v1';
+import {stsPowerOf} from './motion-protocol.mjs?v=20261202-consultation-ipad-v3';
+import {odiScore,evaValue} from './motion-engine/intake-model.mjs?v=20261202-consultation-ipad-v3';
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
 const round=(x,d=1)=>Math.round(x*10**d)/10**d;
 const maxOf=(a,b)=>finite(a)&&finite(b)?Math.max(a,b):finite(a)?a:finite(b)?b:null;
@@ -87,6 +87,24 @@ export const TRAJECTORY_METRICS=[
  // Photo de profil (complément) : erreur de mesure de quelques degrés selon le cadrage → marge de 5°.
  {id:'head_forward',label:'Posture · avancée de la tête (photo)',unit:'°',decimals:0,better:'lower',mdc:5,
   get:r=>F(r,'posture_photo','pp_head_forward_deg')},
+ // v3.0.0 (02/12/2026) : HumanTrak et performance. Angles HumanTrak : marge de 5° (erreur de mesure de l'ordre de
+ // quelques degrés en vision 3D sans marqueur) ; sauts et RSI : marge de 10 % comme le CMJ.
+ {id:'df_min',label:'Dorsiflexion de cheville · côté le plus raide',unit:'°',decimals:0,better:'higher',mdc:5,cross:35,
+  get:r=>minOf(F(r,'ht_dorsiflexion','ht_df_left_deg'),F(r,'ht_dorsiflexion','ht_df_right_deg'))},
+ {id:'df_gap',label:'Dorsiflexion · écart gauche-droite',unit:'°',decimals:0,better:'lower',mdc:5,
+  get:r=>{const l=F(r,'ht_dorsiflexion','ht_df_left_deg'),d=F(r,'ht_dorsiflexion','ht_df_right_deg');return finite(l)&&finite(d)?Math.abs(l-d):null}},
+ {id:'squat_depth',label:'Squat · flexion des genoux',unit:'°',decimals:0,better:'higher',mdc:5,
+  get:r=>minOf(F(r,'ht_squat','sq_knee_left_deg'),F(r,'ht_squat','sq_knee_right_deg'))??minOf(F(r,'ht_overhead_squat','ohs_knee_left_deg'),F(r,'ht_overhead_squat','ohs_knee_right_deg'))},
+ {id:'gait_knee',label:'Marche 3D · flexion du genou (côté faible)',unit:'°',decimals:0,better:'higher',mdc:5,
+  get:r=>minOf(F(r,'ht_gait','htg_knee_left_deg'),F(r,'ht_gait','htg_knee_right_deg'))},
+ {id:'gait_hip',label:'Marche 3D · extension de hanche (côté faible)',unit:'°',decimals:0,better:'higher',mdc:5,
+  get:r=>minOf(F(r,'ht_gait','htg_hip_ext_left_deg'),F(r,'ht_gait','htg_hip_ext_right_deg'))},
+ {id:'cmj_rsimod',label:'Saut vertical · RSI modifié',unit:'m/s',decimals:2,better:'higher',mdcPct:10,
+  get:r=>F(r,'fd_cmj','cmj_rsimod')},
+ {id:'dj_rsi',label:'Drop jump · RSI',unit:'m/s',decimals:2,better:'higher',mdcPct:10,
+  get:r=>F(r,'fd_drop_jump','dj_rsi')},
+ {id:'slj_lsi',label:'Saut sur une jambe · symétrie',unit:'%',decimals:0,better:'higher',mdc:10,
+  get:r=>D(r,'fd_sl_jump','lsi_pct')},
  {id:'body_mass',label:'Masse',unit:'kg',decimals:1,better:'neutral',
   get:r=>F(r,'anthropometry','body_mass_kg')}
 ];

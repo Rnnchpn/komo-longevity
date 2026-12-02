@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
-// Création d'un dossier patient par un professionnel du centre (version en production, v6).
+// Création d'un dossier patient par un professionnel du centre (version en production, v8 : téléphone facultatif).
 // Centre "production_enabled" : dossier réel (health_data) avec prénom, nom, date de naissance, e-mail et code
 // HIRO-AAMMJJ-NN (research_subject_code, utilisé dans VALD et sur la feuille de mesures). Centre "test_only" : dossier fictif.
 const U=Deno.env.get("SUPABASE_URL")??"",A=Deno.env.get("SUPABASE_ANON_KEY")??"",S=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??"";
@@ -32,6 +32,9 @@ Deno.serve(async(req:Request)=>{
  const firstName=String(body.first_name??"").trim().slice(0,100),lastName=String(body.last_name??"").trim().slice(0,100);
  const birthDate=String(body.birth_date??"").trim(),sexAtBirth=String(body.sex_at_birth??"").trim();
  const code=String(body.research_subject_code??"").trim().toUpperCase(),email=String(body.email??"").trim().toLowerCase().slice(0,200);
+ // Téléphone (02/12/2026, inscription iPad) : facultatif, chiffres, espaces, +, points et tirets uniquement.
+ const phone=String(body.phone??"").trim().slice(0,30);
+ if(phone&&!/^\+?[0-9 .()-]{6,30}$/.test(phone))return json(req,{error:"invalid_patient_phone"},400);
  if(!organizationId||!firstName||!lastName||!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)||!SEX_VALUES.has(sexAtBirth))
   return json(req,{error:"invalid_patient_fields"},400);
  if(code&&!/^[A-Z]{2,6}-\d{6}-\d{2}$/.test(code))return json(req,{error:"invalid_patient_code"},400);
@@ -64,7 +67,7 @@ Deno.serve(async(req:Request)=>{
  const classification=org.clinical_data_status==="test_only"?"synthetic":"health_data";
  const patientInsert=await svc.from("patients").insert({organization_id:organizationId,external_reference:externalReference,
   first_name:firstName,last_name:lastName,birth_date:birthDate,sex_at_birth:sexAtBirth,locale:"fr-FR",status:"active",
-  research_subject_code:code||null,email:email||null,
+  research_subject_code:code||null,email:email||null,phone:phone||null,
   created_by:actor.id,data_classification:classification,
   synthetic_attested_at:classification==="synthetic"?now:null,synthetic_attested_by:classification==="synthetic"?actor.id:null
  }).select("*").single();

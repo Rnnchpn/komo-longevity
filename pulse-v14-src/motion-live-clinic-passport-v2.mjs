@@ -1,9 +1,9 @@
 // Clinical-style *descriptive* passport for supervised KŌMØ Motion demos.
 // No medical diagnosis, validated score, biological age or survival estimate.
-import {INTAKE_GROUPS,intakeProgress,scoreIntake,validAnswer,questionPoints,odiScore} from './motion-engine/intake-model.mjs?v=20261125-flash-bilingue-v1';
-import {buildClinicActionPlan} from './motion-live-clinic-action-plan-v1.mjs?v=20261125-flash-bilingue-v1';
-import {instrumentedRows,acquisitionConditions,MOTION_PROTOCOL_VERSION,PROTOCOL,stepById,POSTURE_OPTIONS,skippedText,STEP_IDS} from './motion-protocol.mjs?v=20261125-flash-bilingue-v1';
-import {buildLongevityPlan,profileFrom,ZONES} from './motion-longevity-plan.mjs?v=20261125-flash-bilingue-v1';
+import {INTAKE_GROUPS,intakeProgress,scoreIntake,validAnswer,questionPoints,odiScore} from './motion-engine/intake-model.mjs?v=20261202-consultation-ipad-v3';
+import {buildClinicActionPlan} from './motion-live-clinic-action-plan-v1.mjs?v=20261202-consultation-ipad-v3';
+import {instrumentedRows,acquisitionConditions,MOTION_PROTOCOL_VERSION,PROTOCOL,stepById,POSTURE_OPTIONS,skippedText,STEP_IDS} from './motion-protocol.mjs?v=20261202-consultation-ipad-v3';
+import {buildLongevityPlan,profileFrom,ZONES} from './motion-longevity-plan.mjs?v=20261202-consultation-ipad-v3';
 export const CLINIC_PASSPORT_VERSION='KOMO_MOTION_CLINIC_PASSPORT_V2';
 const T=[
  {id:'sts',name:stepById('sts').title,short:'Force fonctionnelle',unit:'levers / 30 s',
@@ -74,7 +74,9 @@ export function buildClinicPassport(answers={},results={},options={}){
  const date=when.toISOString().slice(0,10);
  // Du résultat à l'action : zones par capacité, 3 priorités, programme maison, objectifs à 6 semaines.
  const longevity=buildLongevityPlan(results,profileFrom(options.patient||{},when));
- const stepsDone=STEP_IDS.filter(id=>results[id]?.status==='done').length,stepsTotal=STEP_IDS.length;
+ // v3.0.0 : les tests hors du parcours choisi ne comptent pas (ils n'ont pas été proposés).
+ const proposed=STEP_IDS.filter(id=>!(results[id]?.status==='skipped'&&results[id]?.reason==='not_in_track'));
+ const stepsDone=proposed.filter(id=>results[id]?.status==='done').length,stepsTotal=proposed.length;
  const subject=safe(options.subject||'Dossier de démonstration').slice(0,100);
  const real=options.real===true;
  const simulated=options.simulated===true;

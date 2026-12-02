@@ -1,0 +1,19 @@
+{
+  "id": "/consultation/",
+  "name": "KŌMØ Pulse · Consultation",
+  "short_name": "Consultation",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111A17",
+  "theme_color": "#111A17",
+  "icons": [
+    {
+      "src": "../icon-motion.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

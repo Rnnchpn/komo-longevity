@@ -31,8 +31,9 @@ const answers={ageBand:'60-69',goal:'strength',walk10:'0',stairs:'1',chair:'0',c
 assert.equal(intakeProgress(answers).completed,22);
 assert.equal(INTAKE_GROUPS.filter(g=>!g.optional).length,5,'5 catégories attendues ; « Santé et longévité » est facultative');
 // 24/11/2026 : + « Vos douleurs » (EVA ×3) et « Oswestry (ODI) », facultatifs et non notés.
-assert.equal(INTAKE_GROUPS.length,8);
-assert.deepEqual(INTAKE_GROUPS.filter(g=>g.optional).map(g=>g.id),['health','pain','odi']);
+// 02/12/2026 : 7 questionnaires facultatifs par parcours (latéralité, SARC-F, Short FES-I, FRAIL, activité, sport, Hooper).
+assert.equal(INTAKE_GROUPS.length,15);
+assert.deepEqual(INTAKE_GROUPS.filter(g=>g.optional).map(g=>g.id),['health','pain','odi','laterality','sarcf','fesi','frail','evs','sport','hooper']);
 assert.ok(INTAKE_GROUPS.filter(g=>g.optional).every(g=>g.scored===false),'groupes facultatifs hors de l’indice');
 assert.equal(SCORED_QUESTION_COUNT,20);
 assert.equal(MAX_QUESTIONNAIRE_POINTS,80);

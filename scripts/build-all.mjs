@@ -293,6 +293,8 @@ const scripts = [
   'scripts/pulse-audio-posture-qa.mjs',
   // Lateral photo and single-leg start/stop tests with synthetic, non-patient landmarks.
   'scripts/pulse-profile-unipodal-qa.mjs',
+  // 02/12/2026 : consultation iPad v3 (HumanTrak, préhension, parcours Longévité / Performance / Complet).
+  'scripts/pulse-consultation-ipad-qa-20261202.mjs',
   // Absolute final storefront pass: consistent online/on-site Motion offers for FR/EN/ES.
   'scripts/komo-offers-online-20261029.mjs',
   // Absolute final premium visual layer and regression checks. Business logic untouched.
