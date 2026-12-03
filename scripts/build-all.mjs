@@ -295,6 +295,8 @@ const scripts = [
   'scripts/pulse-profile-unipodal-qa.mjs',
   // 02/12/2026 : consultation iPad v3 (HumanTrak, préhension, parcours Longévité / Performance / Complet).
   'scripts/pulse-consultation-ipad-qa-20261202.mjs',
+  // 03/12/2026 : consultation iPad v3.1, simulation 3D en direct (HumanTrak, DynaMo, ForceDecks), carte du corps 3D.
+  'scripts/pulse-consultation-3d-qa-20261203.mjs',
   // Absolute final storefront pass: consistent online/on-site Motion offers for FR/EN/ES.
   'scripts/komo-offers-online-20261029.mjs',
   // Absolute final premium visual layer and regression checks. Business logic untouched.

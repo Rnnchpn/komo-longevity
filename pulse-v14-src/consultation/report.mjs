@@ -1,7 +1,7 @@
 // KŌMØ Pulse · rapport de consultation v3 (02/12/2026).
 // Pages A4 imprimables (Imprimer → PDF sur l'iPad). Valeurs brutes et unités, zones par repère publié quand il existe,
 // suivi personnel sinon. Aucun score composite, aucun « âge du mouvement », aucun diagnostic.
-import {instrumentedRows,acquisitionConditions,CONDITION_LABELS,optionLabel} from '../motion-protocol.mjs?v=20261202-consultation-ipad-v3';
+import {instrumentedRows,acquisitionConditions,CONDITION_LABELS,optionLabel} from '../motion-protocol.mjs?v=20261203-consultation-3d';
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const finite=x=>typeof x==='number'&&Number.isFinite(x);

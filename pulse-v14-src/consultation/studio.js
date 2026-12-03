@@ -1,4 +1,6 @@
 // KŌMØ Pulse · consultation iPad (v3.0.0, 02/12/2026).
+// v3.1 (03/12/2026) : simulation 3D en direct à chaque test (sim3d.mjs : geste, zones anatomiques, appareils VALD,
+// valeurs saisies en 3D), transitions de station, carte du corps 3D en synthèse ; silhouette 2D conservée sans WebGL.
 // Une page plein écran pour mener toute la consultation sur l'iPad : inscription, consentement, sécurité,
 // questionnaires remis au patient, tests HumanTrak · DynaMo · ForceDecks guidés par une silhouette animée,
 // saisie éclair au pavé numérique (ou synchronisation VALD), synthèse en direct, rapport et envoi au patient.
@@ -6,13 +8,14 @@
 // vald-sync. Les valeurs sont toujours validées par le praticien ; aucune interprétation diagnostique.
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import {PROTOCOL,TRACKS,TRACK_IDS,STEPS,STATIONS,SKIP_REASONS,CONSENT,SAFETY_QUESTIONS,stepById,stepsForTrack,outOfTrack,
- validateInstrumented,plausibilityWarnings,symmetry,toNewton,fromNewton,optionLabel,skipReasonLabel} from '../motion-protocol.mjs?v=20261202-consultation-ipad-v3';
-import {INTAKE_GROUPS,groupsForTrack,questionnaireScores,scoreIntake,validAnswer} from '../motion-engine/intake-model.mjs?v=20261202-consultation-ipad-v3';
-import {buildLongevityPlan,profileFrom} from '../motion-longevity-plan.mjs?v=20261202-consultation-ipad-v3';
-import {assessPerformance,symmetries} from '../motion-performance.mjs?v=20261202-consultation-ipad-v3';
-import {buildTrajectory} from '../motion-v2-trajectory.mjs?v=20261202-consultation-ipad-v3';
-import {mountFigure} from './figures.mjs?v=20261202-consultation-ipad-v3';
-import {renderReport} from './report.mjs?v=20261202-consultation-ipad-v3';
+ validateInstrumented,plausibilityWarnings,symmetry,toNewton,fromNewton,optionLabel,skipReasonLabel} from '../motion-protocol.mjs?v=20261203-consultation-3d';
+import {INTAKE_GROUPS,groupsForTrack,questionnaireScores,scoreIntake,validAnswer} from '../motion-engine/intake-model.mjs?v=20261203-consultation-3d';
+import {buildLongevityPlan,profileFrom} from '../motion-longevity-plan.mjs?v=20261203-consultation-3d';
+import {assessPerformance,symmetries} from '../motion-performance.mjs?v=20261203-consultation-3d';
+import {buildTrajectory} from '../motion-v2-trajectory.mjs?v=20261203-consultation-3d';
+import {mountFigure} from './figures.mjs?v=20261203-consultation-3d';
+import {renderReport} from './report.mjs?v=20261203-consultation-3d';
+import {createSim,webglOK} from './sim3d.mjs?v=20261203-consultation-3d';
 
 const SUPABASE_URL='https://uqlolefsiktbznnymriy.supabase.co';
 const SUPABASE_KEY='sb_publishable_3sUsinfJ_nMFI44OXozkKQ_jmGG8w7n';
@@ -38,13 +41,51 @@ const ICON={
 };
 
 const S={user:null,role:null,memberships:[],org:null,patients:[],sessions:[],sessionsAt:0,vald:{configured:false,checked:false},
- consult:null,figure:null,timers:new Set()};
+ consult:null,figure:null,timers:new Set(),sim:null,simFailed:false,navDir:1,lastPct:null};
+
+// ── Simulation 3D (v3.1, 03/12/2026) : un seul moteur pour toute la page, déplacé d'un écran à l'autre ──
+let simPromise=null;
+function getSim(){
+ if(S.sim)return Promise.resolve(S.sim);
+ if(S.simFailed||!webglOK())return Promise.resolve(null);
+ simPromise||=createSim().then(x=>(S.sim=x)).catch(()=>{S.simFailed=true;return null;});
+ return simPromise;
+}
+const deviceOf=step=>step?.vald?.app||(step?.walkway||step?.holdTimer&&!step?.vald?'chrono':step?.id==='anthropometry'?'ForceDecks':null);
+// Monte la simulation dans un conteneur ; sans WebGL, silhouette 2D animée.
+async function mountSim(box,anim,{step=null,values={},map=null,fallback='stand'}={}){
+ if(!box)return null;
+ const sim=await getSim();
+ if(!box.isConnected)return null;
+ box.querySelector('.sim-loading')?.remove();
+ if(!sim){const cv=document.createElement('canvas');cv.className='fallback';box.append(cv);if(S.figure)S.figure.stop();S.figure=mountFigure(cv,fallback);return null;}
+ sim.attach(box);sim.setAnim(anim,{stepId:step?.id||null,device:step?deviceOf(step):anim==='map'?'map':'idle',values});
+ if(map)sim.setMap(map);
+ return sim;
+}
+const simLoading='<div class="sim-loading">Simulation 3D</div>';
 
 // ── Utilitaires d'affichage ──
 function toast(msg,ms=3200){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t);}
  t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},ms);}
-function flashSaved(){let f=$('.saved-flash');if(!f){f=document.createElement('div');f.className='saved-flash';f.innerHTML=ICON.check;document.body.append(f);}
- f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}
+function flashSaved(caption=''){let f=$('.saved-flash');if(!f){f=document.createElement('div');f.className='saved-flash';document.body.append(f);}
+ f.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="52"/><path class="tick" d="M38 62l15 15 30-34"/></svg><b>Enregistré</b>${caption?`<span>${esc(caption)}</span>`:''}`;
+ f.classList.remove('go');void f.offsetWidth;f.classList.add('go');navigator.vibrate?.(18);}
+// Changement de station : appareil, emplacement et tests de la station, 1,6 s (un appui pour passer).
+const STATION_DEV={A:['DynaMo','Force isométrique assise'],H:['HumanTrak','Mobilité · capture 3D'],B:['ForceDecks','Plateformes de force'],C:['Marche','Chrono et HumanTrak']};
+function stationIntro(step){
+ return new Promise(res=>{
+  const st=STATIONS[step.block]||{label:''};const [dev,sub]=STATION_DEV[step.block]||['',''];
+  const list=trackSteps().filter(s=>s.block===step.block);
+  const d=document.createElement('div');d.className='station-intro';d.setAttribute('role','status');
+  d.innerHTML=`<div class="si-in"><span class="si-k">Station suivante</span><h2>${esc(dev)}</h2><p>${esc(sub)} · ${list.length} test${list.length>1?'s':''}</p>
+   <ol>${list.map((s,i)=>`<li style="--i:${i}">${esc(s.short||s.title)}</li>`).join('')}</ol><span class="si-tap">Toucher pour continuer</span></div>`;
+  document.body.append(d);let done=false;
+  const end=()=>{if(done)return;done=true;d.classList.add('out');setTimeout(()=>{d.remove();res();},320);};
+  d.addEventListener('click',end);setTimeout(end,reducedMotion()?600:1900);
+ });
+}
+const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function clearTimers(){for(const t of S.timers){clearInterval(t);clearTimeout(t);}S.timers.clear();}
 const go=(h,keep=true)=>{render.keepToast=keep;if(location.hash===h)render();else location.hash=h;};
 function confirmBox(title,text,ok='Confirmer',cancel='Annuler'){
@@ -164,7 +205,7 @@ async function homeView(){
    <div class="section-title"><h2>Patients</h2><span id="pcount"></span></div>
    <div class="search">${ICON.search}<input id="q" type="search" placeholder="Nom, prénom ou code dossier" autocomplete="off"></div>
    <div class="list" id="plist"></div></section>
-  <aside><div class="new-card"><h2>Consultation ${esc(PROTOCOL.version.split('.')[0])}.0</h2>
+  <aside><div class="new-card"><div class="sim hero-sim" id="heroSim">${simLoading}</div><h2>Consultation ${esc(PROTOCOL.version.split('.')[0])}.0</h2>
    <p>HumanTrak, DynaMo et ForceDecks dans un même parcours : Longévité, Performance ou Complet. Le patient remplit ses questionnaires sur cet iPad, tu saisis chaque mesure en quelques secondes.</p>
    <div class="vald-state" id="valdState"><span class="dot"></span>Synchronisation VALD : vérification…</div></div>
    <div class="section-title"><h2>Derniers bilans</h2></div><div class="list" id="rlist"><div class="empty">Chargement…</div></div></aside></div></main>`;
@@ -181,6 +222,11 @@ async function homeView(){
   $$('[data-pat]').forEach(b=>b.onclick=()=>go('#/p/'+b.dataset.pat));
  };
  $('#q').addEventListener('input',draw);draw();
+ // Démonstration 3D en boucle : un geste par appareil (HumanTrak, ForceDecks, DynaMo).
+ mountSim($('#heroSim'),'squat',{fallback:'walk'}).then(sim=>{if(!sim)return;
+  const reel=[['squat','ht_squat'],['cmj','fd_cmj'],['grip','dynamo_grip'],['walk3d','ht_gait'],['stand','fd_quiet_stand']];let i=0;
+  const show=()=>{const [a,id]=reel[i++%reel.length];sim.setAnim(a,{stepId:id,device:deviceOf(stepById(id)),values:{}});};show();
+  const t=setInterval(()=>{if(!$('#heroSim'))return clearInterval(t);show();},6500);S.timers.add(t);});
  try{await loadSessions();}catch(e){toast(e.message);}
  const live=S.sessions.filter(x=>['waiting','ready','active'].includes(x.status));
  $('#liveList').innerHTML=live.length?`<div class="section-title"><h2>En cours</h2></div>`+live.map(x=>{const p=S.patients.find(y=>y.id===x.patient_id);const pr=progressOf(x);const t=trackOf(x);
@@ -350,7 +396,7 @@ function prepView(){
  bindTop();
  $$('[data-sq]').forEach(b=>b.onclick=()=>{sf.answers[b.dataset.sq]=b.dataset.v;if(b.dataset.v==='yes')sf.confirmed=false;saveSafety();prepView();});
  $('#sfOk').onclick=()=>{sf.confirmed=true;sf.at=new Date().toISOString();saveSafety();toast('Feu vert confirmé.');prepView();};
- $('#goTests').onclick=()=>{const n=nextPending();go('#/c/'+c.room.id+'/t/'+(n||stepsForTrack(trackOf(c.room))[0].id));};
+ $('#goTests').onclick=async()=>{const n=nextPending()||stepsForTrack(trackOf(c.room))[0].id;if(!progressOf(c.room).done)await stationIntro(stepById(n));S.navDir=1;go('#/c/'+c.room.id+'/t/'+n);};
  $('#qrBtn').onclick=async()=>{
   const box=$('#qrBox');box.innerHTML='<p style="color:var(--muted);font-size:14px">Création du lien…</p>';
   try{const r=await api('operator_patient_link',{session_id:c.room.id});updateRoom(r.session);
@@ -479,28 +525,33 @@ function testsView(stepId){
   return `<h4>${esc(STATIONS[k].label)}</h4>`+ss.map(s=>{const res=r[s.id];const cls=res?.status==='done'?'done':res?.status==='skipped'?'skipped':'';
    return `<button data-step="${s.id}" class="${s.id===step.id?'on':''}"><span class="st ${cls} ${s.id===step.id&&!cls?'cur':''}"></span><span>${esc(s.short||s.title)}</span></button>`;}).join('');}).join('');
  const res=r[step.id];
- app.innerHTML=topBar({back:'#/c/'+c.room.id,title:nameOf(c.patient)||'Préparation'})+`<div class="topprog"><i style="width:${pr.pct}%"></i></div>
- <div class="tests"><nav class="rail" aria-label="Tests du parcours">${rail}<div style="padding:16px 8px"><button class="btn ghost small wide" id="toSum">Synthèse</button></div></nav>
+ const fromPct=S.lastPct??pr.pct;S.lastPct=pr.pct;
+ app.innerHTML=topBar({back:'#/c/'+c.room.id,title:nameOf(c.patient)||'Préparation'})+`<div class="topprog"><i style="width:${fromPct}%" data-to="${pr.pct}"></i><span>${pr.done} / ${pr.total}</span></div>
+ <div class="tests" data-dir="${S.navDir}"><nav class="rail" aria-label="Tests du parcours">${rail}<div style="padding:16px 8px"><button class="btn ghost small wide" id="toSum">Synthèse</button></div></nav>
  <section class="stage"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="station">${esc(st.label)} · test ${idx+1} sur ${steps.length}</span>
    <span style="display:flex;gap:6px"><button class="btn quiet small" id="prevStep" ${idx>0?'':'disabled'} aria-label="Test précédent">${ICON.back}</button><button class="btn quiet small" id="nextStep" ${idx<steps.length-1?'':'disabled'} aria-label="Test suivant" style="transform:scaleX(-1)">${ICON.back}</button></span></div>
-  <h1>${esc(step.title)}</h1>
-  <div class="chips"><span class="chip">${esc(step.device)}</span><span class="chip">${esc(step.trials)}</span>${res?.status==='done'?'<span class="chip longevity">Enregistré</span>':res?.status==='skipped'?'<span class="chip">Non réalisé · '+esc(skipReasonLabel(res.reason))+'</span>':''}</div>
-  <div class="figure"><canvas id="fig" aria-label="Animation du geste : ${esc(step.title)}"></canvas></div>
+  <div class="title-line"><h1>${esc(step.title)}</h1></div>
+  <div class="chips"><span class="chip dev dev-${esc((deviceOf(step)||'x').toLowerCase())}">${esc(step.device)}</span><span class="chip">${esc(step.trials)}</span>${res?.status==='done'?'<span class="chip longevity">Enregistré</span>':res?.status==='skipped'?'<span class="chip">Non réalisé · '+esc(skipReasonLabel(res.reason))+'</span>':''}</div>
+  <div class="sim" id="sim" aria-label="Simulation 3D du geste : ${esc(step.title)}">${simLoading}</div>
   ${step.script?`<div class="say">${esc(step.script)}</div>`:''}
-  <div class="block"><h5>Installation</h5><p>${esc(step.setup)}</p></div>
-  ${step.vald?`<div class="block vald"><span class="logo">${esc(step.vald.app==='HumanTrak'?'HT':step.vald.app==='DynaMo'?'DY':'FD')}</span><div><b>${esc(step.vald.app)} · ${esc(step.vald.test)}</b><span>${esc(step.vald.settings||'')}</span>${step.vald.tip?`<span style="display:block;margin-top:4px">${esc(step.vald.tip)}</span>`:''}</div></div>`:''}
-  <details class="more"><summary>Consigne complète</summary><p style="color:var(--muted);margin:0 0 8px">${esc(step.instruction)}</p></details>
+  <div class="tabs" role="tablist"><button role="tab" data-tab="setup" aria-selected="true">Installation</button>${step.vald?'<button role="tab" data-tab="vald" aria-selected="false">Réglages '+esc(step.vald.app)+'</button>':''}<button role="tab" data-tab="ins" aria-selected="false">Consigne complète</button></div>
+  <div class="tabpanel" data-panel="setup"><p>${esc(step.setup)}</p></div>
+  ${step.vald?`<div class="tabpanel vald" data-panel="vald" hidden><span class="logo">${esc(step.vald.app==='HumanTrak'?'HT':step.vald.app==='DynaMo'?'DY':'FD')}</span><div><b>${esc(step.vald.app)} · ${esc(step.vald.test)}</b><span>${esc(step.vald.settings||'')}</span>${step.vald.tip?`<span style="display:block;margin-top:4px">${esc(step.vald.tip)}</span>`:''}</div></div>`:''}
+  <div class="tabpanel" data-panel="ins" hidden><p>${esc(step.instruction)}</p></div>
  </section>
  <aside class="panel"><div class="scroll" id="entry"></div><div class="keys" id="keys"></div>
   <div class="actions"><button class="btn ghost" id="skip">Non réalisé</button><button class="btn" id="save">${res?.status==='done'?'Enregistrer la correction':'Enregistrer'}</button></div></aside></div>`;
  bindTop();
  if(S.figure){S.figure.stop();S.figure=null;}
- S.figure=mountFigure($('#fig'),step.anim||'stand');
- $$('[data-step]').forEach(b=>b.onclick=()=>go('#/c/'+c.room.id+'/t/'+b.dataset.step));
+ requestAnimationFrame(()=>{const b=$('.topprog i');if(b)b.style.width=b.dataset.to+'%';});
+ mountSim($('#sim'),step.anim||'stand',{step,values:simValues(step,e),fallback:step.anim||'stand'});
+ $$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));$$('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);});
+ const goStep=j=>{S.navDir=j>=idx?1:-1;go('#/c/'+c.room.id+'/t/'+steps[j].id);};
+ $$('[data-step]').forEach(b=>b.onclick=()=>goStep(steps.findIndex(s=>s.id===b.dataset.step)));
  $('#toSum').onclick=()=>go('#/c/'+c.room.id+'/synthese');
- $('#prevStep').onclick=()=>idx>0&&go('#/c/'+c.room.id+'/t/'+steps[idx-1].id);
- $('#nextStep').onclick=()=>idx<steps.length-1&&go('#/c/'+c.room.id+'/t/'+steps[idx+1].id);
- swipe($('.stage'),dir=>{const j=idx+dir;if(j>=0&&j<steps.length)go('#/c/'+c.room.id+'/t/'+steps[j].id);});
+ $('#prevStep').onclick=()=>idx>0&&goStep(idx-1);
+ $('#nextStep').onclick=()=>idx<steps.length-1&&goStep(idx+1);
+ swipe($('.stage .title-line'),dir=>{const j=idx+dir;if(j>=0&&j<steps.length)goStep(j);});
  entryPanel(step,e);
  $('#skip').onclick=()=>skipDialog(step);
  $('#save').onclick=()=>saveStep(step);
@@ -547,7 +598,7 @@ function entryPanel(step,e){
   else if(k===','){if(dec>0&&!cur.includes(','))cur=(cur===''||cur==='-'?cur+'0':cur)+',';}
   else{const part=cur.split(',');if(part.length===2&&part[1].length>=dec)return;if(cur.replace('-','').replace(',','').length>=6)return;cur=(cur==='0'?'':cur==='-0'?'-':cur)+k;}
   if(fk==='__count')e.value=cur;else e.fields[fk]=cur;
-  const tile=$(`[data-f="${fk}"] .v`,box);if(tile){tile.classList.toggle('ph',!cur);tile.innerHTML=(cur?esc(cur):'—')+'<span class="caret"></span>';}
+  const tile=$(`[data-f="${fk}"] .v`,box);if(tile){tile.classList.toggle('ph',!cur);tile.innerHTML=(cur?esc(cur):'—')+'<span class="caret"></span>';tile.classList.remove('bump');void tile.offsetWidth;tile.classList.add('bump');}
   e.origin=null;refresh();
  };
  $$('[data-k]',keys).forEach(b=>b.addEventListener('click',()=>key(b.dataset.k)));
@@ -564,7 +615,8 @@ function entryPanel(step,e){
    $('#hInfo').textContent='Essai '+att+' : '+frn(sec,1)+' s · retenu : '+frn(Math.min(30,best),1)+' s';
    const v=$(`[data-f="${vf}"] .v`);if(v)v.innerHTML=esc(e.fields[vf])+'<span class="caret"></span>';refresh();};
   $('#hGo').onclick=()=>{t0=performance.now();$('#hGo').disabled=true;$('#hStop').disabled=false;
-   iv=setInterval(()=>{const s=(performance.now()-t0)/1000;$('#hT').innerHTML=frn(Math.min(30,s),1)+'<small> / 30 s</small>';$('#hM').style.width=Math.min(100,s/30*100)+'%';if(s>=30)stop(30);},50);S.timers.add(iv);};
+   iv=setInterval(()=>{const s=(performance.now()-t0)/1000;$('#hT').innerHTML=frn(Math.min(30,s),1)+'<small> / 30 s</small>';$('#hM').style.width=Math.min(100,s/30*100)+'%';
+    if(S.sim?.stepId===step.id)S.sim.update({...simValues(step,e),[vf]:Math.min(30,s)});if(s>=30)stop(30);},50);S.timers.add(iv);};
   $('#hStop').onclick=()=>stop((performance.now()-t0)/1000);}
  if(step.kind==='count'){let iv=null,left=30,n=parseNum(e.value)||0;
   $('#cGo').onclick=()=>{left=30;n=0;e.value='0';$('#cTap').disabled=false;$('#cGo').disabled=true;const t0=performance.now();
@@ -575,13 +627,15 @@ function entryPanel(step,e){
  if($('#syncBtn'))$('#syncBtn').onclick=()=>valdSync(step,e);
  entryPanelUpdate(step,e);
 }
+function simValues(step,e){const v={...numericFields(step,e),...e.choices};if(step.kind==='count'){const n=parseNum(e.value);if(finite(n))v.__count=n;}return v;}
 function entryPanelUpdate(step,e){
  const nums=numericFields(step,e);
+ if(S.sim?.container&&S.sim.stepId===step.id)S.sim.update(simValues(step,e));
  const symBox=$('#symBox');
  if(symBox){
   if(step.pair){const [lk,rk]=step.pair;const l=nums[lk],r=nums[rk];const s=symmetry(l,r);
    const max=Math.max(l||0,r||0)||1;const unit=(step.fields.find(f=>f.key===lk)||{}).unit||'';
-   symBox.innerHTML=`<div class="sym"><div class="head"><span>Gauche</span><b>${s?frn(s.lsi_pct,0)+' %'+(s.weaker_side==='balanced'?' · équilibré':' · côté faible : '+(s.weaker_side==='left'?'gauche':'droite')):'Symétrie'}</b><span>Droite</span></div>
+   symBox.innerHTML=`<div class="sym ${s?'has':''}"><div class="head"><span class="lg">Gauche</span><b>${s?frn(s.lsi_pct,0)+' %'+(s.weaker_side==='balanced'?' · équilibré':' · côté faible : '+(s.weaker_side==='left'?'gauche':'droite')):'Symétrie'}</b><span class="rg">Droite</span></div>
     <div class="bars"><div class="bar l ${s?.weaker_side==='left'?'weak':''}"><i style="width:${finite(l)?Math.round(100*l/max):0}%"></i></div><div class="bar r ${s?.weaker_side==='right'?'weak':''}"><i style="width:${finite(r)?Math.round(100*r/max):0}%"></i></div></div>
     <div class="lr"><span>${finite(l)?frn(l,unit==='°'?0:0)+' '+esc(unit):''}</span><span>${finite(r)?frn(r,0)+' '+esc(unit):''}</span></div></div>`;
   }else symBox.innerHTML='';
@@ -625,9 +679,12 @@ async function saveStep(step){
  btn.disabled=true;
  try{
   const r=await api('operator_results_bulk',{session_id:c.room.id,entries:{[step.id]:entry},entry_mode:'studio',safety_confirmed:true,transcribed_by:'practitioner'});
-  updateRoom(r.session);delete c.draft[step.id];saveDraft();flashSaved();
-  const next=nextPending(step.id);
-  setTimeout(()=>go(next?'#/c/'+c.room.id+'/t/'+next:'#/c/'+c.room.id+'/synthese'),650);
+  updateRoom(r.session);delete c.draft[step.id];saveDraft();
+  const next=nextPending(step.id),ns=next?stepById(next):null;
+  flashSaved(ns?'Suivant : '+(ns.short||ns.title):'Tous les tests sont faits');
+  await new Promise(res=>setTimeout(res,760));
+  if(ns&&ns.block!==step.block)await stationIntro(ns);
+  S.navDir=1;go(next?'#/c/'+c.room.id+'/t/'+next:'#/c/'+c.room.id+'/synthese');
  }catch(err){toast(err.message,4500);btn.disabled=false;}
 }
 function skipDialog(step){
@@ -709,8 +766,8 @@ async function summaryView(){
   <div style="display:flex;gap:10px;flex-wrap:wrap">${pending.length?`<button class="btn ghost small" data-go="#/c/${c.room.id}/t/${pending[0].id}">Reprendre les tests (${pending.length})</button>`:''}
    <button class="btn quiet small" data-go="#/c/${c.room.id}/rapport">Rapport complet</button><button class="btn small" id="release" ${c.room.status==='completed'?'':'disabled'}>${released?'Envoyé au patient':'Valider et envoyer'}</button></div></div>
   <p class="headline">${esc(A.plan?.headline||A.perf?.headline||'')}</p>
-  <div class="caps">${caps.map(cap=>`<div class="cap">${gaugeSVG(cap.gauge,cap.zone)}<b>${esc(cap.name)}</b><span class="k">${key(cap)}</span><span class="z z-${cap.zone}">${esc(ZL[cap.zone])}</span></div>`).join('')}</div>
-  <div class="two"><section class="card"><h3>Symétrie gauche-droite</h3>${A.sym.length?`<div class="body-map">${bodyMapSVG(A.sym)}<div class="symlist">${A.sym.map(s=>`<div class="symrow"><span>${esc(s.label)}</span>
+  <div class="caps">${caps.map((cap,i)=>`<div class="cap" style="--i:${i}">${gaugeSVG(cap.gauge,cap.zone)}<b>${esc(cap.name)}</b><span class="k">${key(cap)}</span><span class="z z-${cap.zone}">${esc(ZL[cap.zone])}</span></div>`).join('')}</div>
+  <div class="two"><section class="card ${A.sym.length?'sym-card':''}"><h3>Symétrie gauche-droite</h3>${A.sym.length?`<div class="body-map">${webglOK()&&!S.simFailed?`<div class="sim map-sim" id="simMap">${simLoading}</div>`:bodyMapSVG(A.sym)}<div class="symlist">${A.sym.map(s=>`<div class="symrow"><span>${esc(s.label)}</span>
    <span class="mini"><i style="width:${s.angle?Math.max(6,100-s.gap*6):Math.max(6,s.lsi)}%;background:${ZC[s.zone]}"></i></span><b>${s.angle?frn(s.gap,0)+'°':frn(s.lsi,0)+' %'}</b></div>`).join('')}</div></div>`:'<div class="empty">Aucune paire gauche-droite mesurée.</div>'}</section>
    <section class="card"><h3>${A.plan?'Priorités à 6 semaines':'Axes de travail'}</h3><div class="prio">${(A.plan?.priorities||[]).map(p=>`<div><b>${esc(p.name)}</b><span>${esc(p.objective)}</span></div>`).join('')}
     ${(A.perf?.recos||[]).map(p=>`<div><b>${esc(p.title)}</b><span>${esc(p.target)}</span></div>`).join('')}${!(A.plan?.priorities?.length||A.perf?.recos?.length)?'<div><b>Entretien</b><span>Capacités mesurées solides : programme d’entretien.</span></div>':''}</div></section></div>
@@ -721,7 +778,17 @@ async function summaryView(){
   <div id="sendBox"></div></main>`;
  bindTop();
  requestAnimationFrame(()=>setTimeout(()=>$$('circle[data-to]').forEach(el=>el.setAttribute('stroke-dasharray',el.dataset.to+' 999')),60));
+ countUp($$('.cap .k'));
+ if($('#simMap'))mountSim($('#simMap'),'map',{map:A.sym});
  $('#release').onclick=()=>sendToPatient();
+}
+// Les chiffres des capacités montent jusqu'à leur valeur (virgule décimale conservée).
+function countUp(els){
+ if(reducedMotion())return;
+ for(const el of els){const node=el.firstChild;if(!node||node.nodeType!==3)continue;const txt=node.textContent;const m=/^(−?)(\d+)(?:,(\d+))?$/.exec(txt.trim());if(!m)continue;
+  const target=Number(m[2]+'.'+(m[3]||'0')),dec=(m[3]||'').length,t0=performance.now(),D=900;
+  const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);node.textContent=m[1]+(target*e).toFixed(dec).replace('.',',');if(k<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);}
 }
 async function sendToPatient(){
  const c=C(),box=$('#sendBox');
@@ -755,6 +822,7 @@ async function reportView(){
 async function render(){
  clearTimers();document.onkeydown=null;$('.menu')?.remove();const t=$('.toast');if(t&&!render.keepToast)t.hidden=true;render.keepToast=false;
  if(S.figure&&!/\/t\//.test(location.hash)){S.figure.stop();S.figure=null;}
+ if(S.sim&&!/\/t\/|\/synthese$|^#?\/?$/.test(location.hash))S.sim.detach();
  if(!/\/rapport$/.test(location.hash))document.body.classList.remove('report-mode');
  const h=location.hash.replace(/^#/,'')||'/';
  const m=h.match(/^\/c\/([0-9a-f-]{36})(?:\/(t)\/([a-z0-9_]+)|\/(synthese|rapport|patient|consent))?$/);

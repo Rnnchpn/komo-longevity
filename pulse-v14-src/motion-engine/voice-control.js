@@ -1,4 +1,4 @@
-import {parseVoiceCommand} from './voice-commands.mjs?v=20261202-consultation-ipad-v3';
+import {parseVoiceCommand} from './voice-commands.mjs?v=20261203-consultation-3d';
 
 // SpeechRecognition requests microphone access; the browser may send speech to its
 // own recognition provider. KŌMØ never stores audio or transcripts in Pulse.
