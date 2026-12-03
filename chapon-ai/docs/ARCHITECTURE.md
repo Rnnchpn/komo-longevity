@@ -173,7 +173,8 @@ refused, a revived `obsolete` item is refused, and so on).
 - New Vercel project `chapon-ai` on the existing team, connected to this
   repository with **root directory `chapon-ai`**, framework Next.js, Node 22+.
   The existing `komo-longevity` project is untouched: its build never reads
-  `chapon-ai/`.
+  `chapon-ai/`. TESTED: Vercel's automatic preview build of the existing site
+  from this branch (commit `0fd8ba1`) finished READY.
 - Preview deployments first, on the Vercel URL behind Vercel SSO plus the
   token. A custom domain (for example `os.chaponinstitute.com`) later, after
   the founder's go.
