@@ -221,6 +221,10 @@ async function homeView(){
    `<div class="empty">${q?'Aucun dossier ne correspond. Crée-le avec « Nouveau patient ».':'Aucun dossier dans ce lieu pour l’instant.'}</div>`;
   $$('[data-pat]').forEach(b=>b.onclick=()=>go('#/p/'+b.dataset.pat));
  };
+ // Préfiltre Marcel si et seulement si un seul dossier actif porte exactement ce prénom.
+ // Le praticien choisit ensuite explicitement le dossier ; aucune session ne démarre automatiquement.
+ const marcelMatches=S.patients.filter(p=>String(p.preferred_name||p.first_name||'').trim().toLocaleLowerCase('fr-FR')==='marcel');
+ if(marcelMatches.length===1)$('#q').value='Marcel';
  $('#q').addEventListener('input',draw);draw();
  // Démonstration 3D en boucle : un geste par appareil (HumanTrak, ForceDecks, DynaMo).
  mountSim($('#heroSim'),'squat',{fallback:'walk'}).then(sim=>{if(!sim)return;
