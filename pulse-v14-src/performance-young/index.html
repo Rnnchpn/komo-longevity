@@ -43,12 +43,12 @@ main{max-width:760px;margin:auto;padding:22px 18px 56px}.brand{font-size:13px;fo
 </div>
 <div class="card"><h2 data-t="goals">Vos objectifs</h2>
 <div class="choices">
-<label class="choice"><input type="checkbox" value="back"><span data-t="goalBack">Mieux comprendre mon dos</span></label>
-<label class="choice"><input type="checkbox" value="posture"><span data-t="goalPosture">Améliorer ma posture</span></label>
-<label class="choice"><input type="checkbox" value="strength"><span data-t="goalStrength">Évaluer ma force</span></label>
-<label class="choice"><input type="checkbox" value="performance"><span data-t="goalPerformance">Améliorer mes performances</span></label>
-<label class="choice"><input type="checkbox" value="prevention"><span data-t="goalPrevention">Prévention et condition physique</span></label>
-<label class="choice"><input type="checkbox" value="followup"><span data-t="goalFollow">Suivre mon évolution</span></label>
+<label class="choice"><input type="checkbox" data-goal value="back"><span data-t="goalBack">Mieux comprendre mon dos</span></label>
+<label class="choice"><input type="checkbox" data-goal value="posture"><span data-t="goalPosture">Améliorer ma posture</span></label>
+<label class="choice"><input type="checkbox" data-goal value="strength"><span data-t="goalStrength">Évaluer ma force</span></label>
+<label class="choice"><input type="checkbox" data-goal value="performance"><span data-t="goalPerformance">Améliorer mes performances</span></label>
+<label class="choice"><input type="checkbox" data-goal value="prevention"><span data-t="goalPrevention">Prévention et condition physique</span></label>
+<label class="choice"><input type="checkbox" data-goal value="followup"><span data-t="goalFollow">Suivre mon évolution</span></label>
 </div></div>
 <div class="card"><h2 data-t="consentTitle">Information et consentement</h2>
 <label class="choice"><input id="consentData" type="checkbox" required><span data-t="consentData">Je confirme avoir lu l'information sur le bilan et j'accepte l'utilisation de mes réponses pour préparer cette évaluation.</span></label>
@@ -70,7 +70,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.querySelecto
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 const val=id=>$('#'+id)?.value||'';const checked=name=>document.querySelector('input[name="'+name+'"]:checked')?.value||'';
 $('#intake').addEventListener('submit',e=>{e.preventDefault();if(!$('#consentData').checked){$('#formError').textContent=tr('required');$('#formError').classList.remove('hidden');return}
-const flags=[...document.querySelectorAll('#redFlags input:checked')].map(x=>x.value);const goals=[...document.querySelectorAll('.card:last-of-type input:checked')].map(x=>x.value);
+const flags=[...document.querySelectorAll('#redFlags input:checked')].map(x=>x.value);const goals=[...document.querySelectorAll('[data-goal]:checked')].map(x=>x.value);
 const data={createdAt:new Date().toISOString(),language:lang,name:val('name'),age:val('age'),activity:val('activity'),frequency:val('frequency'),pain:checked('pain'),painSite:val('painSite'),duration:val('duration'),impact:checked('impact'),surgery:checked('surgery'),details:val('details'),safetyFlags:flags,restriction:checked('restriction'),goals,consentData:true,consentPhoto:$('#consentPhoto').checked};
 $('#formArea').classList.add('hidden');$('#result').classList.remove('hidden');$('#safetyResult').innerHTML=flags.length?'<div class="alert">'+tr('urgent')+'</div>':'';
 const lines=[[tr('summary'),''],[tr('name'),data.name],[tr('age'),data.age],[tr('activity'),data.activity],[tr('frequency'),data.frequency],[tr('pain'),data.pain],[tr('site'),data.painSite],[tr('time'),data.duration],[tr('limit'),data.impact],[tr('surgeryLabel'),data.surgery],[tr('restrictionLabel'),data.restriction],[tr('red'),flags.length?flags.join(', '):tr('none')],[tr('goalsLabel'),goals.join(', ')],[tr('photo'),data.consentPhoto?tr('given'):tr('notGiven')],[tr('notes'),data.details]];
