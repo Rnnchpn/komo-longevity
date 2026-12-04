@@ -1,5 +1,0 @@
-# KŌMØ Laboratory — Spine Lab preview v0.1
-
-Isolated noindex prototype under Pulse V14 static assets. Seven-step clinician-facing assessment; pseudonymous code only; safety gate; NPRS capture; ODI deliberately not scored pending official validated questionnaire integration; six DynaMo trunk directions with three manual trials, optional lever arm, peak force, relative force and moment calculations; endurance capture; manual functional observations.
-
-In-memory session only: no localStorage, database writes, patient export or hardware connection. Do not enter real patient information. Not approved for clinical use. DynaMo acquisition is manual; no VALD API/SDK integration exists. Device setup and SOP require validation against current manufacturer documentation and local clinical review. Do not improvise anchors or fixtures.
