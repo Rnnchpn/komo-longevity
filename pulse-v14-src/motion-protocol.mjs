@@ -10,7 +10,7 @@ export const PROTOCOL={
  version:'3.0.0',
  code:'KOMO_MOTION_V3',
  mode:'TRACKS',
- label:'KŌMØ Motion · consultation supervisée · Longévité & Performance',
+ label:'Low Back Pain Performance',
  effective_date:'2026-12-02',
  device_set:[
   {id:'humantrak',label:'VALD HumanTrak (caméra 3D)',count:1},
