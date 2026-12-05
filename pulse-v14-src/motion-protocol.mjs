@@ -67,8 +67,8 @@ export const STATIONS={
   place:'HumanTrak allumé, profil au code PULSE. Zone de capture dégagée d’environ 3 × 3 m, lumière sans contre-jour, tenue près du corps, pieds nus ou en chaussettes. Tabouret pour les rotations de hanche.'},
  B:{label:'Plateformes · ForceDecks',camera:null,
   place:'Chaise contre le mur, plateformes juste devant, un appui (mur ou dossier) à portée de main. Pesée, taille, équilibre debout, Sit to Stand, appui sur un pied, puis sauts. Box de 30 cm pour le drop jump. App ForceDecks ouverte, profil au code PULSE.'},
- C:{label:'Marche & endurance',camera:null,
-  place:'Couloir de 4 m balisé pour la marche chronométrée ; couloir parallèle à la caméra HumanTrak pour la marche 3D ; chaise de 43 cm sans accoudoirs dans la zone HumanTrak pour le lever de chaise 30 s, en dernier.'}
+C:{label:'Marche & endurance',camera:null,
+  place:'Couloir de 4 m balisé pour la marche chronométrée ; couloir parallèle à la caméra HumanTrak pour la marche 3D ; chaise de 43 cm sans accoudoirs dans la zone HumanTrak pour le lever de chaise 30 s, en dernier.'},
  P:{label:'Photographie posturale',camera:null,place:'Trois vues standardisées : antérieure, profil et postérieure. Appareil à hauteur du bassin, distance fixe, fond uni, corps entier visible.'}
 };
 export const CAMERA_USED=Object.values(STATIONS).some(s=>s.camera);
