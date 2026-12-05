@@ -13,14 +13,16 @@ const root=process.cwd(),read=p=>readFile(join(root,p),'utf8');
 
 // 1. Protocole v3 : parcours, étapes, animations.
 assert.equal(PROTOCOL.code,'KOMO_MOTION_V3');
-assert.deepEqual(TRACK_IDS,['longevity','performance','complete']);
-assert.equal(STEPS.length,23);
+assert.deepEqual(TRACK_IDS,['longevity','locomotor_longevity','performance','complete']);
+assert.equal(STEPS.length,24);
 assert.equal(stepsForTrack('complete').length,23);
 assert.equal(stepsForTrack('longevity').length,15);
 assert.equal(stepsForTrack('performance').length,13);
+assert.equal(stepsForTrack('locomotor_longevity').length,13);
 for(const s of STEPS){
  assert.ok(Array.isArray(s.tracks)&&s.tracks.length&&s.tracks.every(t=>TRACKS[t]),'parcours de '+s.id);
- assert.ok(s.tracks.includes('complete'),'parcours complet contient '+s.id);
+ if(s.id==='posture_photography')assert.deepEqual(s.tracks,['locomotor_longevity']);
+ else assert.ok(s.tracks.includes('complete'),'parcours complet contient '+s.id);
  assert.ok(ANIMS[s.anim],'animation '+s.anim+' pour '+s.id);
 }
 for(const id of ['dynamo_grip','ht_dorsiflexion','ht_gait','fd_cmj'])assert.ok(stepsForTrack('longevity').some(s=>s.id===id)&&stepsForTrack('performance').some(s=>s.id===id),'socle commun : '+id);
@@ -34,7 +36,7 @@ const [edge,proto,vald,patientFn,release,app,page,monBilan]=await Promise.all([r
  read('supabase/functions/vald-sync/index.ts'),read('supabase/functions/professional-patient/index.ts'),read('scripts/pulse-v14-release.mjs'),
  read('pulse-v14-src/app.js'),read('pulse-v14-src/consultation/index.html'),read('pulse-v14-src/mon-bilan/mon-bilan.js')]);
 assert.ok(proto.includes(JSON.stringify(serverSpec(),null,1)),'protocol.ts synchronisé');
-for(const s of ['const TRACKS:string[]=SPEC.tracks','reason:"not_in_track"','protocol:{...PROTOCOL_STAMP,track,','["paper_transcription","studio"]','e.origin==="vald_api"?"vald_api_confirmed"',
+for(const s of ['const TRACKS:string[]=SPEC.tracks','reason:"not_in_track"','protocol:{...protocolStampForTrack(track),track,','["paper_transcription","studio"]','e.origin==="vald_api"?"vald_api_confirmed"',
  'track:typeof p.protocol?.track==="string"'])assert.ok(edge.includes(s),'serveur : '+s);
 assert.ok(edge.includes('const CONSENT_VERSION="'+CONSENT.version+'"'),'version du consentement');
 for(const k of ['sarcf_strength','fesi_social','frail_weight','evs_minutes','hooper_soreness','sportMain','footDominant'])assert.ok(edge.includes(' '+k+':['),'réponse acceptée : '+k);
