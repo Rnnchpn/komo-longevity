@@ -66,7 +66,7 @@ const [ui,remote,edge,protocol]=await Promise.all([
 ].map(p=>readFile(join(process.cwd(),p),'utf8')));
 // v2.4 (22/11/2026) : l'appui unipodal se fait sur plateforme ForceDecks, chronométré dans PULSE (meilleur de 2,
 // 30 s max). Le suivi vidéo de l'appui reste dans le code pour les dossiers antérieurs.
-assert.ok(protocol.includes("{id:'unipodal_left',block:'B',tracks:['longevity','complete'],kind:'fields'")&&protocol.includes("holdTimer:true")&&
+assert.ok(protocol.includes("{id:'unipodal_left',block:'B',tracks:['longevity','complete','locomotor_longevity'],kind:'fields'")&&protocol.includes("holdTimer:true")&&
  protocol.includes("method:'SLS_FORCEDECKS_EO_30S_BEST_OF_2'")&&ui.includes('balance:"balance"')&&ui.includes('bindHoldChrono'));
 assert.ok(ui.includes('isBalance(currentTest())')&&ui.includes('await submit(action)'));
 assert.ok(ui.includes('Le chrono ne démarre pas avant la détection')||ui.includes('le chrono ne démarre'));
