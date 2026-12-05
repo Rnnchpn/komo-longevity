@@ -228,7 +228,7 @@ export function hooperScore(a={}){
  return {score,min:4,max:28,label:score<=12?'Frais':score<=18?'Fatigue modérée':'Fatigue marquée',items:v.map(Number)};
 }
 // Groupes de questionnaires proposés dans un parcours (les groupes sans « tracks » le sont partout).
-export const groupsForTrack=track=>INTAKE_GROUPS.filter(g=>!g.tracks||g.tracks.includes(track||'complete'));
+export const groupsForTrack=track=>{const selected=track==='locomotor_longevity'?'longevity':(track||'complete');return INTAKE_GROUPS.filter(g=>!g.tracks||g.tracks.includes(selected));};
 export function questionnaireScores(a={}){
  return {sarcf:sarcfScore(a),fesi:fesiScore(a),frail:frailScore(a),evs:evsMinutes(a),hooper:hooperScore(a),odi:odiScore(a),
   eva:{back:evaValue(a,'evaBack'),leg:evaValue(a,'evaLeg'),general:evaValue(a,'evaGeneral')}};

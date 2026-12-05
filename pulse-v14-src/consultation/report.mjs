@@ -104,7 +104,7 @@ export function renderReport(A){
   ${condText?`<p class="rp-note">Conditions de mesure : ${esc(condText)}. Mêmes conditions à chaque contrôle.</p>`:''}${traj}`]);
  pages.push(['Méthode et sources',`<p class="rp-why">Mesures réalisées avec VALD HumanTrak (caméra 3D sans marqueur), DynaMo Plus (dynamomètre) et ForceDecks Mini (plateformes de force), selon le protocole KŌMØ Motion ${esc(A.protocol.version)}. Chaque valeur est relue par le praticien. L’analyse de la marche HumanTrak est un test personnalisé (angles mesurés sur des images clés) : valeurs indicatives, comparables d’un bilan à l’autre dans les mêmes conditions.</p>
   <ol class="rp-src">${SOURCES.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-  <div class="rp-sign"><div><span>Praticien</span><b>${esc(A.operator)}</b></div><div><span>Lieu</span><b>${esc(A.org?.name||'')}</b></div><div><span>Prochain contrôle</span><b>${A.traj?.nextControl?esc(dateFr(A.traj.nextControl)):'dans 6 semaines'}</b></div></div>
+  <div class="rp-sign"><div><span>${A.track==='locomotor_longevity'?'Opérateur KŌMØ Motion':'Praticien'}</span><b>${esc(A.operator)}</b></div><div><span>Lieu</span><b>${esc(A.org?.name||'')}</b></div><div><span>Prochain contrôle</span><b>${A.traj?.nextControl?esc(dateFr(A.traj.nextControl)):'dans 6 semaines'}</b></div></div>
   <p class="rp-note">Ce document ne remplace pas un avis médical. En cas de douleur, de malaise, de chute ou de symptôme nouveau, consultez votre médecin.</p>`]);
  const total=pages.length;
  return `<style>${CSS}</style><div class="rp-bar"><button id="rpBack">Retour</button><span>Rapport · ${esc(name)}</span><button id="rpPrint" class="rp-pr">Imprimer ou enregistrer en PDF</button></div>

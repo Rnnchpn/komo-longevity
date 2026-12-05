@@ -23,7 +23,8 @@ export const SPEC:any={
    "tracks": [
     "longevity",
     "performance",
-    "complete"
+    "complete",
+    "locomotor_longevity"
    ],
    "fields": [
     {
@@ -52,7 +53,8 @@ export const SPEC:any={
    "tracks": [
     "longevity",
     "performance",
-    "complete"
+    "complete",
+    "locomotor_longevity"
    ],
    "fields": [
     {
@@ -87,7 +89,8 @@ export const SPEC:any={
    "duration": 0,
    "tracks": [
     "performance",
-    "complete"
+    "complete",
+    "locomotor_longevity"
    ],
    "fields": [
     {
@@ -116,7 +119,8 @@ export const SPEC:any={
    "tracks": [
     "longevity",
     "performance",
-    "complete"
+    "complete",
+    "locomotor_longevity"
    ],
    "fields": [
     {
@@ -144,7 +148,8 @@ export const SPEC:any={
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "complete"
+    "complete",
+    "locomotor_longevity"
    ],
    "fields": [
     {
@@ -426,7 +431,8 @@ export const SPEC:any={
    "tracks": [
     "longevity",
     "performance",
-    "complete"
+    "complete",
+    "locomotor_longevity"
    ],
    "fields": [
     {
@@ -468,7 +474,8 @@ export const SPEC:any={
    "duration": 0,
    "tracks": [
     "longevity",
-    "complete"
+    "complete",
+    "locomotor_longevity"
    ],
    "fields": [
     {
@@ -513,7 +520,8 @@ export const SPEC:any={
    "duration": 0,
    "tracks": [
     "longevity",
-    "complete"
+    "complete",
+    "locomotor_longevity"
    ],
    "fields": [
     {
@@ -543,7 +551,8 @@ export const SPEC:any={
    "duration": 0,
    "tracks": [
     "longevity",
-    "complete"
+    "complete",
+    "locomotor_longevity"
    ],
    "fields": [
     {
@@ -576,7 +585,8 @@ export const SPEC:any={
    "duration": 0,
    "tracks": [
     "longevity",
-    "complete"
+    "complete",
+    "locomotor_longevity"
    ],
    "fields": [
     {
@@ -617,7 +627,8 @@ export const SPEC:any={
    "duration": 0,
    "tracks": [
     "longevity",
-    "complete"
+    "complete",
+    "locomotor_longevity"
    ],
    "fields": [
     {
@@ -764,7 +775,8 @@ export const SPEC:any={
    "duration": 0,
    "tracks": [
     "longevity",
-    "complete"
+    "complete",
+    "locomotor_longevity"
    ],
    "fields": [
     {
@@ -782,6 +794,41 @@ export const SPEC:any={
    ],
    "choices": [],
    "method": "GAIT_4M_STANDING_START_BEST_OF_2"
+  },
+  {
+   "id": "posture_photography",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [
+    "locomotor_longevity"
+   ],
+   "fields": [],
+   "choices": [
+    {
+     "key": "pp_front_status",
+     "options": [
+      "captured",
+      "not_captured",
+      "not_interpretable"
+     ]
+    },
+    {
+     "key": "pp_profile_status",
+     "options": [
+      "captured",
+      "not_captured",
+      "not_interpretable"
+     ]
+    },
+    {
+     "key": "pp_posterior_status",
+     "options": [
+      "captured",
+      "not_captured",
+      "not_interpretable"
+     ]
+    }
+   ]
   },
   {
    "id": "ht_gait",
@@ -915,6 +962,7 @@ export const SPEC:any={
  ],
  "tracks": [
   "longevity",
+  "locomotor_longevity",
   "performance",
   "complete"
  ]

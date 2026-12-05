@@ -72,10 +72,12 @@ function flashSaved(caption=''){let f=$('.saved-flash');if(!f){f=document.create
  f.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="52"/><path class="tick" d="M38 62l15 15 30-34"/></svg><b>Enregistré</b>${caption?`<span>${esc(caption)}</span>`:''}`;
  f.classList.remove('go');void f.offsetWidth;f.classList.add('go');navigator.vibrate?.(18);}
 // Changement de station : appareil, emplacement et tests de la station, 1,6 s (un appui pour passer).
-const STATION_DEV={A:['DynaMo','Force isométrique assise'],H:['HumanTrak','Mobilité · capture 3D'],B:['ForceDecks','Plateformes de force'],C:['Marche','Chrono et HumanTrak']};
+const STATION_DEV={A:['DynaMo','Force isométrique assise'],H:['HumanTrak','Mobilité · capture 3D'],B:['ForceDecks','Plateformes de force'],C:['Marche','Chrono et HumanTrak'],P:['Photographie','Trois vues posturales']};
+const POSTURE_PHOTO_VIEWS=[{"id":"front","label":"Vue antérieure","status":"pp_front_status"},{"id":"profile","label":"Vue de profil","status":"pp_profile_status"},{"id":"posterior","label":"Vue postérieure","status":"pp_posterior_status"}];
+const posturePhotoUrls=new Map();
 function stationIntro(step){
  return new Promise(res=>{
-  const st=STATIONS[step.block]||{label:''};const [dev,sub]=STATION_DEV[step.block]||['',''];
+  const st=STATIONS[step.block]||{label:''};const [dev,sub]=step.block==='C'&&trackOf(C().room)==='locomotor_longevity'?['Marche','Chronomètre 4 m']:STATION_DEV[step.block]||['',''];
   const list=trackSteps().filter(s=>s.block===step.block);
   const d=document.createElement('div');d.className='station-intro';d.setAttribute('role','status');
   d.innerHTML=`<div class="si-in"><span class="si-k">Station suivante</span><h2>${esc(dev)}</h2><p>${esc(sub)} · ${list.length} test${list.length>1?'s':''}</p>
@@ -564,6 +566,39 @@ function swipe(el,cb){let x0=null,y0=null;el.addEventListener('touchstart',e=>{x
  el.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
   if(Math.abs(dx)>90&&Math.abs(dx)>2*Math.abs(dy))cb(dx<0?1:-1);},{passive:true});}
 
+function clearPosturePhotos(sessionId){
+ for(const [key,url] of posturePhotoUrls.entries()){
+  if(!sessionId||key.startsWith(sessionId+':')){URL.revokeObjectURL(url);posturePhotoUrls.delete(key);}
+ }
+}
+function posturePhotoMarkup(){
+ const allowed=C().room.progress?.consent?.choices?.photo===true;
+ if(!allowed)return '<div class="photo-capture-note">Consentement photo non recueilli : aucune image ne sera capturée. Les trois vues resteront indiquées comme non réalisées.</div>';
+ return '<div class="photo-capture-note">Les images sont affichées temporairement sur cet iPad. Elles ne sont pas téléversées et seront effacées à la validation ou à la fermeture de la page.</div>'+
+  '<div class="posture-photo-grid">'+POSTURE_PHOTO_VIEWS.map(v=>{
+   const url=posturePhotoUrls.get(C().room.id+':'+v.id)||'';
+   return '<label class="posture-photo-card"><strong>'+esc(v.label)+'</strong><input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" data-posture-photo="'+v.id+'"><img data-posture-preview="'+v.id+'" alt="Aperçu temporaire · '+esc(v.label)+'" '+(url?'src="'+esc(url)+'"':'hidden')+'><small data-posture-photo-state="'+v.id+'">'+(url?'Image chargée temporairement':'Aucune image sélectionnée')+'</small></label>';
+  }).join('')+'</div>';
+}
+function bindPosturePhotoInputs(step,e,box){
+ if(!step.posturePhoto)return;
+ box.querySelectorAll('[data-posture-photo]').forEach(input=>input.onchange=()=>{
+  const file=input.files?.[0];if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024){
+   toast('Format accepté : JPEG, PNG ou WebP · 8 Mo maximum.');input.value='';return;
+  }
+  const view=input.dataset.posturePhoto,key=C().room.id+':'+view,old=posturePhotoUrls.get(key);
+  if(old)URL.revokeObjectURL(old);
+  const url=URL.createObjectURL(file);posturePhotoUrls.set(key,url);
+  e.choices['pp_'+view+'_status']='captured';
+  const img=box.querySelector('[data-posture-preview="'+view+'"]');if(img){img.src=url;img.hidden=false;}
+  const state=box.querySelector('[data-posture-photo-state="'+view+'"]');if(state)state.textContent='Photo disponible dans cette séance uniquement';
+  box.querySelectorAll('[data-ch="pp_'+view+'_status"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==='captured')));
+  saveDraft();
+ });
+}
+window.addEventListener('pagehide',()=>clearPosturePhotos());
+
 function entryPanel(step,e){
  const box=$('#entry');clearTimers();
  const fields=step.fields||[];
@@ -571,6 +606,7 @@ function entryPanel(step,e){
  const syncMarkup=S.vald.configured&&step.kind==='fields'?`<div class="sync">${ICON.sync.replace('<svg','<svg width="18" height="18"')}<span id="syncMsg">Résultats VALD de ce test</span><button class="btn quiet small" id="syncBtn">Récupérer</button></div>`:'';
  const unitMarkup=step.dynamo?`<div class="unit-toggle">Écran DynaMo en <button data-unit="N" aria-pressed="${dynUnit==='N'}">N</button><button data-unit="kg" aria-pressed="${dynUnit==='kg'}">kg</button></div>`:'';
  let tool='';
+ if(step.posturePhoto)tool=posturePhotoMarkup();
  if(step.walkway)tool=`<div class="chrono"><div class="t num" id="chT">0,00<small> s</small></div><div class="row2"><button class="btn go" id="chGo">Départ</button><button class="btn quiet go" id="chStop" disabled>Arrivée</button></div><div style="color:var(--muted);font-size:13px;text-align:center">Remplit le passage 1 puis le passage 2</div></div>`;
  if(step.holdTimer)tool=`<div class="chrono"><div class="t num" id="hT">0,0<small> / 30 s</small></div><div class="meter"><i id="hM" style="width:0"></i></div><div class="row2"><button class="btn go" id="hGo">Départ · pied levé</button><button class="btn quiet go" id="hStop" disabled>Pied posé</button></div><div style="color:var(--muted);font-size:13px;text-align:center" id="hInfo">Meilleur de 2 essais retenu</div></div>`;
  if(step.kind==='count')tool=`<div class="chrono"><div class="t num" id="cT">30<small> s</small></div><button class="btn tap" id="cTap" disabled>+1 lever</button><div class="row2"><button class="btn quiet" id="cGo">Chrono 30 s</button><button class="btn quiet" id="cReset">Remettre à 0</button></div><div style="color:var(--muted);font-size:13px;text-align:center">Avec HumanTrak : saisis le nombre affiché. Sinon, chrono et +1 à chaque lever complet.</div></div>`;
@@ -582,7 +618,8 @@ function entryPanel(step,e){
  const neg=fields.some(f=>f.key===e.focus&&f.min<0);
  box.innerHTML=`${syncMarkup}${unitMarkup}${tool}${tiles}<div id="symBox"></div>${choices}<div id="warnBox"></div>
   <div class="note"><input id="note" placeholder="Note pour ce test (facultatif)" value="${esc(e.note||'')}" maxlength="300"></div>`;
- const keys=$('#keys');
+ bindPosturePhotoInputs(step,e,box);
+ const keys=$('#keys');keys.hidden=!!step.posturePhoto;
  keys.innerHTML=`<div class="keypad" role="group" aria-label="Pavé numérique">${['7','8','9','⌫','4','5','6','NEXT','1','2','3',neg?'±':'·','0',step.kind==='count'?'·':','].map(k=>
    k==='NEXT'?'<button class="k-next" data-k="next">Suivant</button>':k==='·'?'<span></span>':`<button data-k="${k}">${k}</button>`).join('')}</div>`;
  const refresh=()=>{saveDraft();entryPanelUpdate(step,e);};
@@ -669,6 +706,12 @@ async function valdSync(step,e){
 }
 async function saveStep(step){
  const c=C(),e=c.draft[step.id];const btn=$('#save');
+ if(step.posturePhoto){
+  const consent=c.room.progress?.consent?.choices?.photo===true;
+  for(const v of POSTURE_PHOTO_VIEWS){
+   if(e.choices[v.status]==='captured'&&(!consent||!posturePhotoUrls.has(c.room.id+':'+v.id))){toast('Reprends la photo « '+v.label+' » : le fichier temporaire n’est plus disponible ou le consentement manque.');return;}
+  }
+ }
  let entry;
  if(step.kind==='count'){const v=parseNum(e.value);if(!Number.isInteger(v)||v<0||v>step.max){toast('Saisis le nombre de levers (nombre entier).');return;}entry={value:v};}
  else{
@@ -683,7 +726,7 @@ async function saveStep(step){
  btn.disabled=true;
  try{
   const r=await api('operator_results_bulk',{session_id:c.room.id,entries:{[step.id]:entry},entry_mode:'studio',safety_confirmed:true,transcribed_by:'practitioner'});
-  updateRoom(r.session);delete c.draft[step.id];saveDraft();
+  updateRoom(r.session);if(step.posturePhoto)clearPosturePhotos(c.room.id);delete c.draft[step.id];saveDraft();
   const next=nextPending(step.id),ns=next?stepById(next):null;
   flashSaved(ns?'Suivant : '+(ns.short||ns.title):'Tous les tests sont faits');
   await new Promise(res=>setTimeout(res,760));
@@ -698,7 +741,7 @@ function skipDialog(step){
   <button class="btn ghost small" data-r="">Annuler</button></div>`;
  d.addEventListener('click',async ev=>{const b=ev.target.closest('[data-r]');if(!b&&ev.target!==d)return;d.remove();if(!b||!b.dataset.r)return;
   try{const r=await api('operator_results_bulk',{session_id:C().room.id,entries:{[step.id]:{skip_reason:b.dataset.r,note:C().draft[step.id]?.note||''}},entry_mode:'studio',safety_confirmed:true});
-   updateRoom(r.session);delete C().draft[step.id];saveDraft();const n=nextPending(step.id);go(n?'#/c/'+C().room.id+'/t/'+n:'#/c/'+C().room.id+'/synthese');}
+   updateRoom(r.session);if(step.posturePhoto)clearPosturePhotos(C().room.id);delete C().draft[step.id];saveDraft();const n=nextPending(step.id);go(n?'#/c/'+C().room.id+'/t/'+n:'#/c/'+C().room.id+'/synthese');}
   catch(e){toast(e.message);}});
  document.body.append(d);
 }
@@ -733,7 +776,7 @@ function computeAll(room,patient,history){
  const results=resultsOf(room),answers=room.progress?.questionnaire?.answers||{},track=trackOf(room);
  const profile=profileFrom(patient||{},new Date(room.created_at));
  const plan=track!=='performance'?buildLongevityPlan(results,profile):null;
- const perf=track!=='longevity'?assessPerformance(results,profile):null;
+ const perf=['performance','complete'].includes(track)?assessPerformance(results,profile):null;
  const q=questionnaireScores(answers),intake=scoreIntake(answers);
  const sym=symmetries(results);
  const traj=history?buildTrajectory(history.filter(x=>new Date(x.created_at)<=new Date(room.created_at)||x.id===room.id),{sex:profile.sex,max:4}):null;
