@@ -16,7 +16,8 @@ const r={
  fd_sts:{status:'done',fields:{fd_sts_time_to_stand_s:1.12,fd_sts_asym_pct:8}},
  dynamo_grip:{status:'done',fields:{grip_left_n:210,grip_right_n:240},derived:{lsi_pct:88}},
  dynamo_knee_ext:{status:'done',fields:{knee_ext_left_n:250,knee_ext_right_n:330},derived:{lsi_pct:76}},
- posture:{status:'done',observation:'apparent_offset'},arms:{status:'done',value:24}
+ posture:{status:'done',observation:'apparent_offset'},arms:{status:'done',value:24},
+ posture_photography:{status:'skipped',reason:'not_in_track'}
 };
 // Profil : année de naissance seule (01/01) et sexe de référence.
 assert.deepEqual(profileFrom({sex_at_birth:'female',birth_date:'1953-01-01'},new Date('2026-11-24')),{age:73,sex:'female'});

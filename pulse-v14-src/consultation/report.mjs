@@ -102,8 +102,12 @@ export function renderReport(A){
  pages.push(['Résultats détaillés',`<div class="rp-raw">${rows.map(r=>`<div class="rp-rr"><b>${esc(r.name)}</b><span class="rp-ref">${esc(r.device)}</span>
    ${r.lines.map(l=>`<span>${esc(l)}</span>`).join('')}${r.note?`<span class="rp-ref">Note : ${esc(r.note)}</span>`:''}</div>`).join('')}</div>
   ${condText?`<p class="rp-note">Conditions de mesure : ${esc(condText)}. Mêmes conditions à chaque contrôle.</p>`:''}${traj}`]);
- pages.push(['Méthode et sources',`<p class="rp-why">Mesures réalisées avec VALD HumanTrak (caméra 3D sans marqueur), DynaMo Plus (dynamomètre) et ForceDecks Mini (plateformes de force), selon le protocole KŌMØ Motion ${esc(A.protocol.version)}. Chaque valeur est relue par le praticien. L’analyse de la marche HumanTrak est un test personnalisé (angles mesurés sur des images clés) : valeurs indicatives, comparables d’un bilan à l’autre dans les mêmes conditions.</p>
-  <ol class="rp-src">${SOURCES.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  const methodText=A.track==='locomotor_longevity'
+  ?'Mesures réalisées avec ForceDecks Mini, DynaMo Plus et chronométrage manuel du 4-Meter Walk Test. Aucun test HumanTrak n’est utilisé dans ce parcours. Les trois photographies posturales, si le consentement est recueilli, sont visualisées localement sur l’iPad ; elles ne sont ni téléversées ni conservées. Elles décrivent l’alignement apparent et ne remplacent pas une mesure radiographique. Les résultats sont relus par l’opérateur du bilan.'
+  :'Mesures réalisées avec VALD HumanTrak (caméra 3D sans marqueur), DynaMo Plus (dynamomètre) et ForceDecks Mini (plateformes de force), selon le protocole KŌMØ Motion '+A.protocol.version+'. Chaque valeur est relue par le praticien. L’analyse de la marche HumanTrak est un test personnalisé (angles mesurés sur des images clés) : valeurs indicatives, comparables d’un bilan à l’autre dans les mêmes conditions.';
+ const reportSources=A.track==='locomotor_longevity'?SOURCES.filter(s=>!/HumanTrak/i.test(s)):SOURCES;
+ pages.push(['Méthode et sources',`<p class="rp-why">${esc(methodText)}</p>
+  <ol class="rp-src">${reportSources.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
   <div class="rp-sign"><div><span>Praticien</span><b>${esc(A.operator)}</b></div><div><span>Lieu</span><b>${esc(A.org?.name||'')}</b></div><div><span>Prochain contrôle</span><b>${A.traj?.nextControl?esc(dateFr(A.traj.nextControl)):'dans 6 semaines'}</b></div></div>
   <p class="rp-note">Ce document ne remplace pas un avis médical. En cas de douleur, de malaise, de chute ou de symptôme nouveau, consultez votre médecin.</p>`]);
  const total=pages.length;
