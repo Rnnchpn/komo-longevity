@@ -363,7 +363,7 @@ export const STEPS=[
  // avec « Test Now, Measure Later ». Valeurs indicatives, comparables d'une séance à l'autre dans les mêmes
  // conditions ; ce n'est pas une analyse quantifiée de laboratoire.
  {id:'posture_photography',block:'P',tracks:['locomotor_longevity'],kind:'fields',title:'Photographie posturale · 3 vues',short:'Photos posturales',anim:'stand',
-  device:'Appareil photo iPad · capture locale',trials:'3 vues · antérieure, profil, postérieure',duration:0,posturePhoto:true,
+  device:'Appareil photo iPad · capture locale',trials:'3 vues · antérieure, profil, postérieure',duration:0,fields:[],posturePhoto:true,
   setup:'Consentement photo vérifié dans la fiche de préparation. Patient debout naturellement, pieds nus si possible, pieds sur repères au sol, regard horizontal, bras relâchés. Appareil à hauteur du bassin, distance et cadrage identiques aux suivis. Fond uni, corps entier visible.',
   script:'« Tenez-vous debout naturellement, sans corriger volontairement votre posture. Nous allons prendre une vue de face, une de profil et une de dos. »',
   instruction:'Capturer les trois vues dans la séance PULSE. Les images restent uniquement dans la mémoire temporaire de cet iPad : elles ne sont ni téléversées ni conservées. Seuls le statut de chaque vue et la note descriptive de l’opérateur sont enregistrés. Décrire les observations sans inférer une mesure radiographique ni un diagnostic.',
