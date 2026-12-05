@@ -1,3 +1,5 @@
+// GÉNÉRÉ par scripts/motion-protocol-sync.mjs depuis pulse-v14-src/motion-protocol.mjs.
+// Ne pas modifier à la main : éditer la source puis relancer le script.
 export const SPEC:any={
  "protocol": {
   "id": "KOMO_MOTION",
@@ -960,8 +962,8 @@ export const SPEC:any={
  ],
  "tracks": [
   "longevity",
+  "locomotor_longevity",
   "performance",
-  "complete",
-  "locomotor_longevity"
+  "complete"
  ]
 };
