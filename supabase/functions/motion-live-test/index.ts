@@ -22,6 +22,11 @@ const SKIP_REASONS:string[]=SPEC.skip_reasons;
 const TRACKS:string[]=SPEC.tracks||["complete"];
 const PROTOCOL_STAMP={id:SPEC.protocol.id,version:SPEC.protocol.version,code:SPEC.protocol.code,
  mode:SPEC.protocol.mode,device_set:SPEC.protocol.device_set,test_order:STEPS};
+function protocolStampForTrack(track:string){
+ const included=(SPEC.steps as any[]).filter(x=>!Array.isArray(x.tracks)||x.tracks.includes(track)).map(x=>x.id);
+ const deviceSet=track==='locomotor_longevity'?['dynamo_plus','forcedecks_mini','stopwatch','tape']:PROTOCOL_STAMP.device_set;
+ return {...PROTOCOL_STAMP,device_set:deviceSet,test_order:included};
+}
 type FieldSpec={key:string;min:number;max:number;decimals:number;optional?:boolean};
 const INSTRUMENTED:Record<string,{fields:FieldSpec[];choices:{key:string;options:string[]}[];pair?:[string,string]}>=
  Object.fromEntries([...SPEC.steps,...(SPEC.complements||[])].filter((x:any)=>x.kind==="fields").map((x:any)=>[x.id,{fields:x.fields,choices:x.choices||[],pair:x.pair}]));
@@ -588,7 +593,7 @@ Deno.serve(async(req:Request)=>{
    // peut encore s'y relier plus tard (operator_camera_start), mais les tests ne l'attendent plus.
    status:"active",stage_code:firstStep,step_index:STEPS.indexOf(firstStep),
    progress:{kind:"physical_consultation",camera_owner:"operator",camera_state:"not_used",
-    step_status:"pending",results:preset,safety_confirmed:false,protocol:{...PROTOCOL_STAMP,track,stamped_at:now()},...initialQuestionnaire},
+    step_status:"pending",results:preset,safety_confirmed:false,protocol:{...protocolStampForTrack(track),track,stamped_at:now()},...initialQuestionnaire},
    expires_at:new Date(Date.now()+4*3600000).toISOString()
   }).select("id,status,display_code").single();
   if(error||!created)return response(req,{error:"consultation_creation_failed"},503);

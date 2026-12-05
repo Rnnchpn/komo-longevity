@@ -1,0 +1,15 @@
+import {TRACKS,stepsForTrack,STATIONS} from '../pulse-v14-src/motion-protocol.mjs';
+import {groupsForTrack} from '../pulse-v14-src/motion-engine/intake-model.mjs';
+const id='locomotor_longevity';
+if(!TRACKS[id])throw new Error('[reynald-longevity] track missing');
+const steps=stepsForTrack(id),ids=new Set(steps.map(s=>s.id));
+const required=['anthropometry','dynamo_grip','dynamo_knee_ext','dynamo_knee_flex','dynamo_hip_abd','dynamo_hip_flex','fd_quiet_stand','fd_quiet_stand_ec','fd_sts','unipodal_left','unipodal_right','gait_4m','posture_photography'];
+const missing=required.filter(x=>!ids.has(x));
+if(missing.length)throw new Error('[reynald-longevity] missing steps: '+missing.join(', '));
+const forbidden=steps.filter(s=>s.block==='H'||/HumanTrak/i.test([s.title,s.device,s.vald?.app].filter(Boolean).join(' ')));
+if(forbidden.length)throw new Error('[reynald-longevity] HumanTrak step found: '+forbidden.map(s=>s.id).join(', '));
+const photo=steps.find(s=>s.id==='posture_photography');
+if(!photo?.posturePhoto||photo.choices?.length!==3||!STATIONS.P)throw new Error('[reynald-longevity] three-view posture capture missing');
+if(!['front','profile','posterior'].every(v=>photo.choices.some(c=>c.key==='pp_'+v+'_status')))throw new Error('[reynald-longevity] posture view status missing');
+if(!groupsForTrack(id).length)throw new Error('[reynald-longevity] questionnaire groups missing');
+console.log('[reynald-longevity] PASS · '+steps.length+' steps · no HumanTrak · ForceDecks + DynaMo + 4 m gait + 3-view posture');

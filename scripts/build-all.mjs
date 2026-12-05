@@ -257,6 +257,7 @@ const scripts = [
   'scripts/build-pulse-v14.mjs',
   // 21/11/2026 : protocole unique, version unique, aucun fichier orphelin, aucune trace Online.
   'scripts/pulse-v14-standard-qa.mjs',
+  'scripts/reynald-locomotor-longevity-qa.mjs',
   'scripts/pulse-v14-qa.mjs',
   // Simplified Motion entry and protected operator dossier creation (no real health data until compliance clearance).
   'scripts/pulse-motion-direct-qa-20261109.mjs',
