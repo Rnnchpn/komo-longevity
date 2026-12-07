@@ -56,6 +56,21 @@ const fr = {
   },
   specs: [['14', 'mesures instrumentées'], ['4', 'capacités : force, équilibre, puissance, marche'], ['60', 'minutes, restitution comprise'], ['0 · 6 · 12', 'semaines : trois temps de mesure']],
   statement: 'Avec les années, la force, l’équilibre et la vitesse de marche baissent sans bruit. On s’en rend compte tard : un escalier plus lourd, un pas moins sûr. KŌMØ Motion les mesure tôt, et toujours de la même façon, pour suivre leur évolution.',
+  evo: {
+    eyebrow: 'Prologue',
+    title: 'Sept millions d’années pour apprendre à marcher.',
+    fig: 'Fig. 00 — Locomotion, vue sagittale. Cinématique simulée.',
+    unit: 'ans', speed: 'Vitesse', cadence: 'Cadence', cadenceUnit: 'pas/min', scroll: 'Faites défiler',
+    stages: [
+      { label: '−7 Ma', when: 'Il y a environ 7 millions d’années', title: 'Sur quatre appuis', text: 'La lignée humaine se sépare de celle des chimpanzés, qui avancent aujourd’hui encore sur les jambes et sur les mains.' },
+      { label: '−3,2 Ma', when: 'Il y a 3,2 millions d’années', title: 'Debout', text: 'Lucy, Australopithecus afarensis : un bassin et des jambes de marcheuse, des bras encore longs. À Laetoli, des pas bipèdes sont restés imprimés dans la cendre.' },
+      { label: '−1,9 Ma', when: 'Il y a 1,9 million d’années', title: 'Aller loin', text: 'Homo erectus : de longues jambes et des proportions proches des nôtres. Un corps fait pour marcher longtemps.' },
+      { label: '−300 000', when: 'Il y a environ 300 000 ans', title: 'Homo sapiens', text: 'Notre espèce apparaît en Afrique. La marche prend la forme que nous lui connaissons.' },
+      { label: '1882', when: '1882', title: 'Décomposer le geste', text: 'Étienne-Jules Marey photographie la marche image par image : la chronophotographie. Le mouvement devient une mesure.' },
+      { label: '2026', when: 'Aujourd’hui', title: 'Mesurer le vôtre', text: 'Plateformes de force et dynamomètre : votre force, votre équilibre et votre marche, en chiffres, en 60 minutes.' },
+      { label: '', when: 'Sept millions d’années de marche', title: 'Un héritage à entretenir', text: 'Se tenir debout et marcher loin sont nos plus anciennes capacités. Elles se mesurent, et se suivent dans le temps.' }
+    ]
+  },
   photo: { alt: 'Une femme marche sur une terrasse face à la Méditerranée.', caption: 'Mesurer aujourd’hui, pour continuer à avancer.', hud: 'Vitesse de marche', hudNote: 'Exemple' },
   measures: {
     title: 'mesures, quatre capacités.',
@@ -272,6 +287,21 @@ const en = {
   },
   specs: [['14', 'instrumented measurements'], ['4', 'capacities: strength, balance, power, gait'], ['60', 'minutes, review included'], ['0 · 6 · 12', 'weeks: three measurement points']],
   statement: 'With the years, strength, balance and walking speed decline quietly. We notice late: a heavier flight of stairs, a less certain step. KŌMØ Motion measures them early, and always the same way, so you can follow how they change.',
+  evo: {
+    eyebrow: 'Prologue',
+    title: 'Seven million years to learn to walk.',
+    fig: 'Fig. 00 — Locomotion, sagittal view. Simulated kinematics.',
+    unit: 'years', speed: 'Speed', cadence: 'Cadence', cadenceUnit: 'steps/min', scroll: 'Scroll',
+    stages: [
+      { label: '−7 Ma', when: 'About 7 million years ago', title: 'On four limbs', text: 'The human line splits from that of chimpanzees, which still move on their legs and knuckles today.' },
+      { label: '−3.2 Ma', when: '3.2 million years ago', title: 'Upright', text: 'Lucy, Australopithecus afarensis: a walker’s pelvis and legs, arms still long. At Laetoli, bipedal footprints were left in volcanic ash.' },
+      { label: '−1.9 Ma', when: '1.9 million years ago', title: 'Going far', text: 'Homo erectus: long legs and proportions close to ours. A body built to walk for a long time.' },
+      { label: '−300,000', when: 'About 300,000 years ago', title: 'Homo sapiens', text: 'Our species appears in Africa. Walking takes the form we know today.' },
+      { label: '1882', when: '1882', title: 'Breaking down the gesture', text: 'Étienne-Jules Marey photographs walking frame by frame: chronophotography. Movement becomes a measurement.' },
+      { label: '2026', when: 'Today', title: 'Measuring yours', text: 'Force plates and a dynamometer: your strength, balance and walking, in numbers, in 60 minutes.' },
+      { label: '', when: 'Seven million years of walking', title: 'A legacy worth maintaining', text: 'Standing upright and walking far are our oldest abilities. They can be measured, and followed over time.' }
+    ]
+  },
   photo: { alt: 'A woman walks along a terrace overlooking the Mediterranean.', caption: 'Measure today, to keep moving forward.', hud: 'Walking speed', hudNote: 'Example' },
   measures: {
     title: 'measurements, four capacities.',
@@ -488,6 +518,21 @@ const es = {
   },
   specs: [['14', 'mediciones instrumentadas'], ['4', 'capacidades: fuerza, equilibrio, potencia, marcha'], ['60', 'minutos, revisión incluida'], ['0 · 6 · 12', 'semanas: tres momentos de medición']],
   statement: 'Con los años, la fuerza, el equilibrio y la velocidad de marcha disminuyen sin hacer ruido. Nos damos cuenta tarde: una escalera que pesa más, un paso menos seguro. KŌMØ Motion los mide pronto, y siempre de la misma manera, para seguir su evolución.',
+  evo: {
+    eyebrow: 'Prólogo',
+    title: 'Siete millones de años para aprender a caminar.',
+    fig: 'Fig. 00 — Locomoción, vista sagital. Cinemática simulada.',
+    unit: 'años', speed: 'Velocidad', cadence: 'Cadencia', cadenceUnit: 'pasos/min', scroll: 'Desliza',
+    stages: [
+      { label: '−7 Ma', when: 'Hace unos 7 millones de años', title: 'Sobre cuatro apoyos', text: 'El linaje humano se separa del de los chimpancés, que aún hoy avanzan sobre las piernas y los nudillos.' },
+      { label: '−3,2 Ma', when: 'Hace 3,2 millones de años', title: 'De pie', text: 'Lucy, Australopithecus afarensis: una pelvis y unas piernas de caminante, los brazos todavía largos. En Laetoli, unas huellas bípedas quedaron impresas en la ceniza.' },
+      { label: '−1,9 Ma', when: 'Hace 1,9 millones de años', title: 'Llegar lejos', text: 'Homo erectus: piernas largas y proporciones cercanas a las nuestras. Un cuerpo hecho para caminar mucho tiempo.' },
+      { label: '−300 000', when: 'Hace unos 300 000 años', title: 'Homo sapiens', text: 'Nuestra especie aparece en África. La marcha adopta la forma que conocemos.' },
+      { label: '1882', when: '1882', title: 'Descomponer el gesto', text: 'Étienne-Jules Marey fotografía la marcha imagen por imagen: la cronofotografía. El movimiento se convierte en una medida.' },
+      { label: '2026', when: 'Hoy', title: 'Medir el tuyo', text: 'Plataformas de fuerza y dinamómetro: tu fuerza, tu equilibrio y tu marcha, en cifras, en 60 minutos.' },
+      { label: '', when: 'Siete millones de años de marcha', title: 'Un legado que cuidar', text: 'Mantenerse de pie y caminar lejos son nuestras capacidades más antiguas. Se pueden medir y seguir en el tiempo.' }
+    ]
+  },
   photo: { alt: 'Una mujer camina por una terraza frente al Mediterráneo.', caption: 'Medir hoy, para seguir avanzando.', hud: 'Velocidad de marcha', hudNote: 'Ejemplo' },
   measures: {
     title: 'mediciones, cuatro capacidades.',

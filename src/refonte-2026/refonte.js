@@ -12,7 +12,7 @@
   /* En-tête : fond translucide au défilement, texte clair au-dessus des sections sombres, progression de lecture. */
   var header = d.querySelector('[data-header]');
   var progress = d.querySelector('[data-progress]');
-  var darkEls = Array.prototype.slice.call(d.querySelectorAll('.k-hero, .k-dark, .k-footer'));
+  var darkEls = Array.prototype.slice.call(d.querySelectorAll('.k-hero, .k-evo, .k-dark, .k-footer'));
   function headerState() {
     if (!header) return;
     header.classList.toggle('is-solid', window.scrollY > 8);
@@ -130,6 +130,110 @@
   if (hero) {
     var start = function () { hero.classList.add('is-in'); };
     if (d.fonts && d.fonts.ready) { Promise.race([d.fonts.ready, new Promise(function (r) { setTimeout(r, 450); })]).then(start); } else { setTimeout(start, 60); }
+  }
+
+  /* ── Effets d'interface (pointeur fin uniquement, jamais en mouvement réduit) ───────────── */
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Titres : les mots montent de leur ligne de base à l'apparition. */
+  if (io && !reduce) {
+    var heads = d.querySelectorAll('main .k-h2');
+    var ho = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); ho.unobserve(en.target); } });
+    }, { threshold: 0.3 });
+    Array.prototype.forEach.call(heads, function (h) {
+      var walker = d.createTreeWalker(h, NodeFilter.SHOW_TEXT, null), nodes = [], node, i = 0;
+      while ((node = walker.nextNode())) { if (!(node.parentNode.closest && node.parentNode.closest('.k-sr'))) nodes.push(node); }
+      nodes.forEach(function (tn) {
+        var frag = d.createDocumentFragment();
+        tn.nodeValue.split(/([ \t\n]+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^[ \t\n]+$/.test(part)) { frag.appendChild(d.createTextNode(part)); return; }
+          var outer = d.createElement('span'), inner = d.createElement('span');
+          outer.className = 'k-wd'; inner.textContent = part; inner.style.setProperty('--i', i++);
+          outer.appendChild(inner); frag.appendChild(outer);
+        });
+        tn.parentNode.replaceChild(frag, tn);
+      });
+      h.classList.add('k-words');
+      ho.observe(h);
+    });
+  }
+
+  /* Compteurs : les chiffres entiers défilent jusqu'à leur valeur. */
+  var counters = d.querySelectorAll('[data-count]');
+  function countUp(el, delay) {
+    var end = +el.getAttribute('data-count'), dur = 1500, t0 = 0;
+    if (!(end > 0)) return;
+    setTimeout(function () {
+      var step = function (now) {
+        if (!t0) t0 = now;
+        var x = Math.min(1, (now - t0) / dur), e = x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+        el.textContent = String(Math.round(end * e));
+        if (x < 1) requestAnimationFrame(step);
+      };
+      el.textContent = '0'; requestAnimationFrame(step);
+    }, delay || 0);
+  }
+  if (io && !reduce && counters.length) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        co.unobserve(en.target);
+        countUp(en.target, en.target.closest('[data-hero]') ? 550 : 0);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { co.observe(el); });
+  }
+
+  if (fine && !reduce) {
+    /* Réticule : un viseur d'instrument suit le pointeur ; il s'ouvre sur les liens, se croise sur les figures. */
+    var cur = d.createElement('div');
+    cur.className = 'k-cursor'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<i></i>';
+    d.body.appendChild(cur);
+    var mx = -100, my = -100, kx = -100, ky = -100, craf = 0;
+    var follow = function () {
+      kx += (mx - kx) * 0.24; ky += (my - ky) * 0.24;
+      cur.style.transform = 'translate3d(' + kx.toFixed(1) + 'px,' + ky.toFixed(1) + 'px,0)';
+      craf = Math.abs(mx - kx) + Math.abs(my - ky) > 0.2 ? requestAnimationFrame(follow) : 0;
+    };
+    d.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      if (!cur.classList.contains('is-on')) {
+        // Chrome émet des déplacements fictifs au défilement : on attend un vrai mouvement.
+        if (!e.movementX && !e.movementY) return;
+        kx = e.clientX; ky = e.clientY; cur.classList.add('is-on');
+      }
+      mx = e.clientX; my = e.clientY;
+      var t = e.target && e.target.closest ? e.target : null;
+      cur.classList.toggle('is-link', !!(t && t.closest('a, button, summary, label, select, [role="button"]')));
+      cur.classList.toggle('is-scope', !!(t && !t.closest('a, button') && t.closest('.k-console, .k-panel__vis, .k-stage, .k-traj, .k-coast, .k-evo__pin, .k-photo, .k-passport')));
+      cur.classList.toggle('is-text', !!(t && t.closest('input, textarea')));
+      if (!craf) craf = requestAnimationFrame(follow);
+    }, { passive: true });
+    d.documentElement.addEventListener('mouseleave', function () { cur.classList.remove('is-on'); });
+    d.addEventListener('mousedown', function () { cur.classList.add('is-down'); });
+    d.addEventListener('mouseup', function () { cur.classList.remove('is-down'); });
+
+    /* Boutons magnétiques. */
+    Array.prototype.forEach.call(d.querySelectorAll('.k-btn'), function (b) {
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.2).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.32).toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+
+    /* Hero : la console s'incline vers le pointeur, une lueur le suit. */
+    var heroBox = d.querySelector('[data-hero]'), consoleBox = d.querySelector('.k-console');
+    if (heroBox && consoleBox) {
+      heroBox.addEventListener('pointermove', function (e) {
+        var r = heroBox.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+        heroBox.style.setProperty('--mx', (nx * 100).toFixed(1) + '%'); heroBox.style.setProperty('--my', (ny * 100).toFixed(1) + '%');
+        if (heroBox.classList.contains('is-in')) consoleBox.classList.add('is-tilt'), consoleBox.style.transform = 'perspective(1600px) rotateY(' + ((nx - 0.5) * 6).toFixed(2) + 'deg) rotateX(' + ((0.5 - ny) * 5).toFixed(2) + 'deg)';
+      });
+      heroBox.addEventListener('pointerleave', function () { consoleBox.style.transform = ''; });
+    }
   }
 
   /* Console de stabilométrie : centre de pression simulé (Ornstein-Uhlenbeck 2D), fenêtre glissante de 30 s.

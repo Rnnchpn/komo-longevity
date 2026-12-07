@@ -16,7 +16,7 @@ const { ROUTES, LANGS, ORIGIN } = await import(pathToFileURL(join(src, 'content.
 // 1. Ressources
 const assets = join(site, 'assets', 'refonte');
 await mkdir(join(assets, 'fonts'), { recursive: true });
-for (const f of ['refonte.css', 'refonte.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp']) await copyFile(join(src, f), join(assets, f));
+for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp']) await copyFile(join(src, f), join(assets, f));
 for (const f of await readdir(join(src, 'fonts'))) await copyFile(join(src, 'fonts', f), join(assets, 'fonts', f));
 
 // 2. Pages
@@ -70,11 +70,11 @@ for (const [rel, html] of Object.entries(pages)) {
 }
 for (const l of LANGS) {
   const homeHtml = pages[`${l}/index.html`];
-  for (const must of ['id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="tarifs"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes])
+  for (const must of ['data-evo', 'id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="tarifs"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes])
     if (!homeHtml.includes(must)) fail.push(`${l}/index.html : manque ${must}`);
   if (!/300/.test(homeHtml) || !/120/.test(homeHtml)) fail.push(`${l}/index.html : tarifs absents`);
 }
-for (const f of ['refonte.css', 'refonte.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/ibm-plex-mono-latin-400-normal.woff2', 'fonts/cormorant-garamond-latin-500-normal.woff2'])
+for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/ibm-plex-mono-latin-400-normal.woff2', 'fonts/cormorant-garamond-latin-500-normal.woff2'])
   if (!existsSync(join(assets, f)) || (await stat(join(assets, f))).size < 1000) fail.push(`ressource manquante ${f}`);
 
 if (fail.length) {

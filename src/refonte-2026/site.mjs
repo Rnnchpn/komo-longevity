@@ -1,7 +1,7 @@
 // KŌMØ Motion — gabarits de la refonte. Génère toutes les pages (FR, EN, ES) à partir de content.mjs.
 import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, PRICES, DURATIONS, MAPS_CANNES } from './content.mjs';
 
-export const ASSET_VERSION = '20261207a';
+export const ASSET_VERSION = '20261208a';
 const A = (p) => `/assets/refonte/${p}?v=${ASSET_VERSION}`;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const money = (lang, n) => (lang === 'en' ? `€${n}` : `${n}\u00A0€`);
@@ -282,6 +282,29 @@ function photoHud(t, lang) {
 </svg>`;
 }
 
+// Prologue : sept millions d'années de marche, en une figure qui évolue au défilement (evolution.js).
+function evoSection(t) {
+  const e = t.evo, st = e.stages;
+  const ticks = st.slice(0, 6).map((x, i) => `<li data-tick="${i}" style="--i:${i}"><i></i><span>${esc(x.label)}</span></li>`).join('');
+  return `<section class="k-evo" data-evo aria-labelledby="k-evo-title" data-unit="${esc(e.unit)}" data-k-speed="${esc(e.speed)}" data-k-cadence="${esc(e.cadence)}" data-u-cadence="${esc(e.cadenceUnit)}">
+ <div class="k-evo__pin">
+  <canvas class="k-evo__cv" aria-hidden="true"></canvas>
+  <div class="k-wrap k-evo__ui">
+   <div class="k-evo__head">
+    <p class="k-eyebrow k-eyebrow--light"><span>00</span>${esc(e.eyebrow)}</p>
+    <h2 class="k-h2" id="k-evo-title">${esc(e.title)}</h2>
+   </div>
+   <p class="k-evo__clock" aria-hidden="true"><span data-evo-year>−7 000 000</span><small data-evo-unit>${esc(e.unit)}</small></p>
+   <ol class="k-evo__stages">${st.map((x, i) => `<li data-stage="${i}"${i === 0 ? ' class="is-on"' : ''}${x.label ? ` data-label="${esc(x.label)}"` : ''}><p class="k-evo__when">${esc(x.when)}</p><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ol>
+   <div class="k-evo__foot" aria-hidden="true">
+    <ol class="k-evo__axis"><li class="k-evo__bar"><i data-evo-bar></i></li>${ticks}</ol>
+    <p class="k-evo__fig"><span>${esc(e.fig)}</span><span class="k-evo__hint">${esc(e.scroll)}<i></i></span></p>
+   </div>
+  </div>
+ </div>
+</section>`;
+}
+
 export function home(lang, path) {
   const t = T[lang], R = ROUTES[lang];
   const words = t.statement.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
@@ -310,8 +333,10 @@ export function home(lang, path) {
   </div>
   ${heroConsole(t)}
  </div>
- <div class="k-wrap"><dl class="k-specs" data-in="3">${t.specs.map(([n, l]) => `<div><dt class="k-num">${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl></div>
+ <div class="k-wrap"><dl class="k-specs" data-in="3">${t.specs.map(([n, l]) => `<div><dt class="k-num"${/^\d+$/.test(n) ? ` data-count="${n}"` : ''}>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl></div>
 </section>
+
+${evoSection(t)}
 
 <section class="k-section" aria-label="KŌMØ Motion">
  <div class="k-wrap"><p class="k-statement" data-statement>${words}</p></div>
@@ -326,7 +351,7 @@ export function home(lang, path) {
 <section class="k-section" id="bilan" aria-labelledby="k-measures-title">
  <div class="k-wrap">
   ${eyebrow(t, 'bilan')}
-  <div class="k-measures__head"><span class="k-measures__14" aria-hidden="true">14</span><div class="k-head" style="margin:0"><h2 class="k-h2" id="k-measures-title"><span class="k-sr">14 </span>${esc(t.measures.title)}</h2><p class="k-lead">${esc(t.measures.lead)}</p></div></div>
+  <div class="k-measures__head"><span class="k-measures__14" aria-hidden="true" data-count="14">14</span><div class="k-head" style="margin:0"><h2 class="k-h2" id="k-measures-title"><span class="k-sr">14 </span>${esc(t.measures.title)}</h2><p class="k-lead">${esc(t.measures.lead)}</p></div></div>
   <div class="k-measures__grid">
    <div class="k-panels">
     ${t.measures.panels.map((p, i) => `<article class="k-panel" data-panel="${i}"><div class="k-panel__vis" aria-hidden="true"><div class="k-vis" data-vis-inline>${measureVisual(t, lang, p.key, 'i')}</div></div><span class="k-panel__n" aria-hidden="true">${String(i + 1).padStart(2, '0')} / 04</span><h3 class="k-h3">${esc(p.title)}</h3><p class="k-body">${esc(p.body)}</p><p class="k-panel__meta">${esc(p.meta)}</p></article>`).join('\n    ')}
@@ -435,13 +460,14 @@ export function home(lang, path) {
 </section>
 
 <section class="k-section k-dark k-final-wrap" aria-labelledby="k-final-title">
+ <canvas class="k-final__walk" data-walker aria-hidden="true"></canvas>
  <div class="k-wrap k-final">
   <h2 class="k-h2" id="k-final-title">${esc(t.final.title)}</h2>
   <p class="k-lead">${esc(t.final.lead)}</p>
   <div class="k-final__cta"><a class="k-btn k-btn--light" href="${R.book}?lieu=monaco">${esc(v.monaco.cta)}</a><a class="k-btn k-btn--light" href="${R.book}?lieu=cannes">${esc(v.cannes.cta)}</a></div>
  </div>
 </section>`;
-  return page(lang, { page: 'home', title: t.meta.homeTitle, desc: t.meta.homeDesc, path, canonical: lang === 'fr' ? '/' : R.home, alt: { fr: '/', en: ROUTES.en.home, es: ROUTES.es.home }, ld }, body);
+  return page(lang, { page: 'home', title: t.meta.homeTitle, desc: t.meta.homeDesc, path, canonical: lang === 'fr' ? '/' : R.home, alt: { fr: '/', en: ROUTES.en.home, es: ROUTES.es.home }, ld }, body, ['refonte.js', 'evolution.js']);
 }
 
 // ── Pages lieux ──────────────────────────────────────────────────────────────────────────────────
