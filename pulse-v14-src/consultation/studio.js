@@ -7,7 +7,7 @@
 // Serveur : motion-live-test (mêmes règles et mêmes bornes que la console historique), professional-patient,
 // vald-sync. Les valeurs sont toujours validées par le praticien ; aucune interprétation diagnostique.
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.4';
-import {PROTOCOL,TRACKS,TRACK_IDS,STEPS,STATIONS,SKIP_REASONS,CONSENT,SAFETY_QUESTIONS,stepById,stepsForTrack,outOfTrack,
+import {PROTOCOL,TRACKS,TRACK_IDS,STEPS,STATIONS,SKIP_REASONS,CONSENT,SAFETY_QUESTIONS,stepById,stepsForTrack,outOfTrack,placeFor,
  validateInstrumented,plausibilityWarnings,symmetry,toNewton,fromNewton,optionLabel,skipReasonLabel} from '../motion-protocol.mjs?v=20261203-consultation-3d';
 import {INTAKE_GROUPS,groupsForTrack,questionnaireScores,scoreIntake,validAnswer} from '../motion-engine/intake-model.mjs?v=20261203-consultation-3d';
 import {buildLongevityPlan,profileFrom} from '../motion-longevity-plan.mjs?v=20261203-consultation-3d';
@@ -527,6 +527,8 @@ function testsView(stepId){
  const r=resultsOf(c.room),pr=progressOf(c.room),idx=steps.findIndex(s=>s.id===step.id);
  const e=entryFor(step);c.draft[step.id]=e;
  const st=STATIONS[step.block]||{label:''};
+ // Installation de la station pour le parcours de la consultation (sans HumanTrak ni sauts en longévité locomotrice).
+ const place=placeFor(step.block,trackOf(c.room));
  const rail=Object.keys(STATIONS).map(k=>{const ss=steps.filter(s=>s.block===k);if(!ss.length)return '';
   return `<h4>${esc(STATIONS[k].label)}</h4>`+ss.map(s=>{const res=r[s.id];const cls=res?.status==='done'?'done':res?.status==='skipped'?'skipped':'';
    return `<button data-step="${s.id}" class="${s.id===step.id?'on':''}"><span class="st ${cls} ${s.id===step.id&&!cls?'cur':''}"></span><span>${esc(s.short||s.title)}</span></button>`;}).join('');}).join('');
@@ -541,7 +543,7 @@ function testsView(stepId){
   <div class="sim" id="sim" aria-label="Simulation 3D du geste : ${esc(step.title)}">${simLoading}</div>
   ${step.script?`<div class="say">${esc(step.script)}</div>`:''}
   <div class="tabs" role="tablist"><button role="tab" data-tab="setup" aria-selected="true">Installation</button>${step.vald?'<button role="tab" data-tab="vald" aria-selected="false">Réglages '+esc(step.vald.app)+'</button>':''}<button role="tab" data-tab="ins" aria-selected="false">Consigne complète</button></div>
-  <div class="tabpanel" data-panel="setup"><p>${esc(step.setup)}</p></div>
+  <div class="tabpanel" data-panel="setup">${place?`<p class="place"><b>Installation de la station</b>${esc(place)}</p>`:''}<p>${esc(step.setup)}</p></div>
   ${step.vald?`<div class="tabpanel vald" data-panel="vald" hidden><span class="logo">${esc(step.vald.app==='HumanTrak'?'HT':step.vald.app==='DynaMo'?'DY':'FD')}</span><div><b>${esc(step.vald.app)} · ${esc(step.vald.test)}</b><span>${esc(step.vald.settings||'')}</span>${step.vald.tip?`<span style="display:block;margin-top:4px">${esc(step.vald.tip)}</span>`:''}</div></div>`:''}
   <div class="tabpanel" data-panel="ins" hidden><p>${esc(step.instruction)}</p></div>
  </section>

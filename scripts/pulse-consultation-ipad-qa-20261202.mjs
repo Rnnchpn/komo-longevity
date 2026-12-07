@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {PROTOCOL,STEPS,TRACKS,TRACK_IDS,stepsForTrack,serverSpec,CONSENT,validateInstrumented,instrumentedRows} from '../pulse-v14-src/motion-protocol.mjs';
+import {PROTOCOL,STEPS,TRACKS,TRACK_IDS,STATIONS,stepsForTrack,serverSpec,CONSENT,validateInstrumented,instrumentedRows,placeFor} from '../pulse-v14-src/motion-protocol.mjs';
 import {ANIMS} from '../pulse-v14-src/consultation/figures.mjs';
 import {groupsForTrack,questionnaireScores,INTAKE_GROUPS} from '../pulse-v14-src/motion-engine/intake-model.mjs';
 import {assessPerformance,symmetries} from '../pulse-v14-src/motion-performance.mjs';
@@ -76,4 +76,24 @@ assert.ok(!/âge du mouvement/i.test(html.replace(/aucun « âge du mouvement »
 assert.ok(release.includes("'consultation/index.html'")&&release.includes("'consultation/manifest.webmanifest'"));
 assert.ok(page.includes('./studio.js?v=')&&page.includes('noindex'));
 assert.ok(app.includes('href="./consultation/"'),'lien depuis PULSE');
-console.log('[pulse-consultation-ipad-qa] PASS protocole v3 (3 parcours, 23 étapes, animations), serveur synchronisé, VALD, questionnaires, performance, rapport, page /consultation/');
+// 7. Installation des stations par parcours : un texte cite un appareil ou un test seulement si la station en contient
+//    un dans ce parcours ; la consultation affiche le texte du parcours de la séance.
+const MENTIONS=[
+ [/HumanTrak/i,s=>/HumanTrak/.test(s.device)],[/\bsauts?\b|jump/i,s=>/saut|jump/i.test(s.title)],[/\bbox\b/i,s=>/\bbox\b/i.test(s.device)],
+ [/tabouret/i,s=>/tabouret/i.test(s.device)],[/flexion de genou/i,s=>s.id==='dynamo_knee_flex'],[/flexion de hanche/i,s=>s.id==='dynamo_hip_flex'],
+ [/coude/i,s=>s.id==='dynamo_elbow_flex'],[/Sit to Stand/i,s=>/Sit to Stand/.test(s.title+' '+s.device)],[/appui sur un pied/i,s=>/^unipodal_/.test(s.id)],
+ [/yeux fermés/i,s=>s.id==='fd_quiet_stand_ec'],[/lever de chaise/i,s=>s.id==='sts'],[/chronom/i,s=>s.id==='gait_4m'],[/marche 3D/i,s=>s.id==='ht_gait']
+];
+for(const track of TRACK_IDS)for(const k of Object.keys(STATIONS)){
+ const steps=stepsForTrack(track).filter(s=>s.block===k);if(!steps.length)continue;
+ const text=placeFor(k,track);assert.ok(text.length>20,'installation '+k+' · '+track);
+ for(const [re,uses] of MENTIONS)if(re.test(text))assert.ok(steps.some(uses),'station '+k+' · '+track+' : « '+re.source+' » sans test correspondant');
+}
+for(const k of ['A','B','C','P'])assert.ok(!/HumanTrak|saut|jump|\bbox\b/i.test(placeFor(k,'locomotor_longevity')),'longévité locomotrice '+k+' : ni HumanTrak, ni sauts, ni box');
+assert.ok(/flexion de hanche/.test(placeFor('A','locomotor_longevity'))&&!/parcours complet/.test(placeFor('A','locomotor_longevity')),'flexion de hanche au parcours longévité locomotrice');
+assert.equal(placeFor('B','inconnu'),STATIONS.B.place,'texte commun pour un parcours sans texte propre');
+assert.equal(placeFor('Z','complete'),'','station inconnue');
+const studio=await read('pulse-v14-src/consultation/studio.js');
+assert.ok(studio.includes('placeFor(step.block,trackOf(c.room))'),'consultation : installation du parcours de la séance');
+assert.ok(!/STATIONS\[[^\]]+\]\.place\b|\bst\.place\b/.test(studio),'consultation : jamais le texte commun lu directement');
+console.log('[pulse-consultation-ipad-qa] PASS protocole v3 (3 parcours, 23 étapes, animations), serveur synchronisé, VALD, questionnaires, performance, rapport, page /consultation/, installation des stations par parcours');

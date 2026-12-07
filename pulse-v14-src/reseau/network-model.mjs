@@ -3,7 +3,7 @@
 // revoit le dossier à distance et échange avec le patient en visioconférence.
 // Tout est dérivé du protocole standardisé — motion-protocol.mjs — : aucune étape, consigne ou borne recopiée.
 // Aucune interprétation diagnostique : les signalements portent sur la complétude et la qualité des mesures.
-import {PROTOCOL,TRACKS,STATIONS,stepsForTrack,stepById,outOfTrack,plausibilityWarnings,symmetry,skipReasonLabel}
+import {PROTOCOL,TRACKS,STATIONS,placeFor,stepsForTrack,stepById,outOfTrack,plausibilityWarnings,symmetry,skipReasonLabel}
  from '../motion-protocol.mjs?v=20261203-consultation-3d';
 
 // Norme du réseau : le parcours « Longévité locomotrice », sans HumanTrak, tient dans une valise.
@@ -44,22 +44,13 @@ const DEVICE_USE={
  box:steps=>steps.some(s=>s.id==='fd_drop_jump'),
  stopwatch:steps=>steps.some(s=>s.block==='C'||s.kind==='count')
 };
-// Installation des stations pour le parcours du réseau : les textes communs du protocole (STATIONS) citent HumanTrak,
-// les sauts, la box et les étapes d'autres parcours. Ceux-ci reprennent les consignes des étapes de ce parcours.
-const NETWORK_PLACE={locomotor_longevity:{
- A:'Patient assis au bord de la table d’examen, du début à la fin de la station : préhension, extension puis flexion de genou, '+
-  'abduction puis flexion de hanche. App DynaMo ouverte, profil au code PULSE.',
- B:'Chaise de 43 cm sans accoudoirs contre le mur, plateformes juste devant, un appui (mur ou dossier) à portée de main. '+
-  'Pesée et taille, équilibre debout yeux ouverts puis yeux fermés, Sit to Stand, puis appui sur un pied. App ForceDecks ouverte, profil au code PULSE.',
- C:'Couloir droit et dégagé : ligne de départ à 0 m, ligne d’arrivée à 4 m, un repère 2 m plus loin pour que le patient ne ralentisse pas avant l’arrivée. '+
-  'Chaussage et aide de marche identiques au début du bilan.'
-}};
+// Installation des stations : le texte du parcours, lu dans le protocole (placeFor).
 export function valiseInventory(track=NETWORK_STANDARD.track){
  const steps=stepsForTrack(track);
  const devices=PROTOCOL.device_set.filter(d=>(DEVICE_USE[d.id]||(()=>true))(steps))
   .map(d=>({id:d.id,label:d.label,count:d.count}));
  const stations=[...new Set(steps.map(s=>s.block))].filter(k=>STATIONS[k])
-  .map(k=>({id:k,label:STATIONS[k].label,place:NETWORK_PLACE[track]?.[k]||STATIONS[k].place,steps:steps.filter(s=>s.block===k).map(s=>s.id)}));
+  .map(k=>({id:k,label:STATIONS[k].label,place:placeFor(k,track),steps:steps.filter(s=>s.block===k).map(s=>s.id)}));
  return {track,track_label:TRACKS[track]?.label||track,duration:TRACKS[track]?.duration||'',devices,stations,
   excluded:PROTOCOL.device_set.filter(d=>!devices.some(x=>x.id===d.id)).map(d=>d.label)};
 }

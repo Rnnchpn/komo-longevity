@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
-import {PROTOCOL,TRACKS,stepsForTrack} from '../pulse-v14-src/motion-protocol.mjs?v=20261203-consultation-3d';
+import {PROTOCOL,TRACKS,stepsForTrack,placeFor} from '../pulse-v14-src/motion-protocol.mjs?v=20261203-consultation-3d';
 import {NETWORK_STANDARD,VALISE_KEYS,valiseInventory,valiseCheckPassed,reviewSummary,submissionSummary,
  certificationState,ageAt} from '../pulse-v14-src/reseau/network-model.mjs?v=20261203-consultation-3d';
 
@@ -54,6 +54,12 @@ test('valise check-list keys are identical in the app and in the database',async
 
 test('valise stations describe only the network track (no HumanTrak, no jump box)',()=>{
  for(const st of valiseInventory().stations)assert.ok(!/HumanTrak|drop jump|Box de 30|sauts/i.test(st.place),st.id+' : '+st.place);
+});
+
+test('valise stations take their installation text from the protocol, for the network track',async()=>{
+ for(const st of valiseInventory().stations)assert.equal(st.place,placeFor(st.id,NETWORK_STANDARD.track),st.id);
+ const src=await readFile(new URL('../pulse-v14-src/reseau/network-model.mjs',import.meta.url),'utf8');
+ assert.ok(!/NETWORK_PLACE|place:\s*'/.test(src),'no installation text written in the network model');
 });
 
 test('operator manual and valise sheet are generated from the current protocol',()=>{

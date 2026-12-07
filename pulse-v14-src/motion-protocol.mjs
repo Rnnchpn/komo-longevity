@@ -60,17 +60,46 @@ const PHOTO_STATUS=[['captured','Photo réalisée'],['not_captured','Non réalis
 // Stations de la consultation (v3.0.0, 02/12/2026) : A force assise (DynaMo), H mobilité (HumanTrak), B plateformes
 // (ForceDecks), C marche et lever de chaise. Ordre : du moins fatigant au plus fatigant, le lever 30 s en dernier.
 // camera : réservé à l'ancienne caméra iPhone (null partout depuis v2.4).
+// Installation (07/12/2026) : place décrit le parcours complet (toutes les étapes) ; place_by_track le remplace pour un
+// parcours dont la station ne contient pas les mêmes tests, sans citer d'appareil ni de test absents de ce parcours.
+// Toujours lire l'installation d'une station avec placeFor(station, parcours).
 export const STATIONS={
  A:{label:'Force · DynaMo assis',camera:null,
-  place:'Patient assis au bord de la table d’examen, du début à la fin de la station : préhension, extension puis flexion de genou, abduction de hanche (et, en parcours complet, flexion de hanche et du coude). App DynaMo ouverte, profil au code PULSE.'},
+  place:'Patient assis au bord de la table d’examen, du début à la fin de la station : préhension, extension puis flexion de genou, abduction de hanche (et, en parcours complet, flexion de hanche et du coude). App DynaMo ouverte, profil au code PULSE.',
+  place_by_track:{
+   longevity:'Patient assis au bord de la table d’examen, du début à la fin de la station : préhension, extension de genou, abduction de hanche. App DynaMo ouverte, profil au code PULSE.',
+   performance:'Patient assis au bord de la table d’examen, du début à la fin de la station : préhension, extension puis flexion de genou, abduction de hanche. App DynaMo ouverte, profil au code PULSE.',
+   locomotor_longevity:'Patient assis au bord de la table d’examen, du début à la fin de la station : préhension, extension puis flexion de genou, '+
+    'abduction puis flexion de hanche. App DynaMo ouverte, profil au code PULSE.'
+  }},
  H:{label:'Mobilité · HumanTrak',camera:null,
-  place:'HumanTrak allumé, profil au code PULSE. Zone de capture dégagée d’environ 3 × 3 m, lumière sans contre-jour, tenue près du corps, pieds nus ou en chaussettes. Tabouret pour les rotations de hanche.'},
+  place:'HumanTrak allumé, profil au code PULSE. Zone de capture dégagée d’environ 3 × 3 m, lumière sans contre-jour, tenue près du corps, pieds nus ou en chaussettes. Tabouret pour les rotations de hanche.',
+  place_by_track:{
+   longevity:'HumanTrak allumé, profil au code PULSE. Zone de capture dégagée d’environ 3 × 3 m, lumière sans contre-jour, tenue près du corps, pieds nus ou en chaussettes.'
+  }},
  B:{label:'Plateformes · ForceDecks',camera:null,
-  place:'Chaise contre le mur, plateformes juste devant, un appui (mur ou dossier) à portée de main. Pesée, taille, équilibre debout, Sit to Stand, appui sur un pied, puis sauts. Box de 30 cm pour le drop jump. App ForceDecks ouverte, profil au code PULSE.'},
+  place:'Chaise contre le mur, plateformes juste devant, un appui (mur ou dossier) à portée de main. Pesée, taille, équilibre debout, Sit to Stand, appui sur un pied, puis sauts. Box de 30 cm pour le drop jump. App ForceDecks ouverte, profil au code PULSE.',
+  place_by_track:{
+   longevity:'Chaise contre le mur, plateformes juste devant, un appui (mur ou dossier) à portée de main. Pesée, taille, équilibre debout, Sit to Stand, appui sur un pied, puis saut vertical. App ForceDecks ouverte, profil au code PULSE.',
+   performance:'Plateformes au sol, un appui (mur ou dossier) à portée de main. Pesée, taille, puis sauts. Box de 30 cm pour le drop jump. App ForceDecks ouverte, profil au code PULSE.',
+   locomotor_longevity:'Chaise de 43 cm sans accoudoirs contre le mur, plateformes juste devant, un appui (mur ou dossier) à portée de main. '+
+    'Pesée et taille, équilibre debout yeux ouverts puis yeux fermés, Sit to Stand, puis appui sur un pied. App ForceDecks ouverte, profil au code PULSE.'
+  }},
 C:{label:'Marche & endurance',camera:null,
-  place:'Couloir de 4 m balisé pour la marche chronométrée ; couloir parallèle à la caméra HumanTrak pour la marche 3D ; chaise de 43 cm sans accoudoirs dans la zone HumanTrak pour le lever de chaise 30 s, en dernier.'},
+  place:'Couloir de 4 m balisé pour la marche chronométrée ; couloir parallèle à la caméra HumanTrak pour la marche 3D ; chaise de 43 cm sans accoudoirs dans la zone HumanTrak pour le lever de chaise 30 s, en dernier.',
+  place_by_track:{
+   performance:'Couloir parallèle à la caméra HumanTrak pour la marche 3D.',
+   locomotor_longevity:'Couloir droit et dégagé : ligne de départ à 0 m, ligne d’arrivée à 4 m, un repère 2 m plus loin pour que le patient ne ralentisse pas avant l’arrivée. '+
+    'Chaussage et aide de marche identiques au début du bilan.'
+  }},
  P:{label:'Photographie posturale',camera:null,place:'Trois vues standardisées : antérieure, profil et postérieure. Appareil à hauteur du bassin, distance fixe, fond uni, corps entier visible.'}
 };
+// Installation d'une station pour un parcours : le texte propre au parcours, sinon celui du parcours complet.
+export function placeFor(station,track){
+ const st=STATIONS[station];
+ if(!st)return '';
+ return st.place_by_track?.[track]||st.place;
+}
 export const CAMERA_USED=Object.values(STATIONS).some(s=>s.camera);
 export const CAMERA_LABELS={profile:'iPhone de profil',front:'iPhone de face',three_quarter:'iPhone de trois-quarts'};
 export const BLOCKS=Object.fromEntries(Object.entries(STATIONS).map(([k,v])=>[k,v.label]));
