@@ -1,10 +1,11 @@
 // KŌMØ Motion — gabarits de la refonte. Génère toutes les pages (FR, EN, ES) à partir de content.mjs.
-import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, PRICES, DURATIONS, MAPS_CANNES } from './content.mjs';
+import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DURATIONS, MAPS_CANNES } from './content.mjs';
 
-export const ASSET_VERSION = '20261208a';
+export const ASSET_VERSION = '20261208b';
 const A = (p) => `/assets/refonte/${p}?v=${ASSET_VERSION}`;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const money = (lang, n) => (lang === 'en' ? `€${n}` : `${n}\u00A0€`);
+// Les deux prestations, sans tarif : la durée tient lieu de repère.
+const offerCards = (t) => `<div class="k-prices">${t.offer.items.map((p) => `<div class="k-price"><div class="k-price__name">${esc(p.name)}</div><div class="k-price__amount k-num">${DURATIONS[p.key]}<span class="k-price__unit">min</span></div><p class="k-price__what">${esc(p.what)}</p></div>`).join('')}</div>`;
 
 // ── Générateurs déterministes (tracés d'illustration) ────────────────────────────────────────────
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
@@ -144,7 +145,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 </head>`;
 }
 
-const NAV = ['bilan', 'science', 'deroule', 'adresses', 'tarifs', 'questions'];
+const NAV = ['bilan', 'science', 'deroule', 'adresses', 'prestations', 'questions'];
 function header(lang, page, alt) {
   const t = T[lang], R = ROUTES[lang];
   const h = page === 'home' ? '' : R.home;
@@ -180,7 +181,7 @@ function footer(lang) {
  <div class="k-wrap">
   <div class="k-footer__top">
    <div class="k-footer__brand"><a class="k-logo" href="${R.home}">KŌMØ <small>Motion</small></a><p>${esc(f.tagline)}</p></div>
-   <div><h2>${esc(f.colBilan)}</h2><ul><li><a href="${R.home}#bilan">${esc(f.measures)}</a></li><li><a href="${R.home}#science">${esc(f.science)}</a></li><li><a href="${R.home}#deroule">${esc(f.timeline)}</a></li><li><a href="${R.home}#tarifs">${esc(f.prices)}</a></li><li><a href="${R.book}">${esc(f.book)}</a></li></ul></div>
+   <div><h2>${esc(f.colBilan)}</h2><ul><li><a href="${R.home}#bilan">${esc(f.measures)}</a></li><li><a href="${R.home}#science">${esc(f.science)}</a></li><li><a href="${R.home}#deroule">${esc(f.timeline)}</a></li><li><a href="${R.home}#prestations">${esc(f.offer)}</a></li><li><a href="${R.book}">${esc(f.book)}</a></li></ul></div>
    <div><h2>${esc(f.colPlaces)}</h2><ul><li><a href="${R.monaco}">${esc(t.venues.monaco.city)}</a></li><li><a href="${R.cannes}">${esc(t.venues.cannes.city)}</a></li></ul></div>
    <div><h2>${esc(f.colKomo)}</h2><ul><li><a href="${PULSE_URL}">${esc(f.pulse)}</a></li><li><a href="/${lang}/partners/">${esc(f.pros)}</a></li><li><a href="/${lang}/contact/">${esc(f.contact)}</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul></div>
    <div><h2>${esc(f.colInfo)}</h2><ul><li><a href="/${lang}/legal/">${esc(f.legal)}</a></li><li><a href="/${lang}/privacy/">${esc(f.privacy)}</a></li><li><a href="/${lang}/cookies/">${esc(f.cookies)}</a></li><li><a href="/${lang}/terms/">${esc(f.terms)}</a></li><li><a href="/${lang}/medical-information/">${esc(f.medical)}</a></li><li><a href="/${lang}/cgv/">${esc(f.cgv)}</a></li></ul></div>
@@ -207,7 +208,7 @@ ${scripts.map((s) => `<script src="${A(s)}" defer></script>`).join('\n')}
 const altFor = (key) => Object.fromEntries(LANGS.map((l) => [l, ROUTES[l][key]]));
 
 // Étiquette de section numérotée, façon publication : « 01 — Le bilan ».
-const ORDER = ['bilan', 'science', 'method', 'deroule', 'passport', 'traj', 'adresses', 'tarifs', 'founder', 'faq'];
+const ORDER = ['bilan', 'science', 'method', 'deroule', 'passport', 'traj', 'adresses', 'prestations', 'founder', 'faq'];
 function refLabel(url) {
   const u = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
   let m;
@@ -314,8 +315,7 @@ export function home(lang, path) {
       { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'KŌMØ', url: `${ORIGIN}/`, email: EMAIL, logo: `${ORIGIN}/assets/favicon.svg`,
         founder: { '@type': 'Person', name: t.founder.name, jobTitle: t.founder.role },
         address: { '@type': 'PostalAddress', streetAddress: '45 boulevard de la Croisette', postalCode: '06400', addressLocality: 'Cannes', addressCountry: 'FR' } },
-      { '@type': 'Service', name: 'KŌMØ Motion', description: t.meta.homeDesc, provider: { '@id': `${ORIGIN}/#org` }, areaServed: ['Monaco', 'Cannes'],
-        offers: t.prices.items.map((p) => ({ '@type': 'Offer', name: p.name, price: String(PRICES[p.key]), priceCurrency: 'EUR', url: `${ORIGIN}${R.book}` })) },
+      { '@type': 'Service', name: 'KŌMØ Motion', description: t.meta.homeDesc, provider: { '@id': `${ORIGIN}/#org` }, areaServed: ['Monaco', 'Cannes'] },
       { '@type': 'Place', name: 'Maison Epigenetic — KŌMØ Motion Cannes', address: { '@type': 'PostalAddress', streetAddress: 'Place Franklin Roosevelt', postalCode: '06400', addressLocality: 'Cannes', addressCountry: 'FR' } },
       { '@type': 'Place', name: 'Clinique HIRO — KŌMØ Motion Monaco', address: { '@type': 'PostalAddress', postalCode: '06240', addressLocality: 'Beausoleil', addressCountry: 'FR' } },
       { '@type': 'FAQPage', mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
@@ -435,12 +435,12 @@ ${evoSection(t)}
  </div>
 </section>
 
-<section class="k-section" id="tarifs" aria-labelledby="k-prices-title">
+<section class="k-section" id="prestations" aria-labelledby="k-offer-title">
  <div class="k-wrap">
-  ${eyebrow(t, 'tarifs')}
-  <div class="k-head"><h2 class="k-h2" id="k-prices-title">${esc(t.prices.title)}</h2></div>
-  <div class="k-prices">${t.prices.items.map((p) => `<div class="k-price"><div class="k-price__name">${esc(p.name)}<span>${esc(p.dur)}</span></div><div class="k-price__amount k-num">${money(lang, PRICES[p.key])}</div><p class="k-price__what">${esc(p.what)}</p></div>`).join('')}</div>
-  <div class="k-prices__foot"><p class="k-body" style="margin:0">${esc(t.prices.note)}</p><a class="k-btn k-btn--ink" href="${R.book}">${esc(t.prices.cta)}</a></div>
+  ${eyebrow(t, 'prestations')}
+  <div class="k-head"><h2 class="k-h2" id="k-offer-title">${esc(t.offer.title)}</h2></div>
+  ${offerCards(t)}
+  <div class="k-prices__foot"><p class="k-body" style="margin:0">${esc(t.offer.note)}</p><a class="k-btn k-btn--ink" href="${R.book}">${esc(t.offer.cta)}</a></div>
  </div>
 </section>
 
@@ -474,9 +474,8 @@ ${evoSection(t)}
 export function city(lang, which) {
   const t = T[lang], R = ROUTES[lang], c = t.city, x = c[which], v = t.venues[which];
   const other = which === 'monaco' ? 'cannes' : 'monaco';
-  const facts = c.facts.map(([b, s], i) => `<div class="k-fact"><b class="k-num">${esc(i === 2 ? money(lang, PRICES.bilan) : b)}</b><span>${esc(s)}</span></div>`).join('');
-  const ld = { '@context': 'https://schema.org', '@type': 'Service', name: `KŌMØ Motion — ${v.city}`, description: t.meta[`${which}Desc`], provider: { '@type': 'Organization', name: 'KŌMØ', url: `${ORIGIN}/` }, areaServed: v.city,
-    offers: [{ '@type': 'Offer', price: String(PRICES.bilan), priceCurrency: 'EUR', url: `${ORIGIN}${R.book}?lieu=${which}` }] };
+  const facts = c.facts.map(([b, s]) => `<div class="k-fact"><b class="k-num">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const ld = { '@context': 'https://schema.org', '@type': 'Service', name: `KŌMØ Motion — ${v.city}`, description: t.meta[`${which}Desc`], provider: { '@type': 'Organization', name: 'KŌMØ', url: `${ORIGIN}/` }, areaServed: v.city };
   const body = `
 <section class="k-page-hero">
  <div class="k-wrap">
@@ -499,8 +498,8 @@ export function city(lang, which) {
 </section>
 <section class="k-section--tight">
  <div class="k-wrap">
-  <div class="k-prices">${t.prices.items.map((p) => `<div class="k-price"><div class="k-price__name">${esc(p.name)}<span>${esc(p.dur)}</span></div><div class="k-price__amount k-num">${money(lang, PRICES[p.key])}</div><p class="k-price__what">${esc(p.what)}</p></div>`).join('')}</div>
-  <div class="k-prices__foot"><p class="k-body" style="margin:0">${esc(t.prices.note)}</p><a class="k-btn k-btn--ink" href="${R.book}?lieu=${which}">${esc(v.cta)}</a></div>
+  ${offerCards(t)}
+  <div class="k-prices__foot"><p class="k-body" style="margin:0">${esc(t.offer.note)}</p><a class="k-btn k-btn--ink" href="${R.book}?lieu=${which}">${esc(v.cta)}</a></div>
   <div class="k-cross" style="margin-top:clamp(56px,7vw,96px)"><p><strong>${esc(x.crossQ)}</strong> <span class="k-body" style="display:inline">${esc(x.crossA)}</span></p><a class="k-link" href="${R[other]}">${esc(x.crossLink)}</a></div>
  </div>
 </section>`;
@@ -513,7 +512,7 @@ export function booking(lang) {
   const i18n = {
     lang, email: EMAIL, dateLocale: b.dateLocale, errors: b.errors, mail: b.mail, toChoose: b.toChoose, copied: b.doneCopied, copy: b.doneCopy,
     places: { monaco: { label: b.monaco[0], venue: b.monaco[1] }, cannes: { label: b.cannes[0], venue: b.cannes[1] } },
-    services: { bilan: { label: b.bilan[0], minutes: DURATIONS.bilan, price: money(lang, PRICES.bilan) }, controle: { label: b.controle[0], minutes: DURATIONS.controle, price: money(lang, PRICES.controle) } },
+    services: { bilan: { label: b.bilan[0], minutes: DURATIONS.bilan }, controle: { label: b.controle[0], minutes: DURATIONS.controle } },
     slots: b.slots
   };
   const choice = (name, value, title, sub, extra = '') => `<label class="k-choice"><input type="radio" name="${name}" value="${value}" required><span class="k-choice__box"><strong>${esc(title)}</strong><span>${esc(sub)}</span>${extra}</span></label>`;
@@ -530,7 +529,7 @@ export function booking(lang) {
      <p class="k-error" id="err-lieu" role="alert"></p>
     </fieldset>
     <fieldset class="k-fieldset"><legend><span aria-hidden="true">2</span>${esc(b.s2)}</legend>
-     <div class="k-choices">${choice('prestation', 'bilan', b.bilan[0], b.bilan[1], `<em class="k-num">${money(lang, PRICES.bilan)}</em>`)}${choice('prestation', 'controle', b.controle[0], b.controle[1], `<em class="k-num">${money(lang, PRICES.controle)}</em>`)}</div>
+     <div class="k-choices">${choice('prestation', 'bilan', b.bilan[0], b.bilan[1], `<em class="k-num">${DURATIONS.bilan}\u00A0min</em>`)}${choice('prestation', 'controle', b.controle[0], b.controle[1], `<em class="k-num">${DURATIONS.controle}\u00A0min</em>`)}</div>
      <p class="k-error" id="err-prestation" role="alert"></p>
     </fieldset>
     <fieldset class="k-fieldset"><legend><span aria-hidden="true">3</span>${esc(b.s3)}</legend>
@@ -564,8 +563,7 @@ export function booking(lang) {
    <h2>${esc(b.summary)}</h2>
    <div class="k-srow"><span>${esc(b.place)}</span><b data-s="place">${esc(b.toChoose)}</b></div>
    <div class="k-srow"><span>${esc(b.service)}</span><b data-s="service">${esc(b.toChoose)}</b></div>
-   <div class="k-srow"><span>${esc(b.duration)}</span><b data-s="duration">—</b></div>
-   <div class="k-summary__total"><span>${esc(b.price)}</span><b class="k-num" data-s="price">—</b></div>
+   <div class="k-summary__total"><span>${esc(b.duration)}</span><b class="k-num" data-s="duration">—</b></div>
    <p>${esc(b.payNote)}</p>
   </aside>
  </div>
