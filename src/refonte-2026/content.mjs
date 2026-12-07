@@ -20,8 +20,8 @@ export const LOCALE = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES' };
 const fr = {
   langName: 'Français',
   meta: {
-    homeTitle: 'KŌMØ Motion — Bilan du mouvement à Monaco et à Cannes',
-    homeDesc: 'Un bilan de 60 minutes sur plateformes de force et au dynamomètre : force, équilibre, puissance et marche. À la Clinique HIRO (Monaco) et à la Maison Epigenetic (Cannes).',
+    homeTitle: 'Bilan du mouvement à Monaco et Cannes : force, équilibre, marche | KŌMØ Motion',
+    homeDesc: 'En 60 minutes, sachez où en sont votre force, votre équilibre et votre marche, mesurés sur plateformes de force et au dynamomètre. À Monaco et à Cannes.',
     bookTitle: 'Réserver un bilan KŌMØ Motion — Monaco ou Cannes',
     bookDesc: 'Demandez votre créneau pour un bilan KŌMØ Motion (60 min) ou un contrôle (45 min), à Monaco ou à Cannes.',
     monacoTitle: 'Bilan KŌMØ Motion à Monaco — Clinique HIRO, Beausoleil',
@@ -38,11 +38,11 @@ const fr = {
   menu: 'Menu',
   close: 'Fermer',
   hero: {
-    title: 'Votre mouvement, mesuré.',
-    lead: 'Un bilan de 60 minutes sur plateformes de force et au dynamomètre, pour connaître votre force, votre équilibre et votre marche. À Monaco et à Cannes.',
-    cta: 'Réserver un bilan',
-    more: 'Voir comment ça se passe',
-    eyebrow: 'Laboratoire du mouvement · Monaco · Cannes',
+    title: 'Gardez votre élan.',
+    lead: 'Marcher d’un bon pas, porter vos valises, rester sûr de vos appuis. En 60 minutes, vous savez où en sont votre force, votre équilibre et votre marche, et ce qu’il faut travailler.',
+    cta: 'Réserver mon bilan',
+    more: 'Comment ça se passe',
+    eyebrow: 'Bilan du mouvement · Monaco · Cannes',
     fig: 'Fig. 01 — Stabilométrie',
     cond: 'Debout, yeux fermés, 30 s',
     live: 'En direct',
@@ -53,8 +53,8 @@ const fr = {
     illus: 'Tracé d’illustration, simulé dans votre navigateur.',
     canvasLabel: 'Animation : tracé du centre de pression d’une personne debout, qui oscille légèrement, avec son ellipse de confiance à 95 % et ses déplacements médio-latéral et antéro-postérieur.'
   },
-  specs: [['14', 'mesures instrumentées'], ['4', 'capacités : force, équilibre, puissance, marche'], ['60', 'minutes, restitution comprise'], ['0 · 6 · 12', 'semaines : trois temps de mesure']],
-  statement: 'Avec les années, la force, l’équilibre et la vitesse de marche baissent sans bruit. On s’en rend compte tard : un escalier plus lourd, un pas moins sûr. KŌMØ Motion les mesure tôt, et toujours de la même façon, pour suivre leur évolution.',
+  specs: [['14', 'mesures instrumentées'], ['4', 'capacités de votre quotidien : force, équilibre, puissance, marche'], ['60', 'minutes, résultats compris'], ['0 · 6 · 12', 'semaines : trois rendez-vous pour suivre votre évolution']],
+  statement: 'Vous ne le sentez pas venir. Avec les années, la force, l’équilibre et la vitesse de marche baissent sans bruit, jusqu’au jour où l’escalier paraît plus long et le pas moins sûr. Mesurer tôt, c’est le voir avant de le sentir.',
   evo: {
     eyebrow: 'Prologue',
     title: 'Sept millions d’années pour apprendre à marcher.',
@@ -72,27 +72,27 @@ const fr = {
   },
   photo: { alt: 'Une femme marche sur une terrasse face à la Méditerranée.', caption: 'Mesurer aujourd’hui, pour continuer à avancer.', hud: 'Vitesse de marche', hudNote: 'Exemple' },
   measures: {
-    title: 'mesures, quatre capacités.',
+    title: 'mesures de ce qui vous porte au quotidien.',
     figs: ['Fig. 02 — Force isométrique maximale', 'Fig. 03 — Stabilométrie, 30 s', 'Fig. 04 — Courbe force-temps du saut', 'Fig. 05 — Vitesse de marche sur 4 m'],
     asym: 'Écart', asymRule: 'Repère : écart gauche-droite ≤ 10 %',
     area: 'Surface 95 %', vel: 'Vitesse', romberg: 'Quotient yeux fermés / ouverts',
     bodyWeight: 'Poids du corps',
     gaitLow: 'Performance basse ≤ 0,8 m/s · EWGSOP2', gaitRef: 'Repère 1,0 m/s · AWGS 2019', gaitScale: 'Vitesse de marche, en m/s',
-    lead: 'Deux plateformes de force VALD ForceDecks et un dynamomètre VALD DynaMo, des instruments utilisés par des équipes sportives et des laboratoires de recherche.',
+    lead: 'Porter, vous relever, tenir debout, marcher : chaque capacité est mesurée sur deux plateformes de force VALD ForceDecks et un dynamomètre VALD DynaMo, les instruments des équipes sportives et des laboratoires de recherche.',
     foot: 'S’y ajoutent votre taille et votre poids, pour situer chaque résultat. Les valeurs affichées sont des exemples.',
     left: 'Gauche', right: 'Droite',
     panels: [
-      { key: 'force', title: 'La force, côté par côté.',
-        body: 'Assis, au dynamomètre : flexion et abduction de la hanche, extension et flexion du genou, flexion du coude. Chaque côté est mesuré, puis comparé à l’autre.',
+      { key: 'force', title: 'Porter, pousser, vous relever.',
+        body: 'Vos valises, vos courses, un enfant dans les bras : tout commence par la force. Assis au dynamomètre, vous poussez et tirez de toutes vos forces, hanche, genou et coude, côté par côté ; puis la gauche est comparée à la droite.',
         meta: 'Dynamomètre VALD DynaMo. Cinq mouvements, à gauche et à droite.' },
-      { key: 'balance', title: 'L’équilibre, au millimètre.',
-        body: 'Debout sur deux plateformes, yeux ouverts puis yeux fermés, pendant 30 secondes. Puis sur un pied, jusqu’à 30 secondes de chaque côté.',
+      { key: 'balance', title: 'Rester sûr de vos pas.',
+        body: 'Sur un ponton, un sentier ou un trottoir mouillé, l’équilibre se joue au millimètre. Debout sur les plateformes, yeux ouverts puis fermés, pendant 30 secondes ; puis sur un pied, jusqu’à 30 secondes de chaque côté.',
         meta: 'Plateformes de force VALD ForceDecks. Quatre mesures.' },
-      { key: 'power', title: 'La puissance des jambes.',
-        body: 'Se lever d’une chaise et s’y rasseoir, puis sauter le plus haut possible : les plateformes enregistrent la force à chaque instant. Enfin, le nombre de levers de chaise en 30 secondes.',
+      { key: 'power', title: 'Monter l’escalier sans y penser.',
+        body: 'Se relever vite, rattraper un faux pas : c’est la puissance des jambes. Vous vous levez d’une chaise, vous sautez le plus haut possible, et les plateformes enregistrent la force à chaque instant. Puis le nombre de levers de chaise en 30 secondes.',
         meta: 'Plateformes de force et chronomètre. Trois mesures.' },
-      { key: 'gait', title: 'La marche, sur quatre mètres.',
-        body: 'Départ arrêté, deux passages chronométrés. Votre vitesse de marche en mètres par seconde, l’un des repères les plus étudiés du vieillissement en bonne santé.',
+      { key: 'gait', title: 'Marcher d’un bon pas.',
+        body: 'Traverser au feu vert, suivre le rythme des autres. Votre vitesse de marche, chronométrée sur quatre mètres en deux passages, est l’un des repères les plus étudiés du vieillissement en bonne santé.',
         meta: 'Couloir balisé et chronomètre. Le meilleur des deux passages est retenu.' }
     ],
     force: [['Flexion de hanche', 212, 236], ['Abduction de hanche', 168, 174], ['Extension de genou', 301, 288], ['Flexion de genou', 154, 149], ['Flexion du coude', 142, 151]],
@@ -102,8 +102,8 @@ const fr = {
     gaitUnit: 'm/s', gaitLabel: 'Vitesse de marche, meilleur passage', m: 'm'
   },
   timeline: {
-    title: 'Une heure, en quatre temps.',
-    lead: 'Un protocole identique à chaque séance, pour que chaque chiffre soit comparable au suivant.',
+    title: 'Votre heure, en quatre temps.',
+    lead: 'Le même déroulé à chaque séance, pour que vos chiffres d’aujourd’hui se comparent à ceux de demain.',
     scale: ['0', '10', '50', '60 min'],
     steps: [
       { t: 'Accueil', d: '10 min', b: 'Vos objectifs, votre contexte et quelques questions de sécurité. Vous donnez votre consentement.' },
@@ -113,8 +113,8 @@ const fr = {
     ]
   },
   passport: {
-    title: 'Des chiffres, pas des impressions.',
-    body: 'Vous repartez avec votre passeport KŌMØ Motion, reçu par un lien personnel.',
+    title: 'Vous repartez avec vos chiffres.',
+    body: 'Votre passeport KŌMØ Motion arrive par un lien personnel : vos résultats, vos priorités et votre programme, à garder et à partager avec qui vous voulez.',
     list: ['Chaque mesure avec son unité, à gauche et à droite.', 'Vos résultats situés par rapport à des repères publiés.', 'Trois priorités claires.', 'Un programme de six semaines.'],
     note: 'Le bilan décrit ce que vous réalisez le jour du test. Il ne pose pas de diagnostic.',
     card: {
@@ -131,8 +131,8 @@ const fr = {
     within: 'Dans la marge : on ne conclut pas', beyond: 'Au-delà : changement réel', fig: 'Fig. 06 — Trajectoire'
   },
   science: {
-    title: 'Pourquoi ces quatre capacités.',
-    lead: 'Parce que la recherche les relie, plus que toute autre mesure, à une vie longue et autonome. Quelques-uns des travaux sur lesquels repose le protocole.',
+    title: 'Pourquoi ces quatre capacités comptent.',
+    lead: 'La recherche les relie, plus que toute autre mesure, à une vie longue et autonome. Voici quelques-uns des travaux sur lesquels repose votre bilan.',
     items: [
       { tag: 'Marche', fig: '−12 %', text: 'de risque de décès pour chaque 0,1 m/s de vitesse de marche en plus.', who: '34 485 personnes de 65 ans et plus, neuf cohortes.', ref: 1 },
       { tag: 'Équilibre', fig: '+84 %', text: 'de risque de décès, sur environ sept ans, chez les personnes qui ne tenaient pas 10 secondes sur un pied.', who: '1 702 personnes de 51 à 75 ans.', ref: 2 },
@@ -151,8 +151,8 @@ const fr = {
     ]
   },
   method: {
-    title: 'Six règles, à chaque bilan.',
-    lead: 'Ce qui sépare une mesure d’une impression.',
+    title: 'Des chiffres sur lesquels compter.',
+    lead: 'Six règles, appliquées à chaque bilan, pour qu’un changement soit réel, et pas une impression.',
     items: [
       ['Standardisé', 'Même protocole, mêmes consignes, même ordre à chaque séance : chaque bilan est comparable au suivant.'],
       ['Instrumenté', 'Plateformes de force et dynamomètre : des newtons, des millimètres et des secondes, pas une estimation à l’œil.'],
@@ -164,7 +164,7 @@ const fr = {
   },
   venues: {
     title: 'Deux adresses sur la Riviera.',
-    lead: 'Le même protocole et les mêmes appareils dans les deux lieux.',
+    lead: 'Monaco ou Cannes : le même protocole et les mêmes appareils, au plus près de chez vous.',
     note: 'KŌMØ réalise ses bilans en toute indépendance dans les lieux qui l’accueillent. Le lieu ne reçoit vos résultats qu’avec votre accord écrit.',
     nice: 'Nice', sea: 'Méditerranée',
     monaco: { coords: '43,74° N · 7,42° E', city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, aux portes de Monaco.', detail: 'Adresse exacte et accès envoyés avec la confirmation.', cta: 'Réserver à Monaco', more: 'Le bilan à Monaco' },
@@ -197,7 +197,7 @@ const fr = {
       ['Comment modifier ou annuler ?', 'Répondez simplement à l’e-mail de confirmation, ou écrivez à contact@komolongevity.com.']
     ]
   },
-  final: { title: 'Commencez par un premier bilan.', lead: '60 minutes, à Monaco ou à Cannes.' },
+  final: { title: 'Et vous, où en êtes-vous ?', lead: '60 minutes pour le savoir, à Monaco ou à Cannes.' },
   footer: {
     tagline: 'Mesurer, comprendre et préserver le mouvement, tout au long de la vie.',
     colBilan: 'Le bilan', colPlaces: 'Adresses', colKomo: 'KŌMØ', colInfo: 'Informations',
@@ -251,8 +251,8 @@ const fr = {
 const en = {
   langName: 'English',
   meta: {
-    homeTitle: 'KŌMØ Motion — Movement assessment in Monaco and Cannes',
-    homeDesc: 'A 60-minute assessment on force platforms and a dynamometer: strength, balance, power and gait. At Clinique HIRO (Monaco) and Maison Epigenetic (Cannes).',
+    homeTitle: 'Movement assessment in Monaco and Cannes: strength, balance, gait | KŌMØ Motion',
+    homeDesc: 'In 60 minutes, find out where your strength, balance and gait stand, measured on force platforms and a dynamometer. In Monaco and Cannes.',
     bookTitle: 'Book a KŌMØ Motion assessment — Monaco or Cannes',
     bookDesc: 'Request a slot for a KŌMØ Motion assessment (60 min) or a follow-up (45 min), in Monaco or Cannes.',
     monacoTitle: 'KŌMØ Motion assessment in Monaco — Clinique HIRO, Beausoleil',
@@ -269,11 +269,11 @@ const en = {
   menu: 'Menu',
   close: 'Close',
   hero: {
-    title: 'Your movement, measured.',
-    lead: 'A 60-minute assessment on force platforms and a dynamometer, to know your strength, your balance and your gait. In Monaco and Cannes.',
-    cta: 'Book an assessment',
-    more: 'See how it works',
-    eyebrow: 'Movement laboratory · Monaco · Cannes',
+    title: 'Keep your stride.',
+    lead: 'Walking at a good pace, carrying your bags, staying sure on your feet. In 60 minutes, you know where your strength, balance and gait stand, and what to work on.',
+    cta: 'Book my assessment',
+    more: 'How it works',
+    eyebrow: 'Movement assessment · Monaco · Cannes',
     fig: 'Fig. 01 — Stabilometry',
     cond: 'Standing, eyes closed, 30 s',
     live: 'Live',
@@ -284,8 +284,8 @@ const en = {
     illus: 'Illustrative trace, simulated in your browser.',
     canvasLabel: 'Animation: the centre-of-pressure trace of a person standing still, swaying slightly, with its 95% confidence ellipse and its mediolateral and anteroposterior displacement.'
   },
-  specs: [['14', 'instrumented measurements'], ['4', 'capacities: strength, balance, power, gait'], ['60', 'minutes, review included'], ['0 · 6 · 12', 'weeks: three measurement points']],
-  statement: 'With the years, strength, balance and walking speed decline quietly. We notice late: a heavier flight of stairs, a less certain step. KŌMØ Motion measures them early, and always the same way, so you can follow how they change.',
+  specs: [['14', 'instrumented measurements'], ['4', 'everyday capacities: strength, balance, power, gait'], ['60', 'minutes, results included'], ['0 · 6 · 12', 'weeks: three visits to track change over time']],
+  statement: 'You don’t feel it coming. With the years, strength, balance and walking speed decline quietly, until the day the stairs feel longer and your step less certain. Measuring early means seeing it before you feel it.',
   evo: {
     eyebrow: 'Prologue',
     title: 'Seven million years to learn to walk.',
@@ -303,27 +303,27 @@ const en = {
   },
   photo: { alt: 'A woman walks along a terrace overlooking the Mediterranean.', caption: 'Measure today, to keep moving forward.', hud: 'Walking speed', hudNote: 'Example' },
   measures: {
-    title: 'measurements, four capacities.',
+    title: 'measurements of what carries you through the day.',
     figs: ['Fig. 02 — Maximal isometric strength', 'Fig. 03 — Stabilometry, 30 s', 'Fig. 04 — Jump force-time curve', 'Fig. 05 — Walking speed over 4 m'],
     asym: 'Gap', asymRule: 'Reference: left-right gap ≤ 10%',
     area: '95% area', vel: 'Velocity', romberg: 'Eyes closed / open ratio',
     bodyWeight: 'Body weight',
     gaitLow: 'Low performance ≤ 0.8 m/s · EWGSOP2', gaitRef: 'Reference 1.0 m/s · AWGS 2019', gaitScale: 'Walking speed, in m/s',
-    lead: 'Two VALD ForceDecks force platforms and a VALD DynaMo dynamometer: instruments used by sports teams and research laboratories.',
+    lead: 'Carrying, getting up, standing steady, walking: each capacity is measured on two VALD ForceDecks force platforms and a VALD DynaMo dynamometer, the instruments of sports teams and research laboratories.',
     foot: 'Plus your height and weight, to put every result in context. The values shown are examples.',
     left: 'Left', right: 'Right',
     panels: [
-      { key: 'force', title: 'Strength, side by side.',
-        body: 'Seated, with a dynamometer: hip flexion and abduction, knee extension and flexion, elbow flexion. Each side is measured, then compared with the other.',
+      { key: 'force', title: 'Carry, push, get back up.',
+        body: 'Your suitcases, your shopping, a child in your arms: it all starts with strength. Seated at the dynamometer, you push and pull as hard as you can, hip, knee and elbow, side by side; then left is compared with right.',
         meta: 'VALD DynaMo dynamometer. Five movements, left and right.' },
-      { key: 'balance', title: 'Balance, to the millimetre.',
-        body: 'Standing on two platforms, eyes open then eyes closed, for 30 seconds. Then on one foot, for up to 30 seconds on each side.',
+      { key: 'balance', title: 'Stay sure on your feet.',
+        body: 'On a jetty, a trail or a wet pavement, balance is a matter of millimetres. Standing on the platforms, eyes open then closed, for 30 seconds; then on one foot, for up to 30 seconds on each side.',
         meta: 'VALD ForceDecks force platforms. Four measurements.' },
-      { key: 'power', title: 'Leg power.',
-        body: 'Stand up from a chair and sit back down, then jump as high as you can: the platforms record force at every instant. Finally, the number of chair rises in 30 seconds.',
+      { key: 'power', title: 'Take the stairs without thinking.',
+        body: 'Getting up quickly, catching a stumble: that is leg power. You rise from a chair, jump as high as you can, and the platforms record force at every instant. Then the number of chair rises in 30 seconds.',
         meta: 'Force platforms and stopwatch. Three measurements.' },
-      { key: 'gait', title: 'Walking, over four metres.',
-        body: 'Standing start, two timed passes. Your walking speed in metres per second, one of the most studied markers of healthy ageing.',
+      { key: 'gait', title: 'Walk at a good pace.',
+        body: 'Crossing before the lights change, keeping up with others. Your walking speed, timed over four metres in two passes, is one of the most studied markers of healthy ageing.',
         meta: 'Marked corridor and stopwatch. The better of the two passes is kept.' }
     ],
     force: [['Hip flexion', 212, 236], ['Hip abduction', 168, 174], ['Knee extension', 301, 288], ['Knee flexion', 154, 149], ['Elbow flexion', 142, 151]],
@@ -333,8 +333,8 @@ const en = {
     gaitUnit: 'm/s', gaitLabel: 'Walking speed, best pass', m: 'm'
   },
   timeline: {
-    title: 'One hour, in four steps.',
-    lead: 'The same protocol at every session, so each figure can be compared with the next.',
+    title: 'Your hour, in four steps.',
+    lead: 'The same sequence at every session, so today’s figures can be compared with tomorrow’s.',
     scale: ['0', '10', '50', '60 min'],
     steps: [
       { t: 'Welcome', d: '10 min', b: 'Your goals, your context and a few safety questions. You give your consent.' },
@@ -344,8 +344,8 @@ const en = {
     ]
   },
   passport: {
-    title: 'Figures, not impressions.',
-    body: 'You leave with your KŌMØ Motion passport, sent to you through a personal link.',
+    title: 'You leave with your figures.',
+    body: 'Your KŌMØ Motion passport arrives through a personal link: your results, your priorities and your programme, to keep and to share with whomever you choose.',
     list: ['Every measurement with its unit, left and right.', 'Your results placed against published reference values.', 'Three clear priorities.', 'A six-week programme.'],
     note: 'The assessment describes what you do on the day of the test. It does not make a diagnosis.',
     card: {
@@ -362,8 +362,8 @@ const en = {
     within: 'Within the margin: no conclusion', beyond: 'Beyond it: a real change', fig: 'Fig. 06 — Trajectory'
   },
   science: {
-    title: 'Why these four capacities.',
-    lead: 'Because research links them, more than any other measurement, to a long and independent life. A few of the studies the protocol is built on.',
+    title: 'Why these four capacities matter.',
+    lead: 'Research links them, more than any other measurement, to a long and independent life. Here are some of the studies your assessment is built on.',
     items: [
       { tag: 'Gait', fig: '−12%', text: 'risk of death for every additional 0.1 m/s of walking speed.', who: '34,485 people aged 65 and over, nine cohorts.', ref: 1 },
       { tag: 'Balance', fig: '+84%', text: 'risk of death, over about seven years, in people who could not stand on one leg for 10 seconds.', who: '1,702 people aged 51 to 75.', ref: 2 },
@@ -382,8 +382,8 @@ const en = {
     ]
   },
   method: {
-    title: 'Six rules, at every assessment.',
-    lead: 'What separates a measurement from an impression.',
+    title: 'Figures you can rely on.',
+    lead: 'Six rules, applied at every assessment, so that a change is real and not an impression.',
     items: [
       ['Standardised', 'Same protocol, same instructions, same order at every session: each assessment can be compared with the next.'],
       ['Instrumented', 'Force platforms and a dynamometer: newtons, millimetres and seconds, not an estimate by eye.'],
@@ -395,7 +395,7 @@ const en = {
   },
   venues: {
     title: 'Two addresses on the Riviera.',
-    lead: 'The same protocol and the same instruments in both places.',
+    lead: 'Monaco or Cannes: the same protocol and the same instruments, close to home.',
     note: 'KŌMØ carries out its assessments independently in the venues that host it. The venue only receives your results with your written consent.',
     nice: 'Nice', sea: 'Mediterranean',
     monaco: { coords: '43.74° N · 7.42° E', city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, on the doorstep of Monaco.', detail: 'Exact address and directions sent with your confirmation.', cta: 'Book in Monaco', more: 'The assessment in Monaco' },
@@ -428,7 +428,7 @@ const en = {
       ['How do I change or cancel?', 'Simply reply to the confirmation email, or write to contact@komolongevity.com.']
     ]
   },
-  final: { title: 'Start with a first assessment.', lead: '60 minutes, in Monaco or Cannes.' },
+  final: { title: 'And you, where do you stand?', lead: '60 minutes to find out, in Monaco or Cannes.' },
   footer: {
     tagline: 'Measuring, understanding and preserving movement, throughout life.',
     colBilan: 'The assessment', colPlaces: 'Locations', colKomo: 'KŌMØ', colInfo: 'Information',
@@ -482,8 +482,8 @@ const en = {
 const es = {
   langName: 'Español',
   meta: {
-    homeTitle: 'KŌMØ Motion — Evaluación del movimiento en Mónaco y Cannes',
-    homeDesc: 'Una evaluación de 60 minutos con plataformas de fuerza y dinamómetro: fuerza, equilibrio, potencia y marcha. En la Clinique HIRO (Mónaco) y en la Maison Epigenetic (Cannes).',
+    homeTitle: 'Evaluación del movimiento en Mónaco y Cannes: fuerza, equilibrio, marcha | KŌMØ Motion',
+    homeDesc: 'En 60 minutos, descubre cómo están tu fuerza, tu equilibrio y tu marcha, medidos con plataformas de fuerza y dinamómetro. En Mónaco y en Cannes.',
     bookTitle: 'Reservar una evaluación KŌMØ Motion — Mónaco o Cannes',
     bookDesc: 'Solicita tu cita para una evaluación KŌMØ Motion (60 min) o un control (45 min), en Mónaco o en Cannes.',
     monacoTitle: 'Evaluación KŌMØ Motion en Mónaco — Clinique HIRO, Beausoleil',
@@ -500,11 +500,11 @@ const es = {
   menu: 'Menú',
   close: 'Cerrar',
   hero: {
-    title: 'Tu movimiento, medido.',
-    lead: 'Una evaluación de 60 minutos con plataformas de fuerza y dinamómetro, para conocer tu fuerza, tu equilibrio y tu marcha. En Mónaco y en Cannes.',
-    cta: 'Reservar una evaluación',
-    more: 'Ver cómo funciona',
-    eyebrow: 'Laboratorio del movimiento · Mónaco · Cannes',
+    title: 'Conserva tu impulso.',
+    lead: 'Caminar a buen paso, cargar tus maletas, pisar con seguridad. En 60 minutos sabes cómo están tu fuerza, tu equilibrio y tu marcha, y qué conviene trabajar.',
+    cta: 'Reservar mi evaluación',
+    more: 'Cómo funciona',
+    eyebrow: 'Evaluación del movimiento · Mónaco · Cannes',
     fig: 'Fig. 01 — Estabilometría',
     cond: 'De pie, ojos cerrados, 30 s',
     live: 'En directo',
@@ -515,8 +515,8 @@ const es = {
     illus: 'Trazado ilustrativo, simulado en tu navegador.',
     canvasLabel: 'Animación: trazado del centro de presión de una persona de pie, que oscila ligeramente, con su elipse de confianza del 95 % y sus desplazamientos mediolateral y anteroposterior.'
   },
-  specs: [['14', 'mediciones instrumentadas'], ['4', 'capacidades: fuerza, equilibrio, potencia, marcha'], ['60', 'minutos, revisión incluida'], ['0 · 6 · 12', 'semanas: tres momentos de medición']],
-  statement: 'Con los años, la fuerza, el equilibrio y la velocidad de marcha disminuyen sin hacer ruido. Nos damos cuenta tarde: una escalera que pesa más, un paso menos seguro. KŌMØ Motion los mide pronto, y siempre de la misma manera, para seguir su evolución.',
+  specs: [['14', 'mediciones instrumentadas'], ['4', 'capacidades de tu día a día: fuerza, equilibrio, potencia, marcha'], ['60', 'minutos, resultados incluidos'], ['0 · 6 · 12', 'semanas: tres citas para seguir tu evolución']],
+  statement: 'No lo notas venir. Con los años, la fuerza, el equilibrio y la velocidad de marcha disminuyen sin hacer ruido, hasta el día en que la escalera parece más larga y el paso menos seguro. Medir pronto es verlo antes de sentirlo.',
   evo: {
     eyebrow: 'Prólogo',
     title: 'Siete millones de años para aprender a caminar.',
@@ -534,27 +534,27 @@ const es = {
   },
   photo: { alt: 'Una mujer camina por una terraza frente al Mediterráneo.', caption: 'Medir hoy, para seguir avanzando.', hud: 'Velocidad de marcha', hudNote: 'Ejemplo' },
   measures: {
-    title: 'mediciones, cuatro capacidades.',
+    title: 'mediciones de lo que te sostiene cada día.',
     figs: ['Fig. 02 — Fuerza isométrica máxima', 'Fig. 03 — Estabilometría, 30 s', 'Fig. 04 — Curva fuerza-tiempo del salto', 'Fig. 05 — Velocidad de marcha en 4 m'],
     asym: 'Diferencia', asymRule: 'Referencia: diferencia izquierda-derecha ≤ 10 %',
     area: 'Superficie 95 %', vel: 'Velocidad', romberg: 'Cociente ojos cerrados / abiertos',
     bodyWeight: 'Peso corporal',
     gaitLow: 'Rendimiento bajo ≤ 0,8 m/s · EWGSOP2', gaitRef: 'Referencia 1,0 m/s · AWGS 2019', gaitScale: 'Velocidad de marcha, en m/s',
-    lead: 'Dos plataformas de fuerza VALD ForceDecks y un dinamómetro VALD DynaMo, instrumentos que utilizan equipos deportivos y laboratorios de investigación.',
+    lead: 'Cargar, levantarte, mantenerte en pie, caminar: cada capacidad se mide con dos plataformas de fuerza VALD ForceDecks y un dinamómetro VALD DynaMo, los instrumentos de equipos deportivos y laboratorios de investigación.',
     foot: 'A ello se suman tu estatura y tu peso, para situar cada resultado. Los valores mostrados son ejemplos.',
     left: 'Izquierda', right: 'Derecha',
     panels: [
-      { key: 'force', title: 'La fuerza, lado a lado.',
-        body: 'Sentado, con el dinamómetro: flexión y abducción de cadera, extensión y flexión de rodilla, flexión del codo. Se mide cada lado y se compara con el otro.',
+      { key: 'force', title: 'Cargar, empujar, levantarte.',
+        body: 'Tus maletas, la compra, un niño en brazos: todo empieza por la fuerza. Sentado en el dinamómetro, empujas y tiras con todas tus fuerzas, cadera, rodilla y codo, lado a lado; después se compara la izquierda con la derecha.',
         meta: 'Dinamómetro VALD DynaMo. Cinco movimientos, izquierda y derecha.' },
-      { key: 'balance', title: 'El equilibrio, al milímetro.',
-        body: 'De pie sobre dos plataformas, con los ojos abiertos y luego cerrados, durante 30 segundos. Después sobre un pie, hasta 30 segundos de cada lado.',
+      { key: 'balance', title: 'Pisar con seguridad.',
+        body: 'En un pantalán, un sendero o una acera mojada, el equilibrio se juega al milímetro. De pie sobre las plataformas, con los ojos abiertos y luego cerrados, durante 30 segundos; después sobre un pie, hasta 30 segundos de cada lado.',
         meta: 'Plataformas de fuerza VALD ForceDecks. Cuatro mediciones.' },
-      { key: 'power', title: 'La potencia de las piernas.',
-        body: 'Levantarse de una silla y volver a sentarse, y luego saltar lo más alto posible: las plataformas registran la fuerza en cada instante. Por último, el número de veces que te levantas de la silla en 30 segundos.',
+      { key: 'power', title: 'Subir la escalera sin pensarlo.',
+        body: 'Levantarte rápido, recuperar un tropiezo: eso es la potencia de las piernas. Te levantas de una silla, saltas lo más alto posible y las plataformas registran la fuerza en cada instante. Después, cuántas veces te levantas de la silla en 30 segundos.',
         meta: 'Plataformas de fuerza y cronómetro. Tres mediciones.' },
-      { key: 'gait', title: 'La marcha, en cuatro metros.',
-        body: 'Salida parada, dos pasadas cronometradas. Tu velocidad de marcha en metros por segundo, uno de los indicadores más estudiados del envejecimiento saludable.',
+      { key: 'gait', title: 'Caminar a buen paso.',
+        body: 'Cruzar antes de que cambie el semáforo, seguir el ritmo de los demás. Tu velocidad de marcha, cronometrada en cuatro metros y dos pasadas, es uno de los indicadores más estudiados del envejecimiento saludable.',
         meta: 'Pasillo señalizado y cronómetro. Se conserva la mejor de las dos pasadas.' }
     ],
     force: [['Flexión de cadera', 212, 236], ['Abducción de cadera', 168, 174], ['Extensión de rodilla', 301, 288], ['Flexión de rodilla', 154, 149], ['Flexión del codo', 142, 151]],
@@ -564,8 +564,8 @@ const es = {
     gaitUnit: 'm/s', gaitLabel: 'Velocidad de marcha, mejor pasada', m: 'm'
   },
   timeline: {
-    title: 'Una hora, en cuatro tiempos.',
-    lead: 'El mismo protocolo en cada sesión, para que cada cifra pueda compararse con la siguiente.',
+    title: 'Tu hora, en cuatro tiempos.',
+    lead: 'El mismo desarrollo en cada sesión, para que tus cifras de hoy se puedan comparar con las de mañana.',
     scale: ['0', '10', '50', '60 min'],
     steps: [
       { t: 'Bienvenida', d: '10 min', b: 'Tus objetivos, tu contexto y algunas preguntas de seguridad. Das tu consentimiento.' },
@@ -575,8 +575,8 @@ const es = {
     ]
   },
   passport: {
-    title: 'Cifras, no impresiones.',
-    body: 'Te llevas tu pasaporte KŌMØ Motion, que recibes mediante un enlace personal.',
+    title: 'Te llevas tus cifras.',
+    body: 'Tu pasaporte KŌMØ Motion llega mediante un enlace personal: tus resultados, tus prioridades y tu programa, para guardarlos y compartirlos con quien quieras.',
     list: ['Cada medición con su unidad, a la izquierda y a la derecha.', 'Tus resultados situados respecto a valores de referencia publicados.', 'Tres prioridades claras.', 'Un programa de seis semanas.'],
     note: 'La evaluación describe lo que realizas el día de la prueba. No establece ningún diagnóstico.',
     card: {
@@ -593,8 +593,8 @@ const es = {
     within: 'Dentro del margen: no se concluye', beyond: 'Más allá: cambio real', fig: 'Fig. 06 — Trayectoria'
   },
   science: {
-    title: 'Por qué estas cuatro capacidades.',
-    lead: 'Porque la investigación las relaciona, más que cualquier otra medición, con una vida larga y autónoma. Algunos de los trabajos en los que se basa el protocolo.',
+    title: 'Por qué importan estas cuatro capacidades.',
+    lead: 'La investigación las relaciona, más que cualquier otra medición, con una vida larga y autónoma. Estos son algunos de los trabajos en los que se basa tu evaluación.',
     items: [
       { tag: 'Marcha', fig: '−12 %', text: 'de riesgo de muerte por cada 0,1 m/s más de velocidad de marcha.', who: '34 485 personas de 65 años o más, nueve cohortes.', ref: 1 },
       { tag: 'Equilibrio', fig: '+84 %', text: 'de riesgo de muerte, en unos siete años, en las personas que no aguantaban 10 segundos sobre un pie.', who: '1702 personas de 51 a 75 años.', ref: 2 },
@@ -613,8 +613,8 @@ const es = {
     ]
   },
   method: {
-    title: 'Seis reglas, en cada evaluación.',
-    lead: 'Lo que separa una medición de una impresión.',
+    title: 'Cifras en las que puedes confiar.',
+    lead: 'Seis reglas, aplicadas en cada evaluación, para que un cambio sea real y no una impresión.',
     items: [
       ['Estandarizada', 'El mismo protocolo, las mismas instrucciones y el mismo orden en cada sesión: cada evaluación se puede comparar con la siguiente.'],
       ['Instrumentada', 'Plataformas de fuerza y dinamómetro: newtons, milímetros y segundos, no una estimación a ojo.'],
@@ -626,7 +626,7 @@ const es = {
   },
   venues: {
     title: 'Dos direcciones en la Riviera.',
-    lead: 'El mismo protocolo y los mismos aparatos en los dos lugares.',
+    lead: 'Mónaco o Cannes: el mismo protocolo y los mismos aparatos, cerca de ti.',
     note: 'KŌMØ realiza sus evaluaciones con total independencia en los lugares que la acogen. El lugar solo recibe tus resultados con tu consentimiento por escrito.',
     nice: 'Niza', sea: 'Mediterráneo',
     monaco: { coords: '43,74° N · 7,42° E', city: 'Mónaco', name: 'Clinique HIRO', place: 'Beausoleil, a las puertas de Mónaco.', detail: 'Dirección exacta y acceso enviados con la confirmación.', cta: 'Reservar en Mónaco', more: 'La evaluación en Mónaco' },
@@ -659,7 +659,7 @@ const es = {
       ['¿Cómo modificar o cancelar?', 'Responde al correo de confirmación o escribe a contact@komolongevity.com.']
     ]
   },
-  final: { title: 'Empieza con una primera evaluación.', lead: '60 minutos, en Mónaco o en Cannes.' },
+  final: { title: '¿Y tú, en qué punto estás?', lead: '60 minutos para saberlo, en Mónaco o en Cannes.' },
   footer: {
     tagline: 'Medir, comprender y preservar el movimiento, a lo largo de la vida.',
     colBilan: 'La evaluación', colPlaces: 'Direcciones', colKomo: 'KŌMØ', colInfo: 'Información',

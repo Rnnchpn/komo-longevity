@@ -53,6 +53,8 @@
   function statementState() {
     if (!statement || reduce) return;
     var r = statement.getBoundingClientRect(), vh = window.innerHeight;
+    if (r.top > vh * 1.2) { if (statement.k !== 1) { statement.k = 1; for (var j = 0; j < words.length; j++) words[j].style.setProperty('--o', '1'); } return; }
+    statement.k = 0;
     var p = (vh * 0.82 - r.top) / (r.height + vh * 0.3);
     p = Math.max(0, Math.min(1, p));
     var lit = p * words.length * 1.1;
@@ -207,7 +209,7 @@
       mx = e.clientX; my = e.clientY;
       var t = e.target && e.target.closest ? e.target : null;
       cur.classList.toggle('is-link', !!(t && t.closest('a, button, summary, label, select, [role="button"]')));
-      cur.classList.toggle('is-scope', !!(t && !t.closest('a, button') && t.closest('.k-console, .k-panel__vis, .k-stage, .k-traj, .k-coast, .k-evo__pin, .k-photo, .k-passport')));
+      cur.classList.toggle('is-scope', !!(t && !t.closest('a, button') && t.closest('.k-hero__media, .k-panel__vis, .k-stage, .k-traj, .k-coast, .k-evo__pin, .k-photo, .k-passport')));
       cur.classList.toggle('is-text', !!(t && t.closest('input, textarea')));
       if (!craf) craf = requestAnimationFrame(follow);
     }, { passive: true });
