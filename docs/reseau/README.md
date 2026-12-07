@@ -19,8 +19,13 @@ Le bilan standard est le parcours **« Longévité locomotrice »** du protocole
 | [MANUEL_OPERATEUR.md](MANUEL_OPERATEUR.md) | Déroulé, sécurité, chaque étape (installation, phrase à dire, réalisation, saisie) | Généré depuis le protocole |
 | [VALISE.md](VALISE.md) | Matériel, ce que le centre fournit, stations, contrôle quotidien | Généré depuis le protocole |
 | [CERTIFICATION.md](CERTIFICATION.md) | Programme de certification des opérateurs | Rédigé |
+| [plan-affaires/index.html](plan-affaires/index.html) | Plan d’affaires « KŌMØ 20 » : bilan de 20 minutes, 20 valises, visio en option, simulateur sur 36 mois | Modèle testé (`node --test scripts/network-business-qa.mjs`) |
 
 Pour régénérer après un changement de protocole : `node scripts/network-franchise-docs.mjs`. Un test échoue si les documents ne sont plus à jour.
+
+## Le bilan de 20 minutes (KŌMØ 20)
+
+Le plan d’affaires du 07/12/2026 vise un bilan plus court, vendu au plus grand nombre : 7 étapes du parcours ci-dessus (masse et taille, lever de chaise, appui sur un pied, préhension, extension du genou, marche 4 m), environ 20 minutes, questionnaire rempli avant la visite. La visio avec le référent devient une option payante ; la revue à distance reste un contrôle qualité de chaque bilan. Le parcours « KŌMØ 20 » n’existe pas encore dans PULSE : il faut l’ajouter au protocole, à la fonction serveur de la consultation et au standard du réseau.
 
 ## Qui fait quoi
 

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan d’affaires KŌMØ 20</title>
+<meta name="claude:search" content="Plan d’affaires d’un réseau de valises de mesure VALD pour un bilan longévité standardisé de 20 minutes, réalisé par des professionnels formés, avec une restitution en visio en option. On y lit l’offre, le déroulé minute par minute, le partage de chaque euro, l’économie d’une valise, un simulateur sur 36 mois, le déploiement, les risques et les décisions. Mise en page sobre façon fiche d’instrument de précision, encre bleu nuit, porcelaine et laiton.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : plan d'affaires pour le fondateur et ses partenaires, chiffres d'abord, ton calme
+   IDEA la fiche d'un instrument de précision KŌMØ : une règle graduée de 20 minutes, des chiffres gravés
+   PICTURE la règle de 20 minutes du bilan, puis la courbe du résultat cumulé sur 36 mois dans le simulateur
+   COLOUR encre « Méditerranée de nuit » #0E2730, porcelaine #F4F5F3, laiton #B08A4E (charte KŌMØ)
+   TYPE Cormorant Garamond pour les chiffres et titres, Manrope pour le texte
+   LAYOUT bande encre pleine largeur : titre, conclusion, règle, chiffres ; puis sections porcelaine ; sous 760 px la règle devient verticale */
+:root{color-scheme:light dark;--bg:light-dark(#F4F5F3,#0A1C23);--paper:light-dark(#FFFFFF,#0F2730);--ink:light-dark(#0E2730,#EEF1EF);--muted:light-dark(#56666C,#A9B6B9);--line:light-dark(#DCE2E0,#24414B);--brass:light-dark(#9A7740,#CBA66B);--band:#0E2730;--on-band:#EEF1EF;--on-band-2:rgba(238,241,239,.7);--gold:#CBA66B;--good:light-dark(#2F6B4F,#7CC3A0);--warn:light-dark(#9A4B1E,#F0A577)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond","Iowan Old Style",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}
+h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--band);color:var(--on-band)}
+.top p{color:var(--on-band-2)}
+.top .lead{font-size:18px;color:var(--on-band);max-width:78ch;margin-top:14px}
+.status{font-size:13px;color:var(--on-band-2);margin-bottom:18px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;color:var(--muted)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--bg);color:var(--ink)}
+.ruler{margin-top:28px}
+.bar{display:flex;height:86px;border:1px solid rgba(238,241,239,.25);border-radius:6px;overflow:hidden}
+.seg{display:flex;flex-direction:column;justify-content:flex-end;padding:8px;border-right:1px solid rgba(14,39,48,.35);font-size:13px;line-height:1.2;color:#0E2730}
+.seg:last-child{border-right:0}
+.seg b{font-weight:700;display:block}
+.seg span{opacity:.8}
+.seg.m{background:var(--gold)}
+.seg.m2{background:#E2C48F}
+.seg.o{background:rgba(238,241,239,.86)}
+.seg.x{background:repeating-linear-gradient(135deg,rgba(238,241,239,.25) 0 6px,rgba(238,241,239,.08) 6px 12px);color:var(--on-band)}
+.ticks{position:relative;height:30px;margin-top:4px}
+.ticks i{position:absolute;top:0;font-style:normal;font-size:13px;white-space:nowrap;color:var(--on-band-2);transform:translateX(-50%)}
+.ticks i::before{content:"";display:block;width:1px;height:8px;background:var(--on-band-2);margin:0 auto 2px}
+.ticks i:first-child{transform:none}.ticks i:first-child::before{margin:0 0 2px}
+.ticks i:last-child{transform:translateX(-100%)}.ticks i:last-child::before{margin:0 0 2px auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;margin-top:26px;background:rgba(238,241,239,.18);border:1px solid rgba(238,241,239,.18)}
+.figs div{background:var(--band);padding:14px 16px}
+.figs strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,3.4vw,40px);font-weight:600;line-height:1;color:var(--gold);white-space:nowrap}
+.figs span{display:block;font-size:13px;color:var(--on-band-2);margin-top:6px}
+section.band{border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin-top:18px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px}
+.step .price{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:600;line-height:1;color:var(--brass);white-space:nowrap}
+.step p{font-size:15px;margin:8px 0 0}
+.step small{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.tbl{overflow-x:auto;margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.tag.ok{color:var(--good);border-color:currentColor}.tag.todo{color:var(--warn);border-color:currentColor}.tag.hyp{color:var(--brass);border-color:currentColor}
+.split{display:flex;height:64px;border-radius:6px;overflow:hidden;margin-top:16px;border:1px solid var(--line)}
+.split div{display:flex;align-items:flex-end;padding:6px 8px;font-size:13px;font-weight:600;color:#0E2730;white-space:nowrap;overflow:hidden}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:6px 18px;margin-top:12px;font-size:14px}
+.legend span{display:flex;gap:8px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px;flex:none}
+.legend b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--muted)}
+.sim{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+.ctl{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.f label{font-size:14px}
+.f output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.f input{grid-column:1/-1;width:100%;accent-color:var(--brass);height:28px}
+.res{display:grid;gap:16px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kp div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.kp strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3vw,32px);line-height:1.05;white-space:nowrap}
+.kp span{font-size:13px;color:var(--muted)}
+.kp .alert strong{color:var(--warn)}
+.fig{position:relative;height:300px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Manrope,Arial,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.sticky{display:none}
+.sim>.sticky{grid-column:1/-1}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.ph{border-top:4px solid var(--brass);background:var(--paper);border-radius:0 0 8px 8px;padding:14px 16px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ph .when{font-size:13px;color:var(--muted)}
+.ph ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.ph li{margin-bottom:4px}
+.pitch{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px}
+.pitch q{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;line-height:1.25;margin:6px 0 10px;quotes:"« " " »"}
+ol.dec{padding-left:22px;margin:12px 0 0}
+ol.dec li{margin-bottom:12px;max-width:80ch}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--muted)}
+@media(max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}.sticky{display:flex;flex-wrap:wrap;gap:4px 14px;position:sticky;top:58px;z-index:4;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px}}
+@media(max-width:760px){.bar{flex-direction:column;height:auto}.seg{flex:none!important;flex-direction:row;gap:10px;align-items:baseline;justify-content:flex-start;border-right:0;border-bottom:1px solid rgba(14,39,48,.35);padding:10px}.ticks{display:none}.ladder,.phases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px;text-align:right}.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}}
+@media(prefers-reduced-motion:no-preference){.seg{transition:filter .2s}.seg:hover{filter:brightness(1.06)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <p class="status">Document de travail · 7 décembre 2026 · Les montants sont des hypothèses à confirmer, en particulier le prix VALD.</p>
+  <h1>KŌMØ 20 : un bilan longévité de 20 minutes, reproduit dans 20 centres, sans que Renan fasse les tests</h1>
+  <p class="lead">Des professionnels formés et certifiés réalisent le bilan avec une valise VALD. Renan contrôle chaque bilan à distance et reçoit en visio les clients qui le souhaitent. Dans le scénario central, le réseau fait plus de 10&nbsp;000 bilans par an dès la deuxième année et KŌMØ dégage environ 327&nbsp;000&nbsp;€ de résultat annuel, avant la rémunération de Renan. Le risque principal est l’engagement de 3 ans avec VALD (324&nbsp;000&nbsp;€ pour 20 valises), à couvrir par des contrats centres de même durée.</p>
+  <div class="ruler" aria-label="Déroulé du bilan de 20 minutes">
+   <div class="bar" id="bar"></div>
+   <div class="ticks" id="ticks"></div>
+  </div>
+  <div class="figs" id="figs">
+   <div><strong>20 min</strong><span>6 mesures, 4 capacités</span></div>
+   <div><strong>89 €</strong><span>le bilan, 189 € avec la visio</span></div>
+   <div><strong>14</strong><span>bilans par valise et par mois paient VALD</span></div>
+   <div><strong>10&nbsp;424</strong><span>bilans en 2e année (central)</span></div>
+   <div><strong>327&nbsp;000&nbsp;€</strong><span>résultat annuel KŌMØ, 3e année</span></div>
+   <div><strong>324&nbsp;000&nbsp;€</strong><span>engagement VALD sur 3 ans</span></div>
+  </div>
+ </div>
+</header>
+<nav class="scroll" aria-label="Sections">
+ <a href="#offre">Offre</a><a href="#bilan">Bilan</a><a href="#argent">Argent</a><a href="#valise">Une valise</a><a href="#simulateur">Simulateur</a><a href="#deploiement">Déploiement</a><a href="#vente">Vente</a><a href="#produit">Produit</a><a href="#risques">Risques</a><a href="#decisions">Décisions</a><a href="#hypotheses">Hypothèses</a>
+</nav>
+
+<main>
+<section class="band" id="offre"><div class="wrap">
+ <h2>L’offre tient en quatre prix, du test gratuit à la journée en entreprise</h2>
+ <p>Chaque marche amène à la suivante. Le KŌMØ Check en ligne existe déjà et sert d’entrée gratuite. Le bilan complet de Renan (60 min, 150 €, à Monaco et Cannes) reste l’offre haut de gamme.</p>
+ <div class="ladder">
+  <div class="step"><h3>KŌMØ Check</h3><div class="price">Gratuit</div><p>En ligne, environ 8 minutes, chez soi. Un premier repère, puis la proposition de réserver un bilan dans le centre le plus proche.</p><small>Existe aujourd’hui</small></div>
+  <div class="step"><h3>KŌMØ 20</h3><div class="price">89 €</div><p>20 minutes en centre, 6 mesures avec la valise VALD, résultats à l’écran et rapport d’une page comparé à l’âge et au sexe.</p><small>Réalisé par un opérateur certifié</small></div>
+  <div class="step"><h3>KŌMØ 20 + visio</h3><div class="price">189 €</div><p>Le bilan, puis 30 minutes de restitution en visio avec Renan : lecture des résultats et plan d’action.</p><small>Revue à distance et restitution, pas une téléconsultation</small></div>
+  <div class="step"><h3>Journée entreprise</h3><div class="price">1&nbsp;490 € HT</div><p>Une valise et un opérateur sur site, jusqu’à 18 salariés mesurés dans la journée, rapport individuel pour chacun.</p><small>Pour les entreprises et les mutuelles</small></div>
+ </div>
+</div></section>
+
+<section class="band" id="bilan"><div class="wrap">
+ <h2>Six mesures, quatre capacités : celles que la recherche relie le plus à la longévité</h2>
+ <p>Le bilan de 20 minutes ne crée aucun test nouveau. Il reprend 7 étapes du protocole KŌMØ Motion v3 déjà utilisées dans PULSE, avec les mêmes consignes et la même saisie. Le questionnaire et le consentement sont remplis avant la visite, sur le téléphone du client. Chaque essai est raccourci (1 essai à 50 %, puis 2 maximaux par côté, en alternant les côtés).</p>
+ <div class="tbl"><table class="stack"><thead><tr><th>Capacité</th><th>Test</th><th>Appareil</th><th>Ce que dit la recherche</th></tr></thead><tbody id="measures"></tbody></table></div>
+ <div class="cols" style="margin-top:20px">
+  <div><h3>Le déroulé, minute par minute</h3><div class="tbl"><table><thead><tr><th class="n">Début</th><th>Étape</th><th>Contenu</th></tr></thead><tbody id="timeline"></tbody></table></div></div>
+  <div><h3>Ce qui sort du bilan de 20 minutes</h3><p>Flexion du genou, abduction et flexion de hanche, équilibre debout yeux ouverts et fermés, photographie posturale. Ces mesures restent dans le bilan complet de 60 à 90 minutes.</p>
+  <h3 style="margin-top:18px">Ce que le client emporte</h3><p>Une page : ses quatre capacités situées par rapport à son âge et à son sexe, ses trois priorités, la date du rebilan à 6 mois. Le bilan est fonctionnel et préventif ; il ne pose pas de diagnostic. Tout signal inquiétant mène à « consulter un médecin ».</p>
+  <p class="note">La durée de 20 minutes est estimée à partir des consignes du protocole. Elle doit être chronométrée sur les 30 premiers bilans du pilote.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="argent"><div class="wrap">
+ <h2>Sur 89 €, le centre garde 39 € HT et KŌMØ 35 € HT, dont 21 € de marge</h2>
+ <p>Le centre ne paie ni matériel ni logiciel. Il verse un kit de lancement de 990 € HT, puis 35 € HT par bilan, avec un minimum de 15 bilans par mois à partir du 3e mois, sur 3 ans comme l’abonnement VALD. KŌMØ fournit la valise, le logiciel PULSE, la formation et la certification, le contrôle qualité à distance, la marque et la visio. Calcul à 40 bilans par valise et par mois.</p>
+ <div class="split" id="split" role="img" aria-label="Répartition des 89 euros d’un bilan"></div>
+ <div class="legend" id="legend"></div>
+ <div class="cols" style="margin-top:24px">
+  <div><h3>KŌMØ</h3><p>Marque, protocole, logiciel, formation et certification des opérateurs, contrôle qualité, contrats VALD et centres. Encaisse les redevances, la visio et les journées entreprise.</p></div>
+  <div><h3>Le centre et son opérateur</h3><p>Le lieu, un professionnel formé (kinésithérapeute, enseignant en activité physique adaptée, infirmier, coach diplômé), la vente locale. Encaisse le prix du bilan.</p></div>
+  <div><h3>Renan</h3><p>Le référent : il forme, certifie, contrôle à distance et fait les visios. Il ne réalise plus les tests. Son temps est la ressource rare du réseau.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="valise"><div class="wrap">
+ <h2>Une valise couvre son abonnement VALD dès 14 bilans par mois ; le minimum de 15 protège KŌMØ</h2>
+ <p>Par valise et par mois, hors coûts fixes du réseau. Pour le centre, « Marge » déduit le temps de l’opérateur (30 minutes par bilan à 40 €/h chargé) ; un indépendant qui fait lui-même les bilans garde aussi ce temps.</p>
+ <div class="tbl"><table class="stack"><thead><tr><th class="n">Bilans / mois</th><th class="n">KŌMØ : revenus</th><th class="n">KŌMØ : coûts</th><th class="n">KŌMØ : marge</th><th class="n">Centre : ventes HT</th><th class="n">Centre : marge</th><th class="n">Indépendant : gain / heure</th></tr></thead><tbody id="unit"></tbody></table></div>
+</div></section>
+
+<section class="band" id="simulateur"><div class="wrap">
+ <h2>Simulateur sur 36 mois</h2>
+ <p>Choisir un scénario, puis bouger les hypothèses. Le pilote installe 3 valises pendant 3 mois ; une valise atteint son volume au 4e mois (35 %, 60 %, 80 % avant). Tous les montants KŌMØ sont HT, avant la rémunération de Renan.</p>
+ <div class="sim">
+  <div class="sticky" id="sticky" aria-live="polite"></div>
+  <div class="ctl">
+   <div class="presets" id="presets"></div>
+   <div id="controls"></div>
+   <div class="presets" style="margin-top:12px"><button id="copy" type="button">Copier les hypothèses</button><span class="note" id="copied" aria-live="polite"></span></div>
+  </div>
+  <div class="res">
+   <div class="kp" id="kpis"></div>
+   <div><h3>Résultat cumulé de KŌMØ</h3><div class="fig" id="chart"><svg id="svg" role="img" aria-label="Résultat cumulé sur 36 mois"></svg></div></div>
+   <div class="tbl"><table class="stack"><thead><tr><th>Année</th><th class="n">Valises</th><th class="n">Bilans</th><th class="n">Visios</th><th class="n">Ventes du réseau HT</th><th class="n">Revenus KŌMØ</th><th class="n">Coûts KŌMØ</th><th class="n">Résultat KŌMØ</th></tr></thead><tbody id="years"></tbody></table></div>
+   <div class="tbl"><table class="stack"><thead><tr><th>Scénario</th><th class="n">Bilans / valise / mois</th><th class="n">Bilans sur 3 ans</th><th class="n">Résultat 3e année</th><th class="n">Besoin de trésorerie</th></tr></thead><tbody id="scen"></tbody></table></div>
+   <details><summary>Détail mois par mois</summary><div class="tbl"><table><thead><tr><th class="n">Mois</th><th class="n">Valises</th><th class="n">Bilans</th><th class="n">Visios</th><th class="n">Revenus</th><th class="n">Coûts</th><th class="n">Résultat</th><th class="n">Cumul</th><th class="n">Heures Renan</th></tr></thead><tbody id="months"></tbody></table></div></details>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="deploiement"><div class="wrap">
+ <h2>Trois étapes, chacune ouverte par des critères mesurés</h2>
+ <div class="phases">
+  <div class="ph"><h3>Préparation</h3><div class="when">Avant le mois 1</div><ul><li>Devis VALD écrit, accord pour installer les appareils chez des tiers, installation progressive</li><li>Contrat centre type et CGV relus par un avocat</li><li>Bilan de 20 minutes chronométré sur 10 volontaires</li><li>Hébergement certifié HDS et consentement mis à jour</li></ul></div>
+  <div class="ph"><h3>Pilote, 3 valises</h3><div class="when">Mois 1 à 3, chez Xavier</div><ul><li>6 opérateurs formés, 5 bilans supervisés chacun</li><li>Passage à l’étape suivante si : durée médiane ≤ 22 min sur 30 bilans, ≥ 20 bilans par valise au 3e mois, moins de 10 % de reprises, satisfaction ≥ 8/10</li></ul></div>
+  <div class="ph"><h3>Déploiement à 20 valises</h3><div class="when">Mois 4 à 12</div><ul><li>2 valises de plus par mois : les centres Cercle Paris, puis des kinés, salles de sport et cliniques partenaires</li><li>Journées entreprise à partir du mois 6</li><li>Un second référent pour le contrôle qualité à partir de 8 valises</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="vente"><div class="wrap">
+ <h2>Une phrase par client, et des canaux qui ne dépendent pas de Renan</h2>
+ <div class="cols" style="margin-top:14px">
+  <div class="pitch"><h3>Au client</h3><q>En 20 minutes, mesurez votre force, votre puissance, votre équilibre et votre marche, avec le matériel du sport de haut niveau. Résultat immédiat, comparé à votre âge.</q><p class="note">Canaux : le KŌMØ Check gratuit, les patients des centres, le bouche-à-oreille, le rebilan à 6 mois.</p></div>
+  <div class="pitch"><h3>Au centre</h3><q>Un nouveau service sans investissement : valise, logiciel, formation et marque fournis. 35 € HT par bilan, et environ 39 € HT gardés par bilan de 20 minutes.</q><p class="note">Pour Xavier, le bilan fait aussi entrer de nouveaux clients dans ses centres.</p></div>
+  <div class="pitch"><h3>À l’entreprise ou la mutuelle</h3><q>Une journée prévention : 18 salariés mesurés sur place, un rapport pour chacun, sans que personne ne se déplace.</q><p class="note">À distinguer de « Mon bilan prévention » de l’Assurance maladie (gratuit, entretien de 30 à 45 min à certains âges) : KŌMØ 20 mesure, il ne remplace pas cet entretien.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="produit"><div class="wrap">
+ <h2>Le logiciel du réseau existe en grande partie ; le parcours de 20 minutes et le rapport d’une page restent à faire</h2>
+ <div class="tbl"><table class="stack"><thead><tr><th>Élément</th><th>Statut</th><th>Commentaire</th></tr></thead><tbody>
+  <tr><td>Consultation iPad PULSE, synchronisation VALD</td><td><span class="tag ok">En service</span></td><td>Utilisée pour les bilans actuels de Renan.</td></tr>
+  <tr><td>KŌMØ Check gratuit en ligne</td><td><span class="tag ok">En service</span></td><td>Entrée gratuite du parcours client.</td></tr>
+  <tr><td>PULSE Réseau : contrôle de la valise, transmission, revue à distance, visio, certification des opérateurs, tableau de bord du propriétaire</td><td><span class="tag hyp">Testé, non déployé</span></td><td>Prévisualisation seulement ; la migration de la base attend la décision de Renan.</td></tr>
+  <tr><td>Parcours « KŌMØ 20 » dans PULSE (7 étapes, essais raccourcis)</td><td><span class="tag todo">À faire</span></td><td>Ajout au protocole et mise à jour de la fonction serveur de la consultation.</td></tr>
+  <tr><td>Rapport client d’une page, avec références par âge et sexe</td><td><span class="tag todo">À faire</span></td><td>Choisir des normes publiées pour chaque mesure.</td></tr>
+  <tr><td>Réservation en ligne par centre, paiement de la visio</td><td><span class="tag todo">À faire</span></td><td>Un planificateur Acuity est déjà prêt à configurer.</td></tr>
+  <tr><td>Relevé mensuel des redevances par centre</td><td><span class="tag todo">À faire</span></td><td>Calculable à partir des bilans transmis dans PULSE Réseau.</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section class="band" id="risques"><div class="wrap">
+ <h2>Le premier risque est financier : 3 ans d’abonnement VALD pour chaque valise</h2>
+ <div class="tbl"><table class="stack"><thead><tr><th>Risque</th><th>Parade</th></tr></thead><tbody>
+  <tr><td>Engagement VALD de 3 ans, environ 324 000 € pour 20 valises</td><td>Contrats centres de 3 ans avec minimum mensuel ; installation progressive négociée avec VALD ; pas de nouvelle valise sans centre signé.</td></tr>
+  <tr><td>VALD refuse l’installation chez des tiers, ou le prix est plus élevé que prévu</td><td>Obtenir l’accord et le devis par écrit avant tout engagement. Le simulateur montre l’effet du prix réel.</td></tr>
+  <tr><td>Le bilan dure plus de 20 minutes</td><td>Chronométrage pendant le pilote ; garder 2 minutes de marge ; retirer un essai plutôt qu’une mesure.</td></tr>
+  <tr><td>Pas assez de clients dans un centre</td><td>Minimum mensuel ; KŌMØ Check pour attirer ; journées entreprise pour remplir les jours creux.</td></tr>
+  <tr><td>Le temps de Renan sature (visio, formation, contrôle)</td><td>Plafond d’heures de visio et prix élevé ; contrôle qualité confié à un second référent ; formateurs certifiés par centre.</td></tr>
+  <tr><td>La qualité dérive d’un centre à l’autre</td><td>Certification, contrôle quotidien de la valise, contrôle de chaque bilan, suspension des opérateurs (déjà dans PULSE Réseau).</td></tr>
+  <tr><td>Cadre réglementaire</td><td>Bilan fonctionnel de prévention, sans diagnostic ; hébergement HDS, consentement à jour et contrat sur les données avant le premier client réel. Si le contrat donne la marque avec une exclusivité, la loi Doubin impose un document d’information remis 20 jours avant la signature.</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section class="band" id="decisions"><div class="wrap">
+ <h2>Huit décisions pour lancer le pilote</h2>
+ <ol class="dec">
+  <li><b>Demander le devis VALD.</b> Une valise de 2 ForceDecks Mini et un DynaMo Plus, 20 unités installées progressivement, avec l’accord de les placer chez des partenaires.</li>
+  <li><b>Fixer le prix public.</b> Recommandé : 89 € (moins de 100 €, environ 60 % du bilan actuel pour un tiers du temps). Variante : 79 € pour aller plus vite, 99 € pour la marge.</li>
+  <li><b>Fixer le contrat centre.</b> Recommandé : 990 € HT de lancement, puis 35 € HT par bilan, minimum de 15 bilans par mois, durée de 3 ans. Variante : un forfait mensuel fixe.</li>
+  <li><b>Fixer la visio.</b> Recommandé : 100 € pour 30 minutes, 60 heures par mois au plus. Au-delà, monter le prix.</li>
+  <li><b>Choisir la forme juridique.</b> Licence de marque et prestation de service, ou franchise, avec un avocat.</li>
+  <li><b>Définir le profil des opérateurs.</b> Professionnels de santé ou de l’activité physique, et qui forme : Renan seul, ou des formateurs certifiés.</li>
+  <li><b>Décider d’afficher un « âge fonctionnel ».</b> Très vendeur, mais il faut des normes publiées et une méthode transparente.</li>
+  <li><b>Confirmer les noms.</b> « KŌMØ 20 » pour le bilan, et le nom exact du réseau de Xavier (Cercle Paris ?).</li>
+ </ol>
+</div></section>
+
+<section class="band" id="hypotheses"><div class="wrap">
+ <h2>Hypothèses et sources</h2>
+ <p>Toutes les valeurs du simulateur sont ici. Celles marquées « hypothèse » sont à remplacer par les vraies au fur et à mesure.</p>
+ <div class="tbl"><table class="stack"><thead><tr><th>Hypothèse</th><th class="n">Valeur</th><th>Statut et source</th></tr></thead><tbody id="hyp"></tbody></table></div>
+ <p class="note" style="margin-top:14px">VALD vend ses appareils par abonnement tout compris sur 3 ans, facturable chaque mois (<a href="https://valdperformance.com/vald-pricing-model">valdperformance.com</a>) ; aucun prix n’est publié. Un guide d’achat tiers estime ForceDecks entre 3 510 et 5 670 $ par an (<a href="https://ovrperformance.com/blogs/news/force-plate-buyers-guide">ovrperformance.com</a>). « Mon bilan prévention » : <a href="https://www.sante.fr/mon-bilan-prevention">sante.fr</a>. Études : <a href="https://doi.org/10.1016/S0140-6736(14)62000-6">Leong 2015</a>, <a href="https://doi.org/10.1093/gerona/61.1.72">Newman 2006</a>, <a href="https://doi.org/10.1136/bmj.c4467">Cooper 2010</a>, <a href="https://doi.org/10.1136/bjsports-2021-105360">Araujo 2022</a>, <a href="https://doi.org/10.1001/jama.2010.1923">Studenski 2011</a>.</p>
+</div></section>
+</main>
+<footer><div class="wrap">KŌMØ · Plan d’affaires du réseau de valises · document de travail, non contractuel. Le bilan KŌMØ 20 est un bilan fonctionnel de prévention ; il ne pose pas de diagnostic.</div></footer>
+
+<script type="module">
+import * as M from './model.mjs';
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+const eur=x=>nf.format(Math.round(x))+' €';
+const num=x=>nf.format(Math.round(x));
+const mmss=m=>Math.floor(m)+':'+String(Math.round((m%1)*60)).padStart(2,'0');
+const B=M.BILAN_20;
+
+// Règle de 20 minutes
+const cls={accueil:'o',plateformes:'m',dynamo:'m2',marche:'m',controle:'o',cloture:'o',marge:'x'};
+$('bar').innerHTML=B.segments.map(s=>`<div class="seg ${cls[s.id]}" style="flex:${s.minutes}"><b>${esc(s.label)}</b><span>${String(s.minutes).replace('.',',')} min</span></div>`).join('');
+$('ticks').innerHTML=[0,5,10,15,20].map(t=>`<i style="left:${t/B.minutes*100}%">${t} min</i>`).join('');
+let t=0;
+$('timeline').innerHTML=B.segments.map(s=>{const row=`<tr><td class="n">${mmss(t)}</td><td>${esc(s.label)}</td><td>${esc(s.detail)}</td></tr>`;t+=s.minutes;return row;}).join('');
+$('measures').innerHTML=B.measures.map(x=>`<tr><td><b>${esc(x.capacity)}</b></td><td>${esc(x.test)}</td><td>${esc(x.device)}</td><td>${esc(x.evidence)}</td></tr>`).join('');
+
+// Partage des 89 €
+const D=M.params();
+const colors={tva:'#C9D1CF',operateur:'#8FA3A8',centre:'#5E7F88',vald:'#E2C48F',controle:'#EAD9B8',komo:'#B08A4E'};
+const parts=M.bilanSplit(D);
+$('split').innerHTML=parts.map(x=>`<div style="flex:${x.value};background:${colors[x.id]}" title="${esc(x.label)}">${x.value>=9?nf.format(Math.round(x.value))+' €':''}</div>`).join('');
+$('legend').innerHTML=parts.map(x=>`<span><i style="background:${colors[x.id]}"></i>${esc(x.label)}<b>${x.value.toFixed(2).replace('.',',')} €</b></span>`).join('');
+
+// Économie d'une valise
+$('unit').innerHTML=[10,15,25,40,60].map(n=>{const e=M.valiseEconomics(D,n);const perH=e.centre.marge_sans_salaire/e.centre.heures;
+ return `<tr><td class="n"><b>${n}</b></td><td class="n">${eur(e.komo.revenus)}</td><td class="n">${eur(e.komo.couts)}</td><td class="n">${eur(e.komo.marge)}</td><td class="n">${eur(e.centre.ventes_ht)}</td><td class="n">${eur(e.centre.marge)}</td><td class="n">${eur(perH)}</td></tr>`;}).join('');
+
+// Simulateur
+const CTL=[
+ ['prix_bilan_ttc','Prix du bilan',49,149,1,v=>eur(v)+' TTC'],
+ ['prix_visio_ttc','Prix de la visio',50,200,5,v=>eur(v)+' TTC'],
+ ['redevance_ht','Redevance par bilan',15,60,1,v=>eur(v)+' HT'],
+ ['minimum_bilans','Minimum facturé par valise',0,30,1,v=>v+' bilans'],
+ ['loyer_vald','Abonnement VALD par valise',250,800,10,v=>eur(v)+' / mois'],
+ ['valises','Nombre de valises',3,40,1,v=>String(v)],
+ ['rythme_valises_mois','Valises ajoutées par mois',1,5,1,v=>String(v)],
+ ['bilans_maturite','Bilans par valise et par mois',5,120,1,v=>String(v)],
+ ['taux_visio','Clients qui prennent la visio',0,0.5,0.01,v=>Math.round(v*100)+' %'],
+ ['visio_heures_max','Heures de visio de Renan, au plus',10,120,5,v=>v+' h / mois'],
+ ['b2b_jours_mois','Journées entreprise par mois',0,20,1,v=>String(v)],
+ ['fixes_mois','Coûts fixes de KŌMØ',1000,15000,250,v=>eur(v)+' / mois']
+];
+const KEY='komo20-plan-v1';
+let state={scenario:'central',over:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&M.SCENARIOS[s.scenario])state=s;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
+const cur=()=>M.scenario(state.scenario,state.over);
+
+$('presets').innerHTML=Object.entries(M.SCENARIOS).map(([k,s])=>`<button type="button" data-s="${k}">${esc(s.label)}</button>`).join('');
+$('controls').innerHTML=CTL.map(([k,l,mi,ma,st])=>`<div class="f"><label for="in-${k}">${esc(l)}</label><output id="out-${k}" for="in-${k}"></output><input id="in-${k}" type="range" min="${mi}" max="${ma}" step="${st}" data-k="${k}"></div>`).join('');
+
+function chart(r){
+ const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const L=W<520?52:72,R=W<520?16:110,T=18,Bm=34;
+ const ys=r.months.map(x=>x.cumul);let lo=Math.min(0,...ys),hi=Math.max(0,...ys);
+ const span=hi-lo||1,stepRaw=span/4,mag=10**Math.floor(Math.log10(stepRaw)),step=[1,2,2.5,5,10].map(f=>f*mag).find(v=>v>=stepRaw);
+ lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+ const x=m=>L+(m-1)/(r.months.length-1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-Bm);
+ let g='';
+ for(let v=lo;v<=hi+1e-6;v+=step){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${v===0?1.5:1}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${W<520?nf.format(Math.round(v/1000))+' k':nf.format(Math.round(v/1000))+' k€'}</text>`;}
+ for(const m of [1,12,24,36].filter(m=>m<=r.months.length))g+=`<text x="${x(m)}" y="${H-10}" text-anchor="middle">mois ${m}</text>`;
+ const pts=r.months.map(o=>`${x(o.m).toFixed(1)},${y(o.cumul).toFixed(1)}`).join(' ');
+ g+=`<polygon points="${x(1)},${y(0)} ${pts} ${x(r.months.length)},${y(0)}" fill="var(--brass)" opacity=".14"/>`;
+ g+=`<polyline points="${pts}" fill="none" stroke="var(--brass)" stroke-width="3" stroke-linejoin="round"/>`;
+ const last=r.months[r.months.length-1];
+ g+=`<circle cx="${x(last.m)}" cy="${y(last.cumul)}" r="4.5" fill="var(--brass)"/>`;
+ if(W>=520)g+=`<text x="${x(last.m)+10}" y="${y(last.cumul)+4}" style="fill:var(--ink);font-weight:700">${esc(eur(last.cumul))}</text>`;
+ if(r.kpis.payback)g+=`<line x1="${x(r.kpis.payback)}" x2="${x(r.kpis.payback)}" y1="${y(0)-6}" y2="${y(0)+6}" stroke="var(--ink)" stroke-width="2"/>`;
+ s.innerHTML=g;
+}
+let last=null;
+function render(){
+ const p=cur(),r=M.simulate(p);last=r;
+ for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',String(b.dataset.s===state.scenario));
+ for(const [k,,,,,fmt] of CTL){const i=$('in-'+k);i.value=p[k];$('out-'+k).textContent=fmt(p[k]);}
+ const k=r.kpis,y3=r.years[r.years.length-1];
+ const alertH=k.heures_renan_max>p.renan_alerte_h;
+ $('kpis').innerHTML=[
+  [eur(y3.resultat),'résultat KŌMØ en 3e année',y3.resultat<0],
+  [num(k.bilans_total),'bilans sur 3 ans'],
+  [eur(-k.tresorerie_min),'besoin de trésorerie au plus bas'],
+  [k.payback?'mois '+k.payback:'au-delà de 36 mois','retour du cumul au-dessus de zéro',!k.payback],
+  [Math.round(k.heures_renan_max)+' h','de Renan par mois au plus (visio, formation, coordination)',alertH],
+  [eur(k.engagement_vald),'engagement VALD sur 3 ans']
+ ].map(([v,l,a])=>`<div class="${a?'alert':''}"><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('');
+ $('sticky').innerHTML=`<span>3e année : <b>${esc(eur(y3.resultat))}</b></span><span>Trésorerie : <b>${esc(eur(-k.tresorerie_min))}</b></span><span>Bilans : <b>${esc(num(k.bilans_total))}</b></span>`;
+ $('years').innerHTML=r.years.map(o=>`<tr><td>Année ${o.annee}</td><td class="n">${o.valises_fin}</td><td class="n">${num(o.bilans)}</td><td class="n">${num(o.visios)}</td><td class="n">${eur(o.ca_reseau_ht)}</td><td class="n">${eur(o.revenus)}</td><td class="n">${eur(o.couts)}</td><td class="n"><b>${eur(o.resultat)}</b></td></tr>`).join('');
+ $('scen').innerHTML=Object.entries(M.SCENARIOS).map(([name,s])=>{const q=M.scenario(name,{...state.over,bilans_maturite:M.scenario(name).bilans_maturite,taux_visio:M.scenario(name).taux_visio,b2b_jours_mois:M.scenario(name).b2b_jours_mois}),o=M.simulate(q);
+  return `<tr><td>${esc(s.label)}</td><td class="n">${q.bilans_maturite}</td><td class="n">${num(o.kpis.bilans_total)}</td><td class="n">${eur(o.years[o.years.length-1].resultat)}</td><td class="n">${eur(-o.kpis.tresorerie_min)}</td></tr>`;}).join('');
+ $('months').innerHTML=r.months.map(o=>`<tr><td class="n">${o.m}</td><td class="n">${o.valises}</td><td class="n">${num(o.total_bilans)}</td><td class="n">${num(o.visios)}</td><td class="n">${eur(o.revenus)}</td><td class="n">${eur(o.couts)}</td><td class="n">${eur(o.resultat)}</td><td class="n">${eur(o.cumul)}</td><td class="n">${Math.round(o.heures_renan)}</td></tr>`).join('');
+ const H=[
+  ['Prix du bilan',eur(p.prix_bilan_ttc)+' TTC','hyp','Recommandation, à tester pendant le pilote'],
+  ['TVA',Math.round(p.tva*100)+' %','hyp','À valider avec l’expert-comptable selon le statut de l’opérateur'],
+  ['Prix de la visio, 30 min',eur(p.prix_visio_ttc)+' TTC','hyp','Recommandation'],
+  ['Redevance par bilan',eur(p.redevance_ht)+' HT','hyp','Proposition de contrat centre'],
+  ['Minimum par valise',p.minimum_bilans+' bilans / mois','hyp','À partir du '+p.minimum_des_mois+'e mois'],
+  ['Kit de lancement',eur(p.kit_centre_ht)+' HT','hyp','Formation de 2 opérateurs, marquage au sol, supports ; coût ' + eur(p.kit_cout)],
+  ['Abonnement VALD par valise',eur(p.loyer_vald)+' / mois','hyp','Aucun prix publié ; devis à demander'],
+  ['Bilans par valise à maturité',String(p.bilans_maturite)+' / mois','hyp','Scénario '+M.SCENARIOS[state.scenario].label.toLowerCase()],
+  ['Montée en charge','35 %, 60 %, 80 %, puis 100 %','hyp','Mois 1 à 4 après installation'],
+  ['Clients qui prennent la visio',Math.round(p.taux_visio*100)+' %','hyp','À mesurer'],
+  ['Journée entreprise',eur(p.b2b_prix_jour_ht)+' HT, '+p.b2b_bilans_jour+' bilans','hyp','Coût opérateur et déplacement '+eur(p.b2b_cout_jour)+' ; à partir du mois '+p.b2b_debut_mois],
+  ['Contrôle qualité','3 min par bilan à '+eur(p.referent_cout_h)+' / h','hyp','Référent KŌMØ'],
+  ['Hébergement',eur(p.hebergement_bilan)+' par bilan','hyp','Hébergement HDS à chiffrer'],
+  ['Coûts fixes',eur(p.fixes_mois)+' / mois','hyp','Logiciel et hébergement, assurances, juridique, comptable, marketing'],
+  ['Lancement',eur(p.lancement_unique)+' au mois 1','hyp','Contrats, HDS, supports de marque et de formation'],
+  ['Temps de l’opérateur',p.operateur_min_par_bilan+' min par bilan à '+eur(p.operateur_cout_h)+' / h','hyp','20 min de bilan et 10 min d’accueil et de rangement']
+ ];
+ $('hyp').innerHTML=H.map(([a,b,c,d])=>`<tr><td>${esc(a)}</td><td class="n">${esc(b)}</td><td><span class="tag ${c}">hypothèse</span> ${esc(d)}</td></tr>`).join('');
+ chart(r);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;state={scenario:b.dataset.s,over:{}};save();render();});
+$('controls').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;state.over[k]=Number(e.target.value);save();render();});
+$('copy').addEventListener('click',async()=>{const p=cur();const txt=JSON.stringify({scenario:state.scenario,...Object.fromEntries(CTL.map(([k])=>[k,p[k]]))},null,1);
+ try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copié';}catch(e){$('copied').textContent='Copie impossible ici';}});
+const ro=new ResizeObserver(()=>{if(last)chart(last);});ro.observe($('chart'));
+render();
+}
+</script>
+</body>
+</html>

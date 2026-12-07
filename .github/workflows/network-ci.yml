@@ -44,6 +44,8 @@ jobs:
           node-version: 22
       - name: Règles du bilan, valise, certification, documents à jour
         run: node --test scripts/network-bilan-qa.mjs
+      - name: Plan d'affaires KŌMØ 20 — modèle et chiffres de la page
+        run: node --test scripts/network-business-qa.mjs
       - name: PULSE v14 — étiquette unique, aucun orphelin
         run: node scripts/pulse-v14-release.mjs --check
 
