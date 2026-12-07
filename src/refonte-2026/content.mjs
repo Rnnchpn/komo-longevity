@@ -31,7 +31,9 @@ const fr = {
     cannesDesc: 'Votre bilan du mouvement KŌMØ Motion à la Maison Epigenetic, Palm Beach, Cannes : 14 mesures en 60 minutes, 150 €.'
   },
   skip: 'Aller au contenu',
-  nav: { bilan: 'Le bilan', deroule: 'Déroulé', adresses: 'Adresses', tarifs: 'Tarifs', questions: 'Questions' },
+  nav: { bilan: 'Le bilan', science: 'La science', deroule: 'Déroulé', adresses: 'Adresses', tarifs: 'Tarifs', questions: 'Questions' },
+  eyebrows: { bilan: 'Le bilan', science: 'La science', method: 'Méthode', deroule: 'Déroulé', passport: 'Passeport', traj: 'Suivi', adresses: 'Adresses', tarifs: 'Tarifs', founder: 'Fondateur', faq: 'Questions' },
+  example: 'Exemple',
   space: 'Mon espace',
   book: 'Réserver',
   menu: 'Menu',
@@ -41,15 +43,42 @@ const fr = {
     lead: 'Un bilan de 60 minutes sur plateformes de force et au dynamomètre, pour connaître votre force, votre équilibre et votre marche. À Monaco et à Cannes.',
     cta: 'Réserver un bilan',
     more: 'Voir comment ça se passe',
-    caption: 'Votre équilibre, tracé en direct : 30 secondes debout, yeux fermés, sur deux plateformes de force.',
-    illus: 'Tracé d’illustration.',
-    time: 'Temps', sway: 'Amplitude', speed: 'Vitesse',
-    canvasLabel: 'Animation : tracé du centre de pression d’une personne debout, qui oscille légèrement.'
+    eyebrow: 'Laboratoire du mouvement · Monaco · Cannes',
+    fig: 'Fig. 01 — Stabilométrie',
+    cond: 'Debout, yeux fermés, 30 s',
+    live: 'En direct',
+    ml: 'Médio-latéral', ap: 'Antéro-postérieur',
+    ellipse: 'Ellipse de confiance à 95 %',
+    read: { t: 'Temps', area: 'Surface 95 %', vel: 'Vitesse moyenne', load: 'Appui G / D' },
+    caption: 'Le centre de pression d’une personne debout, les yeux fermés, sur deux plateformes de force.',
+    illus: 'Tracé d’illustration, simulé dans votre navigateur.',
+    canvasLabel: 'Animation : tracé du centre de pression d’une personne debout, qui oscille légèrement, avec son ellipse de confiance à 95 % et ses déplacements médio-latéral et antéro-postérieur.'
   },
+  specs: [['14', 'mesures instrumentées'], ['4', 'capacités : force, équilibre, puissance, marche'], ['60', 'minutes, restitution comprise'], ['0 · 6 · 12', 'semaines : trois temps de mesure']],
   statement: 'Avec les années, la force, l’équilibre et la vitesse de marche baissent sans bruit. On s’en rend compte tard : un escalier plus lourd, un pas moins sûr. KŌMØ Motion les mesure tôt, et toujours de la même façon, pour suivre leur évolution.',
-  photo: { alt: 'Une femme marche sur une terrasse face à la Méditerranée.', caption: 'Mesurer aujourd’hui, pour continuer à avancer.' },
+  evo: {
+    eyebrow: 'Prologue',
+    title: 'Sept millions d’années pour apprendre à marcher.',
+    fig: 'Fig. 00 — Locomotion, vue sagittale. Cinématique simulée.',
+    unit: 'ans', speed: 'Vitesse', cadence: 'Cadence', cadenceUnit: 'pas/min', scroll: 'Faites défiler',
+    stages: [
+      { label: '−7 Ma', when: 'Il y a 6 à 7 millions d’années', title: 'Sur quatre appuis', text: 'La lignée humaine se sépare de celle des chimpanzés, qui avancent aujourd’hui encore sur les jambes et sur les mains.' },
+      { label: '−3,2 Ma', when: 'Il y a 3,2 millions d’années', title: 'Debout', text: 'Lucy, Australopithecus afarensis : un bassin et des jambes de marcheuse, des bras encore longs. À Laetoli, des pas bipèdes sont restés imprimés dans la cendre.' },
+      { label: '−1,9 Ma', when: 'Il y a 1,9 million d’années', title: 'Aller loin', text: 'Homo erectus : de longues jambes et des proportions proches des nôtres. Un corps fait pour marcher longtemps.' },
+      { label: '−300 000', when: 'Il y a environ 300 000 ans', title: 'Homo sapiens', text: 'Notre espèce apparaît en Afrique. La marche prend la forme que nous lui connaissons.' },
+      { label: '1882', when: '1882', title: 'Décomposer le geste', text: 'Étienne-Jules Marey habille un marcheur de noir, des repères blancs sur les membres, et superpose ses poses sur une seule plaque : la chronophotographie. Le mouvement devient une mesure.' },
+      { label: '2026', when: 'Aujourd’hui', title: 'Mesurer le vôtre', text: 'Plateformes de force et dynamomètre : votre force, votre équilibre et votre marche, en chiffres, en 60 minutes.' },
+      { label: '', when: 'Sept millions d’années de marche', title: 'Un héritage à entretenir', text: 'Se tenir debout et marcher loin sont nos plus anciennes capacités. Elles se mesurent, et se suivent dans le temps.' }
+    ]
+  },
+  photo: { alt: 'Une femme marche sur une terrasse face à la Méditerranée.', caption: 'Mesurer aujourd’hui, pour continuer à avancer.', hud: 'Vitesse de marche', hudNote: 'Exemple' },
   measures: {
     title: 'mesures, quatre capacités.',
+    figs: ['Fig. 02 — Force isométrique maximale', 'Fig. 03 — Stabilométrie, 30 s', 'Fig. 04 — Courbe force-temps du saut', 'Fig. 05 — Vitesse de marche sur 4 m'],
+    asym: 'Écart', asymRule: 'Repère : écart gauche-droite ≤ 10 %',
+    area: 'Surface 95 %', vel: 'Vitesse', romberg: 'Quotient yeux fermés / ouverts',
+    bodyWeight: 'Poids du corps',
+    gaitLow: 'Performance basse ≤ 0,8 m/s · EWGSOP2', gaitRef: 'Repère 1,0 m/s · AWGS 2019', gaitScale: 'Vitesse de marche, en m/s',
     lead: 'Deux plateformes de force VALD ForceDecks et un dynamomètre VALD DynaMo, des instruments utilisés par des équipes sportives et des laboratoires de recherche.',
     foot: 'S’y ajoutent votre taille et votre poids, pour situer chaque résultat. Les valeurs affichées sont des exemples.',
     left: 'Gauche', right: 'Droite',
@@ -90,7 +119,7 @@ const fr = {
     list: ['Chaque mesure avec son unité, à gauche et à droite.', 'Vos résultats situés par rapport à des repères publiés.', 'Trois priorités claires.', 'Un programme de six semaines.'],
     note: 'Le bilan décrit ce que vous réalisez le jour du test. Il ne pose pas de diagnostic.',
     card: {
-      title: 'Passeport KŌMØ Motion', sub: 'Bilan initial, exemple',
+      title: 'Passeport KŌMØ Motion', sub: 'Bilan initial, exemple', ref: 'Réf. KM-0417', asym: 'Écart',
       rows: [['Vitesse de marche', '', '1,24', 'm/s'], ['Levers de chaise en 30 s', '', '16', ''], ['Flexion de hanche, en N', 'G 212', '236', 'D'], ['Appui sur un pied, en s', 'G 30', '24', 'D'], ['Saut vertical', '', '27', 'cm']],
       prio: 'Vos priorités', prios: ['Force de la hanche gauche', 'Équilibre sur le pied droit', 'Endurance au lever de chaise'],
       fake: 'Données fictives', unitN: 'N', unitS: 's'
@@ -99,15 +128,48 @@ const fr = {
   trajectory: {
     title: 'Une mesure dit où vous en êtes. Trois disent où vous allez.',
     body: 'À 6 puis 12 semaines, nous refaisons exactement les mêmes tests, avec les mêmes appareils et dans les mêmes conditions. Un changement ne compte que s’il dépasse la marge d’erreur de la mesure. Ce qui progresse est conservé, ce qui stagne est ajusté.',
-    points: ['Bilan', '6 semaines', '12 semaines'], metric: 'Levers de chaise en 30 s, exemple', band: 'Marge d’erreur de la mesure'
+    points: ['Bilan', '6 semaines', '12 semaines'], metric: 'Levers de chaise en 30 s, exemple', band: 'Marge d’erreur de la mesure',
+    within: 'Dans la marge : on ne conclut pas', beyond: 'Au-delà : changement réel', fig: 'Fig. 06 — Trajectoire'
+  },
+  science: {
+    title: 'Pourquoi ces quatre capacités.',
+    lead: 'Parce que la recherche les relie, plus que toute autre mesure, à une vie longue et autonome. Quelques-uns des travaux sur lesquels repose le protocole.',
+    items: [
+      { tag: 'Marche', fig: '−12 %', text: 'de risque de décès pour chaque 0,1 m/s de vitesse de marche en plus.', who: '34 485 personnes de 65 ans et plus, neuf cohortes.', ref: 1 },
+      { tag: 'Équilibre', fig: '+84 %', text: 'de risque de décès, sur environ sept ans, chez les personnes qui ne tenaient pas 10 secondes sur un pied.', who: '1 702 personnes de 51 à 75 ans.', ref: 2 },
+      { tag: 'Puissance', fig: '2,6 · 2,1', unit: 'W/kg', text: 'seuils de puissance au lever de chaise, chez l’homme et chez la femme, sous lesquels les limitations de mobilité étaient plus fréquentes.', who: 'Puissance estimée à partir du lever de chaise.', ref: 3 },
+      { tag: 'Agir', fig: '−¼', text: 'de chutes, environ, avec des programmes d’exercice d’équilibre et de renforcement.', who: 'Revue Cochrane d’essais randomisés.', ref: 4 }
+    ],
+    note: 'Ces chiffres décrivent des associations observées dans de grandes populations. Ils ne prédisent pas un parcours individuel, et le bilan KŌMØ Motion ne pose pas de diagnostic.',
+    refsTitle: 'Références',
+    refs: [
+      ['Studenski S. et al.', 'JAMA, 2011.', 'Vitesse de marche et survie chez l’adulte âgé.', 'https://pubmed.ncbi.nlm.nih.gov/21205966/'],
+      ['Araújo C. G. et al.', 'Br J Sports Med, 2022.', 'Appui de 10 secondes sur un pied et survie.', 'https://bjsm.bmj.com/content/56/17/975'],
+      ['Alcazar J. et al.', 'J Cachexia Sarcopenia Muscle, 2021.', 'Puissance relative au lever de chaise.', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8350203/'],
+      ['Sherrington C. et al.', 'Cochrane Database Syst Rev, 2019.', 'Exercice et prévention des chutes.', 'https://pubmed.ncbi.nlm.nih.gov/30703272/'],
+      ['Cruz-Jentoft A. J. et al.', 'Age Ageing, 2019.', 'Consensus européen sur la sarcopénie (EWGSOP2).', 'https://doi.org/10.1093/ageing/afy169'],
+      ['Chen L.-K. et al.', 'J Am Med Dir Assoc, 2020.', 'Consensus asiatique sur la sarcopénie (AWGS 2019).', 'https://doi.org/10.1016/j.jamda.2019.12.022']
+    ]
+  },
+  method: {
+    title: 'Six règles, à chaque bilan.',
+    lead: 'Ce qui sépare une mesure d’une impression.',
+    items: [
+      ['Standardisé', 'Même protocole, mêmes consignes, même ordre à chaque séance : chaque bilan est comparable au suivant.'],
+      ['Instrumenté', 'Plateformes de force et dynamomètre : des newtons, des millimètres et des secondes, pas une estimation à l’œil.'],
+      ['Bilatéral', 'Chaque côté est mesuré, puis comparé à l’autre. Un écart de plus de 10 % est signalé.'],
+      ['Situé', 'Vos résultats sont placés face aux repères publiés quand ils existent ; sinon, suivis d’une séance à l’autre.'],
+      ['Significatif', 'Un changement ne compte que s’il dépasse la marge d’erreur de la mesure.'],
+      ['Protégé', 'Dans les appareils, vos résultats sont enregistrés sous un code. Le lieu ne les reçoit qu’avec votre accord écrit.']
+    ]
   },
   venues: {
     title: 'Deux adresses sur la Riviera.',
     lead: 'Le même protocole et les mêmes appareils dans les deux lieux.',
     note: 'KŌMØ réalise ses bilans en toute indépendance dans les lieux qui l’accueillent. Le lieu ne reçoit vos résultats qu’avec votre accord écrit.',
     nice: 'Nice', sea: 'Méditerranée',
-    monaco: { city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, aux portes de Monaco.', detail: 'Adresse exacte et accès envoyés avec la confirmation.', cta: 'Réserver à Monaco', more: 'Le bilan à Monaco' },
-    cannes: { city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'Sur la pointe de la Croisette.', cta: 'Réserver à Cannes', more: 'Le bilan à Cannes', maps: 'Itinéraire' }
+    monaco: { coords: '43,74° N · 7,42° E', city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, aux portes de Monaco.', detail: 'Adresse exacte et accès envoyés avec la confirmation.', cta: 'Réserver à Monaco', more: 'Le bilan à Monaco' },
+    cannes: { coords: '43,54° N · 7,03° E', city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'Sur la pointe de la Croisette.', cta: 'Réserver à Cannes', more: 'Le bilan à Cannes', maps: 'Itinéraire' }
   },
   prices: {
     title: 'Deux tarifs. Rien d’autre.',
@@ -122,7 +184,7 @@ const fr = {
     title: 'Conçu par un neurochirurgien.',
     p1: 'Le Dr Renan Chapon a passé des années au bloc opératoire, auprès de patients dont la colonne, les nerfs ou l’équilibre ne tenaient plus. Une question ne l’a pas quitté : combien d’entre eux y seraient arrivés plus tard, ou pas du tout, si l’on avait mesuré plus tôt ?',
     p2: 'KŌMØ Motion est sa réponse : mesurer tôt, avec rigueur, et suivre dans le temps. Pour décider à partir de chiffres, avec le professionnel qui vous accompagne.',
-    name: 'Dr Renan Chapon', role: 'Neurochirurgien du rachis, fondateur de KŌMØ'
+    name: 'Dr Renan Chapon', role: 'Neurochirurgien du rachis, fondateur de KŌMØ', portrait: 'Portrait du Dr Renan Chapon'
   },
   faq: {
     title: 'Vos questions.',
@@ -140,7 +202,7 @@ const fr = {
   footer: {
     tagline: 'Mesurer, comprendre et préserver le mouvement, tout au long de la vie.',
     colBilan: 'Le bilan', colPlaces: 'Adresses', colKomo: 'KŌMØ', colInfo: 'Informations',
-    measures: 'Les mesures', timeline: 'Le déroulé', prices: 'Tarifs', book: 'Réserver',
+    measures: 'Les mesures', science: 'La science', timeline: 'Le déroulé', prices: 'Tarifs', book: 'Réserver',
     pulse: 'Mon espace PULSE', pros: 'Professionnels', contact: 'Contact',
     legal: 'Mentions légales', privacy: 'Confidentialité', cookies: 'Cookies', terms: 'Conditions d’utilisation', medical: 'Informations médicales', cgv: 'Conditions générales de vente',
     company: 'KŌMØ SAS, 45 boulevard de la Croisette, 06400 Cannes.',
@@ -200,7 +262,9 @@ const en = {
     cannesDesc: 'Your KŌMØ Motion movement assessment at Maison Epigenetic, Palm Beach, Cannes: 14 measurements in 60 minutes, €150.'
   },
   skip: 'Skip to content',
-  nav: { bilan: 'The assessment', deroule: 'How it works', adresses: 'Locations', tarifs: 'Prices', questions: 'Questions' },
+  nav: { bilan: 'The assessment', science: 'The science', deroule: 'How it works', adresses: 'Locations', tarifs: 'Prices', questions: 'Questions' },
+  eyebrows: { bilan: 'The assessment', science: 'The science', method: 'Method', deroule: 'How it works', passport: 'Passport', traj: 'Follow-up', adresses: 'Locations', tarifs: 'Prices', founder: 'Founder', faq: 'Questions' },
+  example: 'Example',
   space: 'My account',
   book: 'Book',
   menu: 'Menu',
@@ -210,15 +274,42 @@ const en = {
     lead: 'A 60-minute assessment on force platforms and a dynamometer, to know your strength, your balance and your gait. In Monaco and Cannes.',
     cta: 'Book an assessment',
     more: 'See how it works',
-    caption: 'Your balance, traced live: 30 seconds standing, eyes closed, on two force platforms.',
-    illus: 'Illustrative trace.',
-    time: 'Time', sway: 'Range', speed: 'Speed',
-    canvasLabel: 'Animation: the centre-of-pressure trace of a person standing still, swaying slightly.'
+    eyebrow: 'Movement laboratory · Monaco · Cannes',
+    fig: 'Fig. 01 — Stabilometry',
+    cond: 'Standing, eyes closed, 30 s',
+    live: 'Live',
+    ml: 'Mediolateral', ap: 'Anteroposterior',
+    ellipse: '95% confidence ellipse',
+    read: { t: 'Time', area: '95% area', vel: 'Mean velocity', load: 'Load L / R' },
+    caption: 'The centre of pressure of a person standing with eyes closed, on two force platforms.',
+    illus: 'Illustrative trace, simulated in your browser.',
+    canvasLabel: 'Animation: the centre-of-pressure trace of a person standing still, swaying slightly, with its 95% confidence ellipse and its mediolateral and anteroposterior displacement.'
   },
+  specs: [['14', 'instrumented measurements'], ['4', 'capacities: strength, balance, power, gait'], ['60', 'minutes, review included'], ['0 · 6 · 12', 'weeks: three measurement points']],
   statement: 'With the years, strength, balance and walking speed decline quietly. We notice late: a heavier flight of stairs, a less certain step. KŌMØ Motion measures them early, and always the same way, so you can follow how they change.',
-  photo: { alt: 'A woman walks along a terrace overlooking the Mediterranean.', caption: 'Measure today, to keep moving forward.' },
+  evo: {
+    eyebrow: 'Prologue',
+    title: 'Seven million years to learn to walk.',
+    fig: 'Fig. 00 — Locomotion, sagittal view. Simulated kinematics.',
+    unit: 'years', speed: 'Speed', cadence: 'Cadence', cadenceUnit: 'steps/min', scroll: 'Scroll',
+    stages: [
+      { label: '−7 Ma', when: '6 to 7 million years ago', title: 'On four limbs', text: 'The human line splits from that of chimpanzees, which still move on their legs and knuckles today.' },
+      { label: '−3.2 Ma', when: '3.2 million years ago', title: 'Upright', text: 'Lucy, Australopithecus afarensis: a walker’s pelvis and legs, arms still long. At Laetoli, bipedal footprints were left in volcanic ash.' },
+      { label: '−1.9 Ma', when: '1.9 million years ago', title: 'Going far', text: 'Homo erectus: long legs and proportions close to ours. A body built to walk for a long time.' },
+      { label: '−300,000', when: 'About 300,000 years ago', title: 'Homo sapiens', text: 'Our species appears in Africa. Walking takes the form we know today.' },
+      { label: '1882', when: '1882', title: 'Breaking down the gesture', text: 'Étienne-Jules Marey dresses a walker in black with white markers on the limbs, and overlays each pose on a single plate: chronophotography. Movement becomes a measurement.' },
+      { label: '2026', when: 'Today', title: 'Measuring yours', text: 'Force plates and a dynamometer: your strength, balance and walking, in numbers, in 60 minutes.' },
+      { label: '', when: 'Seven million years of walking', title: 'A legacy worth maintaining', text: 'Standing upright and walking far are our oldest abilities. They can be measured, and followed over time.' }
+    ]
+  },
+  photo: { alt: 'A woman walks along a terrace overlooking the Mediterranean.', caption: 'Measure today, to keep moving forward.', hud: 'Walking speed', hudNote: 'Example' },
   measures: {
     title: 'measurements, four capacities.',
+    figs: ['Fig. 02 — Maximal isometric strength', 'Fig. 03 — Stabilometry, 30 s', 'Fig. 04 — Jump force-time curve', 'Fig. 05 — Walking speed over 4 m'],
+    asym: 'Gap', asymRule: 'Reference: left-right gap ≤ 10%',
+    area: '95% area', vel: 'Velocity', romberg: 'Eyes closed / open ratio',
+    bodyWeight: 'Body weight',
+    gaitLow: 'Low performance ≤ 0.8 m/s · EWGSOP2', gaitRef: 'Reference 1.0 m/s · AWGS 2019', gaitScale: 'Walking speed, in m/s',
     lead: 'Two VALD ForceDecks force platforms and a VALD DynaMo dynamometer: instruments used by sports teams and research laboratories.',
     foot: 'Plus your height and weight, to put every result in context. The values shown are examples.',
     left: 'Left', right: 'Right',
@@ -259,7 +350,7 @@ const en = {
     list: ['Every measurement with its unit, left and right.', 'Your results placed against published reference values.', 'Three clear priorities.', 'A six-week programme.'],
     note: 'The assessment describes what you do on the day of the test. It does not make a diagnosis.',
     card: {
-      title: 'KŌMØ Motion passport', sub: 'Initial assessment, example',
+      title: 'KŌMØ Motion passport', sub: 'Initial assessment, example', ref: 'Ref. KM-0417', asym: 'Gap',
       rows: [['Walking speed', '', '1.24', 'm/s'], ['Chair rises in 30 s', '', '16', ''], ['Hip flexion, in N', 'L 212', '236', 'R'], ['Single-leg stance, in s', 'L 30', '24', 'R'], ['Vertical jump', '', '27', 'cm']],
       prio: 'Your priorities', prios: ['Left hip strength', 'Balance on the right foot', 'Chair-rise endurance'],
       fake: 'Fictitious data', unitN: 'N', unitS: 's'
@@ -268,15 +359,48 @@ const en = {
   trajectory: {
     title: 'One measurement shows where you are. Three show where you are heading.',
     body: 'At 6 and then 12 weeks, we repeat exactly the same tests, with the same instruments and in the same conditions. A change only counts if it exceeds the measurement’s margin of error. What improves is kept; what stalls is adjusted.',
-    points: ['Assessment', '6 weeks', '12 weeks'], metric: 'Chair rises in 30 s, example', band: 'Measurement margin of error'
+    points: ['Assessment', '6 weeks', '12 weeks'], metric: 'Chair rises in 30 s, example', band: 'Measurement margin of error',
+    within: 'Within the margin: no conclusion', beyond: 'Beyond it: a real change', fig: 'Fig. 06 — Trajectory'
+  },
+  science: {
+    title: 'Why these four capacities.',
+    lead: 'Because research links them, more than any other measurement, to a long and independent life. A few of the studies the protocol is built on.',
+    items: [
+      { tag: 'Gait', fig: '−12%', text: 'risk of death for every additional 0.1 m/s of walking speed.', who: '34,485 people aged 65 and over, nine cohorts.', ref: 1 },
+      { tag: 'Balance', fig: '+84%', text: 'risk of death, over about seven years, in people who could not stand on one leg for 10 seconds.', who: '1,702 people aged 51 to 75.', ref: 2 },
+      { tag: 'Power', fig: '2.6 · 2.1', unit: 'W/kg', text: 'chair-rise power thresholds, in men and in women, below which mobility limitations were more frequent.', who: 'Power estimated from the chair-rise test.', ref: 3 },
+      { tag: 'Acting', fig: '−¼', text: 'falls, roughly, with exercise programmes built on balance and strength.', who: 'Cochrane review of randomised trials.', ref: 4 }
+    ],
+    note: 'These figures describe associations observed in large populations. They do not predict an individual path, and the KŌMØ Motion assessment does not make a diagnosis.',
+    refsTitle: 'References',
+    refs: [
+      ['Studenski S. et al.', 'JAMA, 2011.', 'Gait speed and survival in older adults.', 'https://pubmed.ncbi.nlm.nih.gov/21205966/'],
+      ['Araújo C. G. et al.', 'Br J Sports Med, 2022.', 'Ten-second one-legged stance and survival.', 'https://bjsm.bmj.com/content/56/17/975'],
+      ['Alcazar J. et al.', 'J Cachexia Sarcopenia Muscle, 2021.', 'Relative sit-to-stand power.', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8350203/'],
+      ['Sherrington C. et al.', 'Cochrane Database Syst Rev, 2019.', 'Exercise for preventing falls.', 'https://pubmed.ncbi.nlm.nih.gov/30703272/'],
+      ['Cruz-Jentoft A. J. et al.', 'Age Ageing, 2019.', 'European consensus on sarcopenia (EWGSOP2).', 'https://doi.org/10.1093/ageing/afy169'],
+      ['Chen L.-K. et al.', 'J Am Med Dir Assoc, 2020.', 'Asian consensus on sarcopenia (AWGS 2019).', 'https://doi.org/10.1016/j.jamda.2019.12.022']
+    ]
+  },
+  method: {
+    title: 'Six rules, at every assessment.',
+    lead: 'What separates a measurement from an impression.',
+    items: [
+      ['Standardised', 'Same protocol, same instructions, same order at every session: each assessment can be compared with the next.'],
+      ['Instrumented', 'Force platforms and a dynamometer: newtons, millimetres and seconds, not an estimate by eye.'],
+      ['Bilateral', 'Each side is measured, then compared with the other. A gap of more than 10% is flagged.'],
+      ['Referenced', 'Your results are placed against published reference values where they exist; otherwise, followed from one session to the next.'],
+      ['Meaningful', 'A change only counts if it exceeds the measurement’s margin of error.'],
+      ['Protected', 'In the devices, your results are stored under a code. The venue only receives them with your written consent.']
+    ]
   },
   venues: {
     title: 'Two addresses on the Riviera.',
     lead: 'The same protocol and the same instruments in both places.',
     note: 'KŌMØ carries out its assessments independently in the venues that host it. The venue only receives your results with your written consent.',
     nice: 'Nice', sea: 'Mediterranean',
-    monaco: { city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, on the doorstep of Monaco.', detail: 'Exact address and directions sent with your confirmation.', cta: 'Book in Monaco', more: 'The assessment in Monaco' },
-    cannes: { city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'At the tip of the Croisette.', cta: 'Book in Cannes', more: 'The assessment in Cannes', maps: 'Directions' }
+    monaco: { coords: '43.74° N · 7.42° E', city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, on the doorstep of Monaco.', detail: 'Exact address and directions sent with your confirmation.', cta: 'Book in Monaco', more: 'The assessment in Monaco' },
+    cannes: { coords: '43.54° N · 7.03° E', city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'At the tip of the Croisette.', cta: 'Book in Cannes', more: 'The assessment in Cannes', maps: 'Directions' }
   },
   prices: {
     title: 'Two prices. Nothing else.',
@@ -291,7 +415,7 @@ const en = {
     title: 'Designed by a neurosurgeon.',
     p1: 'Dr Renan Chapon spent years in the operating theatre, with patients whose spine, nerves or balance had given way. One question stayed with him: how many of them would have reached surgery later, or not at all, if someone had measured earlier?',
     p2: 'KŌMØ Motion is his answer: measure early, rigorously, and follow over time. So that decisions are made from figures, with the professional who looks after you.',
-    name: 'Dr Renan Chapon', role: 'Spine neurosurgeon, founder of KŌMØ'
+    name: 'Dr Renan Chapon', role: 'Spine neurosurgeon, founder of KŌMØ', portrait: 'Portrait of Dr Renan Chapon'
   },
   faq: {
     title: 'Your questions.',
@@ -309,7 +433,7 @@ const en = {
   footer: {
     tagline: 'Measuring, understanding and preserving movement, throughout life.',
     colBilan: 'The assessment', colPlaces: 'Locations', colKomo: 'KŌMØ', colInfo: 'Information',
-    measures: 'Measurements', timeline: 'How it works', prices: 'Prices', book: 'Book',
+    measures: 'Measurements', science: 'The science', timeline: 'How it works', prices: 'Prices', book: 'Book',
     pulse: 'My PULSE account', pros: 'Professionals', contact: 'Contact',
     legal: 'Legal notice', privacy: 'Privacy', cookies: 'Cookies', terms: 'Terms of use', medical: 'Medical information', cgv: 'Terms of sale',
     company: 'KŌMØ SAS, 45 boulevard de la Croisette, 06400 Cannes, France.',
@@ -369,7 +493,9 @@ const es = {
     cannesDesc: 'Tu evaluación del movimiento KŌMØ Motion en la Maison Epigenetic, Palm Beach, Cannes: 14 mediciones en 60 minutos, 150 €.'
   },
   skip: 'Ir al contenido',
-  nav: { bilan: 'La evaluación', deroule: 'Cómo funciona', adresses: 'Direcciones', tarifs: 'Precios', questions: 'Preguntas' },
+  nav: { bilan: 'La evaluación', science: 'La ciencia', deroule: 'Cómo funciona', adresses: 'Direcciones', tarifs: 'Precios', questions: 'Preguntas' },
+  eyebrows: { bilan: 'La evaluación', science: 'La ciencia', method: 'Método', deroule: 'Cómo funciona', passport: 'Pasaporte', traj: 'Seguimiento', adresses: 'Direcciones', tarifs: 'Precios', founder: 'Fundador', faq: 'Preguntas' },
+  example: 'Ejemplo',
   space: 'Mi espacio',
   book: 'Reservar',
   menu: 'Menú',
@@ -379,15 +505,42 @@ const es = {
     lead: 'Una evaluación de 60 minutos con plataformas de fuerza y dinamómetro, para conocer tu fuerza, tu equilibrio y tu marcha. En Mónaco y en Cannes.',
     cta: 'Reservar una evaluación',
     more: 'Ver cómo funciona',
-    caption: 'Tu equilibrio, trazado en directo: 30 segundos de pie, con los ojos cerrados, sobre dos plataformas de fuerza.',
-    illus: 'Trazado ilustrativo.',
-    time: 'Tiempo', sway: 'Amplitud', speed: 'Velocidad',
-    canvasLabel: 'Animación: trazado del centro de presión de una persona de pie, que oscila ligeramente.'
+    eyebrow: 'Laboratorio del movimiento · Mónaco · Cannes',
+    fig: 'Fig. 01 — Estabilometría',
+    cond: 'De pie, ojos cerrados, 30 s',
+    live: 'En directo',
+    ml: 'Mediolateral', ap: 'Anteroposterior',
+    ellipse: 'Elipse de confianza del 95 %',
+    read: { t: 'Tiempo', area: 'Superficie 95 %', vel: 'Velocidad media', load: 'Apoyo I / D' },
+    caption: 'El centro de presión de una persona de pie, con los ojos cerrados, sobre dos plataformas de fuerza.',
+    illus: 'Trazado ilustrativo, simulado en tu navegador.',
+    canvasLabel: 'Animación: trazado del centro de presión de una persona de pie, que oscila ligeramente, con su elipse de confianza del 95 % y sus desplazamientos mediolateral y anteroposterior.'
   },
+  specs: [['14', 'mediciones instrumentadas'], ['4', 'capacidades: fuerza, equilibrio, potencia, marcha'], ['60', 'minutos, revisión incluida'], ['0 · 6 · 12', 'semanas: tres momentos de medición']],
   statement: 'Con los años, la fuerza, el equilibrio y la velocidad de marcha disminuyen sin hacer ruido. Nos damos cuenta tarde: una escalera que pesa más, un paso menos seguro. KŌMØ Motion los mide pronto, y siempre de la misma manera, para seguir su evolución.',
-  photo: { alt: 'Una mujer camina por una terraza frente al Mediterráneo.', caption: 'Medir hoy, para seguir avanzando.' },
+  evo: {
+    eyebrow: 'Prólogo',
+    title: 'Siete millones de años para aprender a caminar.',
+    fig: 'Fig. 00 — Locomoción, vista sagital. Cinemática simulada.',
+    unit: 'años', speed: 'Velocidad', cadence: 'Cadencia', cadenceUnit: 'pasos/min', scroll: 'Desliza',
+    stages: [
+      { label: '−7 Ma', when: 'Hace 6 a 7 millones de años', title: 'Sobre cuatro apoyos', text: 'El linaje humano se separa del de los chimpancés, que aún hoy avanzan sobre las piernas y los nudillos.' },
+      { label: '−3,2 Ma', when: 'Hace 3,2 millones de años', title: 'De pie', text: 'Lucy, Australopithecus afarensis: una pelvis y unas piernas de caminante, los brazos todavía largos. En Laetoli, unas huellas bípedas quedaron impresas en la ceniza.' },
+      { label: '−1,9 Ma', when: 'Hace 1,9 millones de años', title: 'Llegar lejos', text: 'Homo erectus: piernas largas y proporciones cercanas a las nuestras. Un cuerpo hecho para caminar mucho tiempo.' },
+      { label: '−300 000', when: 'Hace unos 300 000 años', title: 'Homo sapiens', text: 'Nuestra especie aparece en África. La marcha adopta la forma que conocemos.' },
+      { label: '1882', when: '1882', title: 'Descomponer el gesto', text: 'Étienne-Jules Marey viste de negro a un caminante, con marcas blancas en los miembros, y superpone sus poses en una sola placa: la cronofotografía. El movimiento se convierte en una medida.' },
+      { label: '2026', when: 'Hoy', title: 'Medir el tuyo', text: 'Plataformas de fuerza y dinamómetro: tu fuerza, tu equilibrio y tu marcha, en cifras, en 60 minutos.' },
+      { label: '', when: 'Siete millones de años de marcha', title: 'Un legado que cuidar', text: 'Mantenerse de pie y caminar lejos son nuestras capacidades más antiguas. Se pueden medir y seguir en el tiempo.' }
+    ]
+  },
+  photo: { alt: 'Una mujer camina por una terraza frente al Mediterráneo.', caption: 'Medir hoy, para seguir avanzando.', hud: 'Velocidad de marcha', hudNote: 'Ejemplo' },
   measures: {
     title: 'mediciones, cuatro capacidades.',
+    figs: ['Fig. 02 — Fuerza isométrica máxima', 'Fig. 03 — Estabilometría, 30 s', 'Fig. 04 — Curva fuerza-tiempo del salto', 'Fig. 05 — Velocidad de marcha en 4 m'],
+    asym: 'Diferencia', asymRule: 'Referencia: diferencia izquierda-derecha ≤ 10 %',
+    area: 'Superficie 95 %', vel: 'Velocidad', romberg: 'Cociente ojos cerrados / abiertos',
+    bodyWeight: 'Peso corporal',
+    gaitLow: 'Rendimiento bajo ≤ 0,8 m/s · EWGSOP2', gaitRef: 'Referencia 1,0 m/s · AWGS 2019', gaitScale: 'Velocidad de marcha, en m/s',
     lead: 'Dos plataformas de fuerza VALD ForceDecks y un dinamómetro VALD DynaMo, instrumentos que utilizan equipos deportivos y laboratorios de investigación.',
     foot: 'A ello se suman tu estatura y tu peso, para situar cada resultado. Los valores mostrados son ejemplos.',
     left: 'Izquierda', right: 'Derecha',
@@ -428,7 +581,7 @@ const es = {
     list: ['Cada medición con su unidad, a la izquierda y a la derecha.', 'Tus resultados situados respecto a valores de referencia publicados.', 'Tres prioridades claras.', 'Un programa de seis semanas.'],
     note: 'La evaluación describe lo que realizas el día de la prueba. No establece ningún diagnóstico.',
     card: {
-      title: 'Pasaporte KŌMØ Motion', sub: 'Evaluación inicial, ejemplo',
+      title: 'Pasaporte KŌMØ Motion', sub: 'Evaluación inicial, ejemplo', ref: 'Ref. KM-0417', asym: 'Dif.',
       rows: [['Velocidad de marcha', '', '1,24', 'm/s'], ['Levantadas de silla en 30 s', '', '16', ''], ['Flexión de cadera, en N', 'I 212', '236', 'D'], ['Apoyo sobre un pie, en s', 'I 30', '24', 'D'], ['Salto vertical', '', '27', 'cm']],
       prio: 'Tus prioridades', prios: ['Fuerza de la cadera izquierda', 'Equilibrio sobre el pie derecho', 'Resistencia al levantarse de la silla'],
       fake: 'Datos ficticios', unitN: 'N', unitS: 's'
@@ -437,15 +590,48 @@ const es = {
   trajectory: {
     title: 'Una medición dice dónde estás. Tres dicen hacia dónde vas.',
     body: 'A las 6 y después a las 12 semanas, repetimos exactamente las mismas pruebas, con los mismos aparatos y en las mismas condiciones. Un cambio solo cuenta si supera el margen de error de la medición. Lo que mejora se mantiene; lo que se estanca se ajusta.',
-    points: ['Evaluación', '6 semanas', '12 semanas'], metric: 'Levantadas de silla en 30 s, ejemplo', band: 'Margen de error de la medición'
+    points: ['Evaluación', '6 semanas', '12 semanas'], metric: 'Levantadas de silla en 30 s, ejemplo', band: 'Margen de error de la medición',
+    within: 'Dentro del margen: no se concluye', beyond: 'Más allá: cambio real', fig: 'Fig. 06 — Trayectoria'
+  },
+  science: {
+    title: 'Por qué estas cuatro capacidades.',
+    lead: 'Porque la investigación las relaciona, más que cualquier otra medición, con una vida larga y autónoma. Algunos de los trabajos en los que se basa el protocolo.',
+    items: [
+      { tag: 'Marcha', fig: '−12 %', text: 'de riesgo de muerte por cada 0,1 m/s más de velocidad de marcha.', who: '34 485 personas de 65 años o más, nueve cohortes.', ref: 1 },
+      { tag: 'Equilibrio', fig: '+84 %', text: 'de riesgo de muerte, en unos siete años, en las personas que no aguantaban 10 segundos sobre un pie.', who: '1702 personas de 51 a 75 años.', ref: 2 },
+      { tag: 'Potencia', fig: '2,6 · 2,1', unit: 'W/kg', text: 'umbrales de potencia al levantarse de la silla, en hombres y en mujeres, por debajo de los cuales las limitaciones de movilidad eran más frecuentes.', who: 'Potencia estimada a partir de la prueba de la silla.', ref: 3 },
+      { tag: 'Actuar', fig: '−¼', text: 'de caídas, aproximadamente, con programas de ejercicio de equilibrio y fuerza.', who: 'Revisión Cochrane de ensayos aleatorizados.', ref: 4 }
+    ],
+    note: 'Estas cifras describen asociaciones observadas en grandes poblaciones. No predicen un recorrido individual, y la evaluación KŌMØ Motion no establece ningún diagnóstico.',
+    refsTitle: 'Referencias',
+    refs: [
+      ['Studenski S. et al.', 'JAMA, 2011.', 'Velocidad de marcha y supervivencia en personas mayores.', 'https://pubmed.ncbi.nlm.nih.gov/21205966/'],
+      ['Araújo C. G. et al.', 'Br J Sports Med, 2022.', 'Apoyo de 10 segundos sobre un pie y supervivencia.', 'https://bjsm.bmj.com/content/56/17/975'],
+      ['Alcazar J. et al.', 'J Cachexia Sarcopenia Muscle, 2021.', 'Potencia relativa al levantarse de la silla.', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8350203/'],
+      ['Sherrington C. et al.', 'Cochrane Database Syst Rev, 2019.', 'Ejercicio y prevención de caídas.', 'https://pubmed.ncbi.nlm.nih.gov/30703272/'],
+      ['Cruz-Jentoft A. J. et al.', 'Age Ageing, 2019.', 'Consenso europeo sobre la sarcopenia (EWGSOP2).', 'https://doi.org/10.1093/ageing/afy169'],
+      ['Chen L.-K. et al.', 'J Am Med Dir Assoc, 2020.', 'Consenso asiático sobre la sarcopenia (AWGS 2019).', 'https://doi.org/10.1016/j.jamda.2019.12.022']
+    ]
+  },
+  method: {
+    title: 'Seis reglas, en cada evaluación.',
+    lead: 'Lo que separa una medición de una impresión.',
+    items: [
+      ['Estandarizada', 'El mismo protocolo, las mismas instrucciones y el mismo orden en cada sesión: cada evaluación se puede comparar con la siguiente.'],
+      ['Instrumentada', 'Plataformas de fuerza y dinamómetro: newtons, milímetros y segundos, no una estimación a ojo.'],
+      ['Bilateral', 'Se mide cada lado y se compara con el otro. Una diferencia de más del 10 % se señala.'],
+      ['Situada', 'Tus resultados se sitúan frente a los valores de referencia publicados cuando existen; si no, se siguen de una sesión a otra.'],
+      ['Significativa', 'Un cambio solo cuenta si supera el margen de error de la medición.'],
+      ['Protegida', 'En los aparatos, tus resultados se registran bajo un código. El lugar solo los recibe con tu consentimiento por escrito.']
+    ]
   },
   venues: {
     title: 'Dos direcciones en la Riviera.',
     lead: 'El mismo protocolo y los mismos aparatos en los dos lugares.',
     note: 'KŌMØ realiza sus evaluaciones con total independencia en los lugares que la acogen. El lugar solo recibe tus resultados con tu consentimiento por escrito.',
     nice: 'Niza', sea: 'Mediterráneo',
-    monaco: { city: 'Mónaco', name: 'Clinique HIRO', place: 'Beausoleil, a las puertas de Mónaco.', detail: 'Dirección exacta y acceso enviados con la confirmación.', cta: 'Reservar en Mónaco', more: 'La evaluación en Mónaco' },
-    cannes: { city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'En la punta de la Croisette.', cta: 'Reservar en Cannes', more: 'La evaluación en Cannes', maps: 'Cómo llegar' }
+    monaco: { coords: '43,74° N · 7,42° E', city: 'Mónaco', name: 'Clinique HIRO', place: 'Beausoleil, a las puertas de Mónaco.', detail: 'Dirección exacta y acceso enviados con la confirmación.', cta: 'Reservar en Mónaco', more: 'La evaluación en Mónaco' },
+    cannes: { coords: '43,54° N · 7,03° E', city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'En la punta de la Croisette.', cta: 'Reservar en Cannes', more: 'La evaluación en Cannes', maps: 'Cómo llegar' }
   },
   prices: {
     title: 'Dos precios. Nada más.',
@@ -460,7 +646,7 @@ const es = {
     title: 'Diseñado por un neurocirujano.',
     p1: 'El Dr. Renan Chapon pasó años en el quirófano, con pacientes cuya columna, nervios o equilibrio ya no resistían. Una pregunta no lo abandonó: ¿cuántos de ellos habrían llegado más tarde, o nunca, si alguien hubiera medido antes?',
     p2: 'KŌMØ Motion es su respuesta: medir pronto, con rigor, y hacer un seguimiento en el tiempo. Para decidir a partir de cifras, con el profesional que te acompaña.',
-    name: 'Dr. Renan Chapon', role: 'Neurocirujano de columna, fundador de KŌMØ'
+    name: 'Dr. Renan Chapon', role: 'Neurocirujano de columna, fundador de KŌMØ', portrait: 'Retrato del Dr. Renan Chapon'
   },
   faq: {
     title: 'Tus preguntas.',
@@ -478,7 +664,7 @@ const es = {
   footer: {
     tagline: 'Medir, comprender y preservar el movimiento, a lo largo de la vida.',
     colBilan: 'La evaluación', colPlaces: 'Direcciones', colKomo: 'KŌMØ', colInfo: 'Información',
-    measures: 'Las mediciones', timeline: 'Cómo funciona', prices: 'Precios', book: 'Reservar',
+    measures: 'Las mediciones', science: 'La ciencia', timeline: 'Cómo funciona', prices: 'Precios', book: 'Reservar',
     pulse: 'Mi espacio PULSE', pros: 'Profesionales', contact: 'Contacto',
     legal: 'Aviso legal', privacy: 'Privacidad', cookies: 'Cookies', terms: 'Condiciones de uso', medical: 'Información médica', cgv: 'Condiciones de venta',
     company: 'KŌMØ SAS, 45 boulevard de la Croisette, 06400 Cannes, Francia.',
@@ -532,7 +718,9 @@ function frTypo(value) {
       .replace(/ ([:])/g, ' $1')
       .replace(/ ([;?!])/g, ' $1')
       .replace(/(\d) (€|min|mm|cm|N|s|m\/s|semaines|minutes|mesures|secondes)\b/g, '$1 $2')
-      .replace(/(\d) €/g, '$1 €');
+      .replace(/(\d) €/g, '$1 €')
+      .replace(/(\d) %/g, '$1 %')
+      .replace(/(\d) (°)/g, '$1$2');
   }
   if (Array.isArray(value)) return value.map(frTypo);
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, frTypo(v)]));
@@ -540,7 +728,7 @@ function frTypo(value) {
 }
 function numTypo(value) {
   // EN / ES : espace insécable entre un nombre et son unité.
-  if (typeof value === 'string') return value.replace(/(\d) (€|min|mm|cm|N|s|m\/s|minutes|minutos|weeks|semanas|seconds|segundos)\b/g, '$1 $2').replace(/(\d) €/g, '$1 €');
+  if (typeof value === 'string') return value.replace(/(\d) (€|min|mm|cm|N|s|m\/s|minutes|minutos|weeks|semanas|seconds|segundos)\b/g, '$1 $2').replace(/(\d) €/g, '$1 €').replace(/(\d) %/g, '$1 %');
   if (Array.isArray(value)) return value.map(numTypo);
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, numTypo(v)]));
   return value;

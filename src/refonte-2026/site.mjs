@@ -1,7 +1,7 @@
 // KŌMØ Motion — gabarits de la refonte. Génère toutes les pages (FR, EN, ES) à partir de content.mjs.
 import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, PRICES, DURATIONS, MAPS_CANNES } from './content.mjs';
 
-export const ASSET_VERSION = '20261125a';
+export const ASSET_VERSION = '20261208a';
 const A = (p) => `/assets/refonte/${p}?v=${ASSET_VERSION}`;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const money = (lang, n) => (lang === 'en' ? `€${n}` : `${n}\u00A0€`);
@@ -30,10 +30,30 @@ function catmull(pts, close = false) {
   return close ? d + 'Z' : d;
 }
 function polyLen(pts) { let l = 0; for (let i = 1; i < pts.length; i++) l += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return Math.ceil(l * 1.08); }
+const dec = (lang) => (lang === 'en' ? '.' : ',');
+const num = (lang, x, d = 0) => x.toFixed(d).replace('.', dec(lang));
+const pct = (lang, x, d = 1) => (lang === 'en' ? `${num(lang, x, d)}%` : `${num(lang, x, d)} %`);
+const asymOf = (a, b) => (Math.abs(a - b) / Math.max(a, b)) * 100;
 
-function swaySvg(seed, amp, label, value, unit) {
-  const pts = swayPoints(seed, 360, amp).map(([x, y]) => [100 + x, 100 + y]);
-  return `<figure><svg viewBox="0 0 200 200" aria-hidden="true"><line class="cross" x1="100" y1="16" x2="100" y2="184"/><line class="cross" x1="16" y1="100" x2="184" y2="100"/><circle cx="100" cy="100" r="84" fill="none" stroke="#DCE2E0"/><path d="${catmull(pts)}" style="--len:${polyLen(pts)}"/></svg><figcaption><b class="k-num">${esc(value)}&nbsp;${esc(unit)}</b>${esc(label)}</figcaption></figure>`;
+// Statistiques de stabilométrie : ellipse de confiance à 95 % (χ² à 2 ddl = 5,991) et vitesse moyenne.
+function copStats(pts, seconds) {
+  const n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
+  let sxx = 0, syy = 0, sxy = 0, path = 0;
+  pts.forEach((p, i) => { sxx += (p[0] - mx) ** 2; syy += (p[1] - my) ** 2; sxy += (p[0] - mx) * (p[1] - my); if (i) path += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]); });
+  sxx /= n - 1; syy /= n - 1; sxy /= n - 1;
+  const tr = (sxx + syy) / 2, dt = Math.sqrt(((sxx - syy) / 2) ** 2 + sxy ** 2), l1 = tr + dt, l2 = Math.max(tr - dt, 1e-9);
+  return { mx, my, a: Math.sqrt(5.991 * l1), b: Math.sqrt(5.991 * l2), angle: 0.5 * Math.atan2(2 * sxy, sxx - syy) * 180 / Math.PI, area: Math.PI * 5.991 * Math.sqrt(l1 * l2), vel: path / seconds };
+}
+// Statokinésigramme : ±25 mm dans une boîte de 200 (rayon utile 84).
+function scopeFigure(lang, seed, ampMm, jitter, label, m) {
+  const K = 84 / 25, r = rng(seed * 7 + 1);
+  const mm = swayPoints(seed, 360, ampMm).map(([x, y]) => [x + gauss(r) * jitter, y + gauss(r) * jitter]);
+  const st = copStats(mm, 30);
+  const px = mm.map(([x, y]) => [100 + x * K, 100 + y * K]);
+  let grid = '';
+  for (let k = -5; k <= 5; k++) { const v = (100 + k * 5 * K).toFixed(1), cls = k === 0 ? 'axis' : k % 2 ? 'minor' : 'major'; grid += `<line class="${cls}" x1="${v}" y1="16" x2="${v}" y2="184"/><line class="${cls}" x1="16" y1="${v}" x2="184" y2="${v}"/>`; }
+  const svg = `<svg viewBox="0 0 200 200" aria-hidden="true"><rect class="bg" x="16" y="16" width="168" height="168" rx="6"/>${grid}<path class="trace" d="${catmull(px)}" style="--len:${polyLen(px)}"/><ellipse class="ell" cx="${(100 + st.mx * K).toFixed(1)}" cy="${(100 + st.my * K).toFixed(1)}" rx="${(st.a * K).toFixed(1)}" ry="${(st.b * K).toFixed(1)}" transform="rotate(${st.angle.toFixed(1)} ${(100 + st.mx * K).toFixed(1)} ${(100 + st.my * K).toFixed(1)})"/><text x="184" y="196" text-anchor="end">±25 mm</text></svg>`;
+  return { st, html: `<figure>${svg}<figcaption><strong>${esc(label)}</strong><dl><div><dt>${esc(m.area)}</dt><dd class="k-num">${Math.round(st.area)}&nbsp;mm²</dd></div><div><dt>${esc(m.vel)}</dt><dd class="k-num">${num(lang, st.vel, 1)}&nbsp;mm/s</dd></div></dl></figcaption></figure>` };
 }
 
 const COAST = [[0,236],[60,232],[105,226],[128,224],[150,240],[172,226],[215,214],[262,212],[300,218],[330,236],[352,244],[366,226],[360,204],[352,190],[358,160],[372,132],[400,112],[460,108],[520,110],[575,100],[630,86],[668,76],[690,82],[702,76],[722,62],[740,70],[752,92],[764,96],[772,74],[790,58],[830,48],[870,50],[900,52],[925,40],[945,34],[1000,24]];
@@ -41,38 +61,50 @@ function coastSvg(t, highlight = '', light = false) {
   const d = catmull(COAST);
   const dim = (c) => (highlight && highlight !== c ? ' is-dim' : '');
   const lab = (c) => (highlight && highlight !== c ? ' class="faint"' : '');
+  let grat = '';
+  for (let x = 100; x < 1000; x += 100) grat += `<line class="grat" x1="${x}" y1="0" x2="${x}" y2="300"/>`;
+  for (let y = 50; y < 300; y += 100) grat += `<line class="grat" x1="0" y1="${y}" x2="1000" y2="${y}"/>`;
   return `<div class="k-coast${light ? ' is-light' : ''}" data-reveal><svg viewBox="0 0 1000 300" role="img" aria-label="${esc(t.venues.cannes.city)} — ${esc(t.venues.monaco.city)}">
+${grat}
 <path class="shore" d="${d}" style="--len:${polyLen(COAST) + 40}"/>
 <text class="sea-label" x="560" y="250" text-anchor="middle">${esc(t.venues.sea)}</text>
 <circle class="dot is-dim" cx="630" cy="86" r="3.5"/><text class="faint" x="630" y="118" text-anchor="middle">${esc(t.venues.nice)}</text>
-<circle class="halo" cx="150" cy="240" r="6"/><circle class="dot${dim('cannes')}" cx="150" cy="240" r="6.5"/><text${lab('cannes')} x="150" y="280" text-anchor="middle">${esc(t.venues.cannes.city)}</text>
-<circle class="halo" cx="945" cy="34" r="6"/><circle class="dot${dim('monaco')}" cx="945" cy="34" r="6.5"/><text${lab('monaco')} x="945" y="74" text-anchor="middle">${esc(t.venues.monaco.city)}</text>
+<circle class="halo" cx="150" cy="240" r="6"/><circle class="dot${dim('cannes')}" cx="150" cy="240" r="6.5"/><text${lab('cannes')} x="150" y="280" text-anchor="middle">${esc(t.venues.cannes.city)}</text><text class="coord${dim('cannes')}" x="150" y="298" text-anchor="middle">${esc(t.venues.cannes.coords)}</text>
+<circle class="halo" cx="945" cy="34" r="6"/><circle class="dot${dim('monaco')}" cx="945" cy="34" r="6.5"/><text${lab('monaco')} x="945" y="74" text-anchor="middle">${esc(t.venues.monaco.city)}</text><text class="coord${dim('monaco')}" x="945" y="92" text-anchor="middle">${esc(t.venues.monaco.coords)}</text>
 </svg></div>`;
 }
 
 function curveSvg(t, uid = 'a') {
-  const c = t.measures.curve;
+  const c = t.measures.curve, m = t.measures;
   const P = [[0,170],[70,170],[95,176],[118,214],[138,196],[160,92],[188,44],[208,70],[226,58],[246,150],[258,250],[380,250],[388,250],[396,14],[410,120],[424,196],[440,158],[458,176],[480,168],[520,170],[600,170]];
   const d = catmull(P);
   const area = catmull(P.slice(4, 11)) + 'L258,250L138,250Z';
-  return `<div class="k-curve"><svg viewBox="0 0 600 290" aria-hidden="true"><defs><linearGradient id="k-brass-fade-${uid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B08A4E" stop-opacity=".35"/><stop offset="1" stop-color="#B08A4E" stop-opacity="0"/></linearGradient></defs>
-<line class="axis" x1="0" y1="250" x2="600" y2="250"/><line class="base" x1="0" y1="170" x2="600" y2="170"/>
+  let grid = '';
+  for (let x = 100; x < 600; x += 100) grid += `<line class="grid" x1="${x}" y1="0" x2="${x}" y2="250"/>`;
+  return `<div class="k-curve"><svg viewBox="0 0 600 300" aria-hidden="true"><defs><linearGradient id="k-brass-fade-${uid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B08A4E" stop-opacity=".32"/><stop offset="1" stop-color="#B08A4E" stop-opacity="0"/></linearGradient></defs>
+<rect class="phase" x="70" y="0" width="68" height="250"/><rect class="phase" x="258" y="0" width="134" height="250"/>
+${grid}<line class="axis" x1="0" y1="250" x2="600" y2="250"/><line class="base" x1="0" y1="170" x2="600" y2="170"/>
+<text class="bw" x="596" y="162" text-anchor="end">${esc(m.bodyWeight)}</text>
 <path class="area" d="${area}" fill="url(#k-brass-fade-${uid})"/><path class="line" d="${d}" style="--len:${polyLen(P) + 120}"/>
-<text class="tag" x="112" y="236" text-anchor="middle">${esc(c.dip)}</text><text class="tag" x="188" y="30" text-anchor="middle">${esc(c.push)}</text><text class="tag" x="320" y="238" text-anchor="middle">${esc(c.flight)}</text><text class="tag" x="440" y="14">${esc(c.land)}</text>
-<text x="0" y="276">${esc(c.time)}</text><text x="600" y="276" text-anchor="end">${esc(c.force)}&#8202;/&#8202;${esc(c.time).toLowerCase()}</text></svg></div>`;
+<circle class="peak" cx="396" cy="14" r="4"/>
+<text class="tag" x="104" y="236" text-anchor="middle">${esc(c.dip)}</text><text class="tag" x="188" y="30" text-anchor="middle">${esc(c.push)}</text><text class="tag" x="325" y="238" text-anchor="middle">${esc(c.flight)}</text><text class="tag" x="412" y="18">${esc(c.land)}</text>
+<text x="0" y="284">${esc(c.time)}</text><text x="600" y="284" text-anchor="end">${esc(c.force)}&#8202;/&#8202;${esc(c.time).toLowerCase()}</text></svg></div>`;
 }
 
-function trajSvg(t) {
-  const xs = [90, 300, 510], vals = [13, 15, 17], y = (v) => 250 - (v - 8) * 18;
+function trajSvg(t, lang) {
+  const tr = t.trajectory;
+  const xs = [90, 300, 510], vals = [13, 14, 17], mdc = 2, y = (v) => 262 - (v - 8) * 18;
   const pts = xs.map((x, i) => [x, y(vals[i])]);
   const d = `M${pts.map((p) => p.join(',')).join('L')}`;
   const len = Math.ceil(polyLen(pts));
-  return `<div class="k-traj" data-reveal><svg viewBox="0 0 600 300" role="img" aria-label="${esc(t.trajectory.metric)}: ${vals.join(', ')}">
-<rect class="band" x="40" y="${y(15)}" width="520" height="${y(11) - y(15)}" rx="8"/>
-<line class="grid" x1="40" y1="250" x2="560" y2="250"/>
+  const sgn = (v) => (v > 0 ? `+${v}` : String(v));
+  return `<div class="k-traj" data-reveal><div class="k-vis__label"><span>${esc(tr.fig)}</span><span>${esc(t.example)}</span></div><svg viewBox="0 0 600 334" role="img" aria-label="${esc(tr.metric)}: ${vals.join(', ')}">
+<rect class="band" x="40" y="${y(vals[0] + mdc)}" width="520" height="${y(vals[0] - mdc) - y(vals[0] + mdc)}" rx="6"/>
+<line class="baseline" x1="40" y1="${y(vals[0])}" x2="560" y2="${y(vals[0])}"/>
+<line class="grid" x1="40" y1="262" x2="560" y2="262"/>
 <path class="line" d="${d}" style="--len:${len}"/>
-${pts.map(([x, yy], i) => `<circle class="pt" cx="${x}" cy="${yy}" r="7"/><text class="val k-num" x="${x}" y="${yy - 20}" text-anchor="middle">${vals[i]}</text><text x="${x}" y="280" text-anchor="middle">${esc(t.trajectory.points[i])}</text>`).join('')}
-</svg><div class="k-traj__legend"><span>${esc(t.trajectory.metric)}</span><span><i></i>${esc(t.trajectory.band)}</span></div></div>`;
+${pts.map(([x, yy], i) => `<circle class="pt${i === 2 ? ' is-real' : ''}" cx="${x}" cy="${yy}" r="7"/><text class="val k-num" x="${x}" y="${yy - 20}" text-anchor="middle">${vals[i]}</text><text x="${x}" y="296" text-anchor="middle">${esc(tr.points[i])}</text>${i ? `<text class="delta${i === 2 ? ' is-real' : ''}" x="${x}" y="322" text-anchor="middle">Δ ${sgn(vals[i] - vals[0])}</text>` : ''}`).join('')}
+</svg><div class="k-traj__legend"><span class="k-traj__metric">${esc(tr.metric)}</span><span><i class="sw-band"></i>${esc(tr.band)} (±${mdc})</span><span><i class="sw-pt"></i>Δ ${sgn(vals[1] - vals[0])} · ${esc(tr.within)}</span><span><i class="sw-pt is-real"></i>Δ ${sgn(vals[2] - vals[0])} · ${esc(tr.beyond)}</span></div></div>`;
 }
 
 // ── Gabarits communs ─────────────────────────────────────────────────────────────────────────────
@@ -89,7 +121,7 @@ function head(lang, { title, desc, path, alt, canonical, ld }) {
 <link rel="canonical" href="${ORIGIN}${canonical || path}">
 ${alts}
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0E2730">
+<meta name="theme-color" content="#0B1F26">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KŌMØ Longevity">
 <meta property="og:locale" content="${LOCALE[lang]}">
@@ -104,7 +136,7 @@ ${alts}
 <meta name="twitter:image" content="${ORIGIN}/assets/refonte/og-komo-motion.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/refonte/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/refonte/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/refonte/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${A('refonte.css')}">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
@@ -112,17 +144,18 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 </head>`;
 }
 
+const NAV = ['bilan', 'science', 'deroule', 'adresses', 'tarifs', 'questions'];
 function header(lang, page, alt) {
   const t = T[lang], R = ROUTES[lang];
   const h = page === 'home' ? '' : R.home;
-  const links = [['bilan', t.nav.bilan], ['deroule', t.nav.deroule], ['adresses', t.nav.adresses], ['tarifs', t.nav.tarifs], ['questions', t.nav.questions]];
+  const links = NAV.map((id) => [id, t.nav[id]]);
   const langs = LANGS.map((l) => `<a href="${alt[l]}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('');
   const dark = page === 'home' ? ' is-dark' : '';
   return `<a class="k-skip" href="#contenu">${esc(t.skip)}</a>
 <header class="k-header${dark}" data-header>
  <div class="k-wrap k-header__in">
   <a class="k-logo" href="${R.home}" aria-label="KŌMØ Longevity">KŌMØ <small>Motion</small></a>
-  <nav class="k-nav" aria-label="${esc(t.menu)}">${links.map(([id, label]) => `<a href="${h}#${id}">${esc(label)}</a>`).join('')}</nav>
+  <nav class="k-nav" aria-label="${esc(t.menu)}">${links.map(([id, label]) => `<a href="${h}#${id}" data-nav="${id}">${esc(label)}</a>`).join('')}</nav>
   <div class="k-header__tools">
    <div class="k-lang" aria-label="Langue / Language / Idioma">${langs}</div>
    <a class="k-space" href="${PULSE_URL}">${esc(t.space)}</a>
@@ -130,9 +163,10 @@ function header(lang, page, alt) {
    <button class="k-menu-btn" type="button" aria-expanded="false" aria-controls="k-sheet" data-menu><span class="k-sr">${esc(t.menu)}</span><i></i><i></i></button>
   </div>
  </div>
+ <div class="k-progress" aria-hidden="true"><i data-progress></i></div>
 </header>
 <div class="k-sheet" id="k-sheet" data-sheet hidden>
- ${links.map(([id, label]) => `<a class="k-sheet__big" href="${h}#${id}">${esc(label)}</a>`).join('')}
+ ${links.map(([id, label], i) => `<a class="k-sheet__big" href="${h}#${id}"><span class="k-mono">${String(i + 1).padStart(2, '0')}</span>${esc(label)}</a>`).join('')}
  <div class="k-sheet__foot">
   <a class="k-btn k-btn--ink" href="${R.book}">${esc(t.book)}</a>
   <div class="k-sheet__row"><a class="k-link" href="${PULSE_URL}">${esc(t.space)}</a><div class="k-lang">${langs}</div></div>
@@ -146,19 +180,19 @@ function footer(lang) {
  <div class="k-wrap">
   <div class="k-footer__top">
    <div class="k-footer__brand"><a class="k-logo" href="${R.home}">KŌMØ <small>Motion</small></a><p>${esc(f.tagline)}</p></div>
-   <div><h2>${esc(f.colBilan)}</h2><ul><li><a href="${R.home}#bilan">${esc(f.measures)}</a></li><li><a href="${R.home}#deroule">${esc(f.timeline)}</a></li><li><a href="${R.home}#tarifs">${esc(f.prices)}</a></li><li><a href="${R.book}">${esc(f.book)}</a></li></ul></div>
+   <div><h2>${esc(f.colBilan)}</h2><ul><li><a href="${R.home}#bilan">${esc(f.measures)}</a></li><li><a href="${R.home}#science">${esc(f.science)}</a></li><li><a href="${R.home}#deroule">${esc(f.timeline)}</a></li><li><a href="${R.home}#tarifs">${esc(f.prices)}</a></li><li><a href="${R.book}">${esc(f.book)}</a></li></ul></div>
    <div><h2>${esc(f.colPlaces)}</h2><ul><li><a href="${R.monaco}">${esc(t.venues.monaco.city)}</a></li><li><a href="${R.cannes}">${esc(t.venues.cannes.city)}</a></li></ul></div>
    <div><h2>${esc(f.colKomo)}</h2><ul><li><a href="${PULSE_URL}">${esc(f.pulse)}</a></li><li><a href="/${lang}/partners/">${esc(f.pros)}</a></li><li><a href="/${lang}/contact/">${esc(f.contact)}</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul></div>
    <div><h2>${esc(f.colInfo)}</h2><ul><li><a href="/${lang}/legal/">${esc(f.legal)}</a></li><li><a href="/${lang}/privacy/">${esc(f.privacy)}</a></li><li><a href="/${lang}/cookies/">${esc(f.cookies)}</a></li><li><a href="/${lang}/terms/">${esc(f.terms)}</a></li><li><a href="/${lang}/medical-information/">${esc(f.medical)}</a></li><li><a href="/${lang}/cgv/">${esc(f.cgv)}</a></li></ul></div>
   </div>
-  <div class="k-footer__bottom"><p>${esc(f.company)} ${esc(f.disclaimer)}</p><p>© 2026 KŌMØ</p></div>
+  <div class="k-footer__bottom"><p>${esc(f.company)} ${esc(f.disclaimer)}</p><p class="k-mono">© 2026 KŌMØ</p></div>
  </div>
 </footer>`;
 }
 
 function page(lang, opts, body, scripts = ['refonte.js']) {
   return `${head(lang, opts)}
-<body>
+<body class="k-page--${opts.page}">
 ${header(lang, opts.page, opts.alt)}
 <main id="contenu">
 ${body}
@@ -172,27 +206,103 @@ ${scripts.map((s) => `<script src="${A(s)}" defer></script>`).join('\n')}
 
 const altFor = (key) => Object.fromEntries(LANGS.map((l) => [l, ROUTES[l][key]]));
 
+// Étiquette de section numérotée, façon publication : « 01 — Le bilan ».
+const ORDER = ['bilan', 'science', 'method', 'deroule', 'passport', 'traj', 'adresses', 'tarifs', 'founder', 'faq'];
+function refLabel(url) {
+  const u = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  let m;
+  if ((m = u.match(/^doi\.org\/(.+)$/))) return `doi:${m[1]}`;
+  if ((m = u.match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/))) return `PMID ${m[1]}`;
+  if ((m = u.match(/\/(PMC\d+)/))) return m[1];
+  return u.split('/')[0];
+}
+const eyebrow = (t, key, light = false) => `<p class="k-eyebrow${light ? ' k-eyebrow--light' : ''}"><span>${String(ORDER.indexOf(key) + 1).padStart(2, '0')}</span>${esc(t.eyebrows[key])}</p>`;
+
 // ── Accueil ──────────────────────────────────────────────────────────────────────────────────────
-function measureVisual(t, key, uid = 'a') {
+function measureVisual(t, lang, key, uid = 'a') {
   const m = t.measures;
   if (key === 'force') {
     const max = 320;
-    return `<div class="k-vis__label"><span>VALD DynaMo</span><span>${esc(m.forceUnit)}</span></div>
-<div class="k-bars">${m.force.map(([name, l, r]) => `<div class="k-bar"><div class="k-bar__name">${esc(name)}<span class="k-num">${l} / ${r}</span></div><div class="k-bar__pair"><i style="--w:${(l / max).toFixed(3)}"></i><i style="--w:${(r / max).toFixed(3)}"></i></div></div>`).join('')}</div>
-<div class="k-legend"><span><i></i>${esc(m.left)}</span><span><i></i>${esc(m.right)}</span></div>`;
+    const rows = m.force.map(([name, l, r]) => {
+      const as = asymOf(l, r), flag = as > 10;
+      return `<div class="k-fly__row"><div class="k-fly__name"><span>${esc(name)}</span><em class="k-num${flag ? ' is-flag' : ''}">${esc(m.asym)} ${pct(lang, as)}</em></div><div class="k-fly__bars"><div class="k-fly__l" style="--w:${(l / max).toFixed(3)}"><b class="k-num">${l}</b><i></i></div><div class="k-fly__r" style="--w:${(r / max).toFixed(3)}"><i></i><b class="k-num">${r}</b></div></div></div>`;
+    }).join('');
+    const ticks = [-300, -200, -100, 0, 100, 200, 300].map((v) => `<span style="left:${(50 + (v / max) * 50).toFixed(2)}%">${Math.abs(v)}</span>`).join('');
+    return `<div class="k-vis__label"><span>${esc(m.figs[0])}</span><span>VALD DynaMo · ${esc(m.forceUnit)}</span></div>
+<div class="k-fly"><div class="k-fly__legend"><span><i></i>${esc(m.left)}</span><span>${esc(m.right)}<i></i></span></div>${rows}<div class="k-fly__axis">${ticks}</div></div>
+<p class="k-vis__note"><i></i>${esc(m.asymRule)}</p>`;
   }
   if (key === 'balance') {
-    return `<div class="k-vis__label"><span>VALD ForceDecks</span><span>30&nbsp;s</span></div>
-<div class="k-sway">${swaySvg(7, 30, m.eyesOpen, '9', m.swayUnit)}${swaySvg(23, 64, m.eyesClosed, '17', m.swayUnit)}</div>`;
+    const eo = scopeFigure(lang, 7, 7.5, 0.35, m.eyesOpen, m), ec = scopeFigure(lang, 23, 12.5, 0.6, m.eyesClosed, m);
+    return `<div class="k-vis__label"><span>${esc(m.figs[1])}</span><span>VALD ForceDecks</span></div>
+<div class="k-sway">${eo.html}${ec.html}</div>
+<div class="k-ratio"><span>${esc(m.romberg)}</span><b class="k-num">${num(lang, ec.st.vel / eo.st.vel, 1)}</b></div>`;
   }
   if (key === 'power') {
-    return `<div class="k-vis__label"><span>VALD ForceDecks</span><span>${esc(m.curve.force)}</span></div>${curveSvg(t, uid)}
+    return `<div class="k-vis__label"><span>${esc(m.figs[2])}</span><span>VALD ForceDecks · ${esc(m.curve.force)}</span></div>${curveSvg(t, uid)}
 <div class="k-stat"><div><b class="k-num">27&nbsp;cm</b>${esc(m.curve.height)}</div><div><b class="k-num">16</b>${esc(m.curve.chairs)}</div></div>`;
   }
-  const speed = t === T.en ? '1.24' : '1,24';
-  return `<div class="k-vis__label"><span>4&nbsp;${esc(m.m)}</span><span>${esc(m.gaitUnit)}</span></div>
-<div class="k-walk"><div class="k-walk__track"><div class="k-walk__steps">${Array.from({ length: 7 }, (_, i) => `<i style="left:${(4 + i * 14.6).toFixed(1)}%;transition-delay:${(0.25 + i * 0.32).toFixed(2)}s"></i>`).join('')}</div><div class="k-walk__line"></div><div class="k-walk__ticks">${[0, 1, 2, 3, 4].map((n) => `<span><b>${n}&nbsp;${esc(m.m)}</b></span>`).join('')}</div></div>
-<div class="k-walk__result"><b class="k-num">${speed}</b><span>${esc(m.gaitUnit)}<br>${esc(m.gaitLabel)}</span></div></div>`;
+  const speed = 1.24, top = 1.6, at = (v) => `${((v / top) * 100).toFixed(2)}%`;
+  return `<div class="k-vis__label"><span>${esc(m.figs[3])}</span><span>4&nbsp;${esc(m.m)} · ${esc(m.gaitUnit)}</span></div>
+<div class="k-walk"><div class="k-walk__track"><div class="k-walk__steps">${Array.from({ length: 7 }, (_, i) => `<i style="left:${(4 + i * 14.6).toFixed(1)}%;transition-delay:${(0.25 + i * 0.32).toFixed(2)}s"></i>`).join('')}</div><div class="k-walk__line"></div><div class="k-walk__ticks">${[0, 1, 2, 3, 4].map((n) => `<span><b>${n}&nbsp;${esc(m.m)}</b></span>`).join('')}</div></div></div>
+<div class="k-gauge"><div class="k-gauge__head"><span>${esc(m.gaitScale)}</span><b class="k-num">${num(lang, speed, 2)}<small>&nbsp;${esc(m.gaitUnit)}</small></b></div>
+<div class="k-gauge__bar"><span class="k-gauge__low" style="width:${at(0.8)}"></span><span class="k-gauge__ref" style="left:${at(1.0)}"></span><span class="k-gauge__you" style="left:${at(speed)}"></span></div>
+<div class="k-gauge__ticks">${[0, 0.4, 0.8, 1.2, 1.6].map((v) => `<span style="left:${at(v)}">${num(lang, v, 1)}</span>`).join('')}</div>
+<div class="k-gauge__legend"><span><i class="sw-low"></i>${esc(m.gaitLow)}</span><span><i class="sw-ref"></i>${esc(m.gaitRef)}</span></div></div>`;
+}
+
+function heroConsole(t) {
+  const h = t.hero;
+  return `<figure class="k-console" data-in="4">
+   <div class="k-console__bar"><span>${esc(h.fig)}</span><span class="k-console__cond">${esc(h.cond)}</span><span class="k-rec"><i></i>${esc(h.live)}</span></div>
+   <div class="k-console__body">
+    <div class="k-scope"><canvas data-trace role="img" aria-label="${esc(h.canvasLabel)}"></canvas><span class="k-scope__ax k-scope__ax--x">ML</span><span class="k-scope__ax k-scope__ax--y">AP</span><span class="k-scope__scale">±25&nbsp;mm</span></div>
+    <div class="k-strips" aria-hidden="true"><canvas data-strip></canvas><span class="k-strips__lab is-ml"><i></i>ML · ${esc(h.ml)}</span><span class="k-strips__lab is-ap"><i></i>AP · ${esc(h.ap)}</span><span class="k-strips__t">30&nbsp;s</span></div>
+   </div>
+   <dl class="k-console__read" aria-hidden="true">
+    <div><dt>${esc(h.read.t)}</dt><dd data-r="t">0,0&nbsp;s</dd></div>
+    <div><dt>${esc(h.read.area)}</dt><dd data-r="area">—</dd></div>
+    <div><dt>${esc(h.read.vel)}</dt><dd data-r="vel">—</dd></div>
+    <div><dt>${esc(h.read.load)}</dt><dd data-r="load">—</dd></div>
+   </dl>
+   <figcaption><span class="k-console__ell"><i></i>${esc(h.ellipse)}</span><span>${esc(h.caption)} <em>${esc(h.illus)}</em></span></figcaption>
+  </figure>`;
+}
+
+function photoHud(t, lang) {
+  // Calque d'annotation dans le repère de l'image (1672 × 941), recadrée à droite comme la photo.
+  const p = t.photo, b = [1112, 158, 1392, 906], L = 34;
+  const corners = [[b[0], b[1], 1, 1], [b[2], b[1], -1, 1], [b[0], b[3], 1, -1], [b[2], b[3], -1, -1]]
+    .map(([x, y, sx, sy]) => `<path d="M${x},${y + sy * L}V${y}H${x + sx * L}"/>`).join('');
+  return `<svg class="k-hud" viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<g class="k-hud__box">${corners}</g>
+<g class="k-hud__pin"><circle class="ring" cx="1250" cy="520" r="18"/><circle cx="1250" cy="520" r="5"/></g>
+<path class="k-hud__lead" d="M1268,520H1420V566"/>
+<g class="k-hud__tag"><rect x="1420" y="566" width="226" height="128" rx="16"/><text class="k-hud__k" x="1442" y="602">${esc(p.hud).toUpperCase()}</text><text class="k-hud__v" x="1440" y="652">${num(lang, 1.24, 2)}<tspan class="k-hud__u" dx="8">m/s</tspan></text><text class="k-hud__k is-dim" x="1442" y="678">${esc(p.hudNote).toUpperCase()}</text></g>
+</svg>`;
+}
+
+// Prologue : sept millions d'années de marche, en une figure qui évolue au défilement (evolution.js).
+function evoSection(t) {
+  const e = t.evo, st = e.stages;
+  const ticks = st.slice(0, 6).map((x, i) => `<li data-tick="${i}" style="--i:${i}"><i></i><span>${esc(x.label)}</span></li>`).join('');
+  return `<section class="k-evo" data-evo aria-labelledby="k-evo-title" data-unit="${esc(e.unit)}" data-k-speed="${esc(e.speed)}" data-k-cadence="${esc(e.cadence)}" data-u-cadence="${esc(e.cadenceUnit)}">
+ <div class="k-evo__pin">
+  <canvas class="k-evo__cv" aria-hidden="true"></canvas>
+  <div class="k-wrap k-evo__ui">
+   <div class="k-evo__head">
+    <p class="k-eyebrow k-eyebrow--light"><span>00</span>${esc(e.eyebrow)}</p>
+    <h2 class="k-h2" id="k-evo-title">${esc(e.title)}</h2>
+   </div>
+   <p class="k-evo__clock" aria-hidden="true"><span data-evo-year>−7 000 000</span><small data-evo-unit>${esc(e.unit)}</small></p>
+   <ol class="k-evo__stages">${st.map((x, i) => `<li data-stage="${i}"${i === 0 ? ' class="is-on"' : ''}${x.label ? ` data-label="${esc(x.label)}"` : ''}><p class="k-evo__when">${esc(x.when)}</p><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ol>
+   <div class="k-evo__foot" aria-hidden="true">
+    <ol class="k-evo__axis"><li class="k-evo__bar"><i data-evo-bar></i></li>${ticks}</ol>
+    <p class="k-evo__fig"><span>${esc(e.fig)}</span><span class="k-evo__hint">${esc(e.scroll)}<i></i></span></p>
+   </div>
+  </div>
+ </div>
+</section>`;
 }
 
 export function home(lang, path) {
@@ -202,6 +312,7 @@ export function home(lang, path) {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'KŌMØ', url: `${ORIGIN}/`, email: EMAIL, logo: `${ORIGIN}/assets/favicon.svg`,
+        founder: { '@type': 'Person', name: t.founder.name, jobTitle: t.founder.role },
         address: { '@type': 'PostalAddress', streetAddress: '45 boulevard de la Croisette', postalCode: '06400', addressLocality: 'Cannes', addressCountry: 'FR' } },
       { '@type': 'Service', name: 'KŌMØ Motion', description: t.meta.homeDesc, provider: { '@id': `${ORIGIN}/#org` }, areaServed: ['Monaco', 'Cannes'],
         offers: t.prices.items.map((p) => ({ '@type': 'Offer', name: p.name, price: String(PRICES[p.key]), priceCurrency: 'EUR', url: `${ORIGIN}${R.book}` })) },
@@ -210,21 +321,22 @@ export function home(lang, path) {
       { '@type': 'FAQPage', mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
     ]
   };
-  const v = t.venues;
+  const v = t.venues, sc = t.science, me = t.method;
   const body = `
 <section class="k-hero" data-hero aria-labelledby="k-hero-title">
- <h1 class="k-h1" id="k-hero-title" data-in="1">${esc(t.hero.title)}</h1>
- <p class="k-hero__lead" data-in="2">${esc(t.hero.lead)}</p>
- <div class="k-hero__cta" data-in="3"><a class="k-btn k-btn--light" href="${R.book}">${esc(t.hero.cta)}</a><a class="k-link" href="#deroule">${esc(t.hero.more)}</a></div>
- <div class="k-instrument" data-in="4">
-  <svg viewBox="0 0 400 400" aria-hidden="true"><circle class="k-instrument__ring" cx="200" cy="200" r="196"/><circle class="k-instrument__ring" cx="200" cy="200" r="130"/><circle class="k-instrument__ring" cx="200" cy="200" r="64"/>
-   ${Array.from({ length: 72 }, (_, i) => { const a = i / 72 * Math.PI * 2, r1 = i % 6 ? 190 : 184; return `<line class="k-instrument__tick" x1="${(200 + Math.cos(a) * r1).toFixed(1)}" y1="${(200 + Math.sin(a) * r1).toFixed(1)}" x2="${(200 + Math.cos(a) * 196).toFixed(1)}" y2="${(200 + Math.sin(a) * 196).toFixed(1)}"/>`; }).join('')}
-  </svg>
-  <canvas data-trace role="img" aria-label="${esc(t.hero.canvasLabel)}"></canvas>
-  <div class="k-readout" aria-hidden="true"><span><b data-r="t">0,0&nbsp;s</b>${esc(t.hero.time)}</span><span><b data-r="a">0&nbsp;mm</b>${esc(t.hero.sway)}</span><span><b data-r="v">0&nbsp;mm/s</b>${esc(t.hero.speed)}</span></div>
+ <div class="k-wrap k-hero__grid">
+  <div class="k-hero__text">
+   <p class="k-eyebrow k-eyebrow--light" data-in="1"><i class="k-pulse" aria-hidden="true"></i>${esc(t.hero.eyebrow)}</p>
+   <h1 class="k-h1" id="k-hero-title" data-in="1">${esc(t.hero.title)}</h1>
+   <p class="k-hero__lead" data-in="2">${esc(t.hero.lead)}</p>
+   <div class="k-hero__cta" data-in="3"><a class="k-btn k-btn--light" href="${R.book}">${esc(t.hero.cta)}</a><a class="k-link" href="#deroule">${esc(t.hero.more)}</a></div>
+  </div>
+  ${heroConsole(t)}
  </div>
- <p class="k-hero__caption">${esc(t.hero.caption)} <em>${esc(t.hero.illus)}</em></p>
+ <div class="k-wrap"><dl class="k-specs" data-in="3">${t.specs.map(([n, l]) => `<div><dt class="k-num"${/^\d+$/.test(n) ? ` data-count="${n}"` : ''}>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl></div>
 </section>
+
+${evoSection(t)}
 
 <section class="k-section" aria-label="KŌMØ Motion">
  <div class="k-wrap"><p class="k-statement" data-statement>${words}</p></div>
@@ -232,35 +344,58 @@ export function home(lang, path) {
 
 <figure class="k-photo" data-reveal>
  <img src="/assets/images/hero-mediterranean-motion-v1.webp" alt="${esc(t.photo.alt)}" width="1672" height="941" loading="lazy" decoding="async">
+ ${photoHud(t, lang)}
  <figcaption>${esc(t.photo.caption)}</figcaption>
 </figure>
 
 <section class="k-section" id="bilan" aria-labelledby="k-measures-title">
  <div class="k-wrap">
-  <div class="k-measures__head"><span class="k-measures__14" aria-hidden="true">14</span><div class="k-head" style="margin:0"><h2 class="k-h2" id="k-measures-title"><span class="k-sr">14 </span>${esc(t.measures.title)}</h2><p class="k-lead">${esc(t.measures.lead)}</p></div></div>
+  ${eyebrow(t, 'bilan')}
+  <div class="k-measures__head"><span class="k-measures__14" aria-hidden="true" data-count="14">14</span><div class="k-head" style="margin:0"><h2 class="k-h2" id="k-measures-title"><span class="k-sr">14 </span>${esc(t.measures.title)}</h2><p class="k-lead">${esc(t.measures.lead)}</p></div></div>
   <div class="k-measures__grid">
    <div class="k-panels">
-    ${t.measures.panels.map((p, i) => `<article class="k-panel" data-panel="${i}"><div class="k-panel__vis" aria-hidden="true"><div class="k-vis" data-vis-inline>${measureVisual(t, p.key, 'i')}</div></div><span class="k-panel__n" aria-hidden="true">${i + 1}</span><h3 class="k-h3">${esc(p.title)}</h3><p class="k-body">${esc(p.body)}</p><p class="k-panel__meta">${esc(p.meta)}</p></article>`).join('\n    ')}
+    ${t.measures.panels.map((p, i) => `<article class="k-panel" data-panel="${i}"><div class="k-panel__vis" aria-hidden="true"><div class="k-vis" data-vis-inline>${measureVisual(t, lang, p.key, 'i')}</div></div><span class="k-panel__n" aria-hidden="true">${String(i + 1).padStart(2, '0')} / 04</span><h3 class="k-h3">${esc(p.title)}</h3><p class="k-body">${esc(p.body)}</p><p class="k-panel__meta">${esc(p.meta)}</p></article>`).join('\n    ')}
    </div>
    <div class="k-stage" data-stage aria-hidden="true">
-    ${t.measures.panels.map((p, i) => `<div class="k-vis${i === 0 ? ' is-on' : ''}" data-vis="${i}">${measureVisual(t, p.key, 's')}</div>`).join('\n    ')}
+    ${t.measures.panels.map((p, i) => `<div class="k-vis${i === 0 ? ' is-on' : ''}" data-vis="${i}">${measureVisual(t, lang, p.key, 's')}</div>`).join('\n    ')}
+    <div class="k-stage__dots">${t.measures.panels.map((_, i) => `<i data-dot="${i}"${i === 0 ? ' class="is-on"' : ''}></i>`).join('')}</div>
    </div>
   </div>
   <p class="k-small k-measures__foot">${esc(t.measures.foot)}</p>
  </div>
 </section>
 
-<section class="k-section k-white" id="deroule" aria-labelledby="k-timeline-title">
+<section class="k-section k-white" id="science" aria-labelledby="k-science-title">
  <div class="k-wrap">
-  <div class="k-head"><h2 class="k-h2" id="k-timeline-title">${esc(t.timeline.title)}</h2><p class="k-lead">${esc(t.timeline.lead)}</p></div>
-  <div class="k-timeline" data-reveal aria-hidden="true"><div class="k-tbar"><i></i><i></i><i></i></div><div class="k-tscale"><span>${t.timeline.scale[0]}</span><span>${t.timeline.scale[1]}</span><span><span>${t.timeline.scale[2]}</span><span>${t.timeline.scale[3]}</span></span></div></div>
-  <ol class="k-steps">${t.timeline.steps.map((s, i) => `<li class="k-step"><span class="k-step__n" aria-hidden="true">${i + 1}</span><div class="k-step__t"><h3 class="k-h3">${esc(s.t)}</h3><span>${esc(s.d)}</span></div><p class="k-body">${esc(s.b)}</p></li>`).join('')}</ol>
+  ${eyebrow(t, 'science')}
+  <div class="k-head k-head--split"><h2 class="k-h2" id="k-science-title">${esc(sc.title)}</h2><p class="k-lead">${esc(sc.lead)}</p></div>
+  <div class="k-evidence">${sc.items.map((it) => `<article class="k-ev" data-reveal><div class="k-ev__top"><span class="k-ev__tag">${esc(it.tag)}</span><a class="k-ev__ref" href="#ref-${it.ref}" aria-label="${esc(sc.refsTitle)} ${it.ref}">[${it.ref}]</a></div><p class="k-ev__fig k-num${it.fig.length > 5 ? ' is-long' : ''}">${esc(it.fig)}${it.unit ? `<small>${esc(it.unit)}</small>` : ''}</p><p class="k-ev__text">${esc(it.text)}</p><p class="k-ev__who">${esc(it.who)}</p></article>`).join('')}</div>
+  <p class="k-evidence__note">${esc(sc.note)}</p>
+  <div class="k-refs"><h3 class="k-refs__title">${esc(sc.refsTitle)}</h3><ol>${sc.refs.map(([who, src, what, url], i) => `<li id="ref-${i + 1}"><span class="k-refs__n">${i + 1}</span><span><strong>${esc(who)}</strong> ${esc(src)} ${esc(what)} <a href="${url}" rel="noopener" target="_blank">${esc(refLabel(url))}</a></span></li>`).join('')}</ol></div>
  </div>
 </section>
 
-<section class="k-section" aria-labelledby="k-passport-title">
+<section class="k-section k-dark k-lab" aria-labelledby="k-method-title">
+ <div class="k-wrap">
+  ${eyebrow(t, 'method', true)}
+  <div class="k-head k-head--split"><h2 class="k-h2" id="k-method-title">${esc(me.title)}</h2><p class="k-lead">${esc(me.lead)}</p></div>
+  <ol class="k-rules">${me.items.map(([title, text], i) => `<li data-reveal><span class="k-rules__n">M·${String(i + 1).padStart(2, '0')}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ol>
+ </div>
+</section>
+
+<section class="k-section" id="deroule" aria-labelledby="k-timeline-title">
+ <div class="k-wrap">
+  ${eyebrow(t, 'deroule')}
+  <div class="k-head"><h2 class="k-h2" id="k-timeline-title">${esc(t.timeline.title)}</h2><p class="k-lead">${esc(t.timeline.lead)}</p></div>
+  <div class="k-timeline" data-reveal aria-hidden="true"><div class="k-tbar"><i></i><i></i><i></i></div><div class="k-tscale"><span>${t.timeline.scale[0]}</span><span>${t.timeline.scale[1]}</span><span><span>${t.timeline.scale[2]}</span><span>${t.timeline.scale[3]}</span></span></div></div>
+  <ol class="k-steps">${t.timeline.steps.map((s, i) => `<li class="k-step"><span class="k-step__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div class="k-step__t"><h3 class="k-h3">${esc(s.t)}</h3><span>${esc(s.d)}</span></div><p class="k-body">${esc(s.b)}</p></li>`).join('')}</ol>
+ </div>
+</section>
+
+<section class="k-section k-white" aria-labelledby="k-passport-title">
  <div class="k-wrap k-split">
   <div>
+   ${eyebrow(t, 'passport')}
    <h2 class="k-h2" id="k-passport-title">${esc(t.passport.title)}</h2>
    <p class="k-lead" style="margin-top:22px">${esc(t.passport.body)}</p>
    <ul class="k-list">${t.passport.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -268,25 +403,29 @@ export function home(lang, path) {
   </div>
   <div class="k-passport" aria-label="${esc(t.passport.card.title)} — ${esc(t.passport.card.fake)}">
    <div class="k-passport__top"><div><strong>${esc(t.passport.card.title)}</strong><span>${esc(t.passport.card.sub)}</span></div><span class="k-passport__seal" aria-hidden="true">KŌMØ</span></div>
+   <div class="k-passport__id"><span>${esc(t.passport.card.ref)}</span><span>${esc(t.passport.card.fake)}</span></div>
    ${t.passport.card.rows.map(([name, a, b, unit]) => {
      const isPair = a !== '';
-     return `<div class="k-prow"><span>${esc(name)}</span>${isPair ? `<b><small>${esc(a.split(' ')[0])}</small>${esc(a.split(' ')[1])}</b><b><small>${esc(unit)}</small>${esc(b)}</b>` : `<span></span><b class="k-num">${esc(b)}${unit ? `<small style="margin:0 0 0 4px">${esc(unit)}</small>` : ''}</b>`}</div>`;
+     if (!isPair) return `<div class="k-prow"><span>${esc(name)}</span><span></span><b class="k-num">${esc(b)}${unit ? `<small style="margin:0 0 0 4px">${esc(unit)}</small>` : ''}</b></div>`;
+     const [la, lv] = a.split(' '), as = asymOf(Number(lv), Number(b));
+     return `<div class="k-prow"><span>${esc(name)}<em class="k-num${as > 10 ? ' is-flag' : ''}">${esc(t.passport.card.asym)} ${pct(lang, as, 0)}</em></span><b><small>${esc(la)}</small>${esc(lv)}</b><b><small>${esc(unit)}</small>${esc(b)}</b></div>`;
    }).join('')}
    <ol class="k-prio" aria-label="${esc(t.passport.card.prio)}">${t.passport.card.prios.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
-   <div class="k-passport__foot"><span>KŌMØ Motion</span><span>${esc(t.passport.card.fake)}</span></div>
+   <div class="k-passport__foot"><span>KŌMØ Motion</span><span>${esc(t.passport.card.prio)}</span></div>
   </div>
  </div>
 </section>
 
-<section class="k-section k-white" aria-labelledby="k-traj-title">
+<section class="k-section" aria-labelledby="k-traj-title">
  <div class="k-wrap k-split">
-  <div><h2 class="k-h2" id="k-traj-title">${esc(t.trajectory.title)}</h2><p class="k-lead" style="margin-top:22px">${esc(t.trajectory.body)}</p></div>
-  ${trajSvg(t)}
+  <div>${eyebrow(t, 'traj')}<h2 class="k-h2" id="k-traj-title">${esc(t.trajectory.title)}</h2><p class="k-lead" style="margin-top:22px">${esc(t.trajectory.body)}</p></div>
+  ${trajSvg(t, lang)}
  </div>
 </section>
 
 <section class="k-section k-dark" id="adresses" aria-labelledby="k-venues-title">
  <div class="k-wrap">
+  ${eyebrow(t, 'adresses', true)}
   <div class="k-head" style="margin-bottom:0"><h2 class="k-h2" id="k-venues-title">${esc(v.title)}</h2><p class="k-lead">${esc(v.lead)}</p></div>
   ${coastSvg(t)}
   <div class="k-venues">
@@ -298,6 +437,7 @@ export function home(lang, path) {
 
 <section class="k-section" id="tarifs" aria-labelledby="k-prices-title">
  <div class="k-wrap">
+  ${eyebrow(t, 'tarifs')}
   <div class="k-head"><h2 class="k-h2" id="k-prices-title">${esc(t.prices.title)}</h2></div>
   <div class="k-prices">${t.prices.items.map((p) => `<div class="k-price"><div class="k-price__name">${esc(p.name)}<span>${esc(p.dur)}</span></div><div class="k-price__amount k-num">${money(lang, PRICES[p.key])}</div><p class="k-price__what">${esc(p.what)}</p></div>`).join('')}</div>
   <div class="k-prices__foot"><p class="k-body" style="margin:0">${esc(t.prices.note)}</p><a class="k-btn k-btn--ink" href="${R.book}">${esc(t.prices.cta)}</a></div>
@@ -306,26 +446,28 @@ export function home(lang, path) {
 
 <section class="k-section k-white" aria-labelledby="k-founder-title">
  <div class="k-wrap k-founder">
-  <h2 class="k-h2" id="k-founder-title">${esc(t.founder.title)}</h2>
-  <div class="k-founder__text"><p>${esc(t.founder.p1)}</p><p>${esc(t.founder.p2)}</p><div class="k-founder__sign"><strong>${esc(t.founder.name)}</strong><span>${esc(t.founder.role)}</span></div></div>
+  <div class="k-founder__head">${eyebrow(t, 'founder')}<h2 class="k-h2" id="k-founder-title">${esc(t.founder.title)}</h2></div>
+  <div class="k-founder__text"><p>${esc(t.founder.p1)}</p><p>${esc(t.founder.p2)}</p><div class="k-founder__sign"><img src="/assets/refonte/founder.webp" alt="${esc(t.founder.portrait)}" width="400" height="400" loading="lazy" decoding="async"><div><strong>${esc(t.founder.name)}</strong><span>${esc(t.founder.role)}</span></div></div></div>
  </div>
 </section>
 
 <section class="k-section" id="questions" aria-labelledby="k-faq-title">
  <div class="k-wrap">
+  ${eyebrow(t, 'faq')}
   <div class="k-head"><h2 class="k-h2" id="k-faq-title">${esc(t.faq.title)}</h2></div>
   <div class="k-faq">${t.faq.items.map(([q, a]) => `<details><summary>${esc(q)}<i aria-hidden="true"></i></summary><div class="k-faq__a"><p>${esc(a)}</p></div></details>`).join('')}</div>
  </div>
 </section>
 
-<section class="k-section k-white" aria-labelledby="k-final-title">
+<section class="k-section k-dark k-final-wrap" aria-labelledby="k-final-title">
+ <canvas class="k-final__walk" data-walker aria-hidden="true"></canvas>
  <div class="k-wrap k-final">
   <h2 class="k-h2" id="k-final-title">${esc(t.final.title)}</h2>
   <p class="k-lead">${esc(t.final.lead)}</p>
-  <div class="k-final__cta"><a class="k-btn k-btn--ink" href="${R.book}?lieu=monaco">${esc(v.monaco.cta)}</a><a class="k-btn k-btn--ink" href="${R.book}?lieu=cannes">${esc(v.cannes.cta)}</a></div>
+  <div class="k-final__cta"><a class="k-btn k-btn--light" href="${R.book}?lieu=monaco">${esc(v.monaco.cta)}</a><a class="k-btn k-btn--light" href="${R.book}?lieu=cannes">${esc(v.cannes.cta)}</a></div>
  </div>
 </section>`;
-  return page(lang, { page: 'home', title: t.meta.homeTitle, desc: t.meta.homeDesc, path, canonical: lang === 'fr' ? '/' : R.home, alt: { fr: '/', en: ROUTES.en.home, es: ROUTES.es.home }, ld }, body);
+  return page(lang, { page: 'home', title: t.meta.homeTitle, desc: t.meta.homeDesc, path, canonical: lang === 'fr' ? '/' : R.home, alt: { fr: '/', en: ROUTES.en.home, es: ROUTES.es.home }, ld }, body, ['refonte.js', 'evolution.js']);
 }
 
 // ── Pages lieux ──────────────────────────────────────────────────────────────────────────────────
@@ -338,6 +480,7 @@ export function city(lang, which) {
   const body = `
 <section class="k-page-hero">
  <div class="k-wrap">
+  <p class="k-eyebrow"><i class="k-pulse" aria-hidden="true"></i>${esc(v.coords)}</p>
   <h1 class="k-city"><span class="k-sr">${esc(c.titleSr)} </span>${esc(v.city)}</h1>
   <p class="k-city-sub">${esc(x.sub)}</p>
   <div class="k-cta-row"><a class="k-btn k-btn--ink" href="${R.book}?lieu=${which}">${esc(v.cta)}</a>${which === 'cannes' ? `<a class="k-link" href="${MAPS_CANNES}" rel="noopener" target="_blank">${esc(v.maps)}</a>` : ''}</div>
