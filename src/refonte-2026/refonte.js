@@ -1,14 +1,17 @@
-/* KŌMØ Motion — interactions de la refonte (25/11/2026). Aucune dépendance. */
+/* KŌMØ Motion — interactions du « laboratoire du mouvement » (07/12/2026). Aucune dépendance. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lang = root.lang || 'fr';
   var dec = lang === 'en' ? '.' : ',';
+  var nb = ' ';
   function fmt(n, digits) { return n.toFixed(digits).replace('.', dec); }
+  var io = 'IntersectionObserver' in window;
 
-  /* En-tête : fond translucide au défilement, texte clair au-dessus des sections sombres. */
+  /* En-tête : fond translucide au défilement, texte clair au-dessus des sections sombres, progression de lecture. */
   var header = d.querySelector('[data-header]');
+  var progress = d.querySelector('[data-progress]');
   var darkEls = Array.prototype.slice.call(d.querySelectorAll('.k-hero, .k-dark, .k-footer'));
   function headerState() {
     if (!header) return;
@@ -19,6 +22,10 @@
       if (r.top <= probe && r.bottom > probe) { dark = true; break; }
     }
     header.classList.toggle('is-dark', dark);
+    if (progress) {
+      var max = d.documentElement.scrollHeight - window.innerHeight;
+      progress.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+    }
   }
 
   /* Menu mobile */
@@ -50,7 +57,7 @@
     p = Math.max(0, Math.min(1, p));
     var lit = p * words.length * 1.1;
     for (var i = 0; i < words.length; i++) {
-      var o = 0.18 + 0.82 * Math.max(0, Math.min(1, lit - i));
+      var o = 0.16 + 0.84 * Math.max(0, Math.min(1, lit - i));
       words[i].style.setProperty('--o', o.toFixed(3));
     }
   }
@@ -64,13 +71,28 @@
   window.addEventListener('resize', onScroll);
   headerState(); statementState();
 
-  /* Apparitions liées au contenu (frise, trajectoire, côte, photo). */
-  var io = 'IntersectionObserver' in window;
+  /* Navigation : section en cours soulignée. */
+  var navLinks = d.querySelectorAll('[data-nav]');
+  if (io && navLinks.length) {
+    var byId = {};
+    navLinks.forEach(function (a) { byId[a.getAttribute('data-nav')] = a; });
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) { a.classList.remove('is-here'); });
+        var a = byId[en.target.id]; if (a) a.classList.add('is-here');
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(byId).forEach(function (id) { var s = d.getElementById(id); if (s) so.observe(s); });
+    var heroEl = d.querySelector('[data-hero]'); if (heroEl) so.observe(heroEl);
+  }
+
+  /* Apparitions liées au contenu (frise, trajectoire, côte, photo, preuves, règles). */
   var reveals = d.querySelectorAll('[data-reveal]');
   if (io && !reduce) {
     var ro = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); ro.unobserve(en.target); } });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.25 });
     reveals.forEach(function (el) { ro.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('is-in'); });
@@ -80,10 +102,11 @@
   var stage = d.querySelector('[data-stage]');
   var panels = d.querySelectorAll('[data-panel]');
   if (stage && panels.length) {
-    var vis = stage.querySelectorAll('[data-vis]'), current = 0;
+    var vis = stage.querySelectorAll('[data-vis]'), dots = stage.querySelectorAll('[data-dot]'), current = 0;
     var show = function (i) {
       if (i === current) return; current = i;
       vis.forEach(function (v, k) { v.classList.toggle('is-on', k === i); });
+      dots.forEach(function (v, k) { v.classList.toggle('is-on', k === i); });
     };
     if (io) {
       var po = new IntersectionObserver(function (entries) {
@@ -102,80 +125,156 @@
     inline.forEach(function (el) { el.classList.add('is-on'); });
   }
 
-  /* Hero : entrée orchestrée, puis tracé d'équilibre en direct. */
+  /* Hero : entrée orchestrée. */
   var hero = d.querySelector('[data-hero]');
   if (hero) {
     var start = function () { hero.classList.add('is-in'); };
     if (d.fonts && d.fonts.ready) { Promise.race([d.fonts.ready, new Promise(function (r) { setTimeout(r, 450); })]).then(start); } else { setTimeout(start, 60); }
   }
-  var cv = d.querySelector('[data-trace]');
+
+  /* Console de stabilométrie : centre de pression simulé (Ornstein-Uhlenbeck 2D), fenêtre glissante de 30 s.
+     Statistiques recalculées en continu : ellipse de confiance à 95 % (χ² 2 ddl = 5,991), vitesse moyenne, appui G/D. */
+  var cv = d.querySelector('[data-trace]'), sv = d.querySelector('[data-strip]');
   if (cv && cv.getContext) {
-    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1;
-    var outT = d.querySelector('[data-r="t"]'), outA = d.querySelector('[data-r="a"]'), outV = d.querySelector('[data-r="v"]');
+    var ctx = cv.getContext('2d'), sctx = sv && sv.getContext ? sv.getContext('2d') : null;
+    var W = 0, H = 0, SW = 0, SH = 0, dpr = 1;
+    var out = {
+      t: d.querySelector('[data-r="t"]'), area: d.querySelector('[data-r="area"]'),
+      vel: d.querySelector('[data-r="vel"]'), load: d.querySelector('[data-r="load"]')
+    };
     var size = function () {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (sctx) {
+        var q = sv.getBoundingClientRect(); SW = q.width; SH = q.height;
+        sv.width = Math.round(SW * dpr); sv.height = Math.round(SH * dpr);
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
     };
     size();
-    window.addEventListener('resize', function () { size(); draw(1); });
     var gauss = function () { var u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-    var x = 0, y = 0, vx = 0, vy = 0, pts = [], RATE = 14, MAX = RATE * 30, MM = 1.6;
+    var RATE = 14, WIN = RATE * 30, MM = 1.05, JIT = 0.45, RANGE = 25, SRANGE = 20;
+    var x = 0, y = 0, vx = 0, vy = 0, pts = [], stats = null;
     var stepSim = function () {
       vx = vx * 0.86 - x * 0.045 + gauss() * 0.55; vy = vy * 0.86 - y * 0.03 + gauss() * 0.75;
       x += vx * 0.35; y += vy * 0.35;
-      pts.push([x, y]); if (pts.length > MAX) pts.shift();
+      pts.push([x * MM + gauss() * JIT, y * MM + gauss() * JIT]); if (pts.length > WIN) pts.shift();
     };
-    var map = function (p) {
-      var s = W * 0.031, R = W * 0.37, px = p[0] * s, py = p[1] * s, r = Math.hypot(px, py);
-      if (r > 0) { var k = R * Math.tanh(r / R) / r; px *= k; py *= k; }
-      return [W / 2 + px, H / 2 + py];
+    var compute = function () {
+      var n = pts.length; if (n < 8) return null;
+      var mx = 0, my = 0, i;
+      for (i = 0; i < n; i++) { mx += pts[i][0]; my += pts[i][1]; }
+      mx /= n; my /= n;
+      var sxx = 0, syy = 0, sxy = 0, path = 0;
+      for (i = 0; i < n; i++) {
+        var dx = pts[i][0] - mx, dy = pts[i][1] - my; sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
+        if (i) path += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      }
+      sxx /= n - 1; syy /= n - 1; sxy /= n - 1;
+      var tr = (sxx + syy) / 2, dt = Math.sqrt((sxx - syy) * (sxx - syy) / 4 + sxy * sxy), l1 = tr + dt, l2 = Math.max(tr - dt, 1e-6);
+      return { mx: mx, my: my, a: Math.sqrt(5.991 * l1), b: Math.sqrt(5.991 * l2), ang: 0.5 * Math.atan2(2 * sxy, sxx - syy),
+        area: Math.PI * 5.991 * Math.sqrt(l1 * l2), vel: path / (n / RATE), last: pts[n - 1] };
     };
-    var draw = function (frac) {
+    var scopeGrid = function (cx, cy, k) {
+      ctx.lineWidth = 1;
+      for (var m = -RANGE; m <= RANGE; m += 5) {
+        var major = m % 10 === 0, zero = m === 0;
+        ctx.strokeStyle = zero ? 'rgba(238,241,239,.22)' : major ? 'rgba(238,241,239,.085)' : 'rgba(238,241,239,.04)';
+        var p = Math.round(cx + m * k) + 0.5, q = Math.round(cy + m * k) + 0.5;
+        ctx.beginPath(); ctx.moveTo(p, cy - RANGE * k); ctx.lineTo(p, cy + RANGE * k); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - RANGE * k, q); ctx.lineTo(cx + RANGE * k, q); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(238,241,239,.12)';
+      ctx.beginPath(); ctx.arc(cx, cy, 10 * k, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 20 * k, 0, Math.PI * 2); ctx.stroke();
+    };
+    var drawScope = function (frac) {
       ctx.clearRect(0, 0, W, H);
-      if (pts.length < 2) return;
-      var n = pts.length, chunk = 12;
-      ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.lineWidth = 1.35;
+      var pad = 18, cx = W / 2, cy = H / 2, k = (Math.min(W, H) / 2 - pad) / RANGE;
+      scopeGrid(cx, cy, k);
+      var n = pts.length; if (n < 2) return;
+      var P = function (p) { return [cx + p[0] * k, cy + p[1] * k]; };
+      if (stats) {
+        ctx.save(); ctx.translate(cx + stats.mx * k, cy + stats.my * k); ctx.rotate(stats.ang);
+        ctx.beginPath(); ctx.ellipse(0, 0, stats.a * k, stats.b * k, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(143,208,197,.06)'; ctx.fill();
+        ctx.setLineDash([5, 4]); ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(143,208,197,.85)'; ctx.stroke(); ctx.setLineDash([]);
+        ctx.restore();
+      }
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.lineWidth = 1.15;
+      var chunk = 10;
       for (var i = 1; i < n; i += chunk) {
         var age = i / n;
-        ctx.strokeStyle = 'rgba(203,166,107,' + (0.06 + 0.86 * age * age).toFixed(3) + ')';
+        ctx.strokeStyle = 'rgba(214,180,120,' + (0.05 + 0.9 * age * age).toFixed(3) + ')';
         ctx.beginPath();
-        var a = map(pts[i - 1]); ctx.moveTo(a[0], a[1]);
-        for (var j = i; j < Math.min(n, i + chunk + 1); j++) { var b = map(pts[j]); ctx.lineTo(b[0], b[1]); }
+        var a = P(pts[i - 1]); ctx.moveTo(a[0], a[1]);
+        for (var j = i; j < Math.min(n, i + chunk + 1); j++) { var b = P(pts[j]); ctx.lineTo(b[0], b[1]); }
         ctx.stroke();
       }
-      var p = map(pts[n - 1]), q = map(pts[n - 2]);
+      var p = P(pts[n - 1]), q = P(pts[n - 2]);
       var hx = q[0] + (p[0] - q[0]) * frac, hy = q[1] + (p[1] - q[1]) * frac;
+      ctx.strokeStyle = 'rgba(238,241,239,.25)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(hx, cy - RANGE * k); ctx.lineTo(hx, cy + RANGE * k); ctx.moveTo(cx - RANGE * k, hy); ctx.lineTo(cx + RANGE * k, hy); ctx.stroke();
       var g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 16);
-      g.addColorStop(0, 'rgba(232,206,160,.55)'); g.addColorStop(1, 'rgba(232,206,160,0)');
+      g.addColorStop(0, 'rgba(242,227,198,.6)'); g.addColorStop(1, 'rgba(242,227,198,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, 16, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#F2E3C6'; ctx.beginPath(); ctx.arc(hx, hy, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#F6EBD3'; ctx.beginPath(); ctx.arc(hx, hy, 3.2, 0, Math.PI * 2); ctx.fill();
+    };
+    var drawStrips = function () {
+      if (!sctx) return;
+      sctx.clearRect(0, 0, SW, SH);
+      var lanes = [[0, 'rgba(143,208,197,.95)'], [1, 'rgba(214,180,120,.95)']];
+      var top = 34, gap = 30, laneH = (SH - top - gap - 30) / 2, left = 16, right = SW - 16;
+      for (var L = 0; L < 2; L++) {
+        var y0 = top + L * (laneH + gap), mid = y0 + laneH / 2, ky = (laneH / 2) / SRANGE;
+        sctx.lineWidth = 1;
+        for (var s = 0; s <= 6; s++) {
+          var gx = Math.round(left + (right - left) * s / 6) + 0.5;
+          sctx.strokeStyle = 'rgba(238,241,239,.05)'; sctx.beginPath(); sctx.moveTo(gx, y0); sctx.lineTo(gx, y0 + laneH); sctx.stroke();
+        }
+        sctx.strokeStyle = 'rgba(238,241,239,.16)'; sctx.beginPath(); sctx.moveTo(left, Math.round(mid) + 0.5); sctx.lineTo(right, Math.round(mid) + 0.5); sctx.stroke();
+        sctx.strokeStyle = 'rgba(238,241,239,.06)'; sctx.strokeRect(left + 0.5, y0 + 0.5, right - left - 1, laneH - 1);
+        var n = pts.length; if (n < 2) continue;
+        sctx.strokeStyle = lanes[L][1]; sctx.lineWidth = 1.2; sctx.lineJoin = 'round'; sctx.beginPath();
+        for (var i = 0; i < n; i++) {
+          var px = right - (n - 1 - i) * (right - left) / (WIN - 1), py = mid + Math.max(-SRANGE, Math.min(SRANGE, pts[i][L])) * ky;
+          if (i) sctx.lineTo(px, py); else sctx.moveTo(px, py);
+        }
+        sctx.stroke();
+        var ly = mid + Math.max(-SRANGE, Math.min(SRANGE, pts[n - 1][L])) * ky;
+        sctx.fillStyle = lanes[L][1]; sctx.beginPath(); sctx.arc(right, ly, 2.6, 0, Math.PI * 2); sctx.fill();
+      }
     };
     var readout = function (seconds) {
-      if (!outT) return;
-      var n = pts.length, sum = 0, path = 0;
-      for (var i = 0; i < n; i++) { sum += Math.hypot(pts[i][0], pts[i][1]); if (i) path += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); }
-      var amp = n ? 2 * sum / n * MM : 0, vel = n > 1 ? path * MM / (n / RATE) : 0;
-      outT.textContent = fmt(seconds, 1) + ' s';
-      outA.textContent = fmt(amp, 0) + ' mm';
-      outV.textContent = fmt(vel, 1) + ' mm/s';
+      if (!out.t) return;
+      out.t.textContent = fmt(seconds, 1) + nb + 's';
+      if (!stats) return;
+      out.area.textContent = Math.round(stats.area) + nb + 'mm²';
+      out.vel.textContent = fmt(stats.vel, 1) + nb + 'mm/s';
+      // Appui : 50/50 déplacé par la position médio-latérale du centre de pression (1 mm ≈ 0,9 point).
+      var right = Math.max(40, Math.min(60, 50 + stats.last[0] * 0.9));
+      out.load.textContent = fmt(100 - right, 1) + '\u2009/\u2009' + fmt(right, 1) + (lang === 'en' ? '%' : '\u202F%');
     };
+    window.addEventListener('resize', function () { size(); drawScope(1); drawStrips(); });
     if (reduce) {
-      for (var k = 0; k < MAX; k++) stepSim();
-      draw(1); readout(30);
+      for (var k0 = 0; k0 < WIN + RATE * 4; k0++) stepSim();
+      stats = compute(); drawScope(1); drawStrips(); readout(30);
     } else {
-      for (var w = 0; w < RATE * 4; w++) stepSim();
-      var running = true, visible = true, last = 0, acc = 0, t0 = 0;
+      for (var w = 0; w < RATE * 12; w++) stepSim();
+      stats = compute();
+      var running = true, visible = true, last = 0, acc = 0, t0 = 0, frame = 0;
       var loop = function (now) {
         if (!running) return;
-        if (!last) { last = now; t0 = now; }
+        if (!last) { last = now; if (!t0) t0 = now - 12000; }
         var dt = Math.min(100, now - last); last = now; acc += dt;
-        var stepMs = 1000 / RATE;
-        while (acc >= stepMs) { stepSim(); acc -= stepMs; }
-        draw(acc / stepMs);
-        var el = ((now - t0) / 1000) % 30;
-        readout(el);
+        var stepMs = 1000 / RATE, stepped = false;
+        while (acc >= stepMs) { stepSim(); acc -= stepMs; stepped = true; }
+        if (stepped) stats = compute();
+        drawScope(acc / stepMs);
+        if (stepped) drawStrips();
+        if (frame++ % 6 === 0) readout(((now - t0) / 1000) % 30);
         requestAnimationFrame(loop);
       };
       var resume = function () { if (!running && visible && !d.hidden) { running = true; last = 0; requestAnimationFrame(loop); } };
