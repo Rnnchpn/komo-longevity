@@ -257,6 +257,7 @@ const scripts = [
   'scripts/build-pulse-v14.mjs',
   // 21/11/2026 : protocole unique, version unique, aucun fichier orphelin, aucune trace Online.
   'scripts/pulse-v14-standard-qa.mjs',
+  'scripts/reynald-locomotor-longevity-qa.mjs',
   'scripts/pulse-v14-qa.mjs',
   // Simplified Motion entry and protected operator dossier creation (no real health data until compliance clearance).
   'scripts/pulse-motion-direct-qa-20261109.mjs',
@@ -293,6 +294,10 @@ const scripts = [
   'scripts/pulse-audio-posture-qa.mjs',
   // Lateral photo and single-leg start/stop tests with synthetic, non-patient landmarks.
   'scripts/pulse-profile-unipodal-qa.mjs',
+  // 02/12/2026 : consultation iPad v3 (HumanTrak, préhension, parcours Longévité / Performance / Complet).
+  'scripts/pulse-consultation-ipad-qa-20261202.mjs',
+  // 03/12/2026 : consultation iPad v3.1, simulation 3D en direct (HumanTrak, DynaMo, ForceDecks), carte du corps 3D.
+  'scripts/pulse-consultation-3d-qa-20261203.mjs',
   // Absolute final storefront pass: consistent online/on-site Motion offers for FR/EN/ES.
   'scripts/komo-offers-online-20261029.mjs',
   // Absolute final premium visual layer and regression checks. Business logic untouched.

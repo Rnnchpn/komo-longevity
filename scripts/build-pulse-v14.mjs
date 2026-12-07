@@ -1,9 +1,12 @@
 import { rm, mkdir, cp, readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 
 const root=process.cwd();
 const src=join(root,'pulse-v14-src');
 const out=join(root,'site','pulse-v14');
+const release=spawnSync(process.execPath,['scripts/pulse-v14-release.mjs','20261205-reynald-locomotor'],{cwd:root,stdio:'inherit'});
+if(release.status!==0)throw new Error('[pulse-v14] release versioning failed');
 
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});

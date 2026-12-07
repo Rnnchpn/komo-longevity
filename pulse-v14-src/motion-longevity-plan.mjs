@@ -4,7 +4,7 @@
 // Sources des repères : EWGSOP2 (préhension, marche), AWGS 2019 (marche 1,0 m/s), Rikli & Jones / CDC STEADI
 // (lever de chaise 30 s), Araujo BJSM 2022 (appui unipodal 10 s), JOA (Two-Step), VALD (asymétrie > 10 %),
 // Alcazar 2020–2021 (puissance relative au lever de chaise : équation, seuils 2,6 / 2,1 W/kg, MCID).
-import {stsRelativePower,stsRepsForPower,STS_POWER_LOW,STS_POWER_MCID} from './motion-protocol.mjs?v=20261125-flash-bilingue-v1';
+import {stsRelativePower,stsRepsForPower,STS_POWER_LOW,STS_POWER_MCID} from './motion-protocol.mjs?v=20261203-consultation-3d';
 export const LONGEVITY_PLAN_VERSION='KOMO_LONGEVITY_PLAN_V1';
 export const ZONES={
  priority:{label:'Priorité',rank:3},
@@ -21,6 +21,7 @@ const F=(r,id,key)=>{const x=done(r,id)?.fields?.[key];return finite(x)?x:null};
 const D=(r,id,key)=>{const x=done(r,id)?.derived?.[key];return finite(x)?x:null};
 const V=(r,id)=>{const x=done(r,id)?.value;return finite(x)?x:null};
 const maxOrNull=(a,b)=>a===null&&b===null?null:Math.max(a??0,b??0);
+const minOrNull=(a,b)=>a===null&&b===null?null:a===null?b:b===null?a:Math.min(a,b);
 const worst=(...zones)=>zones.filter(Boolean).sort((a,b)=>ZONES[b].rank-ZONES[a].rank)[0]||'missing';
 
 // Lever de chaise 30 s — sous la moyenne (CDC STEADI, Rikli & Jones) et standard d'autonomie (Rikli & Jones 2013).
@@ -104,6 +105,21 @@ export function assessCapacities(results={},profile={}){
  const weakestLsi=lsis.slice().sort((a,b)=>a[1]-b[1])[0]||null;
  const largestAsym=asyms.slice().sort((a,b)=>b[1]-a[1])[0]||null;
  const arms=V(results,'arms');
+ // Mobilité · HumanTrak (v3.0.0, 02/12/2026). Dorsiflexion en charge : sous 35°, mobilité de cheville limitée
+ // (repère usuel du test de fente en charge ; 34° associé à 2,5 fois plus de blessures chez des recrues, Pope 1998) ;
+ // 5° ou plus d'écart entre les deux chevilles est à surveiller. Les autres angles HumanTrak sont suivis dans le temps.
+ const dfl=F(results,'ht_dorsiflexion','ht_df_left_deg'),dfr=F(results,'ht_dorsiflexion','ht_df_right_deg');
+ const dfWeak=dfl!==null&&dfr!==null?Math.min(dfl,dfr):dfl??dfr;
+ const dfGap=dfl!==null&&dfr!==null?Math.abs(dfl-dfr):null;
+ const dfZone=dfWeak===null?'missing':dfWeak<35||(dfGap!==null&&dfGap>=5)?'consolidate':'solid';
+ const sqDepth=minOrNull(F(results,'ht_squat','sq_knee_left_deg'),F(results,'ht_squat','sq_knee_right_deg'))??
+  minOrNull(F(results,'ht_overhead_squat','ohs_knee_left_deg'),F(results,'ht_overhead_squat','ohs_knee_right_deg'));
+ const sqTrunk=F(results,'ht_squat','sq_trunk_deg')??F(results,'ht_overhead_squat','ohs_trunk_deg');
+ const gaitKnee=minOrNull(F(results,'ht_gait','htg_knee_left_deg'),F(results,'ht_gait','htg_knee_right_deg'));
+ const gaitHip=minOrNull(F(results,'ht_gait','htg_hip_ext_left_deg'),F(results,'ht_gait','htg_hip_ext_right_deg'));
+ const hipIr=minOrNull(F(results,'ht_hip_rotation','ht_hip_ir_left_deg'),F(results,'ht_hip_rotation','ht_hip_ir_right_deg'));
+ const mobilityMeasured=[dfWeak,sqDepth,gaitKnee,gaitHip,hipIr].some(x=>x!==null);
+ const mobZone=dfZone!=='missing'?dfZone:mobilityMeasured?'follow':'missing';
 
  const capacities=[
   {id:'walk',name:'Marche',zone:worst(speedZone,twoZone),
@@ -146,6 +162,16 @@ export function assessCapacities(results={},profile={}){
     ...(headFwd!==null?[measure('Avancée de la tête (photo de profil)',fr(headFwd,0),'°','follow','oreille par rapport à l’épaule · suivi personnel')]:[]),
     ...(arms!==null?[measure('Élévation des bras 30 s',arms,'mouvements','follow','suivi personnel')]:[])]}
  ];
+ // Mobilité (HumanTrak) : listée seulement si au moins une mesure existe (anciens bilans inchangés).
+ if(mobilityMeasured)capacities.push({id:'mobility',name:'Mobilité et marche 3D',zone:mobZone,
+  why:'Une cheville qui plie bien et des hanches mobiles allongent le pas, amortissent les chocs et protègent genoux et dos. La mobilité se gagne en quelques semaines d’exercices réguliers.',
+  measures:[measure('Dorsiflexion de cheville (côté le plus raide)',dfWeak===null?null:fr(dfWeak,0),'°',dfZone,
+    'repère : 35° ou plus'+(dfGap!==null?' · écart gauche-droite '+fr(dfGap,0)+'° (à surveiller dès 5°)':'')),
+   measure('Profondeur du squat (flexion des genoux)',sqDepth===null?null:fr(sqDepth,0),'°',sqDepth===null?'missing':'follow',
+    (sqTrunk===null?'':'tronc incliné de '+fr(sqTrunk,0)+'° · ')+'HumanTrak · suivi personnel'),
+   measure('Marche · flexion du genou en oscillation',gaitKnee===null?null:fr(gaitKnee,0),'°',gaitKnee===null?'missing':'follow','côté le plus faible · HumanTrak · suivi personnel'),
+   measure('Marche · extension de hanche en fin d’appui',gaitHip===null?null:fr(gaitHip,0),'°',gaitHip===null?'missing':'follow','côté le plus faible · HumanTrak · suivi personnel'),
+   measure('Rotation interne de hanche (côté le plus raide)',hipIr===null?null:fr(hipIr,0),'°',hipIr===null?'missing':'follow','HumanTrak · suivi personnel')]});
  // Jauges du passeport (23/11/2026) : valeur du patient sur une échelle à trois zones (priorité, à consolider,
  // solide) et objectif à 6 semaines, avec les mêmes seuils que les zones ci-dessus. Plus haut = mieux pour toutes.
  const G=(value,min,max,cuts,unit,decimals,target,label)=>value===null||value===undefined?null:
@@ -156,10 +182,11 @@ export function assessCapacities(results={},profile={}){
   balance:G(weak,0,30,[10,29.95],'s',1,weak!==null&&weak<10?10:weak!==null&&weak<29.95?30:null,'Sur un pied, côté faible'),
   strength:G(gripKg,0,low+25,[low,low+5],'kg',1,gripKg!==null&&gripKg<low?low:null,'Préhension, meilleur côté'),
   symmetry:G(weakestLsi?weakestLsi[1]:null,60,100,[80,90],'%',0,weakestLsi&&weakestLsi[1]<90?90:null,
-   weakestLsi?weakestLsi[0]+', côté faible / côté fort':'')
+   weakestLsi?weakestLsi[0]+', côté faible / côté fort':''),
+  mobility:G(dfWeak,15,55,[30,35],'°',0,dfWeak!==null&&dfWeak<35?Math.min(35,dfWeak+5):null,'Dorsiflexion de cheville, côté le plus raide')
  };
  capacities.forEach(c=>{c.gauge=gauges[c.id]||null});
- const context={speed,twoIdx,two:two?.value??null,chair,below,standard,power,powerLow,powerRepsLow,weak,bl,br,gripKg,low,weakestLsi,largestAsym,posture,headFwd,qsAsym};
+ const context={dfWeak,dfGap,speed,twoIdx,two:two?.value??null,chair,below,standard,power,powerLow,powerRepsLow,weak,bl,br,gripKg,low,weakestLsi,largestAsym,posture,headFwd,qsAsym};
  return {capacities,context};
 }
 
@@ -205,13 +232,21 @@ const EX={
   dose:'2 × 10',frequency:'tous les jours',
   instructions:'Dos au mur, rentrer le menton, coller la tête et les épaules au mur, glisser les bras vers le haut.',
   progression:'Tenir 5 s en haut.',caution:'Sans forcer la nuque.'}),
+ ankle:z=>({key:'ankle',capacity:'mobility',title:'Genou au mur',purpose:'Mobilité de cheville',
+  dose:'2 × 10 par côté, côté le plus raide en premier',frequency:'tous les jours',
+  instructions:'Face à un mur, un pied devant, talon au sol : pousser le genou vers le mur sans décoller le talon, tenir 2 s, revenir. Reculer le pied d’un centimètre quand le genou touche facilement.',
+  progression:'Pied plus loin du mur, puis tenir 20 s en fin de mouvement.',caution:'Étirement doux, sans douleur à l’avant de la cheville.'}),
+ squatmob:z=>({key:'squatmob',capacity:'mobility',title:'Squat assisté',purpose:'Mobilité de hanche et de cheville',
+  dose:'2 × 8 lents',frequency:'3 fois par semaine',
+  instructions:'Mains sur le plan de travail ou une poignée de porte, descendre lentement aussi bas que possible talons au sol, rester 3 s, remonter.',
+  progression:'Moins d’appui, puis bras tendus devant soi.',caution:'Amplitude sans douleur de genou ou de hanche.'}),
  walk:()=>({key:'walk',capacity:'walk',title:'Marche quotidienne',purpose:'Activité de fond',
   dose:'20 à 30 min',frequency:'tous les jours',
   instructions:'À une allure qui permet de parler, idéalement en une ou deux fois.',
   progression:'+5 min par semaine jusqu’à 30–45 min.',caution:'Adapter à la fatigue et aux symptômes.'})
 };
-const BY_CAPACITY={walk:['brisk','lunge'],legs:['chair','calf'],balance:['stand','tandem'],strength:['grip','knee'],symmetry:['hip','posture']};
-const RELEVANCE=['walk','legs','balance','strength','symmetry'];
+const BY_CAPACITY={walk:['brisk','lunge'],legs:['chair','calf'],balance:['stand','tandem'],strength:['grip','knee'],symmetry:['hip','posture'],mobility:['ankle','squatmob']};
+const RELEVANCE=['walk','legs','balance','strength','symmetry','mobility'];
 
 // Objectifs calés sur la reproductibilité (22/11/2026) : un objectif plus petit que la marge d'erreur
 // de la mesure ne pourrait pas être distingué du hasard au contrôle. Marche 0,1 m/s, chaise 2 levers,
@@ -236,6 +271,11 @@ function objective(c,ctx){
  if(c.id==='strength'){
   if(ctx.gripKg===null)return 'Force : un gain de plus de 20 % au contrôle';
   return ctx.gripKg<ctx.low?'Préhension ≥ '+ctx.low+' kg':'Préhension : +5 kg, visé à 12 semaines';
+ }
+ if(c.id==='mobility'){
+  if(ctx.dfWeak!==null&&ctx.dfWeak<35)return 'Dorsiflexion de cheville ≥ '+fr(Math.min(35,ctx.dfWeak+5),0)+'° du côté le plus raide';
+  if(ctx.dfGap!==null&&ctx.dfGap>=5)return 'Écart de dorsiflexion gauche-droite < 5°';
+  return 'Garder la mobilité de cheville et de hanche';
  }
  if(c.id==='symmetry'){
   if(ctx.weakestLsi&&ctx.weakestLsi[1]<90)return ctx.weakestLsi[0]+' : côté faible ≥ 90 % du côté fort';

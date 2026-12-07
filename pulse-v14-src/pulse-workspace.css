@@ -545,3 +545,7 @@ body:has(.app-shell-pro){background:var(--pw-canvas)}
 @media (max-width:640px){.app-shell-pro .op-new-chooser-options,.app-shell-pro .op-flash-grid{grid-template-columns:1fr}}
 .app-shell-pro .op-start-panel #opLiveNewConsult{grid-column:1/-1;justify-self:start}
 .app-shell-pro .op-sex-choice--two label span{display:grid;margin:0;place-items:center;min-height:52px;padding:0 6px;border:1px solid var(--pw-line-strong);border-radius:11px;background:#fff;  font:600 15px/1.1 var(--pw-sans);color:var(--pw-ink-2);text-align:center;transition:background .12s,border-color .12s,color .12s}
+.app-shell-pro .op-ipad-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;margin:0 0 18px;border-radius:18px;background:#1B2924;color:#EEE6D4;text-decoration:none}
+.app-shell-pro .op-ipad-entry b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:500}
+.app-shell-pro .op-ipad-entry small{display:block;color:#A9B7AF;font-size:14px;margin-top:2px;max-width:62ch}
+.app-shell-pro .op-ipad-entry .button{flex:none}

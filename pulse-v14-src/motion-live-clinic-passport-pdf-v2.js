@@ -1,6 +1,6 @@
 // KŌMØ Motion Passport — vos capacités, vos 3 priorités, votre programme maison et vos objectifs à 6 semaines.
 // Browser-only jsPDF output. Never send questionnaire, camera or PDF to a server.
-import {CLINIC_PASSPORT_VERSION} from './motion-live-clinic-passport-v2.mjs?v=20261125-flash-bilingue-v1';
+import {CLINIC_PASSPORT_VERSION} from './motion-live-clinic-passport-v2.mjs?v=20261203-consultation-3d';
 const cleaner=value=>String(value??'')
  .replace(/[Ōōø]/g,'o').replace(/œ/g,'oe').replace(/Œ/g,'OE')
  .replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[—–‑−]/g,'-').replace(/²/g,'2').replace(/³/g,'3')
@@ -172,8 +172,10 @@ export async function downloadClinicPassport(report,category='all'){
   words(lp.headline||'',M+46,66.5,C-46,{sz:9,lh:4,max:1,bold:true,col:P.dark});
   legend(M,75);
   let y=80;
+  // v3.0.0 : une 6e capacité (mobilité HumanTrak) passe en mise en page compacte pour tenir sur la page.
+  const compact=lp.capacities.length>5;
   lp.capacities.forEach(c=>{
-   box(M,y,C,36,P.sand,2.5);
+   box(M,y,C,compact?30:36,P.sand,2.5);
    txt(c.name,M+6,y+7.5,{sz:10.5,bold:true,col:P.dark});
    pill(c.zone,R-5,y+7.5);
    const shown=c.measures.filter(m=>m.value!==null&&m.value!==undefined).slice(0,2);
@@ -186,8 +188,8 @@ export async function downloadClinicPassport(report,category='all'){
     txt(c.gauge.label,M+98,y+13.2,{sz:6.4,col:P.muted});
     gauge(M+98,y+17,C-104,c.gauge,{valueLabel:false});
    }else if(shown.length)words('Suivi personnel : pas de repère publié, on compare vos mesures d’un bilan à l’autre.',M+98,y+15,C-104,{sz:6.8,lh:3.2,max:2,col:P.muted});
-   words(c.why,M+6,y+29.8,C-12,{sz:6.4,lh:3,max:2,col:P.muted});
-   y+=37.6;
+   if(!compact)words(c.why,M+6,y+29.8,C-12,{sz:6.4,lh:3,max:2,col:P.muted});
+   y+=compact?31.6:37.6;
   });
   txt('Repères de population, présentés sans score clinique inventé ni âge du mouvement : ils orientent le programme, ils ne posent pas de diagnostic.',
    M,Math.min(y+3,278),{sz:6.4,col:P.muted});

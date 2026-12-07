@@ -1,5 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
-import { STEPS as PROTOCOL_STEPS } from './motion-protocol.mjs?v=20261125-flash-bilingue-v1';
+import { STEPS as PROTOCOL_STEPS } from './motion-protocol.mjs?v=20261203-consultation-3d';
 
 const SUPABASE_URL='https://uqlolefsiktbznnymriy.supabase.co';
 const SUPABASE_KEY='sb_publishable_3sUsinfJ_nMFI44OXozkKQ_jmGG8w7n';
@@ -798,17 +798,20 @@ async function motionLiveAPI(body){
 }
 async function openOperatorCamera(sessionId,containerId){
   try{
-    const camera=await import('./motion-live-operator-video-v1.js?v=20261125-flash-bilingue-v1');
+    const camera=await import('./motion-live-operator-video-v1.js?v=20261203-consultation-3d');
     await camera.openMotionOperatorVideo({sessionId,signal:motionLiveAPI,containerId});
   }catch(error){console.error('[Operator camera]',error);toast(error.message||'Connexion caméra momentanément indisponible.')}
 }
-// Préparation de la salle (protocole v2.4, sans caméra) : coches mémorisées sur cet ordinateur pour la journée.
+// Préparation de la salle — protocole Motion 3.0, stations A / H / B / C.
+// Les coches sont mémorisées localement pour la journée ; elles ne remplacent pas le contrôle opérateur.
 const ROOM_PREP=[
- ['forcedecks','<b>ForceDecks</b> : les deux plateformes allumées, appairées à l’app, posées à plat'],
+ ['dynamo','<b>DynaMo Plus</b> chargé, poignée et pads disponibles, table d’examen libre'],
+ ['humantrak','<b>HumanTrak</b> allumé, profil associé au code dossier, zone de capture dégagée (≈ 3 × 3 m), éclairage sans contre-jour'],
+ ['humantrak_custom','<b>HumanTrak · test personnalisé KŌMØ</b> « Marche de profil » disponible dans Test Library si le parcours inclut ht_gait'],
+ ['forcedecks','<b>ForceDecks</b> : les deux plateformes allumées, appairées à l’application, posées à plat et calibrées'],
  ['height','<b>Taille</b> : toise ou ruban fixé au mur'],
  ['chair','<b>Chaise</b> d’environ 43 cm, sans accoudoirs, calée contre le mur'],
- ['walkway','<b>Couloir</b> : ligne de départ, ligne à 4 m, repère à 6 m (scotch au sol)'],
- ['dynamo','<b>DynaMo Plus</b> chargé, poignée et pad à portée, table d’examen libre']
+ ['walkway','<b>Couloir</b> : ligne de départ, ligne à 4 m, repère à 6 m (scotch au sol)']
 ];
 function bindRoomPrep(){
  const key='komo_room_prep_'+new Date().toISOString().slice(0,10);
@@ -824,16 +827,17 @@ function motionLiveMonitor(){
   heading('Consultation',isProductionCenter()?'Consultation réelle':'Démonstration');
   const real=isProductionCenter();
   $('#view').innerHTML=`<div class="op-live-dashboard" data-live-state="start">
+    <a class="op-ipad-entry" href="./consultation/"><span><b>Consultation iPad · protocole 3.0</b><small>HumanTrak, DynaMo et ForceDecks, parcours Longévité, Performance ou Complet, questionnaires sur l’iPad et rapport complet.</small></span><span class="button primary">Ouvrir</span></a>
     <ol class="op-journey" aria-label="Étapes de la consultation">
       <li data-journey="patient"><b>1</b><span>Patient</span></li>
       <li data-journey="tests"><b>2</b><span>Tests</span></li>
       <li data-journey="questionnaire"><b>3</b><span>Questionnaire</span></li>
       <li data-journey="report"><b>4</b><span>Rapport</span></li>
     </ol>
-    <header class="op-live-head"><div><h2>Nouvelle consultation</h2><p>Choisis le patient présent : les tests s’ouvrent directement, sans iPhone ni caméra.</p></div><button type="button" class="button secondary" id="opLiveRefresh">Actualiser</button></header>
+    <header class="op-live-head"><div><h2>Nouvelle consultation</h2><p>Choisis le dossier du participant. Le parcours supervisé regroupe DynaMo, HumanTrak, ForceDecks et marche ; aucune liaison iPhone n’est nécessaire.</p></div><button type="button" class="button secondary" id="opLiveRefresh">Actualiser</button></header>
     <section class="op-start-panel"><div><h3>Qui consultes-tu ?</h3><p>${real?'Code dossier du patient présent (créé dans Patients).':'Dossier fictif de démonstration.'}</p></div><label>${real?'Patient (code dossier)':'Patient de démonstration'}<select id="opLivePatientChoice"></select></label><button type="button" class="button primary" id="opLiveBegin">Démarrer la consultation</button><button type="button" class="button secondary" id="opLiveNewConsult">Nouveau patient · classique ou flash</button><p class="op-start-help" id="opLiveStartHelp" role="status">Une seule consultation à la fois · les bilans terminés restent archivés.</p></section>
     <section class="op-prep" aria-label="Préparer la salle"><div class="op-prep-head"><h3>Salle prête ?</h3><span id="opPrepCount"></span></div>
-      <p>À cocher avant de faire entrer le patient. Les tests suivent cet ordre : DynaMo assis, plateformes ForceDecks, marche 4 m, lever de chaise 30 s.</p>
+      <p>À vérifier avant la session. Ordre des stations : DynaMo assis, HumanTrak (mobilité et marche 3D), ForceDecks, marche chronométrée et lever de chaise.</p>
       <ul class="op-prep-list">${ROOM_PREP.map(([id,label])=>'<li><label><input type="checkbox" data-prep="'+id+'"><span>'+label+'</span></label></li>').join('')}</ul>
     </section>
     <section class="op-checkin-section op-rooms-section"><h3>Consultation en cours</h3><div id="opLiveRooms" aria-live="polite"><p>Recherche de la consultation…</p></div></section>
@@ -841,7 +845,7 @@ function motionLiveMonitor(){
     <details class="op-live-advanced" ${real?'hidden':''}><summary>Option avancée : préparation fictive par QR code</summary><button type="button" class="button secondary" id="opLiveCreateCheckin">Créer une invitation fictive</button>
     <div id="opLiveInvite" class="op-checkin-invitation" hidden></div>
     <section class="op-checkin-section"><h3>Préparations reçues</h3><div id="opCheckinQueue" aria-live="polite"><p>Recherche des préparations…</p></div></section></details>
-    <p class="op-live-caution">${real?'Consultation réelle, sans caméra : les mesures viennent des plateformes, du DynaMo et du chrono PULSE. PULSE ne contient que le code dossier ; l’identité reste sur la fiche papier. Chaque mesure est validée par toi avant d’être retenue.':'Démonstration, sans caméra : plateformes, DynaMo et chrono PULSE. Dossiers fictifs uniquement ; résultats exploratoires confirmés par l’opérateur.'}</p>
+    <p class="op-live-caution">${real?'Session réelle supervisée : les résultats sont relevés dans les applications VALD (DynaMo, HumanTrak, ForceDecks) puis saisis et validés dans Pulse. Vérifie le code dossier, le consentement et chaque mesure avant validation.':'Démonstration : les valeurs sont saisies manuellement depuis les applications VALD. Dossiers fictifs uniquement ; résultats exploratoires confirmés par l’opérateur.'}</p>
   </div>`;
   $('#opLiveRefresh').onclick=()=>loadMotionLiveRooms(true);
   bindRoomPrep();
@@ -850,6 +854,15 @@ function motionLiveMonitor(){
   if(patientChoice){
    patientChoice.innerHTML=demoPatients.map(p=>'<option value="'+esc(p.id)+'">'+esc(patientLabel(p))+'</option>').join('');
    if(consultablePatient(S.patient)&&demoPatients.some(p=>p.id===S.patient.id))patientChoice.value=S.patient.id;
+   // Préselection pratique : Marcel uniquement si un seul dossier actif correspond exactement au prénom.
+   // Aucun dossier n'est créé automatiquement et le démarrage reste une action explicite de l'opérateur.
+   const marcelMatches=demoPatients.filter(p=>String(p.preferred_name||p.first_name||'').trim().toLocaleLowerCase('fr-FR')==='marcel');
+   if(marcelMatches.length===1){
+    patientChoice.value=marcelMatches[0].id;
+    $('#opLiveStartHelp').textContent='Dossier Marcel présélectionné : vérifie le code dossier et le consentement avant de démarrer.';
+   }else if(marcelMatches.length>1){
+    $('#opLiveStartHelp').textContent='Plusieurs dossiers Marcel : sélectionne manuellement le bon dossier avant de démarrer.';
+   }
    if(!demoPatients.length){
     $('#opLiveBegin').disabled=true;
     $('#opLiveStartHelp').textContent=isProductionCenter()?'Aucun dossier : crée d’abord le dossier du patient dans Patients (code + année de naissance).':'Aucun dossier fictif : crée un dossier de démonstration dans Patients.';
@@ -1128,7 +1141,7 @@ async function operator(){
   $('#view').innerHTML='<div id="motionConsultRoot"></div>';
   const root=$('#motionConsultRoot');
   try{
-    motionConsultModule=await import('./motion-live-operator-consult-v1.js?v=20261125-flash-bilingue-v1');
+    motionConsultModule=await import('./motion-live-operator-consult-v1.js?v=20261203-consultation-3d');
     if(root?.isConnected&&S.mode==='pro'&&location.hash==='#operator')
       await motionConsultModule.mountOperatorConsultation({root,patient:S.patient,api:motionLiveAPI,
         practitioner:String(S.profile?.display_name||[S.profile?.first_name,S.profile?.last_name].filter(Boolean).join(' ')||'').trim(),

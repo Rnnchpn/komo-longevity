@@ -19,8 +19,14 @@ const STEPS:string[]=SPEC.steps.map((x:any)=>x.id);
 const COMPLEMENTS:string[]=(SPEC.complements||[]).map((x:any)=>x.id);
 const STEP_SPEC:Record<string,any>=Object.fromEntries([...SPEC.steps,...(SPEC.complements||[])].map((x:any)=>[x.id,x]));
 const SKIP_REASONS:string[]=SPEC.skip_reasons;
+const TRACKS:string[]=SPEC.tracks||["complete"];
 const PROTOCOL_STAMP={id:SPEC.protocol.id,version:SPEC.protocol.version,code:SPEC.protocol.code,
  mode:SPEC.protocol.mode,device_set:SPEC.protocol.device_set,test_order:STEPS};
+function protocolStampForTrack(track:string){
+ const included=(SPEC.steps as any[]).filter(x=>!Array.isArray(x.tracks)||x.tracks.includes(track)).map(x=>x.id);
+ const deviceSet=track==='locomotor_longevity'?['dynamo_plus','forcedecks_mini','stopwatch','tape']:PROTOCOL_STAMP.device_set;
+ return {...PROTOCOL_STAMP,device_set:deviceSet,test_order:included};
+}
 type FieldSpec={key:string;min:number;max:number;decimals:number;optional?:boolean};
 const INSTRUMENTED:Record<string,{fields:FieldSpec[];choices:{key:string;options:string[]}[];pair?:[string,string]}>=
  Object.fromEntries([...SPEC.steps,...(SPEC.complements||[])].filter((x:any)=>x.kind==="fields").map((x:any)=>[x.id,{fields:x.fields,choices:x.choices||[],pair:x.pair}]));
@@ -117,7 +123,39 @@ const ANSWER_CHOICES:Record<string,string[]>={
  smoking:["never","former","current"],medications:["0to2","3to4","5plus"],
  // 24/11/2026 : douleur (EVA 0–10 : lombaire, membre inférieur, générale) et ODI (10 rubriques notées 0–5).
  ...Object.fromEntries(["evaBack","evaLeg","evaGeneral"].map(k=>[k,Array.from({length:11},(_,i)=>String(i))])),
- ...Object.fromEntries(Array.from({length:10},(_,i)=>["odi"+(i+1),["0","1","2","3","4","5"]]))
+ ...Object.fromEntries(Array.from({length:10},(_,i)=>["odi"+(i+1),["0","1","2","3","4","5"]])),
+ // 02/12/2026 (v3.0.0) : latéralité, SARC-F, Short FES-I, FRAIL, activité (EVS), profil sportif, Hooper.
+ handDominant:["right","left","both"],
+ footDominant:["right","left","both"],
+ sarcf_strength:["0","1","2"],
+ sarcf_walk:["0","1","2"],
+ sarcf_chair:["0","1","2"],
+ sarcf_stairs:["0","1","2"],
+ sarcf_falls:["0","1","2"],
+ fesi_dress:["1","2","3","4"],
+ fesi_bath:["1","2","3","4"],
+ fesi_chair:["1","2","3","4"],
+ fesi_stairs:["1","2","3","4"],
+ fesi_reach:["1","2","3","4"],
+ fesi_slope:["1","2","3","4"],
+ fesi_social:["1","2","3","4"],
+ frail_fatigue:["all","most","some","little","none"],
+ frail_resistance:["yes","no"],
+ frail_ambulation:["yes","no"],
+ frail_illness:["0to4","5plus"],
+ frail_weight:["yes","no"],
+ evs_days:["0","1","2","3","4","5","6","7"],
+ evs_minutes:["0","10","20","30","45","60","90","120","150"],
+ sportMain:["running","football","tennis","golf","cycling","swimming","rugby","basketball","combat","ski","strength","other"],
+ sportLevel:["leisure","regional","national","elite"],
+ sportVolume:["lt3","3to6","6to10","gt10"],
+ sportInjury12:["0","1","2plus"],
+ sportInjurySite:["none","ankle","knee","thigh","hip","back","shoulder","other"],
+ sportGoal:["performance","return","prevention","longevity"],
+ hooper_sleep:["1","2","3","4","5","6","7"],
+ hooper_stress:["1","2","3","4","5","6","7"],
+ hooper_fatigue:["1","2","3","4","5","6","7"],
+ hooper_soreness:["1","2","3","4","5","6","7"]
 };
 const RATING_KEYS=new Set(["walk10","stairs","chair","carry","bend","obstacle","turn","stand",
  "pain","fatigue","fear","avoid","sleep","stress","recovered","qol",
@@ -142,7 +180,7 @@ function cleanAnswers(answers:any):{cleaned?:Record<string,string>;error?:string
 // 60 jours (23/11/2026) : le lien couvre le programme de 6 semaines et le contrôle.
 const PATIENT_LINK_DAYS=60;
 // Consentement électronique : même version et mêmes clés que CONSENT dans pulse-v14-src/motion-protocol.mjs.
-const CONSENT_VERSION="KOMO_CONSENT_V1";
+const CONSENT_VERSION="KOMO_CONSENT_V2";
 const CONSENT_KEYS=["assessment","retention","photo","email"];
 function cleanConsent(c:any){
  if(!c||typeof c!=="object"||Array.isArray(c))return null;
@@ -187,7 +225,7 @@ function patientView(room:any,patient:any){
   tests_done:STEPS.filter(id=>["done","skipped"].includes(results[id]?.status)).length,
   results:released?results:null,released,released_at:released?p.patient_release.released_at:null,
   consent:p.consent?.at?{at:p.consent.at,by:p.consent.by,choices:p.consent.choices}:null,
-  link_expires_at:p.patient_link?.expires_at||null};
+  link_expires_at:p.patient_link?.expires_at||null,track:typeof p.protocol?.track==="string"?p.protocol.track:null};
 }
 async function guestLookup(req:Request,b:any){
  const token=s(b.guest_token,80);
@@ -537,6 +575,15 @@ Deno.serve(async(req:Request)=>{
     answers:{ageBand:intake.age_band,goal:intake.goal},simulated:true,
     entered_by:"patient_demo_checkin",updated_at:now()}};
   }
+  // Parcours (v3.0.0, 02/12/2026) : longevity, performance ou complete. Les étapes hors parcours sont enregistrées
+  // « non réalisées · hors du parcours choisi » dès la création : elles ne bloquent pas la fin et ne s'affichent pas.
+  const track=TRACKS.includes(s(b.track,20))?s(b.track,20):"complete";
+  const preset:Record<string,unknown>={};
+  for(const x of SPEC.steps as any[]){
+   if(Array.isArray(x.tracks)&&!x.tracks.includes(track))
+    preset[x.id]={status:"skipped",reason:"not_in_track",note:"",protocol:PROTOCOL_STAMP.code,protocol_version:PROTOCOL_STAMP.version,recorded_at:now()};
+  }
+  const firstStep=STEPS.find(x=>!preset[x])||STEPS[0];
   const token=randomToken();
   const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,"0");
   const {data:created,error}=await db.from("pulse_motion_live_sessions").insert({
@@ -544,13 +591,13 @@ Deno.serve(async(req:Request)=>{
    guest_token_hash:await hash(token),display_code:code,
    // v2.4 (22/11/2026) : consultation sans caméra. La salle est active dès sa création ; l'iPhone
    // peut encore s'y relier plus tard (operator_camera_start), mais les tests ne l'attendent plus.
-   status:"active",stage_code:STEPS[0],step_index:0,
+   status:"active",stage_code:firstStep,step_index:STEPS.indexOf(firstStep),
    progress:{kind:"physical_consultation",camera_owner:"operator",camera_state:"not_used",
-    step_status:"pending",results:{},safety_confirmed:false,protocol:{...PROTOCOL_STAMP,stamped_at:now()},...initialQuestionnaire},
+    step_status:"pending",results:preset,safety_confirmed:false,protocol:{...protocolStampForTrack(track),track,stamped_at:now()},...initialQuestionnaire},
    expires_at:new Date(Date.now()+4*3600000).toISOString()
   }).select("id,status,display_code").single();
   if(error||!created)return response(req,{error:"consultation_creation_failed"},503);
-  return response(req,{ok:true,session_id:created.id,display_code:created.display_code,status:created.status});
+  return response(req,{ok:true,session_id:created.id,display_code:created.display_code,status:created.status,track});
  }
  // Explicit fresh-start action for the current Operator's test-only unfinished
  // consultations. Completed reports remain untouched. No other owner's rooms
@@ -813,6 +860,9 @@ Deno.serve(async(req:Request)=>{
   const old=room.progress&&typeof room.progress==="object"&&!Array.isArray(room.progress)?room.progress:{};
   if(!old.safety_confirmed&&b.safety_confirmed!==true)return response(req,{error:"safety_check_required"},422);
   const by=b.transcribed_by===undefined?"practitioner":s(b.transcribed_by,20);
+  // Saisie (v3.0.0) : feuille papier (historique) ou console iPad « studio », valeur par valeur.
+  const mode=b.entry_mode===undefined?"paper_transcription":s(b.entry_mode,24);
+  if(!["paper_transcription","studio"].includes(mode))return response(req,{error:"invalid_bulk_entry",detail:"entry_mode"},422);
   if(!["practitioner","assistant"].includes(by))return response(req,{error:"invalid_bulk_entry",detail:"transcribed_by"},422);
   const entries=b.entries;
   if(!entries||typeof entries!=="object"||Array.isArray(entries))return response(req,{error:"invalid_bulk_entry"},422);
@@ -832,7 +882,7 @@ Deno.serve(async(req:Request)=>{
    if(e.skip_reason!==undefined){
     const reason=s(e.skip_reason,30);
     if(!SKIP_REASONS.includes(reason))return bad(step,"skip_reason_required");
-    results[step]={status:"skipped",reason,note,entry_mode:"paper_transcription",...stamp,recorded_at:at};
+    results[step]={status:"skipped",reason,note,entry_mode:mode,...stamp,recorded_at:at};
    }else if(INSTRUMENTED[step]){
     const checked=validateInstrumented(step,e.fields);
     if(!checked)return bad(step,"invalid_fields");
@@ -841,7 +891,8 @@ Deno.serve(async(req:Request)=>{
     results[step]={status:"done",fields:checked.fields,derived:checked.derived,
       ...(STEP_SPEC[step]?.method?{method:STEP_SPEC[step].method}:{}),
       ...(typeof main==="number"?{value:main,unit:"seconds"}:{}),
-      source:photo?"photo_measurement":"operator_manual_entry",entry_mode:photo?"photo_measurement":"paper_transcription",
+      // origin "vald_api" : valeur reçue de la synchronisation VALD puis validée par le praticien.
+      source:photo?"photo_measurement":e.origin==="vald_api"?"vald_api_confirmed":"operator_manual_entry",entry_mode:photo?"photo_measurement":mode,
       ...(photo?{photo_retained:false}:{}),...stamp,note,recorded_at:at};
    }else if(LIMITS[step]){
     const def=LIMITS[step],value=e.value;
@@ -849,13 +900,14 @@ Deno.serve(async(req:Request)=>{
       (def.integer&&!Number.isInteger(value))||(!def.integer&&Math.round(value*10)!==value*10))
      return bad(step,"invalid_value");
     results[step]={status:"done",value,unit:def.unit,note,source:"operator_manual_observation",
-      duration_seconds:STEP_SPEC[step]?.duration||0,entry_mode:"paper_transcription",...stamp,recorded_at:at};
+      duration_seconds:STEP_SPEC[step]?.duration||0,entry_mode:mode,...stamp,recorded_at:at};
    }else return bad(step,"unsupported_step");
   }
   const pending=STEPS.find(x=>!results[x]);
   const progress={...old,results,safety_confirmed:true,step_status:"pending",test_started_at:null,
     protocol:old.protocol||{...PROTOCOL_STAMP,stamped_at:at},
-    paper_transcription:{at,by,steps:[...new Set([...(old.paper_transcription?.steps||[]),...ids])]}};
+    ...(mode==="paper_transcription"?{paper_transcription:{at,by,steps:[...new Set([...(old.paper_transcription?.steps||[]),...ids])]}}:
+      {studio_entry:{at,by,steps:[...new Set([...(old.studio_entry?.steps||[]),...ids])]}})};
   const {data,error}=await db.from("pulse_motion_live_sessions").update({
     status:pending?"active":"completed",stage_code:pending||"finished",
     step_index:pending?STEPS.indexOf(pending):STEPS.length,completed_at:pending?null:at,progress,updated_at:at
