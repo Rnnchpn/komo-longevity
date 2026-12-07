@@ -1,0 +1,112 @@
+name: KŌMØ Réseau CI
+
+# Bilan délégué, revue à distance et visio (07/12/2026). Tests seulement : aucun déploiement, aucun secret.
+# Les bases de données sont des conteneurs PostgreSQL jetables ; rien ne touche Supabase.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pulse-v14-src/reseau/**'
+      - 'pulse-v14-src/motion-protocol.mjs'
+      - 'pulse-v14-src/motion-engine/intake-model.mjs'
+      - 'supabase/migrations/20261207120000_network_delegated_bilan.sql'
+      - 'supabase/tests/network_*.sql'
+      - 'scripts/network-*'
+      - 'docs/reseau/**'
+      - '.github/workflows/network-ci.yml'
+  pull_request:
+    paths:
+      - 'pulse-v14-src/reseau/**'
+      - 'pulse-v14-src/motion-protocol.mjs'
+      - 'pulse-v14-src/motion-engine/intake-model.mjs'
+      - 'supabase/migrations/20261207120000_network_delegated_bilan.sql'
+      - 'supabase/tests/network_*.sql'
+      - 'scripts/network-*'
+      - 'docs/reseau/**'
+      - '.github/workflows/network-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: network-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  model:
+    name: Modèle, documents, version unique
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Règles du bilan, valise, certification, documents à jour
+        run: node --test scripts/network-bilan-qa.mjs
+      - name: PULSE v14 — étiquette unique, aucun orphelin
+        run: node scripts/pulse-v14-release.mjs --check
+
+  database:
+    name: Migration et règles de la base
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Migration sur base jetable et contrôles
+        env:
+          NETWORK_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+        run: scripts/network-db-test.sh
+
+  e2e:
+    name: Parcours complet dans Chromium (visio comprise)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright et Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Base vide
+        run: psql postgres://postgres:postgres@localhost:5432/postgres -c 'create database network_e2e'
+      - name: Centre, référent, visio, reprise, validation, tableau de bord
+        env:
+          NETWORK_E2E_DATABASE_URL: postgres://postgres:postgres@localhost:5432/network_e2e
+          NETWORK_E2E_OUT: ${{ runner.temp }}/network-e2e
+        run: node scripts/network-e2e.mjs
+      - name: Captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: network-e2e-captures
+          path: ${{ runner.temp }}/network-e2e
+          if-no-files-found: ignore
+          retention-days: 7
