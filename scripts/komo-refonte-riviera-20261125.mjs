@@ -18,6 +18,8 @@ const assets = join(site, 'assets', 'refonte');
 await mkdir(join(assets, 'fonts'), { recursive: true });
 for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp']) await copyFile(join(src, f), join(assets, f));
 for (const f of await readdir(join(src, 'fonts'))) await copyFile(join(src, 'fonts', f), join(assets, 'fonts', f));
+await mkdir(join(assets, 'img'), { recursive: true });
+for (const f of await readdir(join(src, 'img'))) await copyFile(join(src, 'img', f), join(assets, 'img', f));
 
 // 2. Pages
 const pages = allPages();
@@ -73,7 +75,7 @@ for (const l of LANGS) {
   for (const must of ['data-evo', 'id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="prestations"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes])
     if (!homeHtml.includes(must)) fail.push(`${l}/index.html : manque ${must}`);
 }
-for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/ibm-plex-mono-latin-400-normal.woff2', 'fonts/cormorant-garamond-latin-500-normal.woff2'])
+for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/ibm-plex-mono-latin-400-normal.woff2', 'fonts/cormorant-garamond-latin-500-normal.woff2', 'img/hero-walk-1280.webp', 'img/hero-walk-1280.avif', 'img/hero-walk-portrait.avif'])
   if (!existsSync(join(assets, f)) || (await stat(join(assets, f))).size < 1000) fail.push(`ressource manquante ${f}`);
 
 if (fail.length) {

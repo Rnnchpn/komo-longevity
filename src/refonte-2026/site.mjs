@@ -1,7 +1,15 @@
 // KŌMØ Motion — gabarits de la refonte. Génère toutes les pages (FR, EN, ES) à partir de content.mjs.
+import { readFileSync } from 'node:fs';
 import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DURATIONS, MAPS_CANNES } from './content.mjs';
 
-export const ASSET_VERSION = '20261208b';
+export const ASSET_VERSION = '20261208c';
+// Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
+const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
+// Photo d'ouverture : recadrage portrait pour les téléphones, trois largeurs ailleurs, AVIF puis WebP.
+const HERO_W = [828, 1280, 1672];
+const heroSet = (ext) => HERO_W.map((w) => `/assets/refonte/img/hero-walk-${w}.${ext} ${w}w`).join(', ');
+const HERO_PRELOAD = `<link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio: 3/4)" href="/assets/refonte/img/hero-walk-portrait.avif" fetchpriority="high">\n<link rel="preload" as="image" type="image/avif" media="(min-aspect-ratio: 3/4)" imagesrcset="${heroSet('avif')}" imagesizes="100vw" fetchpriority="high">\n`;
 const A = (p) => `/assets/refonte/${p}?v=${ASSET_VERSION}`;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Les deux prestations, sans tarif : la durée tient lieu de repère.
@@ -109,7 +117,7 @@ ${pts.map(([x, yy], i) => `<circle class="pt${i === 2 ? ' is-real' : ''}" cx="${
 }
 
 // ── Gabarits communs ─────────────────────────────────────────────────────────────────────────────
-function head(lang, { title, desc, path, alt, canonical, ld }) {
+function head(lang, { title, desc, path, alt, canonical, ld, preload }) {
   const t = T[lang];
   const alts = alt ? Object.entries(alt).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${ORIGIN}${alt.fr}">` : '';
   return `<!doctype html>
@@ -138,7 +146,7 @@ ${alts}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/refonte/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/refonte/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${A('refonte.css')}">
+${preload || ''}<style>${CSS}</style>
 <script>document.documentElement.classList.replace('no-js','js')</script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 <meta name="komo-refonte" content="${ASSET_VERSION}">
@@ -155,7 +163,7 @@ function header(lang, page, alt) {
   return `<a class="k-skip" href="#contenu">${esc(t.skip)}</a>
 <header class="k-header${dark}" data-header>
  <div class="k-wrap k-header__in">
-  <a class="k-logo" href="${R.home}" aria-label="KŌMØ Longevity">KŌMØ <small>Motion</small></a>
+  <a class="k-logo" href="${R.home}">KŌMØ <small>Motion</small></a>
   <nav class="k-nav" aria-label="${esc(t.menu)}">${links.map(([id, label]) => `<a href="${h}#${id}" data-nav="${id}">${esc(label)}</a>`).join('')}</nav>
   <div class="k-header__tools">
    <div class="k-lang" aria-label="Langue / Language / Idioma">${langs}</div>
@@ -252,24 +260,6 @@ function measureVisual(t, lang, key, uid = 'a') {
 <div class="k-gauge__legend"><span><i class="sw-low"></i>${esc(m.gaitLow)}</span><span><i class="sw-ref"></i>${esc(m.gaitRef)}</span></div></div>`;
 }
 
-function heroConsole(t) {
-  const h = t.hero;
-  return `<figure class="k-console" data-in="4">
-   <div class="k-console__bar"><span>${esc(h.fig)}</span><span class="k-console__cond">${esc(h.cond)}</span><span class="k-rec"><i></i>${esc(h.live)}</span></div>
-   <div class="k-console__body">
-    <div class="k-scope"><canvas data-trace role="img" aria-label="${esc(h.canvasLabel)}"></canvas><span class="k-scope__ax k-scope__ax--x">ML</span><span class="k-scope__ax k-scope__ax--y">AP</span><span class="k-scope__scale">±25&nbsp;mm</span></div>
-    <div class="k-strips" aria-hidden="true"><canvas data-strip></canvas><span class="k-strips__lab is-ml"><i></i>ML · ${esc(h.ml)}</span><span class="k-strips__lab is-ap"><i></i>AP · ${esc(h.ap)}</span><span class="k-strips__t">30&nbsp;s</span></div>
-   </div>
-   <dl class="k-console__read" aria-hidden="true">
-    <div><dt>${esc(h.read.t)}</dt><dd data-r="t">0,0&nbsp;s</dd></div>
-    <div><dt>${esc(h.read.area)}</dt><dd data-r="area">—</dd></div>
-    <div><dt>${esc(h.read.vel)}</dt><dd data-r="vel">—</dd></div>
-    <div><dt>${esc(h.read.load)}</dt><dd data-r="load">—</dd></div>
-   </dl>
-   <figcaption><span class="k-console__ell"><i></i>${esc(h.ellipse)}</span><span>${esc(h.caption)} <em>${esc(h.illus)}</em></span></figcaption>
-  </figure>`;
-}
-
 function photoHud(t, lang) {
   // Calque d'annotation dans le repère de l'image (1672 × 941), recadrée à droite comme la photo.
   const p = t.photo, b = [1112, 158, 1392, 906], L = 34;
@@ -323,7 +313,15 @@ export function home(lang, path) {
   };
   const v = t.venues, sc = t.science, me = t.method;
   const body = `
-<section class="k-hero" data-hero aria-labelledby="k-hero-title">
+<section class="k-hero k-hero--photo" data-hero aria-labelledby="k-hero-title">
+ <picture class="k-hero__media">
+  <source media="(max-aspect-ratio: 3/4)" type="image/avif" srcset="/assets/refonte/img/hero-walk-portrait.avif">
+  <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="/assets/refonte/img/hero-walk-portrait.webp">
+  <source type="image/avif" srcset="${heroSet('avif')}" sizes="100vw">
+  <img src="/assets/refonte/img/hero-walk-1280.webp" srcset="${heroSet('webp')}" sizes="100vw" alt="${esc(t.photo.alt)}" width="1672" height="941" fetchpriority="high" decoding="async">
+ </picture>
+ <div class="k-hero__shade" aria-hidden="true"></div>
+ ${photoHud(t, lang)}
  <div class="k-wrap k-hero__grid">
   <div class="k-hero__text">
    <p class="k-eyebrow k-eyebrow--light" data-in="1"><i class="k-pulse" aria-hidden="true"></i>${esc(t.hero.eyebrow)}</p>
@@ -331,7 +329,6 @@ export function home(lang, path) {
    <p class="k-hero__lead" data-in="2">${esc(t.hero.lead)}</p>
    <div class="k-hero__cta" data-in="3"><a class="k-btn k-btn--light" href="${R.book}">${esc(t.hero.cta)}</a><a class="k-link" href="#deroule">${esc(t.hero.more)}</a></div>
   </div>
-  ${heroConsole(t)}
  </div>
  <div class="k-wrap"><dl class="k-specs" data-in="3">${t.specs.map(([n, l]) => `<div><dt class="k-num"${/^\d+$/.test(n) ? ` data-count="${n}"` : ''}>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl></div>
 </section>
@@ -341,12 +338,6 @@ ${evoSection(t)}
 <section class="k-section" aria-label="KŌMØ Motion">
  <div class="k-wrap"><p class="k-statement" data-statement>${words}</p></div>
 </section>
-
-<figure class="k-photo" data-reveal>
- <img src="/assets/images/hero-mediterranean-motion-v1.webp" alt="${esc(t.photo.alt)}" width="1672" height="941" loading="lazy" decoding="async">
- ${photoHud(t, lang)}
- <figcaption>${esc(t.photo.caption)}</figcaption>
-</figure>
 
 <section class="k-section" id="bilan" aria-labelledby="k-measures-title">
  <div class="k-wrap">
@@ -467,7 +458,7 @@ ${evoSection(t)}
   <div class="k-final__cta"><a class="k-btn k-btn--light" href="${R.book}?lieu=monaco">${esc(v.monaco.cta)}</a><a class="k-btn k-btn--light" href="${R.book}?lieu=cannes">${esc(v.cannes.cta)}</a></div>
  </div>
 </section>`;
-  return page(lang, { page: 'home', title: t.meta.homeTitle, desc: t.meta.homeDesc, path, canonical: lang === 'fr' ? '/' : R.home, alt: { fr: '/', en: ROUTES.en.home, es: ROUTES.es.home }, ld }, body, ['refonte.js', 'evolution.js']);
+  return page(lang, { page: 'home', title: t.meta.homeTitle, desc: t.meta.homeDesc, path, canonical: lang === 'fr' ? '/' : R.home, alt: { fr: '/', en: ROUTES.en.home, es: ROUTES.es.home }, ld, preload: HERO_PRELOAD }, body, ['refonte.js', 'evolution.js']);
 }
 
 // ── Pages lieux ──────────────────────────────────────────────────────────────────────────────────
