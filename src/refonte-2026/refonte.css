@@ -393,7 +393,7 @@ button,input,select{font:inherit;color:inherit}
 .k-refs li:target{background:rgba(143,208,197,.22)}
 .k-refs strong{color:var(--ink);font-weight:620}
 .k-refs__n{font:500 12px var(--mono);color:var(--brass-dark);padding-top:1px}
-.k-refs a{font:400 12px var(--mono);color:var(--signal-ink);word-break:break-all}
+.k-refs a{font:400 12px var(--mono);color:var(--signal-ink);white-space:nowrap}
 
 /* ── Méthode ───────────────────────────────────────────────────────────────────────── */
 .k-lab{position:relative;background:var(--abyss);isolation:isolate;overflow:hidden}
