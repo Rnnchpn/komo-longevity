@@ -47,7 +47,7 @@ if (existsSync(sitemapPath)) {
 
 // 4. Contrôles
 const fail = [];
-const FORBIDDEN = [/Motion Age/, /Motion Score/, /200\s?€|€\s?200\b/, /39\s?€|€\s?39\b/, /buy\.stripe\.com/, /reserver-motion-cannes/, /150\+/, /119 param/];
+const FORBIDDEN = [/Motion Age/, /Motion Score/, /200\s?€|€\s?200\b/, /39\s?€|€\s?39\b/, /buy\.stripe\.com/, /reserver-motion-cannes/, /150\+/, /119 param/, /\d\s?€|€\s?\d|\bEUR\b|priceCurrency/];
 const resolves = (href) => {
   const clean = decodeURIComponent(href.split('#')[0].split('?')[0]);
   if (!clean || clean === '/') return existsSync(join(site, 'index.html'));
@@ -70,9 +70,8 @@ for (const [rel, html] of Object.entries(pages)) {
 }
 for (const l of LANGS) {
   const homeHtml = pages[`${l}/index.html`];
-  for (const must of ['data-evo', 'id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="tarifs"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes])
+  for (const must of ['data-evo', 'id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="prestations"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes])
     if (!homeHtml.includes(must)) fail.push(`${l}/index.html : manque ${must}`);
-  if (!/300/.test(homeHtml) || !/120/.test(homeHtml)) fail.push(`${l}/index.html : tarifs absents`);
 }
 for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/ibm-plex-mono-latin-400-normal.woff2', 'fonts/cormorant-garamond-latin-500-normal.woff2'])
   if (!existsSync(join(assets, f)) || (await stat(join(assets, f))).size < 1000) fail.push(`ressource manquante ${f}`);

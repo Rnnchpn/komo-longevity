@@ -1,12 +1,11 @@
 // KŌMØ Motion — contenus de la refonte (FR, EN, ES).
-// Sources : protocole PULSE KOMO_MOTION 2.5.0 (14 étapes), offres validées (bilan 60 min 150 €,
-// contrôle 45 min 120 €), lieux : Clinique HIRO (Beausoleil, Monaco) et Maison Epigenetic (Palm Beach, Cannes).
+// Sources : protocole PULSE KOMO_MOTION 2.5.0 (14 étapes), offres validées (bilan 60 min,
+// contrôle 45 min ; aucun tarif affiché sur le site), lieux : Clinique HIRO (Beausoleil, Monaco) et Maison Epigenetic (Palm Beach, Cannes).
 // Règles éditoriales : pas de diagnostic, pas de promesse, pas de score composite ni d'« âge » du mouvement.
 
 export const ORIGIN = 'https://komolongevity.com';
 export const EMAIL = 'contact@komolongevity.com';
 export const PULSE_URL = 'https://pulse.komolongevity.com/';
-export const PRICES = { bilan: 150, controle: 120 };
 export const DURATIONS = { bilan: 60, controle: 45 };
 export const MAPS_CANNES = 'https://www.google.com/maps/search/?api=1&query=Maison%20Epigenetic%2C%20Place%20Franklin%20Roosevelt%2C%2006400%20Cannes';
 
@@ -22,17 +21,17 @@ const fr = {
   langName: 'Français',
   meta: {
     homeTitle: 'KŌMØ Motion — Bilan du mouvement à Monaco et à Cannes',
-    homeDesc: 'Un bilan de 60 minutes sur plateformes de force et au dynamomètre : force, équilibre, puissance et marche. À la Clinique HIRO (Monaco) et à la Maison Epigenetic (Cannes). 150 €.',
+    homeDesc: 'Un bilan de 60 minutes sur plateformes de force et au dynamomètre : force, équilibre, puissance et marche. À la Clinique HIRO (Monaco) et à la Maison Epigenetic (Cannes).',
     bookTitle: 'Réserver un bilan KŌMØ Motion — Monaco ou Cannes',
-    bookDesc: 'Demandez votre créneau pour un bilan KŌMØ Motion (60 min, 150 €) ou un contrôle (45 min, 120 €), à Monaco ou à Cannes.',
+    bookDesc: 'Demandez votre créneau pour un bilan KŌMØ Motion (60 min) ou un contrôle (45 min), à Monaco ou à Cannes.',
     monacoTitle: 'Bilan KŌMØ Motion à Monaco — Clinique HIRO, Beausoleil',
-    monacoDesc: 'Votre bilan du mouvement KŌMØ Motion à la Clinique HIRO, aux portes de Monaco : 14 mesures en 60 minutes, 150 €.',
+    monacoDesc: 'Votre bilan du mouvement KŌMØ Motion à la Clinique HIRO, aux portes de Monaco : 14 mesures en 60 minutes.',
     cannesTitle: 'Bilan KŌMØ Motion à Cannes — Maison Epigenetic, Palm Beach',
-    cannesDesc: 'Votre bilan du mouvement KŌMØ Motion à la Maison Epigenetic, Palm Beach, Cannes : 14 mesures en 60 minutes, 150 €.'
+    cannesDesc: 'Votre bilan du mouvement KŌMØ Motion à la Maison Epigenetic, Palm Beach, Cannes : 14 mesures en 60 minutes.'
   },
   skip: 'Aller au contenu',
-  nav: { bilan: 'Le bilan', science: 'La science', deroule: 'Déroulé', adresses: 'Adresses', tarifs: 'Tarifs', questions: 'Questions' },
-  eyebrows: { bilan: 'Le bilan', science: 'La science', method: 'Méthode', deroule: 'Déroulé', passport: 'Passeport', traj: 'Suivi', adresses: 'Adresses', tarifs: 'Tarifs', founder: 'Fondateur', faq: 'Questions' },
+  nav: { bilan: 'Le bilan', science: 'La science', deroule: 'Déroulé', adresses: 'Adresses', prestations: 'Prestations', questions: 'Questions' },
+  eyebrows: { bilan: 'Le bilan', science: 'La science', method: 'Méthode', deroule: 'Déroulé', passport: 'Passeport', traj: 'Suivi', adresses: 'Adresses', prestations: 'Prestations', founder: 'Fondateur', faq: 'Questions' },
   example: 'Exemple',
   space: 'Mon espace',
   book: 'Réserver',
@@ -171,13 +170,13 @@ const fr = {
     monaco: { coords: '43,74° N · 7,42° E', city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, aux portes de Monaco.', detail: 'Adresse exacte et accès envoyés avec la confirmation.', cta: 'Réserver à Monaco', more: 'Le bilan à Monaco' },
     cannes: { coords: '43,54° N · 7,03° E', city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'Sur la pointe de la Croisette.', cta: 'Réserver à Cannes', more: 'Le bilan à Cannes', maps: 'Itinéraire' }
   },
-  prices: {
-    title: 'Deux tarifs. Rien d’autre.',
+  offer: {
+    title: 'Un bilan, puis des contrôles.',
     items: [
-      { key: 'bilan', name: 'Bilan KŌMØ Motion', dur: '60 minutes', what: 'Les 14 mesures, la restitution, votre passeport et votre programme de six semaines.' },
-      { key: 'controle', name: 'Contrôle', dur: '45 minutes', what: 'Les mêmes mesures à 6 ou 12 semaines, votre évolution comparée et le programme ajusté.' }
+      { key: 'bilan', name: 'Bilan KŌMØ Motion', what: 'Les 14 mesures, la restitution, votre passeport et votre programme de six semaines.' },
+      { key: 'controle', name: 'Contrôle', what: 'Les mêmes mesures à 6 ou 12 semaines, votre évolution comparée et le programme ajusté.' }
     ],
-    note: 'Même tarif à Monaco et à Cannes. Règlement sur place, le jour du bilan.',
+    note: 'Le même bilan à Monaco et à Cannes. Le tarif vous est communiqué avec la confirmation ; le règlement se fait sur place, le jour du bilan.',
     cta: 'Réserver un bilan'
   },
   founder: {
@@ -198,11 +197,11 @@ const fr = {
       ['Comment modifier ou annuler ?', 'Répondez simplement à l’e-mail de confirmation, ou écrivez à contact@komolongevity.com.']
     ]
   },
-  final: { title: 'Commencez par un premier bilan.', lead: '60 minutes, 150 €, à Monaco ou à Cannes.' },
+  final: { title: 'Commencez par un premier bilan.', lead: '60 minutes, à Monaco ou à Cannes.' },
   footer: {
     tagline: 'Mesurer, comprendre et préserver le mouvement, tout au long de la vie.',
     colBilan: 'Le bilan', colPlaces: 'Adresses', colKomo: 'KŌMØ', colInfo: 'Informations',
-    measures: 'Les mesures', science: 'La science', timeline: 'Le déroulé', prices: 'Tarifs', book: 'Réserver',
+    measures: 'Les mesures', science: 'La science', timeline: 'Le déroulé', offer: 'Prestations', book: 'Réserver',
     pulse: 'Mon espace PULSE', pros: 'Professionnels', contact: 'Contact',
     legal: 'Mentions légales', privacy: 'Confidentialité', cookies: 'Cookies', terms: 'Conditions d’utilisation', medical: 'Informations médicales', cgv: 'Conditions générales de vente',
     company: 'KŌMØ SAS, 45 boulevard de la Croisette, 06400 Cannes.',
@@ -215,7 +214,7 @@ const fr = {
     cannes: { sub: 'Votre bilan KŌMØ Motion à la Maison Epigenetic, à Palm Beach, sur la pointe de la Croisette.', placeTitle: 'Le lieu',
       place: 'La Maison Epigenetic accueille les bilans KŌMØ Motion sur rendez-vous. KŌMØ y réalise ses mesures en toute indépendance.',
       address: 'Place Franklin-Roosevelt, 06400 Cannes.', crossQ: 'Plus près de Monaco ?', crossA: 'Le même bilan vous attend à la Clinique HIRO, à Beausoleil.', crossLink: 'Voir Monaco' },
-    facts: [['60 min', 'pour le bilan complet'], ['14', 'mesures'], ['150 €', 'réglés sur place']],
+    facts: [['60 min', 'pour le bilan complet'], ['14', 'mesures'], ['6', 'semaines de programme']],
     bilanTitle: 'Le bilan', bilan: 'Force, équilibre, puissance et marche : 14 mesures en 60 minutes, sur plateformes de force et au dynamomètre, puis la lecture de vos résultats.', bilanLink: 'Tout savoir sur le bilan',
     comeTitle: 'Pour venir', come: 'Une tenue souple et des chaussures plates. Arrivez cinq minutes en avance ; le reste est sur place.',
     titleSr: 'Bilan KŌMØ Motion à'
@@ -225,15 +224,15 @@ const fr = {
     lead: 'Choisissez un lieu, une prestation et vos disponibilités. Nous vous répondons pour confirmer le créneau.',
     s1: 'Le lieu', s2: 'La prestation', s3: 'Vos disponibilités', s4: 'Vos coordonnées',
     monaco: ['Monaco', 'Clinique HIRO, Beausoleil'], cannes: ['Cannes', 'Maison Epigenetic, Palm Beach'],
-    bilan: ['Bilan KŌMØ Motion', '60 minutes, premier bilan complet'], controle: ['Contrôle', '45 minutes, après un premier bilan'],
+    bilan: ['Bilan KŌMØ Motion', 'Premier bilan complet'], controle: ['Contrôle', 'Après un premier bilan'],
     date1: 'Date souhaitée', date2: 'Autre date possible', optional: '(facultatif)', slot: 'Moment de la journée',
     slots: ['Indifférent', 'Matin', 'Après-midi', 'Fin de journée'],
     first: 'Prénom', last: 'Nom', email: 'E-mail', phone: 'Téléphone',
     consent: 'Je comprends que cette demande ne réserve pas encore le créneau, et je n’y indique aucune information médicale.',
     submit: 'Envoyer ma demande',
     help: 'Votre messagerie s’ouvre avec la demande déjà rédigée : il vous suffit de l’envoyer.',
-    summary: 'Votre demande', place: 'Lieu', service: 'Prestation', duration: 'Durée', price: 'Tarif', toChoose: 'À choisir',
-    payNote: 'Règlement sur place, le jour du bilan. Aucun paiement en ligne.',
+    summary: 'Votre demande', place: 'Lieu', service: 'Prestation', duration: 'Durée', toChoose: 'À choisir',
+    payNote: 'Le tarif vous est communiqué avec la confirmation. Règlement sur place, le jour du bilan ; aucun paiement en ligne.',
     errors: { place: 'Choisissez un lieu.', service: 'Choisissez une prestation.', date: 'Indiquez une date à partir d’aujourd’hui.', date2: 'Indiquez une date à partir d’aujourd’hui, ou laissez ce champ vide.', first: 'Indiquez votre prénom.', last: 'Indiquez votre nom.', email: 'Indiquez une adresse e-mail valide, par exemple nom@domaine.fr.', consent: 'Cochez cette case pour envoyer votre demande.' },
     doneTitle: 'Il ne reste qu’à envoyer l’e-mail.',
     doneBody: 'Votre messagerie s’est ouverte avec votre demande, adressée à contact@komolongevity.com. Envoyez-la : nous vous répondons pour confirmer le créneau.',
@@ -253,17 +252,17 @@ const en = {
   langName: 'English',
   meta: {
     homeTitle: 'KŌMØ Motion — Movement assessment in Monaco and Cannes',
-    homeDesc: 'A 60-minute assessment on force platforms and a dynamometer: strength, balance, power and gait. At Clinique HIRO (Monaco) and Maison Epigenetic (Cannes). €150.',
+    homeDesc: 'A 60-minute assessment on force platforms and a dynamometer: strength, balance, power and gait. At Clinique HIRO (Monaco) and Maison Epigenetic (Cannes).',
     bookTitle: 'Book a KŌMØ Motion assessment — Monaco or Cannes',
-    bookDesc: 'Request a slot for a KŌMØ Motion assessment (60 min, €150) or a follow-up (45 min, €120), in Monaco or Cannes.',
+    bookDesc: 'Request a slot for a KŌMØ Motion assessment (60 min) or a follow-up (45 min), in Monaco or Cannes.',
     monacoTitle: 'KŌMØ Motion assessment in Monaco — Clinique HIRO, Beausoleil',
-    monacoDesc: 'Your KŌMØ Motion movement assessment at Clinique HIRO, on the doorstep of Monaco: 14 measurements in 60 minutes, €150.',
+    monacoDesc: 'Your KŌMØ Motion movement assessment at Clinique HIRO, on the doorstep of Monaco: 14 measurements in 60 minutes.',
     cannesTitle: 'KŌMØ Motion assessment in Cannes — Maison Epigenetic, Palm Beach',
-    cannesDesc: 'Your KŌMØ Motion movement assessment at Maison Epigenetic, Palm Beach, Cannes: 14 measurements in 60 minutes, €150.'
+    cannesDesc: 'Your KŌMØ Motion movement assessment at Maison Epigenetic, Palm Beach, Cannes: 14 measurements in 60 minutes.'
   },
   skip: 'Skip to content',
-  nav: { bilan: 'The assessment', science: 'The science', deroule: 'How it works', adresses: 'Locations', tarifs: 'Prices', questions: 'Questions' },
-  eyebrows: { bilan: 'The assessment', science: 'The science', method: 'Method', deroule: 'How it works', passport: 'Passport', traj: 'Follow-up', adresses: 'Locations', tarifs: 'Prices', founder: 'Founder', faq: 'Questions' },
+  nav: { bilan: 'The assessment', science: 'The science', deroule: 'How it works', adresses: 'Locations', prestations: 'Services', questions: 'Questions' },
+  eyebrows: { bilan: 'The assessment', science: 'The science', method: 'Method', deroule: 'How it works', passport: 'Passport', traj: 'Follow-up', adresses: 'Locations', prestations: 'Services', founder: 'Founder', faq: 'Questions' },
   example: 'Example',
   space: 'My account',
   book: 'Book',
@@ -402,13 +401,13 @@ const en = {
     monaco: { coords: '43.74° N · 7.42° E', city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, on the doorstep of Monaco.', detail: 'Exact address and directions sent with your confirmation.', cta: 'Book in Monaco', more: 'The assessment in Monaco' },
     cannes: { coords: '43.54° N · 7.03° E', city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'At the tip of the Croisette.', cta: 'Book in Cannes', more: 'The assessment in Cannes', maps: 'Directions' }
   },
-  prices: {
-    title: 'Two prices. Nothing else.',
+  offer: {
+    title: 'One assessment, then follow-ups.',
     items: [
-      { key: 'bilan', name: 'KŌMØ Motion assessment', dur: '60 minutes', what: 'All 14 measurements, the review, your passport and your six-week programme.' },
-      { key: 'controle', name: 'Follow-up', dur: '45 minutes', what: 'The same measurements at 6 or 12 weeks, your progress compared and your programme adjusted.' }
+      { key: 'bilan', name: 'KŌMØ Motion assessment', what: 'All 14 measurements, the review, your passport and your six-week programme.' },
+      { key: 'controle', name: 'Follow-up', what: 'The same measurements at 6 or 12 weeks, your progress compared and your programme adjusted.' }
     ],
-    note: 'Same price in Monaco and Cannes. Paid on site, on the day.',
+    note: 'The same assessment in Monaco and Cannes. The price is given with your confirmation; payment is made on site, on the day.',
     cta: 'Book an assessment'
   },
   founder: {
@@ -429,11 +428,11 @@ const en = {
       ['How do I change or cancel?', 'Simply reply to the confirmation email, or write to contact@komolongevity.com.']
     ]
   },
-  final: { title: 'Start with a first assessment.', lead: '60 minutes, €150, in Monaco or Cannes.' },
+  final: { title: 'Start with a first assessment.', lead: '60 minutes, in Monaco or Cannes.' },
   footer: {
     tagline: 'Measuring, understanding and preserving movement, throughout life.',
     colBilan: 'The assessment', colPlaces: 'Locations', colKomo: 'KŌMØ', colInfo: 'Information',
-    measures: 'Measurements', science: 'The science', timeline: 'How it works', prices: 'Prices', book: 'Book',
+    measures: 'Measurements', science: 'The science', timeline: 'How it works', offer: 'Services', book: 'Book',
     pulse: 'My PULSE account', pros: 'Professionals', contact: 'Contact',
     legal: 'Legal notice', privacy: 'Privacy', cookies: 'Cookies', terms: 'Terms of use', medical: 'Medical information', cgv: 'Terms of sale',
     company: 'KŌMØ SAS, 45 boulevard de la Croisette, 06400 Cannes, France.',
@@ -446,7 +445,7 @@ const en = {
     cannes: { sub: 'Your KŌMØ Motion assessment at Maison Epigenetic, Palm Beach, at the tip of the Croisette.', placeTitle: 'The venue',
       place: 'Maison Epigenetic hosts KŌMØ Motion assessments by appointment. KŌMØ carries out its measurements there independently.',
       address: 'Place Franklin-Roosevelt, 06400 Cannes.', crossQ: 'Closer to Monaco?', crossA: 'The same assessment is available at Clinique HIRO, Beausoleil.', crossLink: 'See Monaco' },
-    facts: [['60 min', 'for the full assessment'], ['14', 'measurements'], ['€150', 'paid on site']],
+    facts: [['60 min', 'for the full assessment'], ['14', 'measurements'], ['6', 'week programme']],
     bilanTitle: 'The assessment', bilan: 'Strength, balance, power and gait: 14 measurements in 60 minutes, on force platforms and a dynamometer, followed by a review of your results.', bilanLink: 'All about the assessment',
     comeTitle: 'Before you come', come: 'Comfortable clothes and flat shoes. Arrive five minutes early; everything else is on site.',
     titleSr: 'KŌMØ Motion assessment in'
@@ -456,15 +455,15 @@ const en = {
     lead: 'Choose a location, a service and when you are available. We will reply to confirm your slot.',
     s1: 'Location', s2: 'Service', s3: 'Your availability', s4: 'Your details',
     monaco: ['Monaco', 'Clinique HIRO, Beausoleil'], cannes: ['Cannes', 'Maison Epigenetic, Palm Beach'],
-    bilan: ['KŌMØ Motion assessment', '60 minutes, first full assessment'], controle: ['Follow-up', '45 minutes, after a first assessment'],
+    bilan: ['KŌMØ Motion assessment', 'First full assessment'], controle: ['Follow-up', 'After a first assessment'],
     date1: 'Preferred date', date2: 'Another possible date', optional: '(optional)', slot: 'Time of day',
     slots: ['Any time', 'Morning', 'Afternoon', 'Early evening'],
     first: 'First name', last: 'Last name', email: 'Email', phone: 'Phone',
     consent: 'I understand that this request does not yet book the slot, and I am not including any medical information.',
     submit: 'Send my request',
     help: 'Your email app opens with the request already written: just send it.',
-    summary: 'Your request', place: 'Location', service: 'Service', duration: 'Duration', price: 'Price', toChoose: 'To choose',
-    payNote: 'Paid on site, on the day. No online payment.',
+    summary: 'Your request', place: 'Location', service: 'Service', duration: 'Duration', toChoose: 'To choose',
+    payNote: 'The price is given with your confirmation. Payment on site, on the day; no online payment.',
     errors: { place: 'Choose a location.', service: 'Choose a service.', date: 'Enter a date from today onwards.', date2: 'Enter a date from today onwards, or leave this field empty.', first: 'Enter your first name.', last: 'Enter your last name.', email: 'Enter a valid email address, for example name@domain.com.', consent: 'Tick this box to send your request.' },
     doneTitle: 'All that is left is to send the email.',
     doneBody: 'Your email app has opened with your request, addressed to contact@komolongevity.com. Send it, and we will reply to confirm your slot.',
@@ -484,17 +483,17 @@ const es = {
   langName: 'Español',
   meta: {
     homeTitle: 'KŌMØ Motion — Evaluación del movimiento en Mónaco y Cannes',
-    homeDesc: 'Una evaluación de 60 minutos con plataformas de fuerza y dinamómetro: fuerza, equilibrio, potencia y marcha. En la Clinique HIRO (Mónaco) y en la Maison Epigenetic (Cannes). 150 €.',
+    homeDesc: 'Una evaluación de 60 minutos con plataformas de fuerza y dinamómetro: fuerza, equilibrio, potencia y marcha. En la Clinique HIRO (Mónaco) y en la Maison Epigenetic (Cannes).',
     bookTitle: 'Reservar una evaluación KŌMØ Motion — Mónaco o Cannes',
-    bookDesc: 'Solicita tu cita para una evaluación KŌMØ Motion (60 min, 150 €) o un control (45 min, 120 €), en Mónaco o en Cannes.',
+    bookDesc: 'Solicita tu cita para una evaluación KŌMØ Motion (60 min) o un control (45 min), en Mónaco o en Cannes.',
     monacoTitle: 'Evaluación KŌMØ Motion en Mónaco — Clinique HIRO, Beausoleil',
-    monacoDesc: 'Tu evaluación del movimiento KŌMØ Motion en la Clinique HIRO, a las puertas de Mónaco: 14 mediciones en 60 minutos, 150 €.',
+    monacoDesc: 'Tu evaluación del movimiento KŌMØ Motion en la Clinique HIRO, a las puertas de Mónaco: 14 mediciones en 60 minutos.',
     cannesTitle: 'Evaluación KŌMØ Motion en Cannes — Maison Epigenetic, Palm Beach',
-    cannesDesc: 'Tu evaluación del movimiento KŌMØ Motion en la Maison Epigenetic, Palm Beach, Cannes: 14 mediciones en 60 minutos, 150 €.'
+    cannesDesc: 'Tu evaluación del movimiento KŌMØ Motion en la Maison Epigenetic, Palm Beach, Cannes: 14 mediciones en 60 minutos.'
   },
   skip: 'Ir al contenido',
-  nav: { bilan: 'La evaluación', science: 'La ciencia', deroule: 'Cómo funciona', adresses: 'Direcciones', tarifs: 'Precios', questions: 'Preguntas' },
-  eyebrows: { bilan: 'La evaluación', science: 'La ciencia', method: 'Método', deroule: 'Cómo funciona', passport: 'Pasaporte', traj: 'Seguimiento', adresses: 'Direcciones', tarifs: 'Precios', founder: 'Fundador', faq: 'Preguntas' },
+  nav: { bilan: 'La evaluación', science: 'La ciencia', deroule: 'Cómo funciona', adresses: 'Direcciones', prestations: 'Servicios', questions: 'Preguntas' },
+  eyebrows: { bilan: 'La evaluación', science: 'La ciencia', method: 'Método', deroule: 'Cómo funciona', passport: 'Pasaporte', traj: 'Seguimiento', adresses: 'Direcciones', prestations: 'Servicios', founder: 'Fundador', faq: 'Preguntas' },
   example: 'Ejemplo',
   space: 'Mi espacio',
   book: 'Reservar',
@@ -633,13 +632,13 @@ const es = {
     monaco: { coords: '43,74° N · 7,42° E', city: 'Mónaco', name: 'Clinique HIRO', place: 'Beausoleil, a las puertas de Mónaco.', detail: 'Dirección exacta y acceso enviados con la confirmación.', cta: 'Reservar en Mónaco', more: 'La evaluación en Mónaco' },
     cannes: { coords: '43,54° N · 7,03° E', city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'En la punta de la Croisette.', cta: 'Reservar en Cannes', more: 'La evaluación en Cannes', maps: 'Cómo llegar' }
   },
-  prices: {
-    title: 'Dos precios. Nada más.',
+  offer: {
+    title: 'Una evaluación, luego controles.',
     items: [
-      { key: 'bilan', name: 'Evaluación KŌMØ Motion', dur: '60 minutos', what: 'Las 14 mediciones, la revisión, tu pasaporte y tu programa de seis semanas.' },
-      { key: 'controle', name: 'Control', dur: '45 minutos', what: 'Las mismas mediciones a las 6 o 12 semanas, tu evolución comparada y el programa ajustado.' }
+      { key: 'bilan', name: 'Evaluación KŌMØ Motion', what: 'Las 14 mediciones, la revisión, tu pasaporte y tu programa de seis semanas.' },
+      { key: 'controle', name: 'Control', what: 'Las mismas mediciones a las 6 o 12 semanas, tu evolución comparada y el programa ajustado.' }
     ],
-    note: 'Mismo precio en Mónaco y en Cannes. Pago en el lugar, el día de la evaluación.',
+    note: 'La misma evaluación en Mónaco y en Cannes. El precio se te indica con la confirmación; el pago se realiza en el lugar, el día de la evaluación.',
     cta: 'Reservar una evaluación'
   },
   founder: {
@@ -660,11 +659,11 @@ const es = {
       ['¿Cómo modificar o cancelar?', 'Responde al correo de confirmación o escribe a contact@komolongevity.com.']
     ]
   },
-  final: { title: 'Empieza con una primera evaluación.', lead: '60 minutos, 150 €, en Mónaco o en Cannes.' },
+  final: { title: 'Empieza con una primera evaluación.', lead: '60 minutos, en Mónaco o en Cannes.' },
   footer: {
     tagline: 'Medir, comprender y preservar el movimiento, a lo largo de la vida.',
     colBilan: 'La evaluación', colPlaces: 'Direcciones', colKomo: 'KŌMØ', colInfo: 'Información',
-    measures: 'Las mediciones', science: 'La ciencia', timeline: 'Cómo funciona', prices: 'Precios', book: 'Reservar',
+    measures: 'Las mediciones', science: 'La ciencia', timeline: 'Cómo funciona', offer: 'Servicios', book: 'Reservar',
     pulse: 'Mi espacio PULSE', pros: 'Profesionales', contact: 'Contacto',
     legal: 'Aviso legal', privacy: 'Privacidad', cookies: 'Cookies', terms: 'Condiciones de uso', medical: 'Información médica', cgv: 'Condiciones de venta',
     company: 'KŌMØ SAS, 45 boulevard de la Croisette, 06400 Cannes, Francia.',
@@ -677,7 +676,7 @@ const es = {
     cannes: { sub: 'Tu evaluación KŌMØ Motion en la Maison Epigenetic, en Palm Beach, en la punta de la Croisette.', placeTitle: 'El lugar',
       place: 'La Maison Epigenetic acoge las evaluaciones KŌMØ Motion con cita previa. KŌMØ realiza allí sus mediciones con total independencia.',
       address: 'Place Franklin-Roosevelt, 06400 Cannes.', crossQ: '¿Más cerca de Mónaco?', crossA: 'La misma evaluación te espera en la Clinique HIRO, en Beausoleil.', crossLink: 'Ver Mónaco' },
-    facts: [['60 min', 'para la evaluación completa'], ['14', 'mediciones'], ['150 €', 'pagados en el lugar']],
+    facts: [['60 min', 'para la evaluación completa'], ['14', 'mediciones'], ['6', 'semanas de programa']],
     bilanTitle: 'La evaluación', bilan: 'Fuerza, equilibrio, potencia y marcha: 14 mediciones en 60 minutos, con plataformas de fuerza y dinamómetro, y después la revisión de tus resultados.', bilanLink: 'Todo sobre la evaluación',
     comeTitle: 'Antes de venir', come: 'Ropa cómoda y calzado plano. Llega cinco minutos antes; todo lo demás está en el lugar.',
     titleSr: 'Evaluación KŌMØ Motion en'
@@ -687,15 +686,15 @@ const es = {
     lead: 'Elige un lugar, un servicio y tu disponibilidad. Te responderemos para confirmar la cita.',
     s1: 'El lugar', s2: 'El servicio', s3: 'Tu disponibilidad', s4: 'Tus datos',
     monaco: ['Mónaco', 'Clinique HIRO, Beausoleil'], cannes: ['Cannes', 'Maison Epigenetic, Palm Beach'],
-    bilan: ['Evaluación KŌMØ Motion', '60 minutos, primera evaluación completa'], controle: ['Control', '45 minutos, tras una primera evaluación'],
+    bilan: ['Evaluación KŌMØ Motion', 'Primera evaluación completa'], controle: ['Control', 'Tras una primera evaluación'],
     date1: 'Fecha deseada', date2: 'Otra fecha posible', optional: '(opcional)', slot: 'Momento del día',
     slots: ['Indiferente', 'Mañana', 'Tarde', 'Última hora de la tarde'],
     first: 'Nombre', last: 'Apellidos', email: 'Correo electrónico', phone: 'Teléfono',
     consent: 'Entiendo que esta solicitud todavía no reserva la cita y no incluyo ninguna información médica.',
     submit: 'Enviar mi solicitud',
     help: 'Tu aplicación de correo se abre con la solicitud ya redactada: solo tienes que enviarla.',
-    summary: 'Tu solicitud', place: 'Lugar', service: 'Servicio', duration: 'Duración', price: 'Precio', toChoose: 'Por elegir',
-    payNote: 'Pago en el lugar, el día de la evaluación. Sin pago en línea.',
+    summary: 'Tu solicitud', place: 'Lugar', service: 'Servicio', duration: 'Duración', toChoose: 'Por elegir',
+    payNote: 'El precio se te indica con la confirmación. Pago en el lugar, el día de la evaluación; sin pago en línea.',
     errors: { place: 'Elige un lugar.', service: 'Elige un servicio.', date: 'Indica una fecha a partir de hoy.', date2: 'Indica una fecha a partir de hoy o deja este campo vacío.', first: 'Indica tu nombre.', last: 'Indica tus apellidos.', email: 'Indica un correo válido, por ejemplo nombre@dominio.es.', consent: 'Marca esta casilla para enviar tu solicitud.' },
     doneTitle: 'Solo queda enviar el correo.',
     doneBody: 'Tu aplicación de correo se ha abierto con tu solicitud, dirigida a contact@komolongevity.com. Envíala y te responderemos para confirmar la cita.',

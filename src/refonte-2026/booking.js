@@ -7,7 +7,7 @@
   var I = JSON.parse(d.getElementById('k-i18n').textContent);
   var done = d.querySelector('[data-done]'), pre = d.querySelector('[data-preview]'), mailA = d.querySelector('[data-mailto]');
   var copyBtn = d.querySelector('[data-copy]'), editBtn = d.querySelector('[data-edit]');
-  var S = { place: d.querySelector('[data-s="place"]'), service: d.querySelector('[data-s="service"]'), duration: d.querySelector('[data-s="duration"]'), price: d.querySelector('[data-s="price"]') };
+  var S = { place: d.querySelector('[data-s="place"]'), service: d.querySelector('[data-s="service"]'), duration: d.querySelector('[data-s="duration"]') };
   var prepared = '';
 
   function iso(dt) { return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }
@@ -28,7 +28,6 @@
     S.place.textContent = p ? p.label : I.toChoose;
     S.service.textContent = s ? s.label : I.toChoose;
     S.duration.textContent = s ? s.minutes + ' min' : '—';
-    S.price.textContent = s ? s.price : '—';
   }
   form.addEventListener('change', function (e) {
     summary();
@@ -76,7 +75,7 @@
     var lines = [
       M.hello, '', M.intro, '',
       M.place + ' : ' + p.label + ' (' + p.venue + ')',
-      M.service + ' : ' + s.label + ' (' + s.minutes + ' min, ' + s.price + ')',
+      M.service + ' : ' + s.label + ' (' + s.minutes + ' min)',
       M.date1 + ' : ' + longDate(form.date1.value),
       M.date2 + ' : ' + longDate(form.date2.value),
       M.slot + ' : ' + slot, '',
