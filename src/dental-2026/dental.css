@@ -96,9 +96,9 @@ a{color:inherit}
 @media (max-width:1060px){.dx-nav{display:none}.dx-tools{margin-left:auto}}
 @media (max-width:520px){.dx-lang{display:none}.dx-header{gap:12px}}
 
-/* ── Ouverture au défilement ─────────────────────────────────────────────────────────────── */
-.dx-seq{position:relative;height:560vh;background:var(--black)}
-.dx-seq__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--black)}
+/* ── Ouverture (film automatique, en boucle) ─────────────────────────────────────────────────── */
+.dx-seq{position:relative;background:var(--black)}
+.dx-seq__pin{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--black)}
 .dx-stage{position:absolute;inset:0;will-change:opacity}
 .dx-poster,.dx-poster img,.dx-canvas{position:absolute;inset:0;width:100%;height:100%}
 .dx-poster img{object-fit:cover;object-position:62% 50%}
@@ -129,14 +129,27 @@ a{color:inherit}
 .dx-chapter__h{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(36px,4vw,64px);line-height:.98;letter-spacing:-.015em}
 .dx-chapter__p{margin:16px 0 0;font-size:clamp(15px,1.2vw,18px);color:var(--ivory-2);max-width:28em}
 .dx-seq__tag{position:absolute;left:0;right:0;top:calc(var(--header-h) + clamp(16px,7vh,80px));padding:0 var(--gutter);text-align:center;opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform 1s var(--ease-out)}
+.dx-seq__tag:not(.is-on){visibility:hidden;transition:opacity .8s var(--ease),transform 1s var(--ease-out),visibility 0s .8s}
 .dx-seq__tag.is-on{opacity:1;transform:none}
 .dx-seq__tag .dx-btn{margin-top:28px;pointer-events:auto}
 .dx-tagline{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(44px,6.6vw,118px);line-height:.95;letter-spacing:-.02em}
 .dx-tagsub{margin:18px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory-3)}
-.dx-seq__hint{position:absolute;right:var(--gutter);bottom:34px;margin:0;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory-3);transition:opacity .4s}
-.dx-seq__hint i{position:relative;width:1px;height:38px;background:var(--ivory-4);overflow:hidden}
-.dx-seq__hint i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ivory);animation:dx-drop 1.8s var(--ease) infinite}
-@keyframes dx-drop{to{top:100%}}
+/* Pause / lecture du film */
+.dx-seq__ctl{position:absolute;z-index:3;right:var(--gutter);bottom:26px;display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 14px 0 12px;border:1px solid var(--line-2);border-radius:999px;background:rgba(0,0,0,.35);color:var(--ivory-2);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;pointer-events:auto;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:color .25s var(--ease),border-color .25s var(--ease)}
+.dx-seq__ctl:hover{color:var(--ivory);border-color:var(--ivory-3)}
+.dx-seq__ctl:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.dx-seq__ctl i{position:relative;width:10px;height:11px}
+.dx-seq__ctl i::before,.dx-seq__ctl i::after{content:"";position:absolute;top:0;width:3px;height:11px;background:currentColor;border-radius:1px}
+.dx-seq__ctl i::before{left:1px}.dx-seq__ctl i::after{right:1px}
+.dx-seq.is-paused .dx-seq__ctl i::before{left:1px;width:0;height:0;background:none;border-radius:0;border-style:solid;border-width:5.5px 0 5.5px 9px;border-color:transparent transparent transparent currentColor}
+.dx-seq.is-paused .dx-seq__ctl i::after{display:none}
+.dx-seq:not(.is-3d) .dx-seq__ctl{display:none}
+/* Fondu au noir entre deux boucles */
+.dx-cover{position:absolute;inset:0;z-index:2;background:#000;opacity:0;pointer-events:none}
+/* Battement qui court sur l'ECG pendant la signature */
+.dx-run{fill:none;stroke:#ff9d86;stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:.045 .955;opacity:0;transition:opacity .8s var(--ease);animation:dx-run 3.6s linear infinite;filter:drop-shadow(0 0 6px rgba(255,90,60,.9))}
+.dx-seq.is-tag .dx-run{opacity:1}
+.dx-seq.is-paused .dx-run{animation-play-state:paused}
 .dx-seq__bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(242,237,228,.06)}
 .dx-seq__bar i{display:block;height:100%;background:var(--signal);transform-origin:0 50%;transform:scaleX(0)}
 
@@ -168,11 +181,9 @@ a{color:inherit}
 
 /* Mode statique (pas de WebGL ou mouvement réduit) : une seule image, pas d'épinglage. */
 .dx-seq.is-static{height:auto}
-.dx-seq.is-static .dx-seq__pin{position:relative;height:100vh;height:100svh;min-height:620px}
-.dx-seq.is-static .dx-canvas,.dx-seq.is-static .dx-overlay,.dx-seq.is-static .dx-chapter,.dx-seq.is-static .dx-seq__tag,.dx-seq.is-static .dx-seq__bar,.dx-seq.is-static .dx-seq__hint{display:none}
-.no-js .dx-seq{height:auto}
-.no-js .dx-seq__pin{position:relative}
-.no-js .dx-overlay,.no-js .dx-chapter,.no-js .dx-seq__tag,.no-js .dx-seq__bar,.no-js .dx-seq__hint{display:none}
+.dx-seq.is-static .dx-seq__pin{min-height:620px}
+.dx-seq.is-static .dx-canvas,.dx-seq.is-static .dx-overlay,.dx-seq.is-static .dx-chapter,.dx-seq.is-static .dx-seq__tag,.dx-seq.is-static .dx-seq__bar,.dx-seq.is-static .dx-seq__ctl,.dx-seq.is-static .dx-cover{display:none}
+.no-js .dx-overlay,.no-js .dx-chapter,.no-js .dx-seq__tag,.no-js .dx-seq__bar,.no-js .dx-seq__ctl,.no-js .dx-cover{display:none}
 
 /* ── Sections ──────────────────────────────────────────────────────────────────────────────── */
 .dx-section{position:relative;padding:clamp(96px,13vw,190px) 0;background:var(--bg)}
@@ -375,7 +386,8 @@ a{color:inherit}
   body{font-size:16px}
   .dx-hero{bottom:clamp(40px,8vh,80px)}
   .dx-hero__cta .dx-btn{flex:1 1 100%}
-  .dx-seq__hint{display:none}
+  .dx-seq__ctl{right:14px;bottom:14px;width:34px;padding:0;justify-content:center}
+  .dx-seq__ctl span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .dx-vignette{background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,0) 70%),radial-gradient(120% 90% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%)}
   .dx-card h3{font-size:30px}
   .dx-pp-fig .pp{transform:none;padding:22px 20px}

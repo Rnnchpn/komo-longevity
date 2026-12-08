@@ -1,5 +1,5 @@
 // KŌMØ Dental — gabarit de la page commerciale /dental (EN /dental/, FR /fr/dental/, ES /es/dental/).
-// Ouverture au défilement, en 3D temps réel (dental-scene.js) : gros plan macro sur l'émail → arcade entière
+// Ouverture en 3D temps réel, jouée automatiquement en boucle (dental-scene.js) : gros plan macro sur l'émail → arcade entière
 // → la ligne des bords libres devient la courbe des dents naturelles au fil de la vie (repère 8020) → un ECG
 // → « Long live your teeth with KŌMØ. ». Les courbes « vie » et « ECG » sont calculées ici, de façon
 // déterministe ; la ligne du sourire est projetée depuis le modèle 3D dans le navigateur.
@@ -19,7 +19,7 @@ const frTypo = (o) => {
 };
 frTypo(T.fr);
 
-export const ASSET_VERSION = '20261208k';
+export const ASSET_VERSION = '20261208m';
 export const THREE_VERSION = '0.180.0'; // = package.json ; vérifié au build
 const CSS = readFileSync(new URL('./dental.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -211,6 +211,7 @@ export function dentalPage(lang) {
   <svg class="dx-overlay" data-svg viewBox="120 240 1400 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(s.alt)}">
    <g class="dx-life" data-axes>${lifeAxes(s)}</g>
    <path class="dx-line" data-line d="${toD(lines.ecg)}"/>
+   <path class="dx-run" pathLength="1" d="${toD(lines.ecg)}"/>
   </svg>
   <div class="dx-seq__ui">
    <div class="dx-hero" data-intro>
@@ -221,9 +222,10 @@ export function dentalPage(lang) {
    </div>
    ${s.chapters.map(([h, p], i) => `<div class="dx-chapter" data-ch="${i}" aria-hidden="true"><p class="dx-chapter__n">${String(i + 1).padStart(2, '0')} / ${String(s.chapters.length).padStart(2, '0')}</p><p class="dx-chapter__h">${esc(h)}</p><p class="dx-chapter__p">${esc(p)}</p></div>`).join('')}
    <div class="dx-seq__tag" data-tag><p class="dx-tagline">${esc(TAGLINE)}</p><p class="dx-tagsub">${esc(s.tagSub)}</p><a class="dx-btn dx-btn--light" href="#waitlist">${esc(s.ctaPrimary)}</a></div>
-   <p class="dx-seq__hint" data-hint>${esc(s.scroll)}<i></i></p>
+   <button class="dx-seq__ctl" type="button" data-play aria-pressed="false" aria-label="${esc(s.play.pauseLabel)}" data-label-pause="${esc(s.play.pauseLabel)}" data-label-play="${esc(s.play.playLabel)}" data-text-pause="${esc(s.play.pause)}" data-text-play="${esc(s.play.play)}"><i aria-hidden="true"></i><span data-play-text>${esc(s.play.pause)}</span></button>
    <div class="dx-seq__bar" aria-hidden="true"><i data-bar></i></div>
   </div>
+  <div class="dx-cover" data-cover aria-hidden="true"></div>
  </div>
  <script type="application/json" data-lines>${JSON.stringify(lines)}</script>
 </section>

@@ -42,11 +42,11 @@ export function serve(dir, port = 0) {
   return new Promise((ok) => srv.on('listening', () => ok(srv)));
 }
 
-// Va à une position du défilement de l'ouverture et attend un rendu 3D stable.
+// Fige le film de l'ouverture à la progression p (0 → 1) et attend un rendu 3D stable.
 export async function seek(page, p) {
-  await page.evaluate((p) => { const s = document.querySelector('[data-seq]'); const top = s.getBoundingClientRect().top + scrollY; scrollTo(0, top + (s.offsetHeight - innerHeight) * p); }, p);
-  await page.waitForFunction(() => document.querySelector('[data-seq]').classList.contains('is-3d'), null, { timeout: 60000 });
-  await page.evaluate(() => window.__komoDental && window.__komoDental.frame());
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForFunction(() => document.querySelector('[data-seq]').classList.contains('is-3d') && window.__komoDental, null, { timeout: 60000 });
+  await page.evaluate((p) => window.__komoDental.seek(p), p);
   await page.waitForTimeout(1200);
 }
 
@@ -74,7 +74,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     await shot({ width: 2400, height: 1350 }, 0, join(src, 'img/hero-macro.jpg'));
     await shot({ width: 1080, height: 1920 }, 0, join(src, 'img/hero-macro-p.jpg'));
     // Image de partage : la signature sur l'ECG, en-tête masqué.
-    await shot({ width: 1200, height: 630 }, 0.97, join(src, 'og-komo-dental.png'), '.dx-header,.dx-seq__hint,.dx-seq__bar,.dx-seq__tag .dx-btn{display:none!important}.dx-poster{display:none!important}');
+    await shot({ width: 1200, height: 630 }, 0.97, join(src, 'og-komo-dental.png'), '.dx-header,.dx-seq__ctl,.dx-seq__bar,.dx-run,.dx-seq__tag .dx-btn{display:none!important}.dx-poster{display:none!important}');
     await browser.close();
     try { execFileSync('python3', ['-c', `from PIL import Image\nfor f in ['hero-macro.jpg','hero-macro-p.jpg']:\n  p='${join(src, 'img')}/'+f; im=Image.open(p); im.save(p, quality=82, optimize=True, progressive=True)`]); } catch { /* optimisation facultative */ }
   }

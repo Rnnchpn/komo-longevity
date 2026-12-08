@@ -39,7 +39,7 @@ const en = {
     lead: 'OralScan measures how your mouth works — saliva, tongue, chewing — and follows it year after year.',
     ctaPrimary: 'Join the waitlist',
     ctaSecondary: 'Discover the assessment',
-    scroll: 'Scroll',
+    play: { pause: 'Pause', play: 'Play', pauseLabel: 'Pause the animation', playLabel: 'Play the animation' },
     chapters: [
       ['Thousands of times a day', 'Your mouth chews, swallows, speaks and smiles. Quietly, every day.'],
       ['A life in teeth', '20 milk teeth, then 28 to 32 permanent ones. The 8020 goal: still 20 natural teeth at 80.'],
@@ -174,7 +174,7 @@ const fr = {
     lead: 'OralScan mesure le fonctionnement de votre bouche (salive, langue, mastication) et le suit d’année en année.',
     ctaPrimary: 'Rejoindre la liste d’attente',
     ctaSecondary: 'Découvrir le bilan',
-    scroll: 'Faites défiler',
+    play: { pause: 'Pause', play: 'Lecture', pauseLabel: 'Mettre l’animation en pause', playLabel: 'Reprendre l’animation' },
     chapters: [
       ['Des milliers de fois par jour', 'Votre bouche mâche, avale, parle et sourit. Sans bruit, tous les jours.'],
       ['Une vie de dents', '20 dents de lait, puis 28 à 32 dents définitives. L’objectif 8020 : 20 dents naturelles à 80 ans.'],
@@ -309,7 +309,7 @@ const es = {
     lead: 'OralScan mide cómo funciona tu boca (saliva, lengua, masticación) y lo sigue año tras año.',
     ctaPrimary: 'Unirme a la lista de espera',
     ctaSecondary: 'Descubrir la evaluación',
-    scroll: 'Desliza',
+    play: { pause: 'Pausa', play: 'Reproducir', pauseLabel: 'Pausar la animación', playLabel: 'Reanudar la animación' },
     chapters: [
       ['Miles de veces al día', 'Tu boca mastica, traga, habla y sonríe. En silencio, cada día.'],
       ['Una vida de dientes', '20 dientes de leche, luego de 28 a 32 definitivos. El objetivo 8020: 20 dientes naturales a los 80.'],

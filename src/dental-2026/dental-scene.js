@@ -1,6 +1,7 @@
-// KŌMØ Dental — ouverture en 3D temps réel, pilotée par le défilement.
+// KŌMØ Dental — ouverture en 3D temps réel, jouée automatiquement comme un film (en boucle, avec pause).
 // Gros plan macro sur les incisives (profondeur de champ) → arcade entière → la ligne des bords libres,
 // projetée depuis le modèle, devient la courbe de vie puis un ECG → « Long live your teeth with KŌMØ. ».
+// Le film avance seulement quand il est visible ; il s'arrête sur pause (bouton) et au mouvement réduit (image fixe).
 // Servi depuis /assets/dental/js/<version>/ : teeth3d.js est résolu dans le même dossier versionné.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -28,7 +29,8 @@ function fallback(e) {
 function start() {
   const pin = seq.querySelector('.dx-seq__pin'), stage = seq.querySelector('[data-stage]'), canvas = seq.querySelector('[data-canvas]');
   const svg = seq.querySelector('[data-svg]'), line = seq.querySelector('[data-line]'), axes = seq.querySelector('[data-axes]');
-  const intro = seq.querySelector('[data-intro]'), tag = seq.querySelector('[data-tag]'), hint = seq.querySelector('[data-hint]'), bar = seq.querySelector('[data-bar]');
+  const intro = seq.querySelector('[data-intro]'), tag = seq.querySelector('[data-tag]'), bar = seq.querySelector('[data-bar]');
+  const cover = seq.querySelector('[data-cover]'), ctl = seq.querySelector('[data-play]');
   const chapters = Array.from(seq.querySelectorAll('[data-ch]'));
   const L = JSON.parse(seq.querySelector('[data-lines]').textContent), N = L.life.length;
 
@@ -169,19 +171,35 @@ function start() {
   line.setAttribute('pathLength', '1');
   let lastCam = '', lastLine = '', lastCh = -2, active = true, ready = false, slow = 0, frames3d = 0;
   let p = 0;
-  function progress() {
-    const r = seq.getBoundingClientRect(), vh = w.innerHeight || 1;
-    return clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
-  }
+
+  // Film : [temps (s), progression p]. Entre deux repères, p avance linéairement : chaque étape garde
+  // sa propre courbe d'accélération (caméra, tracé, morphoses). Les segments lents sont des temps de lecture.
+  const TL = [
+    [0, 0], [5.2, 0.02],      // titre et gros plan
+    [10.8, 0.39],             // recul jusqu'à l'arcade (chapitre 1)
+    [12.6, 0.5], [13.4, 0.52], // la ligne suit les bords libres
+    [15.6, 0.62],             // l'arcade s'efface, la ligne devient la courbe de vie
+    [20.6, 0.765],            // lecture du graphique (chapitre 2)
+    [22.2, 0.87],             // la courbe devient un ECG
+    [25.6, 0.888],            // chapitre 3
+    [26.4, 0.91], [34, 1]     // signature, tenue
+  ];
+  const T_END = TL[TL.length - 1][0], FADE = 0.9;
+  const at = (c) => {
+    for (let i = 1; i < TL.length; i++) if (c <= TL[i][0]) { const [t0, p0] = TL[i - 1], [t1, p1] = TL[i]; return lerp(p0, p1, (c - t0) / (t1 - t0)); }
+    return 1;
+  };
+  let clock = 0, loops = 0, last = 0, playing = true, forced = null;
+
   function frame(force) {
-    p = progress();
+    p = forced != null ? forced : at(Math.min(clock, T_END));
     const t = performance.now() / 1000;
     pointer.x += (pointer.tx - pointer.x) * 0.05; pointer.y += (pointer.ty - pointer.y) * 0.05;
 
     // Caméra : gros plan → arcade.
     const zp = ease(clamp((p - 0.03) / 0.36, 0, 1));
     const dim = ease(clamp((p - 0.47) / 0.13, 0, 1));
-    const idle = p < 0.62 && !coarse ? 1 - 0.6 * zp : 0;
+    const idle = p < 0.62 && !coarse && forced == null ? 1 - 0.6 * zp : 0;
     const orbit = { x: (Math.sin(t * 0.21) * 0.012 + pointer.y * 0.025) * idle, y: (Math.sin(t * 0.17) * 0.02 - pointer.x * 0.05) * idle };
     const camKey = [zp.toFixed(4), dim.toFixed(3), orbit.x.toFixed(4), orbit.y.toFixed(4), W, H].join('|');
     if (force || camKey !== lastCam) {
@@ -230,25 +248,58 @@ function start() {
     const ch = p > 0.14 && p < 0.4 ? 0 : p > 0.6 && p < 0.77 ? 1 : p > 0.8 && p < 0.885 ? 2 : -1;
     if (ch !== lastCh) { chapters.forEach((c, i) => c.classList.toggle('is-on', i === ch)); lastCh = ch; }
     tag.classList.toggle('is-on', p > 0.9);
-    if (hint) hint.style.opacity = p > 0.02 ? '0' : '1';
+    seq.classList.toggle('is-tag', p > 0.9);
     if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    // Fondu au noir entre deux boucles.
+    if (cover) {
+      const k = forced != null ? 0 : Math.max(sstep(T_END, T_END + FADE, clock), loops > 0 ? 1 - sstep(0, FADE, clock) : 0);
+      cover.style.opacity = k.toFixed(3);
+    }
   }
 
   let raf = 0;
   function loop() {
     raf = 0;
-    if (!active) return;
+    const now = performance.now(), dt = last ? Math.min(0.25, (now - last) / 1000) : 0;
+    last = now;
+    if (!active || d.hidden) { last = 0; return; }
+    if (playing && ready && forced == null) {
+      clock += dt;
+      if (clock >= T_END + FADE) { clock = 0; loops++; }
+    }
     frame(false);
-    // Boucle continue pour le mouvement de repos ; sinon, seulement au défilement.
-    if (!coarse && p < 0.62 && !d.hidden) raf = w.requestAnimationFrame(loop);
+    if (playing && forced == null) raf = w.requestAnimationFrame(loop);
+    else last = 0;
   }
   const kick = () => { if (!raf) raf = w.requestAnimationFrame(loop); };
-  w.addEventListener('scroll', kick, { passive: true });
+
+  // Pause / lecture (le film bouge plus de cinq secondes : il doit pouvoir être arrêté).
+  function setPlaying(on) {
+    playing = on;
+    seq.classList.toggle('is-paused', !on);
+    if (ctl) {
+      ctl.setAttribute('aria-pressed', on ? 'false' : 'true');
+      const lab = ctl.getAttribute(on ? 'data-label-pause' : 'data-label-play');
+      ctl.setAttribute('aria-label', lab);
+      const txt = ctl.querySelector('[data-play-text]');
+      if (txt) txt.textContent = ctl.getAttribute(on ? 'data-text-pause' : 'data-text-play');
+    }
+    last = 0;
+    if (on) kick();
+  }
+  if (ctl) ctl.addEventListener('click', () => setPlaying(!playing));
+
   w.addEventListener('resize', () => { resize(); kick(); }, { passive: true });
-  d.addEventListener('visibilitychange', kick);
-  if ('IntersectionObserver' in w) new IntersectionObserver((es) => { active = es[0].isIntersecting; if (active) kick(); }).observe(seq);
+  d.addEventListener('visibilitychange', () => { last = 0; kick(); });
+  if ('IntersectionObserver' in w) new IntersectionObserver((es) => { active = es[0].isIntersecting; last = 0; if (active) kick(); }).observe(seq);
   resize();
   kick();
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => { resize(); kick(); });
-  w.__komoDental = { frame: () => frame(true), progress: () => p };
+  w.__komoDental = {
+    frame: () => frame(true),
+    progress: () => p,
+    // Pour les captures : fige le film à la progression p.
+    seek: (q) => { forced = clamp(q, 0, 1); setPlaying(false); frame(true); },
+    play: () => { forced = null; setPlaying(true); }
+  };
 }
