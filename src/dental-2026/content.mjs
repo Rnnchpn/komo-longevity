@@ -36,7 +36,7 @@ const en = {
   seq: {
     eyebrow: 'KŌMØ Dental · Paris · 2027',
     title: 'Oral longevity, measured.',
-    lead: 'OralScan measures how your mouth works — saliva, tongue, chewing — and follows it year after year.',
+    lead: 'OralScan measures your saliva, the strength and agility of your tongue, and your chewing, in about 45 minutes. Then follows them year after year.',
     ctaPrimary: 'Join the waitlist',
     ctaSecondary: 'Discover the assessment',
     play: { pause: 'Pause', play: 'Play', pauseLabel: 'Pause the animation', playLabel: 'Play the animation' },
@@ -51,25 +51,51 @@ const en = {
   },
   offer: {
     eyebrow: 'The OralScan assessment',
-    title: '45 minutes to measure what your mouth does.',
-    lead: 'A standardised protocol, real measuring instruments and a clear report. At home in Paris, in your hotel, or at a partner dental practice.',
-    facts: [['45', 'minutes, about'], ['5', 'functions measured'], ['0', 'needles, nothing painful'], ['1', 'Dental Passport, yours to keep']],
+    title: 'An assessment that measures how your mouth works.',
+    lead: 'About 45 minutes, with real measuring instruments and a written protocol. At home in Paris, at your hotel or at a partner dental practice.',
+    pillars: [
+      ['Measure', 'Four functions of the mouth, with measuring instruments and always the same method.'],
+      ['Understand', 'A clear report: every value with its unit, its method and its limits.'],
+      ['Follow', 'The same assessment every year, at the same time of day, to see what really changes.']
+    ],
+    facts: [
+      ['45', 'minutes, about'],
+      ['4', 'functions measured'],
+      ['0', 'needles, nothing painful'],
+      ['1', 'Dental Passport, yours to keep']
+    ],
     note: 'Not a dental check-up: OralScan measures function and does not replace your dentist.'
   },
-  measures: {
-    eyebrow: 'What we measure',
-    title: 'Five functions. Measured, not guessed.',
-    lead: 'The same protocol every time, so that each result can be compared with the next.',
-    items: [
-      { name: 'Saliva', what: 'Resting and stimulated flow, collected over a timed period and weighed. pH and buffering capacity with a partner dentist.', unit: 'mL/min', icon: 'drop' },
-      { name: 'Tongue strength', what: 'Maximum pressure of the tongue against the palate, on a soft single-use balloon.', unit: 'kPa', icon: 'press' },
-      { name: 'Chewing', what: 'How well you mix a two-colour gum in a set number of chews, read from a standardised photo.', unit: 'mixing index', icon: 'mix' },
-      { name: 'Oral motor speed', what: 'How fast and how regularly you repeat “pa”, “ta” and “ka”.', unit: 'syllables/s', icon: 'wave' },
-      { name: 'Oral moisture', what: 'Moisture of the tongue’s surface, read by a small sensor in about two seconds.', unit: 'device units', icon: 'mist' },
-      { name: 'Standardised photos', what: 'Comparable images, only with your consent, taken with a partner dentist. No automated diagnosis.', unit: 'images', icon: 'lens', status: 'With a partner dentist' },
-      { name: 'Bite force', what: 'Maximum bite force, with a dedicated sensor.', unit: 'N', icon: 'bite', status: 'Coming later' }
+  why: {
+    eyebrow: 'Why',
+    title: 'Your dentist looks after your teeth. OralScan measures how your mouth works.',
+    lead: 'Producing saliva, chewing, moving your tongue: these functions change slowly and quietly. OralScan measures them so you can follow them. The two work together.',
+    cols: ['At your dentist', 'With OralScan'],
+    rows: [
+      ['The goal', 'Prevent, diagnose and treat.', 'Measure and follow, without diagnosis.'],
+      ['What is looked at', 'Teeth, gums, X-rays.', 'Saliva, tongue strength and agility, chewing.'],
+      ['What you get', 'A diagnosis and, if needed, treatment.', 'Measured values, each with its unit and method.'],
+      ['How often', 'As your dentist advises.', 'Once a year, with the same protocol.']
     ],
-    foot: 'Unit and method are fixed in advance. A measurement that cannot be taken properly is recorded as such, with the reason.'
+    foot: 'Your Dental Passport is made to be shared with your dentist. If a result warrants it, we invite you to see them.'
+  },
+  measures: {
+    eyebrow: 'The measures',
+    title: 'What you do. What we measure.',
+    lead: 'Four simple tests, always in the same order and with the same method, so each result can be compared with the next.',
+    labels: { do: 'What you do', measure: 'What we measure', time: 'Time', method: 'Method' },
+    items: [
+      { key: 'saliva', name: 'Saliva', unit: 'mL/min', do: 'For five minutes, without talking, you let saliva gather and collect it in a tube. Then you chew for a few minutes to stimulate it.', measure: 'Saliva flow, at rest and then when the mouth is working, by weighing on a scale accurate to a hundredth of a gram.', time: 'About 10 min', method: 'Published methods: spitting method (Navazesh), Saxon test.' },
+      { key: 'tongue', name: 'Tongue strength', unit: 'kPa', do: 'You place a soft bulb, reserved for you, on your tongue and press it against the roof of your mouth for two to three seconds. A few times, with rest in between.', measure: 'The maximum pressure your tongue exerts against the palate.', time: 'About 4 min', method: 'Dedicated tongue-pressure measuring device.' },
+      { key: 'ddk', name: 'Tongue and lip agility', unit: 'syllables/s', do: 'You repeat “pa”, then “ta”, then “ka”, as fast and as clearly as you can, five seconds each.', measure: 'The number of syllables per second, for each of the three.', time: 'About 4 min', method: 'Published method (oral diadochokinesis). Automatic counting is checked by hand during the pilot.', status: 'Being validated' },
+      { key: 'chew', name: 'Chewing', unit: 'index from 0 to 1', do: 'You chew a two-colour gum normally, a set number of times, then a second one. Both are photographed in a light box.', measure: 'How well the two colours have mixed: the lower the index, the more even the mix.', time: 'About 6 min', method: 'Published method (two-colour gum). Our image analysis is checked during the pilot.', status: 'Being validated' },
+      { key: 'dry', name: 'Dry mouth', unit: 'self-reported', do: 'You answer a question about how dry your mouth feels.', measure: 'What you feel, recorded as an answer, never presented as a measurement.', time: '1 min', method: 'Questionnaire. A sensor-based measurement is planned for a later version.' }
+    ],
+    extras: [
+      ['With a partner dentist', 'Saliva analysis (pH, buffering capacity, viscosity) and standardised photos of the mouth, taken with your consent. No automated diagnosis.'],
+      ['Coming later', 'Bite force and tongue moisture, measured with sensors.']
+    ],
+    foot: 'A measurement that cannot be taken properly is recorded as such, with the reason.'
   },
   passport: {
     eyebrow: 'Your Dental Passport',
@@ -78,7 +104,7 @@ const en = {
     points: ['Raw values and units, never a score in disguise.', 'Published references only where they apply, always with their source.', 'Your history, year after year, with the same method.', 'A format made to be shared with your dentist.'],
     mock: {
       title: 'Dental Passport', sub: 'OralScan · assessment no. 3',
-      rows: [['Tongue pressure', 'kPa'], ['Saliva flow, stimulated', 'mL/min'], ['Chewing', 'mixing index'], ['Oral motor speed', 'syll./s']],
+      rows: [['Tongue pressure', 'kPa'], ['Saliva flow, stimulated', 'mL/min'], ['Chewing', 'mixing index'], ['Tongue and lip agility', 'syll./s']],
       trend: 'Tongue pressure · same method', years: ['2027', '2028', '2029'],
       sections: ['Your assessment', 'Methods', 'Results', 'History', 'Limits', 'Follow-up', 'Your dentist'],
       caption: 'Mock-up. Illustrative layout: no real values, no score.'
@@ -93,11 +119,35 @@ const en = {
       ['45 minutes', 'You speak, chew a gum, press your tongue on a soft balloon and collect a little saliva. That’s it.'],
       ['Your Passport', 'You receive your results, then measure again a year later to see what changes.']
     ],
+    timeline: {
+      title: 'Your 45 minutes',
+      total: '≈ 43 min',
+      before: ['Before', 'In the hour before: no food, no drinks other than water, no smoking, no chewing gum, no brushing. Your follow-up assessments take place at the same time of day, within an hour.'],
+      segs: [
+        ['Welcome and questionnaire', 11],
+        ['Saliva and dry mouth', 11],
+        ['Tongue', 4],
+        ['Pa · ta · ka', 4],
+        ['Chewing', 6],
+        ['Checks and results', 7]
+      ],
+      note: 'Estimated durations, to be timed during the pilot. With a partner dentist (saliva analysis and photos), allow about an hour.'
+    },
     box: {
       title: 'The OralScan case', lead: 'One case, every instrument numbered. Clean and used items never share a compartment.',
       upper: 'Upper tray', lower: 'Lower level', lid: 'Lid', fig: 'OralScan case, top view, provisional layout',
       note: 'Provisional layout: final dimensions will follow the instruments’ measured sizes.'
     }
+  },
+  who: {
+    eyebrow: 'Who it’s for',
+    title: 'For people who want to follow their mouth over time.',
+    items: [
+      ['You want a starting point', 'Measure today, to have a reference to compare the following years against.'],
+      ['You already track your health', 'Sleep, activity, blood tests: how your mouth works is often missing from the picture.'],
+      ['You support someone close', 'A needle-free assessment that can take place at home, with a report to share with their dentist.']
+    ],
+    limit: 'Pain, bleeding, a broken tooth or a symptom that worries you? That is not OralScan’s role: see your dentist directly.'
   },
   promise: {
     eyebrow: 'Our commitments',
@@ -144,7 +194,8 @@ const en = {
       ['When and where?', 'In Paris, in 2027. The first sessions will run as a pilot, with a limited number of places.'],
       ['Is this a dental check-up?', 'No. OralScan measures how your mouth works. It does not replace a check-up with your dentist.'],
       ['Will you look for cavities or gum disease?', 'No. We do not diagnose any condition. Photos are a record you can share, not an analysis.'],
-      ['Does it hurt?', 'No. You speak, chew a gum, press your tongue on a soft balloon and collect a little saliva in a cup.'],
+      ['Does it hurt?', 'No. You collect a little saliva, press your tongue on a soft bulb, repeat a few syllables and chew two pieces of gum.'],
+      ['How do I prepare?', 'In the hour before the assessment: no food, no drinks other than water, no smoking, no chewing gum, no brushing. If that is not possible, the assessment can still go ahead (it is noted in your report) or be rescheduled.'],
       ['Who takes the measurements?', 'A trained operator following a written protocol. Saliva tests and photographs inside the mouth are carried out with a partner dental professional.'],
       ['What happens to my data?', 'It is health data. It is processed only with your consent, never used for advertising, and you can access or delete it.']
     ]
@@ -171,7 +222,7 @@ const fr = {
   seq: {
     eyebrow: 'KŌMØ Dental · Paris · 2027',
     title: 'La longévité orale, mesurée.',
-    lead: 'OralScan mesure le fonctionnement de votre bouche (salive, langue, mastication) et le suit d’année en année.',
+    lead: 'OralScan mesure en 45 minutes environ votre salive, la force et l’agilité de votre langue, et votre mastication. Puis les suit d’année en année.',
     ctaPrimary: 'Rejoindre la liste d’attente',
     ctaSecondary: 'Découvrir le bilan',
     play: { pause: 'Pause', play: 'Lecture', pauseLabel: 'Mettre l’animation en pause', playLabel: 'Reprendre l’animation' },
@@ -186,25 +237,51 @@ const fr = {
   },
   offer: {
     eyebrow: 'Le bilan OralScan',
-    title: '45 minutes pour mesurer ce que fait votre bouche.',
-    lead: 'Un protocole standardisé, de vrais instruments de mesure, un compte rendu clair. Chez vous à Paris, à votre hôtel ou dans un cabinet dentaire partenaire.',
-    facts: [['45', 'minutes environ'], ['5', 'fonctions mesurées'], ['0', 'aiguille, rien de douloureux'], ['1', 'Dental Passport, à vous']],
+    title: 'Un bilan qui mesure comment fonctionne votre bouche.',
+    lead: 'En 45 minutes environ, avec de vrais instruments de mesure et un protocole écrit. Chez vous à Paris, à votre hôtel ou dans un cabinet dentaire partenaire.',
+    pillars: [
+      ['Mesurer', 'Quatre fonctions de la bouche, avec des instruments de mesure et toujours la même méthode.'],
+      ['Comprendre', 'Un compte rendu clair : chaque valeur avec son unité, sa méthode et ses limites.'],
+      ['Suivre', 'Le même bilan chaque année, à la même heure, pour voir ce qui change vraiment.']
+    ],
+    facts: [
+      ['45', 'minutes environ'],
+      ['4', 'fonctions mesurées'],
+      ['0', 'aiguille, rien de douloureux'],
+      ['1', 'Dental Passport, à vous']
+    ],
     note: 'Ce n’est pas un bilan dentaire : OralScan mesure la fonction et ne remplace pas votre dentiste.'
   },
-  measures: {
-    eyebrow: 'Ce que nous mesurons',
-    title: 'Cinq fonctions. Mesurées, pas devinées.',
-    lead: 'Le même protocole à chaque fois, pour que chaque résultat se compare au suivant.',
-    items: [
-      { name: 'Salive', what: 'Débit au repos et stimulé, recueilli pendant un temps fixé puis pesé. pH et pouvoir tampon avec un dentiste partenaire.', unit: 'mL/min', icon: 'drop' },
-      { name: 'Force de la langue', what: 'Pression maximale de la langue contre le palais, sur un ballonnet souple à usage unique.', unit: 'kPa', icon: 'press' },
-      { name: 'Mastication', what: 'Votre façon de mélanger un chewing-gum bicolore en un nombre de mastications fixé, lue sur une photo standardisée.', unit: 'indice de mélange', icon: 'mix' },
-      { name: 'Vitesse oro-motrice', what: 'La vitesse et la régularité avec lesquelles vous répétez « pa », « ta » et « ka ».', unit: 'syllabes/s', icon: 'wave' },
-      { name: 'Humidité buccale', what: 'Humidité de la surface de la langue, lue par un petit capteur en deux secondes environ.', unit: 'unités de l’appareil', icon: 'mist' },
-      { name: 'Photos standardisées', what: 'Des images comparables, seulement avec votre accord, prises avec un dentiste partenaire. Aucun diagnostic automatique.', unit: 'images', icon: 'lens', status: 'Avec un dentiste partenaire' },
-      { name: 'Force de morsure', what: 'Force maximale de morsure, avec un capteur dédié.', unit: 'N', icon: 'bite', status: 'Bientôt' }
+  why: {
+    eyebrow: 'Pourquoi',
+    title: 'Votre dentiste soigne vos dents. OralScan mesure comment votre bouche fonctionne.',
+    lead: 'Saliver, mâcher, bouger la langue : ces fonctions changent lentement, sans bruit. OralScan les mesure pour que vous puissiez les suivre. Les deux se complètent.',
+    cols: ['Chez votre dentiste', 'Avec OralScan'],
+    rows: [
+      ['Le but', 'Prévenir, diagnostiquer et soigner.', 'Mesurer et suivre, sans diagnostic.'],
+      ['Ce qui est regardé', 'Dents, gencives, radiographies.', 'Salive, force et agilité de la langue, mastication.'],
+      ['Ce que vous obtenez', 'Un diagnostic et, si besoin, un traitement.', 'Des valeurs mesurées, chacune avec son unité et sa méthode.'],
+      ['Le rythme', 'Celui que votre dentiste vous conseille.', 'Une fois par an, avec le même protocole.']
     ],
-    foot: 'Unité et méthode sont fixées à l’avance. Une mesure qui ne peut pas être prise correctement est notée comme telle, avec son motif.'
+    foot: 'Votre Dental Passport est fait pour être partagé avec votre dentiste. Si un résultat le justifie, nous vous invitons à le consulter.'
+  },
+  measures: {
+    eyebrow: 'Les mesures',
+    title: 'Ce que vous faites. Ce que nous mesurons.',
+    lead: 'Quatre tests simples, toujours dans le même ordre et avec la même méthode, pour que chaque résultat se compare au suivant.',
+    labels: { do: 'Ce que vous faites', measure: 'Ce que nous mesurons', time: 'Durée', method: 'Méthode' },
+    items: [
+      { key: 'saliva', name: 'Salive', unit: 'mL/min', do: 'Pendant cinq minutes, sans parler, vous laissez venir la salive et la recueillez dans un tube. Puis vous mâchez quelques minutes pour la stimuler.', measure: 'Le débit de salive, au repos puis quand la bouche travaille, par pesée sur une balance au centième de gramme.', time: '10 min environ', method: 'Méthodes publiées : recueil par crachat (Navazesh), test de Saxon.' },
+      { key: 'tongue', name: 'Force de la langue', unit: 'kPa', do: 'Vous placez sur la langue un ballonnet souple, réservé à vous, et l’écrasez contre le palais deux à trois secondes. Quelques essais, avec du repos entre chacun.', measure: 'La pression maximale que votre langue exerce contre le palais.', time: '4 min environ', method: 'Appareil dédié à la mesure de la pression de la langue.' },
+      { key: 'ddk', name: 'Agilité de la langue et des lèvres', unit: 'syllabes/s', do: 'Vous répétez « pa », puis « ta », puis « ka », le plus vite et le plus distinctement possible, cinq secondes chacun.', measure: 'Le nombre de syllabes par seconde, pour chacune des trois.', time: '4 min environ', method: 'Méthode publiée (diadococinésie orale). Le comptage automatique est vérifié à la main pendant le pilote.', status: 'En validation' },
+      { key: 'chew', name: 'Mastication', unit: 'indice de 0 à 1', do: 'Vous mâchez normalement une gomme bicolore, un nombre de fois fixé, puis une seconde. Elles sont photographiées dans une boîte à lumière.', measure: 'Comment les deux couleurs se sont mélangées : plus l’indice est bas, plus le mélange est homogène.', time: '6 min environ', method: 'Méthode publiée (gomme bicolore). Notre analyse d’image est vérifiée pendant le pilote.', status: 'En validation' },
+      { key: 'dry', name: 'Bouche sèche', unit: 'déclaratif', do: 'Vous répondez à une question sur la sensation de bouche sèche.', measure: 'Ce que vous ressentez, noté comme une réponse, jamais présenté comme une mesure.', time: '1 min', method: 'Questionnaire. Une mesure par capteur est prévue dans une version suivante.' }
+    ],
+    extras: [
+      ['Avec un dentiste partenaire', 'Analyse de la salive (pH, pouvoir tampon, viscosité) et photos standardisées de la bouche, prises avec votre accord. Aucun diagnostic automatique.'],
+      ['Plus tard', 'Force de morsure et humidité de la langue, mesurées par capteur.']
+    ],
+    foot: 'Une mesure qui ne peut pas être prise correctement est notée comme telle, avec son motif.'
   },
   passport: {
     eyebrow: 'Votre Dental Passport',
@@ -213,7 +290,7 @@ const fr = {
     points: ['Des valeurs brutes et leurs unités, jamais un score déguisé.', 'Des repères publiés seulement quand ils s’appliquent, toujours avec leur source.', 'Votre historique, année après année, avec la même méthode.', 'Un format pensé pour être partagé avec votre dentiste.'],
     mock: {
       title: 'Dental Passport', sub: 'OralScan · bilan n° 3',
-      rows: [['Pression de la langue', 'kPa'], ['Débit salivaire stimulé', 'mL/min'], ['Mastication', 'indice de mélange'], ['Vitesse oro-motrice', 'syll./s']],
+      rows: [['Pression de la langue', 'kPa'], ['Débit salivaire stimulé', 'mL/min'], ['Mastication', 'indice de mélange'], ['Agilité langue et lèvres', 'syll./s']],
       trend: 'Pression de la langue · même méthode', years: ['2027', '2028', '2029'],
       sections: ['Votre bilan', 'Méthodes', 'Résultats', 'Historique', 'Limites', 'Suivi', 'Votre dentiste'],
       caption: 'Maquette. Mise en page illustrative : aucune valeur réelle, aucun score.'
@@ -228,11 +305,35 @@ const fr = {
       ['45 minutes', 'Vous parlez, mâchez un chewing-gum, appuyez la langue sur un ballonnet souple et recueillez un peu de salive. C’est tout.'],
       ['Votre Passport', 'Vous recevez vos résultats, puis vous refaites la mesure un an plus tard pour voir ce qui change.']
     ],
+    timeline: {
+      title: 'Vos 45 minutes',
+      total: '≈ 43 min',
+      before: ['Avant', 'Pendant l’heure qui précède : ni repas, ni boisson autre que l’eau, ni tabac, ni chewing-gum, ni brossage. Vos bilans suivants auront lieu à la même heure, à une heure près.'],
+      segs: [
+        ['Accueil et questionnaire', 11],
+        ['Salive et bouche sèche', 11],
+        ['Langue', 4],
+        ['Pa · ta · ka', 4],
+        ['Mastication', 6],
+        ['Vérification et restitution', 7]
+      ],
+      note: 'Durées estimées, chronométrées pendant le pilote. Avec un dentiste partenaire (analyse de la salive et photos), comptez une heure environ.'
+    },
     box: {
       title: 'La valise OralScan', lead: 'Une valise, chaque instrument numéroté. Le matériel propre et le matériel utilisé ne partagent jamais un compartiment.',
       upper: 'Plateau supérieur', lower: 'Niveau inférieur', lid: 'Couvercle', fig: 'Valise OralScan, vue de dessus, implantation provisoire',
       note: 'Implantation provisoire : les cotes définitives suivront les dimensions mesurées des instruments.'
     }
+  },
+  who: {
+    eyebrow: 'Pour qui',
+    title: 'Pour celles et ceux qui veulent suivre leur bouche dans le temps.',
+    items: [
+      ['Vous voulez un point de départ', 'Mesurer aujourd’hui, pour avoir une référence à laquelle comparer les années suivantes.'],
+      ['Vous suivez déjà votre santé', 'Sommeil, activité, prises de sang : le fonctionnement de la bouche manque souvent au tableau.'],
+      ['Vous accompagnez un proche', 'Un bilan sans aiguille, qui peut se faire à domicile, avec un compte rendu à partager avec son dentiste.']
+    ],
+    limit: 'Une douleur, un saignement, une dent cassée ou un symptôme qui vous inquiète ? Ce n’est pas le rôle d’OralScan : consultez directement votre dentiste.'
   },
   promise: {
     eyebrow: 'Nos engagements',
@@ -279,7 +380,8 @@ const fr = {
       ['Quand et où ?', 'À Paris, en 2027. Les premières sessions se feront dans le cadre d’un pilote, avec un nombre de places limité.'],
       ['Est-ce un bilan dentaire ?', 'Non. OralScan mesure le fonctionnement de votre bouche. Il ne remplace pas le contrôle chez votre dentiste.'],
       ['Allez-vous chercher des caries ou une maladie des gencives ?', 'Non. Nous ne posons aucun diagnostic. Les photos sont une trace que vous pouvez partager, pas une analyse.'],
-      ['Est-ce douloureux ?', 'Non. Vous parlez, mâchez un chewing-gum, appuyez la langue sur un ballonnet souple et recueillez un peu de salive dans un godet.'],
+      ['Est-ce douloureux ?', 'Non. Vous recueillez un peu de salive, appuyez la langue sur un ballonnet souple, répétez quelques syllabes et mâchez deux gommes.'],
+      ['Comment me préparer ?', 'Pendant l’heure qui précède le bilan : ni repas, ni boisson autre que l’eau, ni tabac, ni chewing-gum, ni brossage. Si ce n’est pas possible, le bilan peut avoir lieu quand même (c’est noté dans votre compte rendu) ou être reporté.'],
       ['Qui réalise les mesures ?', 'Un opérateur formé, qui suit un protocole écrit. Les tests salivaires et les photos de l’intérieur de la bouche sont réalisés avec un professionnel dentaire partenaire.'],
       ['Que deviennent mes données ?', 'Ce sont des données de santé. Elles ne sont traitées qu’avec votre accord, jamais utilisées à des fins publicitaires, et vous pouvez y accéder ou les supprimer.']
     ]
@@ -306,7 +408,7 @@ const es = {
   seq: {
     eyebrow: 'KŌMØ Dental · París · 2027',
     title: 'La longevidad oral, medida.',
-    lead: 'OralScan mide cómo funciona tu boca (saliva, lengua, masticación) y lo sigue año tras año.',
+    lead: 'OralScan mide en unos 45 minutos tu saliva, la fuerza y la agilidad de tu lengua y tu masticación. Y las sigue año tras año.',
     ctaPrimary: 'Unirme a la lista de espera',
     ctaSecondary: 'Descubrir la evaluación',
     play: { pause: 'Pausa', play: 'Reproducir', pauseLabel: 'Pausar la animación', playLabel: 'Reanudar la animación' },
@@ -321,25 +423,51 @@ const es = {
   },
   offer: {
     eyebrow: 'La evaluación OralScan',
-    title: '45 minutos para medir lo que hace tu boca.',
-    lead: 'Un protocolo estandarizado, instrumentos de medida reales y un informe claro. En tu casa en París, en tu hotel o en una clínica dental asociada.',
-    facts: [['45', 'minutos aprox.'], ['5', 'funciones medidas'], ['0', 'agujas, nada doloroso'], ['1', 'Dental Passport, tuyo']],
+    title: 'Una evaluación que mide cómo funciona tu boca.',
+    lead: 'Unos 45 minutos, con instrumentos de medida reales y un protocolo escrito. En tu casa en París, en tu hotel o en una clínica dental asociada.',
+    pillars: [
+      ['Medir', 'Cuatro funciones de la boca, con instrumentos de medida y siempre el mismo método.'],
+      ['Entender', 'Un informe claro: cada valor con su unidad, su método y sus límites.'],
+      ['Seguir', 'La misma evaluación cada año, a la misma hora, para ver qué cambia de verdad.']
+    ],
+    facts: [
+      ['45', 'minutos aprox.'],
+      ['4', 'funciones medidas'],
+      ['0', 'agujas, nada doloroso'],
+      ['1', 'Dental Passport, tuyo']
+    ],
     note: 'No es una revisión dental: OralScan mide la función y no sustituye a tu dentista.'
   },
-  measures: {
-    eyebrow: 'Qué medimos',
-    title: 'Cinco funciones. Medidas, no supuestas.',
-    lead: 'El mismo protocolo cada vez, para que cada resultado se pueda comparar con el siguiente.',
-    items: [
-      { name: 'Saliva', what: 'Flujo en reposo y estimulado, recogido durante un tiempo fijo y pesado. pH y capacidad tampón con un dentista asociado.', unit: 'mL/min', icon: 'drop' },
-      { name: 'Fuerza de la lengua', what: 'Presión máxima de la lengua contra el paladar, sobre un globo blando de un solo uso.', unit: 'kPa', icon: 'press' },
-      { name: 'Masticación', what: 'Cómo mezclas un chicle bicolor en un número fijo de masticaciones, leído en una foto estandarizada.', unit: 'índice de mezcla', icon: 'mix' },
-      { name: 'Velocidad oromotora', what: 'La velocidad y la regularidad con las que repites «pa», «ta» y «ka».', unit: 'sílabas/s', icon: 'wave' },
-      { name: 'Humedad oral', what: 'Humedad de la superficie de la lengua, leída por un pequeño sensor en unos dos segundos.', unit: 'unidades del aparato', icon: 'mist' },
-      { name: 'Fotos estandarizadas', what: 'Imágenes comparables, solo con tu consentimiento, tomadas con un dentista asociado. Ningún diagnóstico automático.', unit: 'imágenes', icon: 'lens', status: 'Con un dentista asociado' },
-      { name: 'Fuerza de mordida', what: 'Fuerza máxima de mordida, con un sensor específico.', unit: 'N', icon: 'bite', status: 'Próximamente' }
+  why: {
+    eyebrow: 'Por qué',
+    title: 'Tu dentista cuida tus dientes. OralScan mide cómo funciona tu boca.',
+    lead: 'Producir saliva, masticar, mover la lengua: estas funciones cambian despacio y en silencio. OralScan las mide para que puedas seguirlas. Ambos se complementan.',
+    cols: ['En tu dentista', 'Con OralScan'],
+    rows: [
+      ['El objetivo', 'Prevenir, diagnosticar y tratar.', 'Medir y seguir, sin diagnóstico.'],
+      ['Qué se observa', 'Dientes, encías, radiografías.', 'Saliva, fuerza y agilidad de la lengua, masticación.'],
+      ['Qué obtienes', 'Un diagnóstico y, si hace falta, un tratamiento.', 'Valores medidos, cada uno con su unidad y su método.'],
+      ['Con qué frecuencia', 'La que te aconseje tu dentista.', 'Una vez al año, con el mismo protocolo.']
     ],
-    foot: 'La unidad y el método se fijan de antemano. Una medición que no puede tomarse correctamente se registra como tal, con su motivo.'
+    foot: 'Tu Dental Passport está pensado para compartirlo con tu dentista. Si un resultado lo justifica, te invitamos a consultarle.'
+  },
+  measures: {
+    eyebrow: 'Las mediciones',
+    title: 'Lo que haces. Lo que medimos.',
+    lead: 'Cuatro pruebas sencillas, siempre en el mismo orden y con el mismo método, para que cada resultado se compare con el siguiente.',
+    labels: { do: 'Lo que haces', measure: 'Lo que medimos', time: 'Duración', method: 'Método' },
+    items: [
+      { key: 'saliva', name: 'Saliva', unit: 'mL/min', do: 'Durante cinco minutos, sin hablar, dejas que la saliva se acumule y la recoges en un tubo. Después masticas unos minutos para estimularla.', measure: 'El flujo de saliva, en reposo y después con la boca en actividad, pesándola en una balanza de una centésima de gramo.', time: 'Unos 10 min', method: 'Métodos publicados: recogida por expectoración (Navazesh), test de Saxon.' },
+      { key: 'tongue', name: 'Fuerza de la lengua', unit: 'kPa', do: 'Colocas sobre la lengua un globo blando, reservado para ti, y lo aprietas contra el paladar dos o tres segundos. Varios intentos, con descanso entre cada uno.', measure: 'La presión máxima que tu lengua ejerce contra el paladar.', time: 'Unos 4 min', method: 'Aparato dedicado a medir la presión de la lengua.' },
+      { key: 'ddk', name: 'Agilidad de lengua y labios', unit: 'sílabas/s', do: 'Repites «pa», luego «ta», luego «ka», lo más rápido y claro posible, cinco segundos cada una.', measure: 'El número de sílabas por segundo, para cada una de las tres.', time: 'Unos 4 min', method: 'Método publicado (diadococinesia oral). El recuento automático se verifica a mano durante el piloto.', status: 'En validación' },
+      { key: 'chew', name: 'Masticación', unit: 'índice de 0 a 1', do: 'Masticas con normalidad un chicle bicolor un número fijo de veces, y luego un segundo. Ambos se fotografían en una caja de luz.', measure: 'Cómo se han mezclado los dos colores: cuanto más bajo el índice, más homogénea la mezcla.', time: 'Unos 6 min', method: 'Método publicado (chicle bicolor). Nuestro análisis de imagen se verifica durante el piloto.', status: 'En validación' },
+      { key: 'dry', name: 'Boca seca', unit: 'declarado', do: 'Respondes a una pregunta sobre la sensación de boca seca.', measure: 'Lo que sientes, anotado como una respuesta, nunca presentado como una medición.', time: '1 min', method: 'Cuestionario. Una medición con sensor está prevista en una versión posterior.' }
+    ],
+    extras: [
+      ['Con un dentista asociado', 'Análisis de la saliva (pH, capacidad tampón, viscosidad) y fotos estandarizadas de la boca, con tu consentimiento. Ningún diagnóstico automático.'],
+      ['Más adelante', 'Fuerza de mordida y humedad de la lengua, medidas con sensores.']
+    ],
+    foot: 'Una medición que no puede tomarse correctamente se anota como tal, con su motivo.'
   },
   passport: {
     eyebrow: 'Tu Dental Passport',
@@ -348,7 +476,7 @@ const es = {
     points: ['Valores brutos y sus unidades, nunca una puntuación disfrazada.', 'Referencias publicadas solo cuando se aplican, siempre con su fuente.', 'Tu historial, año tras año, con el mismo método.', 'Un formato pensado para compartirlo con tu dentista.'],
     mock: {
       title: 'Dental Passport', sub: 'OralScan · evaluación n.º 3',
-      rows: [['Presión de la lengua', 'kPa'], ['Flujo salival estimulado', 'mL/min'], ['Masticación', 'índice de mezcla'], ['Velocidad oromotora', 'síl./s']],
+      rows: [['Presión de la lengua', 'kPa'], ['Flujo salival estimulado', 'mL/min'], ['Masticación', 'índice de mezcla'], ['Agilidad lengua y labios', 'síl./s']],
       trend: 'Presión de la lengua · mismo método', years: ['2027', '2028', '2029'],
       sections: ['Tu evaluación', 'Métodos', 'Resultados', 'Historial', 'Límites', 'Seguimiento', 'Tu dentista'],
       caption: 'Maqueta. Diseño ilustrativo: ningún valor real, ninguna puntuación.'
@@ -363,11 +491,35 @@ const es = {
       ['45 minutos', 'Hablas, masticas un chicle, presionas la lengua sobre un globo blando y recoges un poco de saliva. Eso es todo.'],
       ['Tu Passport', 'Recibes tus resultados y vuelves a medir un año después para ver qué cambia.']
     ],
+    timeline: {
+      title: 'Tus 45 minutos',
+      total: '≈ 43 min',
+      before: ['Antes', 'Durante la hora previa: ni comida, ni bebidas que no sean agua, ni tabaco, ni chicle, ni cepillado. Tus evaluaciones de seguimiento se harán a la misma hora, con una hora de margen.'],
+      segs: [
+        ['Bienvenida y cuestionario', 11],
+        ['Saliva y boca seca', 11],
+        ['Lengua', 4],
+        ['Pa · ta · ka', 4],
+        ['Masticación', 6],
+        ['Comprobación y resultados', 7]
+      ],
+      note: 'Duraciones estimadas, que se cronometrarán durante el piloto. Con un dentista asociado (análisis de saliva y fotos), cuenta alrededor de una hora.'
+    },
     box: {
       title: 'El maletín OralScan', lead: 'Un maletín, cada instrumento numerado. El material limpio y el usado nunca comparten compartimento.',
       upper: 'Bandeja superior', lower: 'Nivel inferior', lid: 'Tapa', fig: 'Maletín OralScan, vista superior, distribución provisional',
       note: 'Distribución provisional: las cotas definitivas seguirán las dimensiones medidas de los instrumentos.'
     }
+  },
+  who: {
+    eyebrow: 'Para quién',
+    title: 'Para quienes quieren seguir su boca en el tiempo.',
+    items: [
+      ['Quieres un punto de partida', 'Medir hoy para tener una referencia con la que comparar los años siguientes.'],
+      ['Ya sigues tu salud', 'Sueño, actividad, análisis de sangre: el funcionamiento de la boca suele faltar en el cuadro.'],
+      ['Acompañas a un ser querido', 'Una evaluación sin agujas, que puede hacerse a domicilio, con un informe para compartir con su dentista.']
+    ],
+    limit: '¿Dolor, sangrado, un diente roto o un síntoma que te preocupa? No es el papel de OralScan: consulta directamente a tu dentista.'
   },
   promise: {
     eyebrow: 'Nuestros compromisos',
@@ -414,7 +566,8 @@ const es = {
       ['¿Cuándo y dónde?', 'En París, en 2027. Las primeras sesiones se harán en el marco de un piloto, con plazas limitadas.'],
       ['¿Es una revisión dental?', 'No. OralScan mide cómo funciona tu boca. No sustituye la revisión con tu dentista.'],
       ['¿Buscaréis caries o enfermedad de las encías?', 'No. No hacemos ningún diagnóstico. Las fotos son un registro que puedes compartir, no un análisis.'],
-      ['¿Duele?', 'No. Hablas, masticas un chicle, presionas la lengua sobre un globo blando y recoges un poco de saliva en un vaso.'],
+      ['¿Duele?', 'No. Recoges un poco de saliva, aprietas la lengua sobre un globo blando, repites unas sílabas y masticas dos chicles.'],
+      ['¿Cómo me preparo?', 'Durante la hora previa a la evaluación: ni comida, ni bebidas que no sean agua, ni tabaco, ni chicle, ni cepillado. Si no es posible, la evaluación puede hacerse igualmente (se anota en tu informe) o aplazarse.'],
       ['¿Quién realiza las mediciones?', 'Un operador formado que sigue un protocolo escrito. Las pruebas de saliva y las fotos del interior de la boca se realizan con un profesional dental asociado.'],
       ['¿Qué pasa con mis datos?', 'Son datos de salud. Solo se tratan con tu consentimiento, nunca con fines publicitarios, y puedes acceder a ellos o borrarlos.']
     ]

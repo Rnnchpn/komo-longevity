@@ -33,6 +33,47 @@
     Array.prototype.forEach.call(reveal, function (el) { el.classList.add('is-in'); });
   }
 
+  // Mesures : onglets (clic, flèches, Début/Fin). Défilement automatique tant que l'on n'a pas choisi
+  // un test, en pause hors de l'écran ou au survol. Sur mobile, les onglets sont masqués et tous les tests empilés.
+  var mx = d.querySelector('[data-mx]');
+  if (mx) (function () {
+    var tabs = Array.prototype.slice.call(mx.querySelectorAll('[role="tab"]')), vis = false, hov = false;
+    var still = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = j === i, p = d.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        t.classList.toggle('is-active', on);
+        if (!p) return;
+        // Fondu d'entrée joué une seule fois, au changement de test (pas à chaque rendu).
+        if (on && !p.classList.contains('is-active') && p.animate && !still) p.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' });
+        p.classList.toggle('is-active', on);
+      });
+      if (focus) tabs[i].focus();
+    }
+    function stop() { mx.classList.remove('is-auto'); }
+    function hold() { mx.classList.toggle('is-hold', !vis || hov); }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { stop(); select(i); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length;
+        var j = k === 'ArrowDown' || k === 'ArrowRight' ? (i + 1) % n : k === 'ArrowUp' || k === 'ArrowLeft' ? (i + n - 1) % n : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1;
+        if (j < 0) return;
+        e.preventDefault(); stop(); select(j, true);
+      });
+      t.addEventListener('animationend', function (e) {
+        if (e.animationName === 'dx-mx-prog' && mx.classList.contains('is-auto')) select((i + 1) % tabs.length);
+      });
+    });
+    if (still || !('IntersectionObserver' in w)) return;
+    mx.classList.add('is-auto', 'is-hold');
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; hold(); }, { threshold: 0.3 }).observe(mx);
+    var panels = mx.querySelector('.dx-mx__panels');
+    panels.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hov = true; hold(); } });
+    panels.addEventListener('pointerleave', function () { hov = false; hold(); });
+  })();
+
   // Liste d'attente.
   var form = d.querySelector('[data-waitlist]');
   if (!form) return;

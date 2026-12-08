@@ -19,7 +19,7 @@ const frTypo = (o) => {
 };
 frTypo(T.fr);
 
-export const ASSET_VERSION = '20261208m';
+export const ASSET_VERSION = '20261208n';
 export const THREE_VERSION = '0.180.0'; // = package.json ; vérifié au build
 const CSS = readFileSync(new URL('./dental.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -95,6 +95,32 @@ const ICONS = {
 };
 const icon = (k) => `<svg class="dx-ico" viewBox="0 0 48 48" aria-hidden="true">${ICONS[k] || ''}</svg>`;
 
+// ── Illustrations animées des tests (schémas, sans valeurs) ─────────────────────────────────────
+// Animations CSS (dental.css, « .il-* ») ; figées en mode mouvement réduit.
+const ddkBars = Array.from({ length: 25 }, (_, i) => { const x = 47 + i * 12.6, h = 22 + 74 * Math.abs(Math.sin(i * 1.7)) * (0.55 + 0.45 * Math.sin(i * 0.6 + 1)); return `<rect class="il-bar" x="${f1(x)}" y="${f1(176 - h / 2)}" width="5.5" height="${f1(h)}" rx="2.75" style="--d:${(i * 0.07).toFixed(2)}s"/>`; }).join('');
+const ILLUS = {
+  saliva: `<defs><clipPath id="il-tube"><path d="M125 46v132a35 35 0 0 0 70 0V46z"/></clipPath></defs>
+    <circle class="il-drop" cx="160" cy="12" r="6"/>
+    <g clip-path="url(#il-tube)"><rect class="il-liquid" x="118" y="92" width="84" height="130"/></g>
+    <path class="il-l" d="M124 46v132a36 36 0 0 0 72 0V46"/><path class="il-l" d="M110 46h100"/>
+    <rect class="il-l il-dim" x="76" y="222" width="168" height="12" rx="5"/><path class="il-l il-dim" d="M100 234v12M220 234v12"/>
+    <circle class="il-l il-dim" cx="306" cy="118" r="46"/><circle class="il-timer" cx="306" cy="118" r="46" pathLength="1"/><path class="il-l" d="M306 118V88M306 118l18 10"/>`,
+  tongue: `<path class="il-l" d="M34 150C64 80 114 64 168 64s104 16 134 86"/><path class="il-l il-dim" d="M34 150h-12M302 150h12"/>
+    <g class="il-push"><ellipse class="il-bulb" cx="168" cy="120" rx="36" ry="15"/><path class="il-tongue" d="M52 246c8-70 56-110 116-110s108 40 116 110z"/></g>
+    <path class="il-l il-dim" d="M302 214a44 44 0 0 1 88 0"/><path class="il-gauge" d="M302 214a44 44 0 0 1 88 0" pathLength="1"/><path class="il-needle" d="M346 214h-30"/><circle class="il-hub" cx="346" cy="214" r="3.5"/>`,
+  ddk: `<text class="il-syl" x="110" y="74" style="--d:0s">pa</text><text class="il-syl" x="200" y="74" style="--d:.8s">ta</text><text class="il-syl" x="290" y="74" style="--d:1.6s">ka</text>
+    <path class="il-l il-dim" d="M36 176h328"/>${ddkBars}`,
+  chew: `<defs><clipPath id="il-gum-a"><circle cx="106" cy="130" r="72"/></clipPath><clipPath id="il-gum-b"><circle cx="294" cy="130" r="72"/></clipPath><filter id="il-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.5"/></filter></defs>
+    <g class="il-gum-a" clip-path="url(#il-gum-a)"><rect class="il-c1" x="30" y="54" width="76" height="152"/><rect class="il-c2" x="106" y="54" width="78" height="152"/></g>
+    <circle class="il-l" cx="106" cy="130" r="72"/>
+    <path class="il-l il-arrow" d="M188 130h24m-8-8 8 8-8 8"/>
+    <g clip-path="url(#il-gum-b)"><g class="il-swirl" filter="url(#il-blur)"><rect class="il-c2" x="214" y="50" width="160" height="160"/><path class="il-c1" d="M222 64c46 22 22 58 68 70s46 46 80 34v46H222z"/><path class="il-c1" d="M252 50c12 34 58 22 70 50s-12 34 22 50l32-10V50z"/><circle class="il-c2" cx="272" cy="156" r="18"/><circle class="il-c1" cx="314" cy="104" r="11"/></g></g>
+    <circle class="il-l" cx="294" cy="130" r="72"/>`,
+  dry: `<path class="il-l il-dropl" d="M200 18c32 44 58 78 58 110a58 58 0 0 1-116 0c0-32 26-66 58-110z"/><path class="il-l il-dim" d="M172 132a28 28 0 0 0 28 28"/>
+    <path class="il-l il-dim" d="M112 228h176"/>${[112, 156, 200, 244, 288].map((x) => `<circle class="il-l il-dim il-dot" cx="${x}" cy="228" r="9"/>`).join('')}<circle class="il-pick" cx="112" cy="228" r="9"/>`
+};
+const illus = (k, label) => `<svg class="il il--${k}" viewBox="0 0 400 260" role="img" aria-label="${esc(label)}">${ILLUS[k] || ''}</svg>`;
+
 // ── Maquette du Dental Passport (illustrative : barres sans valeurs, aucun score) ───────────────
 function passportMock(m) {
   const marks = [0.62, 0.48, 0.71, 0.55];
@@ -156,7 +182,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN}${ROUTE
 <meta name="komo-dental" content="${ASSET_VERSION}">
 </head>`;
 }
-const NAV = ['offer', 'measures', 'passport', 'process', 'faq'];
+const NAV = ['offer', 'measures', 'process', 'passport', 'faq'];
 function header(lang) {
   const t = T[lang];
   const langs = LANGS.map((l) => `<a href="${ALT[l]}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('');
@@ -236,29 +262,40 @@ export function dentalPage(lang) {
   ${eyebrow(1, t.offer.eyebrow)}
   <h2 class="dx-h2 dx-h2--xl" id="dx-offer-title" data-reveal>${esc(t.offer.title)}</h2>
   <p class="dx-lead" data-reveal>${esc(t.offer.lead)}</p>
+  <ol class="dx-pillars">${t.offer.pillars.map(([h, p], i) => `<li data-reveal><span>${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
   <dl class="dx-facts">${t.offer.facts.map(([n, l]) => `<div data-reveal><dt>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl>
   <p class="dx-small">${esc(t.offer.note)}</p>
  </div>
 </section>
 
-<section class="dx-section" id="measures" aria-labelledby="dx-measures-title">
+<section class="dx-section dx-why" id="why" aria-labelledby="dx-why-title">
  <div class="dx-wrap">
-  ${eyebrow(2, t.measures.eyebrow)}
-  <div class="dx-head"><h2 class="dx-h2" id="dx-measures-title" data-reveal>${esc(t.measures.title)}</h2><p class="dx-lead" data-reveal>${esc(t.measures.lead)}</p></div>
-  <ul class="dx-cards">${t.measures.items.map((m, i) => `<li class="dx-card${m.status ? ' is-extra' : ''}" data-reveal><div class="dx-card__top">${icon(m.icon)}<span class="dx-card__n">${m.status ? '+' : String(i + 1).padStart(2, '0')}</span></div><h3>${esc(m.name)}</h3><p>${esc(m.what)}</p><p class="dx-card__unit">${esc(m.unit)}${m.status ? `<em>${esc(m.status)}</em>` : ''}</p></li>`).join('')}</ul>
-  <p class="dx-small">${esc(t.measures.foot)}</p>
+  ${eyebrow(2, t.why.eyebrow)}
+  <div class="dx-head"><h2 class="dx-h2" id="dx-why-title" data-reveal>${esc(t.why.title)}</h2><p class="dx-lead" data-reveal>${esc(t.why.lead)}</p></div>
+  <table class="dx-compare" data-reveal>
+   <thead><tr><td></td><th scope="col">${esc(t.why.cols[0])}</th><th scope="col" class="is-us"><span class="dx-compare__brand">KŌMØ</span>${esc(t.why.cols[1])}</th></tr></thead>
+   <tbody>${t.why.rows.map(([h, a, b]) => `<tr><th scope="row">${esc(h)}</th><td data-label="${esc(t.why.cols[0])}">${esc(a)}</td><td class="is-us" data-label="${esc(t.why.cols[1])}">${esc(b)}</td></tr>`).join('')}</tbody>
+  </table>
+  <p class="dx-small">${esc(t.why.foot)}</p>
  </div>
 </section>
 
-<section class="dx-section dx-passport" id="passport" aria-labelledby="dx-passport-title">
- <div class="dx-wrap dx-split">
-  <div>
-   ${eyebrow(3, t.passport.eyebrow)}
-   <h2 class="dx-h2" id="dx-passport-title" data-reveal>${esc(t.passport.title)}</h2>
-   <p class="dx-lead" data-reveal>${esc(t.passport.lead)}</p>
-   <ul class="dx-checks">${t.passport.points.map((p) => `<li data-reveal>${esc(p)}</li>`).join('')}</ul>
+<section class="dx-section dx-measures" id="measures" aria-labelledby="dx-measures-title">
+ <div class="dx-wrap">
+  ${eyebrow(3, t.measures.eyebrow)}
+  <div class="dx-head"><h2 class="dx-h2" id="dx-measures-title" data-reveal>${esc(t.measures.title)}</h2><p class="dx-lead" data-reveal>${esc(t.measures.lead)}</p></div>
+  <div class="dx-mx" data-mx data-reveal>
+   <div class="dx-mx__tabs" role="tablist" aria-orientation="vertical" aria-label="${esc(t.measures.eyebrow)}">${t.measures.items.map((m, i) => `<button type="button" role="tab" id="mx-tab-${m.key}" aria-controls="mx-${m.key}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}"${i ? '' : ' class="is-active"'}><span class="dx-mx__n">${String(i + 1).padStart(2, '0')}</span><span class="dx-mx__name">${esc(m.name)}</span><span class="dx-mx__u">${esc(m.unit)}</span></button>`).join('')}</div>
+   <div class="dx-mx__panels">${t.measures.items.map((m, i) => `<article class="dx-mx__panel${i ? '' : ' is-active'}" role="tabpanel" id="mx-${m.key}" aria-labelledby="mx-tab-${m.key}">
+    <div class="dx-mx__ill">${illus(m.key, m.name)}</div>
+    <div class="dx-mx__body">
+     <div class="dx-mx__title"><h3><span class="dx-mx__n">${String(i + 1).padStart(2, '0')}</span>${esc(m.name)}</h3><p class="dx-mx__chips"><span>${esc(m.unit)}</span><span>${esc(m.time)}</span>${m.status ? `<span class="is-status">${esc(m.status)}</span>` : ''}</p></div>
+     <dl class="dx-mx__facts"><div><dt>${esc(t.measures.labels.do)}</dt><dd>${esc(m.do)}</dd></div><div><dt>${esc(t.measures.labels.measure)}</dt><dd>${esc(m.measure)}</dd></div><div class="is-wide"><dt>${esc(t.measures.labels.method)}</dt><dd>${esc(m.method)}</dd></div></dl>
+    </div>
+   </article>`).join('')}</div>
   </div>
-  <figure class="dx-pp-fig" data-reveal>${passportMock(t.passport.mock)}<figcaption>${esc(t.passport.mock.caption)}</figcaption></figure>
+  <ul class="dx-extras">${t.measures.extras.map(([h, p], i) => `<li data-reveal>${icon(i ? 'bite' : 'lens')}<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join('')}</ul>
+  <p class="dx-small">${esc(t.measures.foot)}</p>
  </div>
 </section>
 
@@ -267,6 +304,12 @@ export function dentalPage(lang) {
   ${eyebrow(4, t.process.eyebrow)}
   <h2 class="dx-h2 dx-h2--xl" id="dx-process-title" data-reveal>${esc(t.process.title)}</h2>
   <ol class="dx-steps">${t.process.steps.map(([h, p], i) => `<li data-reveal><span class="dx-steps__n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+  <div class="dx-tl" data-reveal>
+   <div class="dx-tl__head"><h3>${esc(t.process.timeline.title)}</h3><span>${esc(t.process.timeline.total)}</span></div>
+   <p class="dx-tl__before"><strong>${esc(t.process.timeline.before[0])}</strong>${esc(t.process.timeline.before[1])}</p>
+   <ol class="dx-tl__bar">${t.process.timeline.segs.map(([l, m], i, a) => `<li class="${i === 0 || i === a.length - 1 ? 'is-admin' : 'is-test'}" style="--m:${m};--i:${i}"><span class="dx-tl__min">${m} min</span><span class="dx-tl__lab">${esc(l)}</span></li>`).join('')}</ol>
+   <p class="dx-small">${esc(t.process.timeline.note)}</p>
+  </div>
   <figure class="dx-box" data-reveal>
    <figcaption class="dx-box__head"><h3>${esc(t.process.box.title)}</h3><p>${esc(t.process.box.lead)}</p></figcaption>
    <div class="dx-box__scroll" tabindex="0" role="group" aria-label="${esc(t.process.box.fig)}">${boxSvg(lang, t.process.box)}</div>
@@ -275,9 +318,30 @@ export function dentalPage(lang) {
  </div>
 </section>
 
+<section class="dx-section dx-passport" id="passport" aria-labelledby="dx-passport-title">
+ <div class="dx-wrap dx-split">
+  <div>
+   ${eyebrow(5, t.passport.eyebrow)}
+   <h2 class="dx-h2" id="dx-passport-title" data-reveal>${esc(t.passport.title)}</h2>
+   <p class="dx-lead" data-reveal>${esc(t.passport.lead)}</p>
+   <ul class="dx-checks">${t.passport.points.map((p) => `<li data-reveal>${esc(p)}</li>`).join('')}</ul>
+  </div>
+  <figure class="dx-pp-fig" data-reveal>${passportMock(t.passport.mock)}<figcaption>${esc(t.passport.mock.caption)}</figcaption></figure>
+ </div>
+</section>
+
+<section class="dx-section dx-who" id="who" aria-labelledby="dx-who-title">
+ <div class="dx-wrap">
+  ${eyebrow(6, t.who.eyebrow)}
+  <h2 class="dx-h2" id="dx-who-title" data-reveal>${esc(t.who.title)}</h2>
+  <ul class="dx-who__list">${t.who.items.map(([h, p]) => `<li data-reveal><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ul>
+  <p class="dx-who__limit" data-reveal>${esc(t.who.limit)}</p>
+ </div>
+</section>
+
 <section class="dx-section dx-promise" aria-labelledby="dx-promise-title">
  <div class="dx-wrap">
-  ${eyebrow(5, t.promise.eyebrow)}
+  ${eyebrow(7, t.promise.eyebrow)}
   <h2 class="dx-h2" id="dx-promise-title" data-reveal>${esc(t.promise.title)}</h2>
   <ol class="dx-promise__list">${t.promise.items.map(([h, p], i) => `<li data-reveal><span>${['I', 'II', 'III'][i]}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
  </div>
@@ -285,7 +349,7 @@ export function dentalPage(lang) {
 
 <section class="dx-section dx-science" id="science" aria-labelledby="dx-science-title">
  <div class="dx-wrap">
-  ${eyebrow(6, t.science.eyebrow)}
+  ${eyebrow(8, t.science.eyebrow)}
   <div class="dx-head"><h2 class="dx-h2" id="dx-science-title" data-reveal>${esc(t.science.title)}</h2><p class="dx-lead" data-reveal>${esc(t.science.lead)}</p></div>
   <div class="dx-ev">${t.science.items.map((it) => `<article class="dx-ev__card" data-reveal><p class="dx-ev__fig">${esc(it.fig)}${it.unit ? `<small>${esc(it.unit)}</small>` : ''}</p><p class="dx-ev__text">${esc(it.text)}</p><a class="dx-ev__ref" href="#ref-${refIndex(it.ref)}">[${refIndex(it.ref)}]</a></article>`).join('')}</div>
   <p class="dx-note">${esc(t.science.note)}</p>
@@ -296,7 +360,7 @@ export function dentalPage(lang) {
 <section class="dx-section dx-waitlist" id="waitlist" aria-labelledby="dx-waitlist-title">
  <div class="dx-wrap dx-split">
   <div>
-   ${eyebrow(7, t.waitlist.eyebrow)}
+   ${eyebrow(9, t.waitlist.eyebrow)}
    <h2 class="dx-h2 dx-h2--xl" id="dx-waitlist-title" data-reveal>${esc(t.waitlist.title)}</h2>
    <p class="dx-lead" data-reveal>${esc(t.waitlist.lead)}</p>
    <ul class="dx-checks">${t.waitlist.perks.map((p) => `<li data-reveal>${esc(p)}</li>`).join('')}</ul>
@@ -307,7 +371,7 @@ export function dentalPage(lang) {
 
 <section class="dx-section" id="faq" aria-labelledby="dx-faq-title">
  <div class="dx-wrap dx-split dx-split--faq">
-  <div>${eyebrow(8, t.faq.eyebrow)}<h2 class="dx-h2" id="dx-faq-title">${esc(t.faq.title)}</h2></div>
+  <div>${eyebrow(10, t.faq.eyebrow)}<h2 class="dx-h2" id="dx-faq-title">${esc(t.faq.title)}</h2></div>
   <div class="dx-faq">${t.faq.items.map(([q, a]) => `<details><summary>${esc(q)}<i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`).join('')}</div>
  </div>
 </section>
