@@ -111,7 +111,7 @@
 
     // Textes.
     intro.classList.toggle('is-off', p > 0.12);
-    var fi = p < 0.22 ? 0 : p < 0.52 ? 1 : p < 0.79 ? 2 : 3;
+    var fi = p < 0.22 ? 0 : p < 0.52 ? 1 : p < 0.84 ? 2 : 3;
     if (fi !== lastFig) { Array.prototype.forEach.call(figs, function (f, i) { f.classList.toggle('is-on', i === fi); }); lastFig = fi; }
     tag.classList.toggle('is-on', p > 0.87);
     seq.classList.toggle('is-live', p > 0.9);

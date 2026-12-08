@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { T, LANGS, ROUTES, HOME, LOCALE, ORIGIN, EMAIL, TAGLINE, REFS } from './content.mjs';
 import { CASE, LEVELS, nameOf } from './box-layout.mjs';
 
-export const ASSET_VERSION = '20261208h';
+export const ASSET_VERSION = '20261208i';
 const CSS = readFileSync(new URL('./dental.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
 const A = (p) => `/assets/dental/${p}?v=${ASSET_VERSION}`;
