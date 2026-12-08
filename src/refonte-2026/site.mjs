@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DURATIONS, MAPS_CANNES } from './content.mjs';
 
-export const ASSET_VERSION = '20261208c';
+export const ASSET_VERSION = '20261208j';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -40,6 +40,11 @@ function catmull(pts, close = false) {
 }
 function polyLen(pts) { let l = 0; for (let i = 1; i < pts.length; i++) l += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return Math.ceil(l * 1.08); }
 const dec = (lang) => (lang === 'en' ? '.' : ',');
+function mixHex(stops, t) {
+  const x = Math.max(0, Math.min(1, t)) * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(x)), f = x - i;
+  const a = stops[i].match(/\w\w/g).map((h) => parseInt(h, 16)), b = stops[i + 1].match(/\w\w/g).map((h) => parseInt(h, 16));
+  return '#' + a.map((v, k) => Math.round(v + (b[k] - v) * f).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
 const num = (lang, x, d = 0) => x.toFixed(d).replace('.', dec(lang));
 const pct = (lang, x, d = 1) => (lang === 'en' ? `${num(lang, x, d)}%` : `${num(lang, x, d)} %`);
 const asymOf = (a, b) => (Math.abs(a - b) / Math.max(a, b)) * 100;
@@ -90,7 +95,7 @@ function curveSvg(t, uid = 'a') {
   const area = catmull(P.slice(4, 11)) + 'L258,250L138,250Z';
   let grid = '';
   for (let x = 100; x < 600; x += 100) grid += `<line class="grid" x1="${x}" y1="0" x2="${x}" y2="250"/>`;
-  return `<div class="k-curve"><svg viewBox="0 0 600 300" aria-hidden="true"><defs><linearGradient id="k-brass-fade-${uid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B08A4E" stop-opacity=".32"/><stop offset="1" stop-color="#B08A4E" stop-opacity="0"/></linearGradient></defs>
+  return `<div class="k-curve"><svg viewBox="0 0 600 300" aria-hidden="true"><defs><linearGradient id="k-brass-fade-${uid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F2A33A" stop-opacity=".32"/><stop offset="1" stop-color="#F2A33A" stop-opacity="0"/></linearGradient></defs>
 <rect class="phase" x="70" y="0" width="68" height="250"/><rect class="phase" x="258" y="0" width="134" height="250"/>
 ${grid}<line class="axis" x1="0" y1="250" x2="600" y2="250"/><line class="base" x1="0" y1="170" x2="600" y2="170"/>
 <text class="bw" x="596" y="162" text-anchor="end">${esc(m.bodyWeight)}</text>
@@ -130,7 +135,7 @@ function head(lang, { title, desc, path, alt, canonical, ld, preload }) {
 <link rel="canonical" href="${ORIGIN}${canonical || path}">
 ${alts}
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0B1F26">
+<meta name="theme-color" content="#0B1E33">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KŌMØ Longevity">
 <meta property="og:locale" content="${LOCALE[lang]}">
@@ -292,13 +297,25 @@ function evoSection(t) {
     <p class="k-evo__fig"><span>${esc(e.fig)}</span><span class="k-evo__hint">${esc(e.scroll)}<i></i></span></p>
    </div>
   </div>
+  <a class="k-evo__skip" href="#k-apres-prologue">${esc(e.skip)}<i aria-hidden="true"></i></a>
  </div>
 </section>`;
 }
 
 export function home(lang, path) {
   const t = T[lang], R = ROUTES[lang];
-  const words = t.statement.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
+  // Manifeste : la dernière phrase passe du corail au framboise puis au bleu (couleurs foncées, contraste ≥ 3:1 en grand corps).
+  const sw = t.statement.split(' ');
+  let cut = -1; sw.slice(0, -1).forEach((w, i) => { if (/[.!?]$/.test(w)) cut = i + 1; });
+  const hl = (i) => (cut > 0 && i >= cut ? mixHex(['#E0452E', '#C2185B', '#2459D6'], (i - cut) / Math.max(1, sw.length - 1 - cut)) : '');
+  const words = sw.map((w, i) => (hl(i) ? `<span class="w is-hl" style="--c:${hl(i)}">${esc(w)}</span>` : `<span class="w">${esc(w)}</span>`)).join(' ');
+  // Bandeaux croisés : les quatre capacités, puis les repères pratiques.
+  const sparkle = '<i aria-hidden="true"></i>';
+  const band = (list, reps) => { const one = list.map((x) => `<span>${esc(x)}</span>${sparkle}`).join(''); return Array(reps).fill(one).join(''); };
+  const ribbons = `<div class="k-ribbons" data-ribbons aria-hidden="true">
+ <div class="k-ribbon k-ribbon--sun"><div class="k-ribbon__track">${band(t.ribbon[1], 6)}</div></div>
+ <div class="k-ribbon k-ribbon--ink"><div class="k-ribbon__track">${band(t.ribbon[0], 6)}</div></div>
+</div>`;
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -335,9 +352,10 @@ export function home(lang, path) {
 
 ${evoSection(t)}
 
-<section class="k-section" aria-label="KŌMØ Motion">
+<section class="k-section k-statement-wrap" id="k-apres-prologue" aria-label="KŌMØ Motion">
  <div class="k-wrap"><p class="k-statement" data-statement>${words}</p></div>
 </section>
+${ribbons}
 
 <section class="k-section" id="bilan" aria-labelledby="k-measures-title">
  <div class="k-wrap">
