@@ -1,7 +1,9 @@
-// 08/12/2026 — KŌMØ Dental : page « The future of oral longevity » (EN /dental/, FR /fr/dental/, ES /es/dental/).
+// 08/12/2026 — KŌMØ Dental : page commerciale /dental (EN /dental/, FR /fr/dental/, ES /es/dental/).
 // Passe indépendante, exécutée en fin de build : n'écrit que ses propres pages et site/assets/dental/.
+// La 3D (three.js, depuis node_modules) et ses modules sont copiés dans des dossiers versionnés,
+// car /assets/ est servi en cache immuable.
 // Contrôles : un seul h1, aucun tarif, aucune promesse de diagnostic, JSON valides, liens internes et ancres,
-// implantation de la valise cohérente, ressources présentes.
+// implantation de la valise cohérente, ressources et modules présents, version de three cohérente.
 import { mkdir, readFile, writeFile, copyFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -10,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const site = join(root, 'site');
 const src = join(root, 'src', 'dental-2026');
-const { allDentalPages } = await import(pathToFileURL(join(src, 'page.mjs')).href);
+const { allDentalPages, ASSET_VERSION, THREE_VERSION, VENDOR, JS_DIR } = await import(pathToFileURL(join(src, 'page.mjs')).href);
 const { ROUTES, LANGS, ORIGIN } = await import(pathToFileURL(join(src, 'content.mjs')).href);
 const { checkLayout } = await import(pathToFileURL(join(src, 'box-layout.mjs')).href);
 
@@ -19,8 +21,22 @@ const assets = join(site, 'assets', 'dental');
 await mkdir(join(assets, 'fonts'), { recursive: true });
 await copyFile(join(src, 'dental.js'), join(assets, 'dental.js'));
 await copyFile(join(src, 'og-komo-dental.png'), join(assets, 'og-komo-dental.png'));
-const FONTS = ['manrope-latin-wght-normal.woff2', 'manrope-latin-ext-wght-normal.woff2', 'ibm-plex-mono-latin-400-normal.woff2', 'ibm-plex-mono-latin-500-normal.woff2', 'ibm-plex-mono-latin-ext-400-normal.woff2'];
+const FONTS = ['manrope-latin-wght-normal.woff2', 'manrope-latin-ext-wght-normal.woff2', 'ibm-plex-mono-latin-400-normal.woff2', 'ibm-plex-mono-latin-500-normal.woff2', 'ibm-plex-mono-latin-ext-400-normal.woff2', 'cormorant-garamond-latin-500-normal.woff2', 'cormorant-garamond-latin-ext-500-normal.woff2'];
 for (const f of FONTS) await copyFile(join(root, 'src', 'refonte-2026', 'fonts', f), join(assets, 'fonts', f));
+await mkdir(join(assets, 'img'), { recursive: true });
+const IMAGES = ['hero-macro.jpg', 'hero-macro-p.jpg'];
+for (const f of IMAGES) await copyFile(join(src, 'img', f), join(assets, 'img', f));
+// Modules de l'ouverture 3D (dossier versionné).
+const jsDir = join(site, JS_DIR.slice(1));
+await mkdir(jsDir, { recursive: true });
+for (const f of ['dental-scene.js', 'teeth3d.js']) await copyFile(join(src, f), join(jsDir, f));
+// three.js et les passes de post-traitement utilisées (dossier versionné).
+const threeRoot = join(root, 'node_modules', 'three');
+const threePkg = JSON.parse(await readFile(join(threeRoot, 'package.json'), 'utf8'));
+const vendorDir = join(site, VENDOR.slice(1));
+const ADDONS = ['postprocessing/EffectComposer.js', 'postprocessing/RenderPass.js', 'postprocessing/BokehPass.js', 'postprocessing/OutputPass.js', 'postprocessing/ShaderPass.js', 'postprocessing/MaskPass.js', 'postprocessing/Pass.js', 'shaders/BokehShader.js', 'shaders/OutputShader.js', 'shaders/CopyShader.js'];
+for (const f of ['three.module.min.js', 'three.core.min.js']) { await mkdir(vendorDir, { recursive: true }); await copyFile(join(threeRoot, 'build', f), join(vendorDir, f)); }
+for (const f of ADDONS) { await mkdir(dirname(join(vendorDir, 'addons', f)), { recursive: true }); await copyFile(join(threeRoot, 'examples', 'jsm', f), join(vendorDir, 'addons', f)); }
 
 // 2. Pages
 const pages = allDentalPages();
@@ -59,8 +75,11 @@ for (const [rel, html] of Object.entries(pages)) {
   const lines = html.match(/<script type="application\/json" data-lines>([\s\S]*?)<\/script>/);
   try {
     const L = JSON.parse(lines[1]);
-    if (!(L.smile.length === L.life.length && L.life.length === L.ecg.length && L.ecg.length > 100)) fail.push(`${rel} : courbes de tailles différentes`);
+    if (!(L.life.length === L.ecg.length && L.ecg.length > 100)) fail.push(`${rel} : courbes de tailles différentes`);
   } catch { fail.push(`${rel} : courbes illisibles`); }
+  const im = html.match(/<script type="importmap">([\s\S]*?)<\/script>/);
+  try { const I = JSON.parse(im[1]).imports; for (const u of [I.three, I['three/addons/'] + 'postprocessing/BokehPass.js']) if (!resolves(u)) fail.push(`${rel} : import map → ${u} introuvable`); } catch { fail.push(`${rel} : import map illisible`); }
+  if (!html.includes('data-waitlist')) fail.push(`${rel} : formulaire de liste d'attente absent`);
   for (const m of html.matchAll(/\b(?:href|src)="(\/[^"]*)"/g)) if (!resolves(m[1])) fail.push(`${rel} : lien interne introuvable ${m[1]}`);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
@@ -69,11 +88,14 @@ for (const [rel, html] of Object.entries(pages)) {
   for (const m of html.matchAll(/url\(#([^)]+)\)/g)) if (!ids.includes(m[1])) fail.push(`${rel} : référence SVG introuvable #${m[1]}`);
 }
 for (const e of checkLayout()) fail.push(`valise : ${e}`);
-for (const f of ['dental.js', 'og-komo-dental.png', ...FONTS.map((x) => `fonts/${x}`)])
+for (const f of ['dental.js', 'og-komo-dental.png', ...FONTS.map((x) => `fonts/${x}`), ...IMAGES.map((x) => `img/${x}`)])
   if (!existsSync(join(assets, f)) || (await stat(join(assets, f))).size < 1000) fail.push(`ressource manquante ${f}`);
+if (threePkg.version !== THREE_VERSION) fail.push(`three ${threePkg.version} installé, page prévue pour ${THREE_VERSION}`);
+for (const f of ['dental-scene.js', 'teeth3d.js']) if (!existsSync(join(jsDir, f))) fail.push(`module manquant ${f}`);
+if (!existsSync(join(root, 'api', 'dental-waitlist.js'))) fail.push('api/dental-waitlist.js absent');
 
 if (fail.length) {
   console.error('[komo-dental] ÉCHEC\n  ' + [...new Set(fail)].slice(0, 40).join('\n  '));
   process.exit(1);
 }
-console.log(`[komo-dental] PASS · ${Object.keys(pages).length} pages (${LANGS.map((l) => ROUTES[l]).join(', ')}) · liens, ancres et courbes vérifiés`);
+console.log(`[komo-dental] PASS · ${Object.keys(pages).length} pages (${LANGS.map((l) => ROUTES[l]).join(', ')}) · v${ASSET_VERSION} · three ${THREE_VERSION} · liens, ancres, courbes et modules vérifiés`);

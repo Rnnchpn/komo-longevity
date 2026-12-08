@@ -1,178 +1,36 @@
-// KŌMØ Dental — gabarit de la page « The future of oral longevity » (EN /dental/, FR /fr/dental/, ES /es/dental/).
-// Ouverture au défilement : gros plan sur l'émail → arcade entière → la ligne du sourire devient la courbe
-// des dents naturelles au fil de la vie (repère 8020) → un ECG → « Long live your teeth with KŌMØ. ».
-// Toute la géométrie (dents, courbes) est calculée ici, de façon déterministe ; dental.js ne fait qu'interpoler.
+// KŌMØ Dental — gabarit de la page commerciale /dental (EN /dental/, FR /fr/dental/, ES /es/dental/).
+// Ouverture au défilement, en 3D temps réel (dental-scene.js) : gros plan macro sur l'émail → arcade entière
+// → la ligne des bords libres devient la courbe des dents naturelles au fil de la vie (repère 8020) → un ECG
+// → « Long live your teeth with KŌMØ. ». Les courbes « vie » et « ECG » sont calculées ici, de façon
+// déterministe ; la ligne du sourire est projetée depuis le modèle 3D dans le navigateur.
+// Le reste de la page vend une inscription sur liste d'attente : aucun tarif, aucune promesse de diagnostic.
 import { readFileSync } from 'node:fs';
 import { T, LANGS, ROUTES, HOME, LOCALE, ORIGIN, EMAIL, TAGLINE, REFS } from './content.mjs';
 import { CASE, LEVELS, nameOf } from './box-layout.mjs';
 
-export const ASSET_VERSION = '20261208i';
+// Typographie française : espace insécable fine avant ; : ! ? » et après « (pas de « : » orphelin en début de ligne).
+const frTypo = (o) => {
+  for (const k of Object.keys(o)) {
+    const v = o[k];
+    if (typeof v === 'string') o[k] = v.replace(/ ([;:!?»])/g, '\u202F$1').replace(/« /g, '«\u202F');
+    else if (v && typeof v === 'object') frTypo(v);
+  }
+  return o;
+};
+frTypo(T.fr);
+
+export const ASSET_VERSION = '20261208k';
+export const THREE_VERSION = '0.180.0'; // = package.json ; vérifié au build
 const CSS = readFileSync(new URL('./dental.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
 const A = (p) => `/assets/dental/${p}?v=${ASSET_VERSION}`;
+// Fichiers servis en cache immuable : la 3D et ses modules vivent dans des dossiers versionnés.
+export const VENDOR = `/assets/dental/vendor/three-${THREE_VERSION}`;
+export const JS_DIR = `/assets/dental/js/${ASSET_VERSION}`;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const f1 = (v) => Math.round(v * 10) / 10;
 
-// ── Splines ──────────────────────────────────────────────────────────────────────────────────────
-function catmull(pts, closed = false) {
-  const P = closed ? [pts[pts.length - 1], ...pts, pts[0], pts[1]] : [pts[0], ...pts, pts[pts.length - 1]];
-  let d = `M${f1(P[1][0])},${f1(P[1][1])}`;
-  for (let i = 1; i < P.length - 2; i++) {
-    const p0 = P[i - 1], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2];
-    d += `C${f1(p1[0] + (p2[0] - p0[0]) / 6)},${f1(p1[1] + (p2[1] - p0[1]) / 6)} ${f1(p2[0] - (p3[0] - p1[0]) / 6)},${f1(p2[1] - (p3[1] - p1[1]) / 6)} ${f1(p2[0])},${f1(p2[1])}`;
-  }
-  return closed ? d + 'Z' : d;
-}
-// Échantillonnage dense d'une spline de Catmull-Rom ouverte, puis rééchantillonnage régulier en x.
-function catmullSample(pts, steps = 24) {
-  const P = [pts[0], ...pts, pts[pts.length - 1]], out = [];
-  for (let i = 1; i < P.length - 2; i++) {
-    const [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
-    for (let s = 0; s < steps; s++) {
-      const t = s / steps, t2 = t * t, t3 = t2 * t;
-      const c = (a, b, cc, dd) => 0.5 * (2 * b + (-a + cc) * t + (2 * a - 5 * b + 4 * cc - dd) * t2 + (-a + 3 * b - 3 * cc + dd) * t3);
-      out.push([c(p0[0], p1[0], p2[0], p3[0]), c(p0[1], p1[1], p2[1], p3[1])]);
-    }
-  }
-  out.push(pts[pts.length - 1]);
-  return out;
-}
-function resampleX(dense, n, x0, x1) {
-  const out = [];
-  let j = 0;
-  for (let i = 0; i < n; i++) {
-    const x = x0 + (x1 - x0) * (i / (n - 1));
-    while (j < dense.length - 2 && dense[j + 1][0] < x) j++;
-    const a = dense[j], b = dense[j + 1], t = b[0] === a[0] ? 0 : Math.min(1, Math.max(0, (x - a[0]) / (b[0] - a[0])));
-    out.push([x, a[1] + (b[1] - a[1]) * t]);
-  }
-  return out;
-}
-
-// ── Dents (vue de face, repère 1600 × 900) ───────────────────────────────────────────────────────
-// Largeurs apparentes de face (proportion du sourire), hauteurs de couronne et niveau du bord libre.
-const UPPER = [
-  ['inc', 132, 178, 560], ['lat', 98, 150, 552], ['can', 84, 168, 558], ['pm', 64, 138, 546], ['pm', 52, 124, 534], ['mol', 44, 108, 522], ['mol', 30, 92, 510]
-];
-const LOWER = [
-  ['inc', 76, 128, 536], ['inc', 82, 132, 534], ['can', 80, 148, 530], ['pm', 66, 128, 524], ['pm', 56, 118, 516], ['mol', 46, 100, 508], ['mol', 32, 86, 500]
-];
-const CX = 800;
-function layoutArch(spec) {
-  const right = [], left = [];
-  let x = CX;
-  spec.forEach(([type, w, h, yE], i) => { right.push({ type, w, h, yE, cx: x + w / 2, rank: i, side: 1 }); x += w; });
-  x = CX;
-  spec.forEach(([type, w, h, yE], i) => { left.push({ type, w, h, yE, cx: x - w / 2, rank: i, side: -1 }); x -= w; });
-  return [...left.reverse(), ...right];
-}
-// Contour d'une couronne : points (x, k), k = 0 au bord libre, 1 au collet ; s = +1 arcade supérieure, −1 inférieure.
-function toothOutline(t, s) {
-  const { type, w, h, yE, cx } = t, mes = -t.side; // côté mésial : vers le milieu
-  const wc = { inc: 0.7, lat: 0.68, can: 0.64, pm: 0.74, mol: 0.86 }[type] * w;
-  const xl = cx - w / 2, xr = cx + w / 2, xlc = cx - wc / 2, xrc = cx + wc / 2;
-  const kc = { inc: 0.22, lat: 0.24, can: 0.38, pm: 0.42, mol: 0.42 }[type];
-  const Y = (k) => yE - s * k * h;
-  const radL = mes > 0 ? 0.17 : 0.07, radR = mes > 0 ? 0.07 : 0.17; // angle distal plus arrondi
-  let edge;
-  if (type === 'inc' || type === 'lat') {
-    const rl = type === 'lat' ? radL + 0.05 : radL, rr = type === 'lat' ? radR + 0.05 : radR;
-    edge = [[xl + 0.012 * w, rl * 0.95], [xl + rl * w * 0.6, 0.022], [cx, -0.008], [xr - rr * w * 0.6, 0.022], [xr - 0.012 * w, rr * 0.95]];
-  } else if (type === 'can') {
-    const tip = cx + mes * 0.07 * w;
-    edge = [[xl + 0.02 * w, 0.27], [xl + 0.17 * w, 0.13], [tip, 0], [xr - 0.17 * w, 0.13], [xr - 0.02 * w, 0.27]];
-  } else if (type === 'pm') {
-    edge = [[xl + 0.03 * w, 0.28], [xl + 0.22 * w, 0.1], [cx, 0], [xr - 0.22 * w, 0.1], [xr - 0.03 * w, 0.28]];
-  } else {
-    edge = [[xl + 0.03 * w, 0.25], [cx - 0.26 * w, 0.01], [cx, 0.09], [cx + 0.26 * w, 0.01], [xr - 0.03 * w, 0.25]];
-  }
-  const pts = [[xlc, 1.3], [xlc, 1.02], [xl + 0.045 * w, 0.64], [xl, kc], ...edge, [xr, kc], [xr - 0.045 * w, 0.64], [xrc, 1.02], [xrc, 1.3]];
-  return { d: catmull(pts.map(([x, k]) => [x, Y(k)]), true), Y, xl, xr };
-}
-// Gencive : bord festonné (collet de chaque dent, papilles entre les dents), recouvre le haut des couronnes.
-function gumPath(teeth, s) {
-  const top = s > 0 ? -2400 : 3300;
-  const cerv = (t) => t.yE - s * t.h;
-  const pts = [];
-  pts.push([teeth[0].cx - teeth[0].w / 2 - 70, cerv(teeth[0]) + s * 6]);
-  teeth.forEach((t, i) => {
-    const xl = t.cx - t.w / 2, xr = t.cx + t.w / 2, zen = cerv(t);
-    const zx = t.cx + t.side * t.w * 0.06; // zénith légèrement distal
-    if (i === 0) pts.push([xl, zen + s * 0.16 * t.h]);
-    pts.push([xl + t.w * 0.18, zen + s * 0.05 * t.h], [zx, zen], [xr - t.w * 0.18, zen + s * 0.05 * t.h]);
-    const n = teeth[i + 1];
-    // Papille : pointe vers le bord libre, au-delà du plus bas des deux collets voisins.
-    if (n) pts.push([xr, (s > 0 ? Math.max(zen, cerv(n)) : Math.min(zen, cerv(n))) + s * 0.3 * Math.min(t.h, n.h)]);
-    else pts.push([xr, zen + s * 0.16 * t.h]);
-  });
-  const last = teeth[teeth.length - 1];
-  pts.push([last.cx + last.w / 2 + 70, cerv(last) + s * 6]);
-  const first = pts[0], end = pts[pts.length - 1];
-  const spline = catmull(pts).replace(/^M[^C]*/, ''); // segments C… depuis le premier point
-  // Au-delà de la dernière molaire, le bord remonte (ou descend) vers la lèvre : le couloir buccal reste sombre.
-  const sideA = `M${f1(first[0] - 700)},${top}L${f1(first[0] - 700)},${f1(first[1] - s * 300)}Q${f1(first[0] - 140)},${f1(first[1] - s * 10)} ${f1(first[0])},${f1(first[1])}`;
-  const sideB = `Q${f1(end[0] + 140)},${f1(end[1] - s * 10)} ${f1(end[0] + 700)},${f1(end[1] - s * 300)}L${f1(end[0] + 700)},${top}Z`;
-  return { fill: `${sideA}${spline}${sideB}`, edge: `M${f1(first[0])},${f1(first[1])}${spline}` };
-}
-// Périkymaties : stries horizontales de l'émail, visibles au gros plan sur les incisives.
-function perikymata(t, Y) {
-  let d = '';
-  const step = 2.3;
-  for (let k = 0.1; k < 0.9; k += step / t.h) {
-    const y = Y(k), amp = 0.35 + 0.25 * Math.sin(k * 31), ph = k * 17;
-    const x0 = t.cx - t.w * 0.5, x1 = t.cx + t.w * 0.5, n = 6;
-    d += `M${f1(x0)},${f1(y)}`;
-    for (let i = 1; i <= n; i++) {
-      const xa = x0 + (x1 - x0) * ((i - 0.5) / n), xb = x0 + (x1 - x0) * (i / n);
-      d += `Q${f1(xa)},${f1(y + amp * Math.sin(ph + i * 1.7))} ${f1(xb)},${f1(y)}`;
-    }
-  }
-  return d;
-}
-function teethSvg() {
-  const up = layoutArch(UPPER), lo = layoutArch(LOWER);
-  let defs = '', lower = '', upper = '', clips = '';
-  const drawTooth = (t, s, i) => {
-    const o = toothOutline(t, s), id = `${s > 0 ? 'u' : 'l'}${i}`;
-    const body = `<path d="${o.d}" fill="url(#dx-enamel-${s > 0 ? 'u' : 'l'})"/><path d="${o.d}" fill="url(#dx-round)"/>`;
-    let extra = '';
-    if (s > 0 && (t.type === 'inc' || t.type === 'can')) {
-      extra += `<ellipse cx="${f1(t.cx - t.side * 0.02 * t.w - 0.1 * t.w)}" cy="${f1(o.Y(0.52))}" rx="${f1(t.w * 0.16)}" ry="${f1(t.h * 0.26)}" fill="url(#dx-spec)"/>`;
-    }
-    if (s > 0 && (t.type === 'inc' || t.type === 'lat') ) {
-      clips += `<clipPath id="dx-c${id}"><path d="${o.d}"/></clipPath>`;
-      extra += `<path class="dx-peri" clip-path="url(#dx-c${id})" d="${perikymata(t, o.Y)}"/>`;
-    }
-    return `<g>${body}${extra}<path class="dx-tooth-edge" d="${o.d}"/></g>`;
-  };
-  lo.forEach((t, i) => { lower += drawTooth(t, -1, i); });
-  up.forEach((t, i) => { upper += drawTooth(t, 1, i); });
-  defs = `<defs>
-<radialGradient id="dx-bg" cx="50%" cy="52%" r="62%"><stop offset="0" stop-color="#1b1a19"/><stop offset=".6" stop-color="#0e0e0f"/><stop offset="1" stop-color="#080809"/></radialGradient>
-<linearGradient id="dx-enamel-u" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b9ab95"/><stop offset=".3" stop-color="#e4dccd"/><stop offset=".62" stop-color="#f3efe7"/><stop offset=".88" stop-color="#e6e6e2"/><stop offset="1" stop-color="#aeb8c0"/></linearGradient>
-<linearGradient id="dx-enamel-l" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#a99c87"/><stop offset=".35" stop-color="#d9d0c0"/><stop offset=".7" stop-color="#e9e4da"/><stop offset="1" stop-color="#a9b2b9"/></linearGradient>
-<linearGradient id="dx-round" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#14110d" stop-opacity=".62"/><stop offset=".2" stop-color="#14110d" stop-opacity="0"/><stop offset=".8" stop-color="#14110d" stop-opacity="0"/><stop offset="1" stop-color="#14110d" stop-opacity=".62"/></linearGradient>
-<radialGradient id="dx-spec"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<linearGradient id="dx-gum-u" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="150" y2="425"><stop offset="0" stop-color="#151314" stop-opacity="0"/><stop offset=".55" stop-color="#1d1a1b"/><stop offset="1" stop-color="#2b2527"/></linearGradient>
-<linearGradient id="dx-gum-l" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="900" y2="655"><stop offset="0" stop-color="#141213" stop-opacity="0"/><stop offset=".55" stop-color="#1b1819"/><stop offset="1" stop-color="#282224"/></linearGradient>
-${clips}</defs>`;
-  const gums = { u: gumPath(up, 1), l: gumPath(lo, -1) };
-  // Ligne du sourire : bords libres des dents supérieures, de la dernière molaire à l'autre.
-  const edgePts = [];
-  up.forEach((t) => {
-    const o = toothOutline(t, 1);
-    edgePts.push([t.cx - t.w * 0.32, o.Y(0.05)], [t.cx, o.Y(0)], [t.cx + t.w * 0.32, o.Y(0.05)]);
-  });
-  const smile = resampleX(catmullSample(edgePts), NPTS, edgePts[0][0], edgePts[edgePts.length - 1][0]);
-  const svg = `${defs}<rect x="-2000" y="-2000" width="5600" height="4900" fill="url(#dx-bg)"/>
-<g class="dx-teeth" data-teeth>
-<g class="dx-lower">${lower}<path d="${gums.l.fill}" fill="url(#dx-gum-l)"/><path class="dx-gum-edge" d="${gums.l.edge}"/></g>
-<g class="dx-upper">${upper}<path d="${gums.u.fill}" fill="url(#dx-gum-u)"/><path class="dx-gum-edge" d="${gums.u.edge}"/></g>
-</g>`;
-  return { svg, smile };
-}
-
-// ── Courbe de vie (dents naturelles 0–32, âge 0–100) et ECG ─────────────────────────────────────
+// ── Courbes (repère 1600 × 900) ──────────────────────────────────────────────────────────────────
 const NPTS = 420;
 const LIFE = { x0: 240, x1: 1360, y0: 720, y1: 330 }; // y0 : 0 dent ; y1 : 32 dents
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -181,13 +39,11 @@ const lx = (age) => LIFE.x0 + (LIFE.x1 - LIFE.x0) * age / 100;
 const ly = (n) => LIFE.y0 - (LIFE.y0 - LIFE.y1) * n / 32;
 const lifeCurve = (lossK, pow) => Array.from({ length: NPTS }, (_, i) => { const age = 100 * i / (NPTS - 1); return [lx(age), ly(teethAt(age, lossK, pow))]; });
 const ECG = { x0: 200, x1: 1400, base: 575, period: 300 };
+const beat = (t, k = 1) => { const g = (c, wd, a) => a * Math.exp(-(((t - c) / wd) ** 2)); return k * (g(0.16, 0.035, 16) + g(0.295, 0.009, -14) + g(0.32, 0.011, 205) + g(0.345, 0.012, -44) + g(0.56, 0.055, 38)); };
 function ecgCurve() {
-  const g = (t, c, wd, a) => a * Math.exp(-(((t - c) / wd) ** 2));
   return Array.from({ length: NPTS }, (_, i) => {
     const x = ECG.x0 + (ECG.x1 - ECG.x0) * i / (NPTS - 1);
-    const t = (((x - ECG.x0) / ECG.period) + 0.62) % 1;
-    const e = g(t, 0.16, 0.035, 16) + g(t, 0.295, 0.009, -14) + g(t, 0.32, 0.011, 205) + g(t, 0.345, 0.012, -44) + g(t, 0.56, 0.055, 38);
-    return [x, ECG.base - e];
+    return [x, ECG.base - beat((((x - ECG.x0) / ECG.period) + 0.62) % 1)];
   });
 }
 const toD = (pts) => 'M' + pts.map(([x, y]) => `${f1(x)},${f1(y)}`).join('L');
@@ -201,7 +57,7 @@ function lifeAxes(s) {
   g += `<text class="dx-lab is-age" x="${LIFE.x1}" y="${LIFE.y0 + 62}" text-anchor="end">${esc(s.axisAge)}</text><text class="dx-lab is-teeth" x="${LIFE.x0 - 18}" y="${LIFE.y1 - 40}">${esc(s.axisTeeth)}</text>`;
   g += `<text class="dx-note" x="${f1(lx(4.5))}" y="${f1(ly(20) + 34)}">${esc(s.milk)}</text><text class="dx-note" x="${f1(lx(22))}" y="${f1(ly(32) - 18)}">${esc(s.permanent)}</text>`;
   const mx = lx(80), my = ly(20);
-  g += `<g class="dx-8020"><circle cx="${f1(mx)}" cy="${f1(my)}" r="9"/><circle class="ring" cx="${f1(mx)}" cy="${f1(my)}" r="20"/><text x="${f1(mx + 30)}" y="${f1(my - 16)}"><tspan>${esc(s.mark8020.split(' · ')[0])}</tspan><tspan class="is-long"> · ${esc(s.mark8020.split(' · ').slice(1).join(' · '))}</tspan></text></g>`;
+  g += `<g class="dx-8020"><circle cx="${f1(mx)}" cy="${f1(my)}" r="9"/><circle class="ring" cx="${f1(mx)}" cy="${f1(my)}" r="20"/><text x="${f1(mx + 30)}" y="${f1(my - 16)}"><tspan>${esc(s.mark8020.split(' · ')[0])}</tspan><tspan class="is-long"> · ${esc(s.mark8020.split(' · ')[1] || '')}</tspan></text></g>`;
   const b = lifeCurve(28, 1.3), endA = ly(teethAt(100, 8, 1.6)), endB = b[b.length - 1][1];
   g += `<path class="dx-curve-b" d="${toD(b.slice(Math.floor(NPTS * 0.33)))}"/>`;
   g += `<text class="dx-end is-a" x="${LIFE.x1 + 14}" y="${f1(endA - 8)}">${esc(s.curveA)}</text><text class="dx-end" x="${LIFE.x1 + 14}" y="${f1(endB + 5)}">${esc(s.curveB)}</text>`;
@@ -209,18 +65,50 @@ function lifeAxes(s) {
   return g;
 }
 
-// ── Valise : vue de dessus des deux niveaux, depuis box-layout.mjs ───────────────────────────────
+// ── Valise (vue de dessus, implantation provisoire, depuis box-layout.mjs) ─────────────────────
+// Coupe un nom sur deux lignes quand il dépasse la case (largeur moyenne d'un caractère estimée).
+const wrapName = (nm, room, cw) => {
+  if (nm.length * cw <= room || !nm.includes(' ')) return [nm];
+  const words = nm.split(' '); let a = words.shift();
+  while (words.length && (a.length + 1 + words[0].length) * cw <= room) a += ' ' + words.shift();
+  return [a, words.join(' ')];
+};
 function boxSvg(lang, b) {
   const { w, d } = CASE.interior, gap = 70, pad = 30, W = w * 2 + gap + pad * 2, H = d + pad * 2 + 46;
   const level = (items, ox, title) => `<g transform="translate(${ox},${pad + 40})"><text class="bx-title" x="0" y="-16">${esc(title)}</text><rect class="bx-shell" x="0" y="0" width="${w}" height="${d}" rx="14"/>${items.map((c) => {
     const nm = nameOf(c.key, lang);
     const small = c.w < 120 || c.h < 66;
-    return `<g class="bx-c is-${c.kind}"><rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="8"/><text class="bx-code" x="${c.x + 10}" y="${c.y + 20}">${esc(c.code)}</text><text class="bx-name${small ? ' is-s' : ''}" x="${c.x + 10}" y="${c.y + (small ? 38 : 40)}">${esc(nm)}</text></g>`;
+    return `<g class="bx-c is-${c.kind}"><rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="8"/><text class="bx-code" x="${c.x + 10}" y="${c.y + 20}">${esc(c.code)}</text><text class="bx-name${small ? ' is-s' : ''}" x="${c.x + 10}" y="${c.y + (small ? 36 : 40)}">${wrapName(nm, c.w - 16, small ? 6.4 : 7.8).map((l, i) => `<tspan x="${c.x + 10}" dy="${i ? (small ? 14 : 17) : 0}">${esc(l)}</tspan>`).join('')}</text></g>`;
   }).join('')}</g>`;
   return `<svg class="dx-box__svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(b.fig)}">${level(LEVELS.upper, pad, b.upper)}${level(LEVELS.lower, pad + w + gap, b.lower)}<text class="bx-dim" x="${pad}" y="${H - 6}">${w} × ${d} mm · ${esc(CASE.ref.split(' (')[0])}</text></svg>`;
 }
 
-// ── Gabarits ─────────────────────────────────────────────────────────────────────────────────────
+// ── Pictogrammes des mesures (trait 1,5, 48 × 48) ───────────────────────────────────────────────
+const ICONS = {
+  drop: '<path d="M24 7c6 8.5 11 15 11 21.5A11 11 0 0 1 13 28.5C13 22 18 15.5 24 7Z"/><path d="M19 30a5 5 0 0 0 5 5"/>',
+  press: '<path d="M8 30c5-9 11-13 16-13s11 4 16 13"/><ellipse cx="24" cy="33" rx="9" ry="4"/><path d="M24 7v7M20 11l4 4 4-4"/>',
+  mix: '<circle cx="24" cy="24" r="14"/><path d="M24 10c-6 5-6 9 0 14s6 9 0 14"/>',
+  wave: '<path d="M5 24h5l3-8 4 16 4-22 4 28 4-20 4 12 3-6h7"/>',
+  mist: '<path d="M10 30c4 0 4-4 8-4s4 4 8 4 4-4 8-4 4 4 6 4"/><path d="M10 37c4 0 4-4 8-4s4 4 8 4 4-4 8-4 4 4 6 4"/><circle cx="18" cy="15" r="2"/><circle cx="28" cy="11" r="1.6"/><circle cx="32" cy="19" r="1.4"/>',
+  lens: '<rect x="7" y="14" width="34" height="24" rx="5"/><circle cx="24" cy="26" r="7"/><path d="M17 14l3-4h8l3 4"/>',
+  bite: '<path d="M9 18c4-5 8-5 10 0 2-5 8-5 10 0 2-5 6-5 10 0"/><path d="M9 30c4 5 8 5 10 0 2 5 8 5 10 0 2 5 6 5 10 0"/><path d="M24 21v6M21 24h6"/>'
+};
+const icon = (k) => `<svg class="dx-ico" viewBox="0 0 48 48" aria-hidden="true">${ICONS[k] || ''}</svg>`;
+
+// ── Maquette du Dental Passport (illustrative : barres sans valeurs, aucun score) ───────────────
+function passportMock(m) {
+  const marks = [0.62, 0.48, 0.71, 0.55];
+  const rows = m.rows.map(([name, unit], i) => `<li><div class="pp-row__h"><span>${esc(name)}</span><span class="pp-unit">${esc(unit)}</span></div><div class="pp-scale"><i class="pp-ref" style="left:${30 + i * 4}%;width:${34 - i * 3}%"></i><b style="left:${marks[i] * 100}%"></b></div></li>`).join('');
+  const pts = [[30, 62], [160, 50], [290, 42]];
+  const spark = `<svg class="pp-spark" viewBox="0 0 320 90" aria-hidden="true"><path class="pp-spark__base" d="M0 78H320"/><path class="pp-spark__line" d="M${pts.map((p) => p.join(' ')).join('L')}"/>${pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="4.5"/><text x="${x}" y="90" text-anchor="middle">${esc(m.years[i])}</text>`).join('')}</svg>`;
+  return `<div class="pp" aria-hidden="true">
+ <div class="pp-head"><div><p class="pp-title">${esc(m.title)}</p><p class="pp-sub">${esc(m.sub)}</p></div><span class="pp-logo">KŌMØ</span></div>
+ <ol class="pp-tabs">${m.sections.map((s, i) => `<li${i === 2 ? ' class="is-on"' : ''}>${String(i + 1).padStart(2, '0')} ${esc(s)}</li>`).join('')}</ol>
+ <ul class="pp-rows">${rows}</ul>
+ <div class="pp-trend"><p>${esc(m.trend)}</p>${spark}</div>
+</div>`;
+}
+
 const ALT = Object.fromEntries(LANGS.map((l) => [l, ROUTES[l]]));
 function head(lang) {
   const t = T[lang], path = ROUTES[lang];
@@ -231,6 +119,7 @@ function head(lang) {
       { '@type': 'FAQPage', mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
     ]
   };
+  const importmap = { imports: { three: `${VENDOR}/three.module.min.js`, 'three/addons/': `${VENDOR}/addons/` } };
   return `<!doctype html>
 <html lang="${lang}" class="no-js">
 <head>
@@ -241,7 +130,7 @@ function head(lang) {
 <link rel="canonical" href="${ORIGIN}${path}">
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN}${ROUTES[l]}">`).join('')}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${ROUTES.en}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KŌMØ Longevity">
 <meta property="og:locale" content="${LOCALE[lang]}">
@@ -254,14 +143,20 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN}${ROUTE
 <meta name="twitter:image" content="${ORIGIN}/assets/dental/og-komo-dental.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/dental/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/dental/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/dental/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${A('img/hero-macro.jpg')}" as="image" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" href="${A('img/hero-macro-p.jpg')}" as="image" media="(max-aspect-ratio: 4/5)">
 <style>${CSS}</style>
 <script>document.documentElement.classList.replace('no-js','js')</script>
+<script type="importmap">${JSON.stringify(importmap)}</script>
+<link rel="modulepreload" href="${VENDOR}/three.module.min.js">
+<link rel="modulepreload" href="${VENDOR}/three.core.min.js">
+<link rel="modulepreload" href="${JS_DIR}/teeth3d.js">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <meta name="komo-dental" content="${ASSET_VERSION}">
 </head>`;
 }
-const NAV = ['measures', 'science', 'box', 'method', 'roadmap', 'faq'];
+const NAV = ['offer', 'measures', 'passport', 'process', 'faq'];
 function header(lang) {
   const t = T[lang];
   const langs = LANGS.map((l) => `<a href="${ALT[l]}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('');
@@ -269,48 +164,64 @@ function header(lang) {
 <header class="dx-header" data-header>
  <a class="dx-logo" href="${ROUTES[lang]}">KŌMØ <span>Dental</span></a>
  <nav class="dx-nav" aria-label="${esc(t.menu)}">${NAV.map((id) => `<a href="#${id}">${esc(t.nav[id])}</a>`).join('')}</nav>
- <div class="dx-tools"><div class="dx-lang" aria-label="Language / Langue / Idioma">${langs}</div><a class="dx-btn dx-btn--sm" href="${t.ctaMail}">${esc(t.cta)}</a></div>
+ <div class="dx-tools"><div class="dx-lang" aria-label="Language / Langue / Idioma">${langs}</div><a class="dx-btn dx-btn--sm" href="#waitlist">${esc(t.ctaShort)}<i class="dx-dot" aria-hidden="true"></i></a></div>
 </header>`;
 }
 function footer(lang) {
-  const t = T[lang], f = t.footer, L = lang === 'en' ? 'en' : lang;
+  const t = T[lang], f = t.footer, L = lang;
   return `<footer class="dx-footer">
  <div class="dx-wrap dx-footer__in">
   <div><a class="dx-logo" href="${ROUTES[lang]}">KŌMØ <span>Dental</span></a><p>${esc(f.tagline)}</p></div>
-  <ul><li><a href="${HOME[lang]}">${esc(f.motion)}</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul>
+  <ul><li><a href="${HOME[lang]}">${esc(f.motion)}</a></li><li><a href="${f.partnersMail}">${esc(f.partners)}</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul>
   <ul><li><a href="/${L}/legal/">${esc(f.legal)}</a></li><li><a href="/${L}/privacy/">${esc(f.privacy)}</a></li><li><a href="/${L}/cookies/">${esc(f.cookies)}</a></li><li><a href="/${L}/terms/">${esc(f.terms)}</a></li><li><a href="/${L}/medical-information/">${esc(f.medical)}</a></li></ul>
  </div>
  <div class="dx-wrap dx-footer__bottom"><p>${esc(f.disclaimer)}</p><p class="dx-mono">© 2026 KŌMØ</p></div>
 </footer>`;
 }
-const eyebrow = (n, label, light = false) => `<p class="dx-eyebrow${light ? ' is-light' : ''}"><span>${String(n).padStart(2, '0')}</span>${esc(label)}</p>`;
+const eyebrow = (n, label) => `<p class="dx-eyebrow"><span>${String(n).padStart(2, '0')}</span>${esc(label)}</p>`;
 const refIndex = (id) => REFS.findIndex((r) => r.id === id) + 1;
+
+function waitlistForm(lang, w) {
+  const f = w.form;
+  return `<form class="dx-form" data-waitlist data-lang="${lang}" novalidate>
+ <div class="dx-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+ <div class="dx-field"><label for="wl-first">${esc(f.first)}</label><input id="wl-first" name="firstName" autocomplete="given-name" required maxlength="100"><small data-err-for="firstName"></small></div>
+ <div class="dx-field"><label for="wl-email">${esc(f.email)}</label><input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="180"><small data-err-for="email"></small></div>
+ <div class="dx-field"><label for="wl-zip">${esc(f.zip)}</label><input id="wl-zip" name="postcode" autocomplete="postal-code" maxlength="12"></div>
+ <fieldset class="dx-field dx-choice"><legend>${esc(f.where)}</legend>${f.whereOpts.map(([v, l], i) => `<label><input type="radio" name="where" value="${v}"${i === 2 ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('')}</fieldset>
+ <label class="dx-consent"><input type="checkbox" name="consent" required><span>${esc(f.consent)} <a href="/${lang}/privacy/">${esc(f.privacy)}</a></span></label><small class="dx-consent-err" data-err-for="consent"></small>
+ <button class="dx-btn dx-btn--light dx-btn--lg" type="submit" data-label="${esc(f.submit)}" data-sending="${esc(f.sending)}">${esc(f.submit)}</button>
+ <p class="dx-form__status" data-status aria-live="polite"></p>
+ <script type="application/json" data-msg>${JSON.stringify({ required: f.required, invalidEmail: f.invalidEmail, consentReq: f.consentReq, err: f.err, ok: f.ok, okLead: f.okLead, mail: w.mail, email: EMAIL }).replace(/</g, '\\u003c')}</script>
+</form>`;
+}
 
 export function dentalPage(lang) {
   const t = T[lang], s = t.seq;
-  const { svg: teeth, smile } = teethSvg();
   const life = lifeCurve(8, 1.6), ecg = ecgCurve();
-  const lines = { smile: smile.map(([x, y]) => [f1(x), f1(y)]), life: life.map(([x, y]) => [f1(x), f1(y)]), ecg: ecg.map(([x, y]) => [f1(x), f1(y)]) };
+  const lines = { life: life.map(([x, y]) => [f1(x), f1(y)]), ecg: ecg.map(([x, y]) => [f1(x), f1(y)]) };
   const body = `
-<section class="dx-seq is-enamel" data-seq aria-labelledby="dx-title">
+<section class="dx-seq" data-seq aria-labelledby="dx-title">
  <div class="dx-seq__pin">
-  <svg class="dx-seq__svg" data-svg viewBox="814 509 112 71" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(s.alt)}">
-   ${teeth}
+  <div class="dx-stage" data-stage>
+   <picture class="dx-poster" data-poster><source media="(max-aspect-ratio: 4/5)" srcset="${A('img/hero-macro-p.jpg')}"><img src="${A('img/hero-macro.jpg')}" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+   <canvas class="dx-canvas" data-canvas aria-hidden="true"></canvas>
+   <div class="dx-vignette" aria-hidden="true"></div>
+  </div>
+  <svg class="dx-overlay" data-svg viewBox="120 240 1400 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(s.alt)}">
    <g class="dx-life" data-axes>${lifeAxes(s)}</g>
    <path class="dx-line" data-line d="${toD(lines.ecg)}"/>
-   <path class="dx-sweep" data-sweep pathLength="1" d="${toD(lines.ecg)}"/>
   </svg>
   <div class="dx-seq__ui">
-   <div class="dx-seq__intro" data-intro>
-    <p class="dx-eyebrow is-light"><i class="dx-dot" aria-hidden="true"></i>${esc(s.eyebrow)}</p>
+   <div class="dx-hero" data-intro>
+    <p class="dx-eyebrow is-hero"><i class="dx-dot" aria-hidden="true"></i>${esc(s.eyebrow)}</p>
     <h1 class="dx-h1" id="dx-title">${esc(s.title)}</h1>
-    <p class="dx-seq__lead">${esc(s.lead)}</p>
+    <p class="dx-hero__lead">${esc(s.lead)}</p>
+    <div class="dx-hero__cta"><a class="dx-btn dx-btn--light dx-btn--lg" href="#waitlist">${esc(s.ctaPrimary)}</a><a class="dx-btn dx-btn--ghost dx-btn--lg" href="#offer">${esc(s.ctaSecondary)}</a></div>
    </div>
-   <div class="dx-seq__tag" data-tag><p class="dx-tagline">${esc(TAGLINE)}</p><p class="dx-tagsub">${esc(s.tagSub)}</p></div>
-   <div class="dx-seq__foot">
-    <ol class="dx-seq__figs" aria-hidden="true">${s.figs.map(([n, c], i) => `<li data-fig="${i}"${i === 0 ? ' class="is-on"' : ''}><span>${esc(n)}</span>${esc(c)}</li>`).join('')}</ol>
-    <p class="dx-seq__hint" data-hint>${esc(s.scroll)}<i></i></p>
-   </div>
+   ${s.chapters.map(([h, p], i) => `<div class="dx-chapter" data-ch="${i}" aria-hidden="true"><p class="dx-chapter__n">${String(i + 1).padStart(2, '0')} / ${String(s.chapters.length).padStart(2, '0')}</p><p class="dx-chapter__h">${esc(h)}</p><p class="dx-chapter__p">${esc(p)}</p></div>`).join('')}
+   <div class="dx-seq__tag" data-tag><p class="dx-tagline">${esc(TAGLINE)}</p><p class="dx-tagsub">${esc(s.tagSub)}</p><a class="dx-btn dx-btn--light" href="#waitlist">${esc(s.ctaPrimary)}</a></div>
+   <p class="dx-seq__hint" data-hint>${esc(s.scroll)}<i></i></p>
    <div class="dx-seq__bar" aria-hidden="true"><i data-bar></i></div>
   </div>
  </div>
@@ -318,78 +229,93 @@ export function dentalPage(lang) {
 </section>
 
 <main id="contenu">
-<section class="dx-section dx-statement-wrap" aria-label="KŌMØ Dental">
- <div class="dx-wrap"><p class="dx-statement" data-reveal>${esc(t.statement)}</p></div>
+<section class="dx-section dx-offer" id="offer" aria-labelledby="dx-offer-title">
+ <div class="dx-wrap">
+  ${eyebrow(1, t.offer.eyebrow)}
+  <h2 class="dx-h2 dx-h2--xl" id="dx-offer-title" data-reveal>${esc(t.offer.title)}</h2>
+  <p class="dx-lead" data-reveal>${esc(t.offer.lead)}</p>
+  <dl class="dx-facts">${t.offer.facts.map(([n, l]) => `<div data-reveal><dt>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl>
+  <p class="dx-small">${esc(t.offer.note)}</p>
+ </div>
 </section>
 
 <section class="dx-section" id="measures" aria-labelledby="dx-measures-title">
  <div class="dx-wrap">
-  ${eyebrow(1, t.measures.eyebrow)}
-  <div class="dx-head"><h2 class="dx-h2" id="dx-measures-title">${esc(t.measures.title)}</h2><p class="dx-lead">${esc(t.measures.lead)}</p></div>
-  <div class="dx-table" role="table" aria-label="${esc(t.measures.title)}">
-   <div class="dx-tr dx-tr--head" role="row">${t.measures.head.map((h) => `<span role="columnheader">${esc(h)}</span>`).join('')}</div>
-   ${t.measures.items.map(([code, fn, what, unit, status]) => `<div class="dx-tr${status === 'V2' ? ' is-v2' : ''}" role="row" data-reveal><span class="dx-code" role="cell">${esc(code)}</span><span class="dx-fn" role="cell">${esc(fn)}</span><span class="dx-what" role="cell">${esc(what)}</span><span class="dx-unit" role="cell">${esc(unit)}</span><span class="dx-status" role="cell">${esc(status)}</span></div>`).join('\n   ')}
-  </div>
+  ${eyebrow(2, t.measures.eyebrow)}
+  <div class="dx-head"><h2 class="dx-h2" id="dx-measures-title" data-reveal>${esc(t.measures.title)}</h2><p class="dx-lead" data-reveal>${esc(t.measures.lead)}</p></div>
+  <ul class="dx-cards">${t.measures.items.map((m, i) => `<li class="dx-card${m.status ? ' is-extra' : ''}" data-reveal><div class="dx-card__top">${icon(m.icon)}<span class="dx-card__n">${m.status ? '+' : String(i + 1).padStart(2, '0')}</span></div><h3>${esc(m.name)}</h3><p>${esc(m.what)}</p><p class="dx-card__unit">${esc(m.unit)}${m.status ? `<em>${esc(m.status)}</em>` : ''}</p></li>`).join('')}</ul>
   <p class="dx-small">${esc(t.measures.foot)}</p>
  </div>
 </section>
 
-<section class="dx-section dx-white" id="science" aria-labelledby="dx-science-title">
+<section class="dx-section dx-passport" id="passport" aria-labelledby="dx-passport-title">
+ <div class="dx-wrap dx-split">
+  <div>
+   ${eyebrow(3, t.passport.eyebrow)}
+   <h2 class="dx-h2" id="dx-passport-title" data-reveal>${esc(t.passport.title)}</h2>
+   <p class="dx-lead" data-reveal>${esc(t.passport.lead)}</p>
+   <ul class="dx-checks">${t.passport.points.map((p) => `<li data-reveal>${esc(p)}</li>`).join('')}</ul>
+  </div>
+  <figure class="dx-pp-fig" data-reveal>${passportMock(t.passport.mock)}<figcaption>${esc(t.passport.mock.caption)}</figcaption></figure>
+ </div>
+</section>
+
+<section class="dx-section" id="process" aria-labelledby="dx-process-title">
  <div class="dx-wrap">
-  ${eyebrow(2, t.science.eyebrow)}
-  <div class="dx-head"><h2 class="dx-h2" id="dx-science-title">${esc(t.science.title)}</h2><p class="dx-lead">${esc(t.science.lead)}</p></div>
+  ${eyebrow(4, t.process.eyebrow)}
+  <h2 class="dx-h2 dx-h2--xl" id="dx-process-title" data-reveal>${esc(t.process.title)}</h2>
+  <ol class="dx-steps">${t.process.steps.map(([h, p], i) => `<li data-reveal><span class="dx-steps__n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+  <figure class="dx-box" data-reveal>
+   <figcaption class="dx-box__head"><h3>${esc(t.process.box.title)}</h3><p>${esc(t.process.box.lead)}</p></figcaption>
+   <div class="dx-box__scroll" tabindex="0" role="group" aria-label="${esc(t.process.box.fig)}">${boxSvg(lang, t.process.box)}</div>
+   <p class="dx-small">${esc(t.process.box.note)}</p>
+  </figure>
+ </div>
+</section>
+
+<section class="dx-section dx-promise" aria-labelledby="dx-promise-title">
+ <div class="dx-wrap">
+  ${eyebrow(5, t.promise.eyebrow)}
+  <h2 class="dx-h2" id="dx-promise-title" data-reveal>${esc(t.promise.title)}</h2>
+  <ol class="dx-promise__list">${t.promise.items.map(([h, p], i) => `<li data-reveal><span>${['I', 'II', 'III'][i]}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+ </div>
+</section>
+
+<section class="dx-section dx-science" id="science" aria-labelledby="dx-science-title">
+ <div class="dx-wrap">
+  ${eyebrow(6, t.science.eyebrow)}
+  <div class="dx-head"><h2 class="dx-h2" id="dx-science-title" data-reveal>${esc(t.science.title)}</h2><p class="dx-lead" data-reveal>${esc(t.science.lead)}</p></div>
   <div class="dx-ev">${t.science.items.map((it) => `<article class="dx-ev__card" data-reveal><p class="dx-ev__fig">${esc(it.fig)}${it.unit ? `<small>${esc(it.unit)}</small>` : ''}</p><p class="dx-ev__text">${esc(it.text)}</p><a class="dx-ev__ref" href="#ref-${refIndex(it.ref)}">[${refIndex(it.ref)}]</a></article>`).join('')}</div>
   <p class="dx-note">${esc(t.science.note)}</p>
-  <div class="dx-refs"><h3>${esc(t.science.refsTitle)}</h3><ol>${REFS.map((r, i) => `<li id="ref-${i + 1}"><span>${i + 1}</span><span><strong>${esc(r.who)}</strong> ${esc(r.what)} ${esc(r.src)} <a href="${r.url}" rel="noopener" target="_blank">${esc(r.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></span></li>`).join('')}</ol></div>
+  <div class="dx-refs"><h3>${esc(t.science.refsTitle)}</h3><ol>${REFS.map((r, i) => `<li id="ref-${i + 1}"><span>${i + 1}</span><span><strong>${esc(r.who)}</strong> ${esc(r.what)} ${esc(r.src)} <a href="${r.url}" rel="noopener" target="_blank">${esc(r.url.replace(/^https?:\/\//, ''))}</a></span></li>`).join('')}</ol></div>
  </div>
 </section>
 
-<section class="dx-section" id="box" aria-labelledby="dx-box-title">
- <div class="dx-wrap">
-  ${eyebrow(3, t.box.eyebrow)}
-  <div class="dx-head"><h2 class="dx-h2" id="dx-box-title">${esc(t.box.title)}</h2><p class="dx-lead">${esc(t.box.lead)}</p></div>
-  <figure class="dx-box" data-reveal><div class="dx-box__scroll" tabindex="0" role="group" aria-label="${esc(t.box.fig)}">${boxSvg(lang, t.box)}</div><figcaption><span>${esc(t.box.fig)}</span><span>${esc(t.box.note)}</span></figcaption></figure>
-  <ul class="dx-where">${t.box.where.map(([k, v], i) => `<li data-reveal><span class="dx-mono">0${i + 1}</span><strong>${esc(k)}</strong><span>${esc(v)}</span></li>`).join('')}</ul>
- </div>
-</section>
-
-<section class="dx-section dx-dark" id="method" aria-labelledby="dx-method-title">
- <div class="dx-wrap">
-  ${eyebrow(4, t.method.eyebrow, true)}
-  <div class="dx-head"><h2 class="dx-h2" id="dx-method-title">${esc(t.method.title)}</h2></div>
-  <ol class="dx-rules">${t.method.items.map(([h, p], i) => `<li data-reveal><span class="dx-rules__n">R·${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
- </div>
-</section>
-
-<section class="dx-section" id="roadmap" aria-labelledby="dx-roadmap-title">
- <div class="dx-wrap">
-  ${eyebrow(5, t.roadmap.eyebrow)}
-  <div class="dx-head"><h2 class="dx-h2" id="dx-roadmap-title">${esc(t.roadmap.title)}</h2></div>
-  <ol class="dx-road">${t.roadmap.items.map(([when, what, text], i) => `<li class="${i === 0 ? 'is-now' : ''}" data-reveal><div class="dx-road__when"><span class="dx-mono">${esc(when)}</span>${i === 0 ? `<em>${esc(t.roadmap.now)}</em>` : ''}</div><h3>${esc(what)}</h3><p>${esc(text)}</p></li>`).join('')}</ol>
- </div>
-</section>
-
-<section class="dx-section dx-white" aria-labelledby="dx-partners-title">
- <div class="dx-wrap dx-partners">
-  <div>${eyebrow(6, t.partners.eyebrow)}<h2 class="dx-h2" id="dx-partners-title">${esc(t.partners.title)}</h2></div>
-  <div><p class="dx-lead">${esc(t.partners.lead)}</p><a class="dx-btn" href="${t.partners.mail}">${esc(t.partners.cta)}</a></div>
+<section class="dx-section dx-waitlist" id="waitlist" aria-labelledby="dx-waitlist-title">
+ <div class="dx-wrap dx-split">
+  <div>
+   ${eyebrow(7, t.waitlist.eyebrow)}
+   <h2 class="dx-h2 dx-h2--xl" id="dx-waitlist-title" data-reveal>${esc(t.waitlist.title)}</h2>
+   <p class="dx-lead" data-reveal>${esc(t.waitlist.lead)}</p>
+   <ul class="dx-checks">${t.waitlist.perks.map((p) => `<li data-reveal>${esc(p)}</li>`).join('')}</ul>
+  </div>
+  <div class="dx-form-card" data-reveal>${waitlistForm(lang, t.waitlist)}</div>
  </div>
 </section>
 
 <section class="dx-section" id="faq" aria-labelledby="dx-faq-title">
- <div class="dx-wrap">
-  ${eyebrow(7, t.faq.eyebrow)}
-  <div class="dx-head"><h2 class="dx-h2" id="dx-faq-title">${esc(t.faq.title)}</h2></div>
+ <div class="dx-wrap dx-split dx-split--faq">
+  <div>${eyebrow(8, t.faq.eyebrow)}<h2 class="dx-h2" id="dx-faq-title">${esc(t.faq.title)}</h2></div>
   <div class="dx-faq">${t.faq.items.map(([q, a]) => `<details><summary>${esc(q)}<i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`).join('')}</div>
  </div>
 </section>
 
-<section class="dx-section dx-dark dx-final" aria-labelledby="dx-final-title">
+<section class="dx-final" aria-labelledby="dx-final-title">
+ <div class="dx-wrap"><h2 class="dx-final__title" id="dx-final-title">${esc(TAGLINE)}</h2></div>
  <svg class="dx-final__ecg" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="${finalEcg()}"/><path class="run" pathLength="1" d="${finalEcg()}"/></svg>
  <div class="dx-wrap">
-  <h2 class="dx-h2 dx-final__title" id="dx-final-title">${esc(t.final.title)}</h2>
   <p class="dx-lead">${esc(t.final.lead)}</p>
-  <a class="dx-btn dx-btn--light" href="${t.ctaMail}">${esc(t.final.cta)}</a>
+  <a class="dx-btn dx-btn--light dx-btn--lg" href="#waitlist">${esc(t.final.cta)}</a>
  </div>
 </section>
 </main>`;
@@ -399,17 +325,14 @@ ${header(lang)}
 ${body}
 ${footer(lang)}
 <script src="${A('dental.js')}" defer></script>
+<script type="module" src="${JS_DIR}/dental-scene.js"></script>
 </body>
 </html>
 `;
 }
 function finalEcg() {
-  const g = (t, c, wd, a) => a * Math.exp(-(((t - c) / wd) ** 2));
   const pts = [];
-  for (let x = 0; x <= 1200; x += 2) {
-    const t = ((x / 400) + 0.55) % 1;
-    pts.push([x, 110 - (g(t, 0.16, 0.035, 8) + g(t, 0.295, 0.009, -7) + g(t, 0.32, 0.011, 92) + g(t, 0.345, 0.012, -20) + g(t, 0.56, 0.055, 18))]);
-  }
+  for (let x = 0; x <= 1200; x += 2) pts.push([x, 110 - beat(((x / 400) + 0.55) % 1, 0.45)]);
   return toD(pts);
 }
 
