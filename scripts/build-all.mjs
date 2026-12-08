@@ -322,7 +322,9 @@ const scripts = [
   'scripts/komo-retire-motion-online-20261120.mjs',
   // 25/11/2026 : refonte du site public (accueil, réservation, Monaco, Cannes en FR/EN/ES).
   // Toute dernière passe : remplace les accueils générés par les couches historiques.
-  'scripts/komo-refonte-riviera-20261125.mjs'
+  'scripts/komo-refonte-riviera-20261125.mjs',
+  // 08/12/2026 : page /dental « The future of oral longevity » (EN/FR/ES), séquence dents → courbe de vie → ECG.
+  'scripts/komo-dental-20261208.mjs'
 ];
 
 for (const script of scripts) {
