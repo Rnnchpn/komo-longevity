@@ -238,6 +238,69 @@
     }
   }
 
+  /* ── Décembre 2026 : apparitions en cascade, halo sous le pointeur, cartes inclinées, onde au clic, bandeaux. ── */
+  if (io && !reduce) {
+    var cascade = d.querySelectorAll('.k-step, .k-price, .k-venue, .k-faq details, .k-list li, .k-prio li, .k-founder__text > *, .k-blocks .k-block, .k-facts .k-fact, .k-prices__foot, .k-specs > div');
+    var cso = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; el.classList.add('is-in'); cso.unobserve(el);
+        setTimeout(function () { el.classList.add('is-done'); }, 1500);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    Array.prototype.forEach.call(cascade, function (el) {
+      if (el.closest('[data-hero]')) { el.classList.add('k-rv'); el.style.setProperty('--rv', 4 + Array.prototype.indexOf.call(el.parentNode.children, el)); cso.observe(el); return; }
+      var i = 0, q = el; while ((q = q.previousElementSibling)) i++;
+      el.classList.add('k-rv'); el.style.setProperty('--rv', Math.min(i, 6)); cso.observe(el);
+    });
+  }
+  if (!reduce) {
+    d.addEventListener('pointerdown', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.k-btn') : null; if (!b) return;
+      var r = b.getBoundingClientRect(), z = Math.max(r.width, r.height) * 2.4, k = d.createElement('span');
+      k.className = 'k-ripple'; k.style.width = k.style.height = z + 'px';
+      k.style.left = (e.clientX - r.left - z / 2).toFixed(1) + 'px'; k.style.top = (e.clientY - r.top - z / 2).toFixed(1) + 'px';
+      b.appendChild(k); setTimeout(function () { if (k.parentNode) k.parentNode.removeChild(k); }, 800);
+    });
+    /* Bandeaux : ils accélèrent et se penchent avec la vitesse de défilement. */
+    var rib = d.querySelector('[data-ribbons]');
+    if (rib) {
+      var tracks = rib.querySelectorAll('.k-ribbon__track'), rvis = !io, lastY = window.scrollY, sk = 0, rraf = 0;
+      var anims = function () { var a = []; Array.prototype.forEach.call(tracks, function (t) { if (t.getAnimations) a = a.concat(t.getAnimations()); }); return a; };
+      var settle = function () {
+        sk *= 0.9;
+        var done = Math.abs(sk) < 0.04; if (done) sk = 0;
+        rib.style.setProperty('--sk', sk.toFixed(2));
+        var rate = 1 + Math.min(5, Math.abs(sk) * 0.55);
+        anims().forEach(function (a) { a.playbackRate = rate; });
+        rraf = done ? 0 : requestAnimationFrame(settle);
+      };
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY, v = y - lastY; lastY = y;
+        if (!rvis) return;
+        sk = Math.max(-9, Math.min(9, sk - v * 0.05));
+        if (!rraf) rraf = requestAnimationFrame(settle);
+      }, { passive: true });
+      if (io) new IntersectionObserver(function (en) { rvis = en[0].isIntersecting; }).observe(rib);
+    }
+  }
+  if (fine && !reduce) {
+    Array.prototype.forEach.call(d.querySelectorAll('.k-ev, .k-rules li, .k-venue, .k-price, .k-choice__box'), function (el) {
+      el.classList.add('k-spot');
+      var tilt = el.matches('.k-ev, .k-price, .k-venue');
+      if (tilt) el.classList.add('k-tilt');
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        el.style.setProperty('--x', x.toFixed(0) + 'px'); el.style.setProperty('--y', y.toFixed(0) + 'px');
+        if (tilt && (!el.classList.contains('k-rv') || el.classList.contains('is-done'))) {
+          el.classList.add('is-tilting');
+          el.style.transform = 'perspective(1100px) rotateX(' + ((0.5 - y / r.height) * 5).toFixed(2) + 'deg) rotateY(' + ((x / r.width - 0.5) * 6).toFixed(2) + 'deg) translateY(-4px)';
+        }
+      });
+      el.addEventListener('pointerleave', function () { if (tilt) { el.classList.remove('is-tilting'); el.style.transform = ''; } });
+    });
+  }
+
   /* Console de stabilométrie : centre de pression simulé (Ornstein-Uhlenbeck 2D), fenêtre glissante de 30 s.
      Statistiques recalculées en continu : ellipse de confiance à 95 % (χ² 2 ddl = 5,991), vitesse moyenne, appui G/D. */
   var cv = d.querySelector('[data-trace]'), sv = d.querySelector('[data-strip]');

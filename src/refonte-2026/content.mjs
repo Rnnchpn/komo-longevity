@@ -54,12 +54,13 @@ const fr = {
     canvasLabel: 'Animation : tracé du centre de pression d’une personne debout, qui oscille légèrement, avec son ellipse de confiance à 95 % et ses déplacements médio-latéral et antéro-postérieur.'
   },
   specs: [['14', 'mesures instrumentées'], ['4', 'capacités de votre quotidien : force, équilibre, puissance, marche'], ['60', 'minutes, résultats compris'], ['0 · 6 · 12', 'semaines : trois rendez-vous pour suivre votre évolution']],
+  ribbon: [['Force', 'Équilibre', 'Puissance', 'Marche'], ['60 minutes', '14 mesures', 'Monaco', 'Cannes']],
   statement: 'Vous ne le sentez pas venir. Avec les années, la force, l’équilibre et la vitesse de marche baissent sans bruit, jusqu’au jour où l’escalier paraît plus long et le pas moins sûr. Mesurer tôt, c’est le voir avant de le sentir.',
   evo: {
     eyebrow: 'Prologue',
     title: 'Sept millions d’années pour apprendre à marcher.',
     fig: 'Fig. 00 — Locomotion, vue sagittale. Cinématique simulée.',
-    unit: 'ans', speed: 'Vitesse', cadence: 'Cadence', cadenceUnit: 'pas/min', scroll: 'Faites défiler',
+    unit: 'ans', speed: 'Vitesse', cadence: 'Cadence', cadenceUnit: 'pas/min', scroll: 'Faites défiler', skip: 'Passer l’introduction',
     stages: [
       { label: '−7 Ma', when: 'Il y a 6 à 7 millions d’années', title: 'Sur quatre appuis', text: 'La lignée humaine se sépare de celle des chimpanzés, qui avancent aujourd’hui encore sur les jambes et sur les mains.' },
       { label: '−3,2 Ma', when: 'Il y a 3,2 millions d’années', title: 'Debout', text: 'Lucy, Australopithecus afarensis : un bassin et des jambes de marcheuse, des bras encore longs. À Laetoli, des pas bipèdes sont restés imprimés dans la cendre.' },
@@ -285,12 +286,13 @@ const en = {
     canvasLabel: 'Animation: the centre-of-pressure trace of a person standing still, swaying slightly, with its 95% confidence ellipse and its mediolateral and anteroposterior displacement.'
   },
   specs: [['14', 'instrumented measurements'], ['4', 'everyday capacities: strength, balance, power, gait'], ['60', 'minutes, results included'], ['0 · 6 · 12', 'weeks: three visits to track change over time']],
+  ribbon: [['Strength', 'Balance', 'Power', 'Gait'], ['60 minutes', '14 measurements', 'Monaco', 'Cannes']],
   statement: 'You don’t feel it coming. With the years, strength, balance and walking speed decline quietly, until the day the stairs feel longer and your step less certain. Measuring early means seeing it before you feel it.',
   evo: {
     eyebrow: 'Prologue',
     title: 'Seven million years to learn to walk.',
     fig: 'Fig. 00 — Locomotion, sagittal view. Simulated kinematics.',
-    unit: 'years', speed: 'Speed', cadence: 'Cadence', cadenceUnit: 'steps/min', scroll: 'Scroll',
+    unit: 'years', speed: 'Speed', cadence: 'Cadence', cadenceUnit: 'steps/min', scroll: 'Scroll', skip: 'Skip the intro',
     stages: [
       { label: '−7 Ma', when: '6 to 7 million years ago', title: 'On four limbs', text: 'The human line splits from that of chimpanzees, which still move on their legs and knuckles today.' },
       { label: '−3.2 Ma', when: '3.2 million years ago', title: 'Upright', text: 'Lucy, Australopithecus afarensis: a walker’s pelvis and legs, arms still long. At Laetoli, bipedal footprints were left in volcanic ash.' },
@@ -516,12 +518,13 @@ const es = {
     canvasLabel: 'Animación: trazado del centro de presión de una persona de pie, que oscila ligeramente, con su elipse de confianza del 95 % y sus desplazamientos mediolateral y anteroposterior.'
   },
   specs: [['14', 'mediciones instrumentadas'], ['4', 'capacidades de tu día a día: fuerza, equilibrio, potencia, marcha'], ['60', 'minutos, resultados incluidos'], ['0 · 6 · 12', 'semanas: tres citas para seguir tu evolución']],
+  ribbon: [['Fuerza', 'Equilibrio', 'Potencia', 'Marcha'], ['60 minutos', '14 mediciones', 'Mónaco', 'Cannes']],
   statement: 'No lo notas venir. Con los años, la fuerza, el equilibrio y la velocidad de marcha disminuyen sin hacer ruido, hasta el día en que la escalera parece más larga y el paso menos seguro. Medir pronto es verlo antes de sentirlo.',
   evo: {
     eyebrow: 'Prólogo',
     title: 'Siete millones de años para aprender a caminar.',
     fig: 'Fig. 00 — Locomoción, vista sagital. Cinemática simulada.',
-    unit: 'años', speed: 'Velocidad', cadence: 'Cadencia', cadenceUnit: 'pasos/min', scroll: 'Desliza',
+    unit: 'años', speed: 'Velocidad', cadence: 'Cadencia', cadenceUnit: 'pasos/min', scroll: 'Desliza', skip: 'Saltar la introducción',
     stages: [
       { label: '−7 Ma', when: 'Hace 6 a 7 millones de años', title: 'Sobre cuatro apoyos', text: 'El linaje humano se separa del de los chimpancés, que aún hoy avanzan sobre las piernas y los nudillos.' },
       { label: '−3,2 Ma', when: 'Hace 3,2 millones de años', title: 'De pie', text: 'Lucy, Australopithecus afarensis: una pelvis y unas piernas de caminante, los brazos todavía largos. En Laetoli, unas huellas bípedas quedaron impresas en la ceniza.' },

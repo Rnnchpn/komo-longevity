@@ -3,6 +3,7 @@
    quadrupède, australopithèque, Homo erectus, Homo sapiens, chronophotographie (É.-J. Marey, 1882), mesure.
    Cinématique sagittale procédurale (hanche, genou, cheville, épaule, coude), cinématique inverse pour l'appui
    des mains, poses successives superposées et trajectoires des marqueurs, comme sur une plaque de Marey.
+   Décembre 2026 : prologue deux fois plus court, une couleur par époque, une onde au sol à chaque attaque du talon.
    Aucune dépendance. Mouvement réduit : la frise finale, fixe. */
 (function () {
   'use strict';
@@ -50,7 +51,7 @@
   function wrap(x) { return x - Math.floor(x); }
   function bump(x, c, w) { var u = x - c; u -= Math.round(u); return Math.exp(-u * u / (2 * w * w)); }
   // Palier puis morphose : chaque époque reste lisible avant de se transformer.
-  function ease(x) { var t = clamp((x - .2) / .6, 0, 1); return t * t * (3 - 2 * t); }
+  function ease(x) { var t = clamp((x - .12) / .76, 0, 1); return t * t * (3 - 2 * t); }
   function mix(a, b, t) { var o = {}; for (var i = 0; i < KEYS.length; i++) o[KEYS[i]] = lerp(a[KEYS[i]], b[KEYS[i]], t); return o; }
   function paramsAt(s) {
     if (s >= 5) return STAGES[5];
@@ -129,9 +130,17 @@
     }
   }
 
+  /* Couleurs : une par époque (corail, soleil, rose, ciel, blanc de Marey, turquoise d'aujourd'hui). */
+  var HUE = [[255, 122, 97], [255, 190, 72], [255, 155, 181], [127, 176, 255], [246, 242, 236], [61, 219, 200]];
+  var JOY = [HUE[0], HUE[1], HUE[2], HUE[3], HUE[5]], WHITE = [246, 242, 236];
+  function rgb(c, a) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a.toFixed(3) + ')'; }
+  function mixc(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+  function hueAt(s) { if (s >= 5) return HUE[5]; var i = Math.floor(s); return mixc(HUE[i], HUE[i + 1], ease(s - i)); }
+
   /* Dessin */
-  function ink(a) { return 'rgba(238,241,239,' + a.toFixed(3) + ')'; }
-  function drawFigure(J, headR, jaw, ox, gy, sc, a, lw, dots) {
+  function ink(a) { return rgb(WHITE, a); }
+  function drawFigure(J, headR, jaw, ox, gy, sc, a, lw, dots, col) {
+    var C = col || WHITE, ink = function (al) { return rgb(C, al); };
     var X = function (p) { return ox + p[0] * sc; }, Y = function (p) { return gy - p[1] * sc; };
     var line = function (pts) { ctx.beginPath(); ctx.moveTo(X(pts[0]), Y(pts[0])); for (var i = 1; i < pts.length; i++) ctx.lineTo(X(pts[i]), Y(pts[i])); ctx.stroke(); };
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -167,7 +176,7 @@
   }
   function trails(ox, gy, sc, a, g) {
     var n = trail.length; if (n < 3) return;
-    var cols = ['203,166,107', '203,166,107', '238,241,239', '143,208,197'];
+    var cols = ['255,190,72', '255,122,97', '127,176,255', '61,219,200'];
     ctx.lineWidth = 1.1;
     for (var m = 0; m < 4; m++) {
       for (var c = 0; c < 6; c++) {
@@ -187,9 +196,9 @@
     // Plateforme de force sous la figure.
     var pw = noPlate ? 0 : .62 * sc;
     if (pw) {
-      ctx.fillStyle = 'rgba(143,208,197,' + (.1 * a).toFixed(3) + ')';
+      ctx.fillStyle = 'rgba(61,219,200,' + (.12 * a).toFixed(3) + ')';
       ctx.fillRect(ox - pw, gy + 1, pw * 2, 7);
-      ctx.strokeStyle = 'rgba(143,208,197,' + (.55 * a).toFixed(3) + ')'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(61,219,200,' + (.6 * a).toFixed(3) + ')'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(ox - pw, Math.round(gy) + .5); ctx.lineTo(ox + pw, Math.round(gy) + .5); ctx.stroke();
     }
     // Force de réaction du sol : double bosse verticale, freinage puis propulsion.
@@ -199,7 +208,7 @@
       var h = J[e[1] + 'h'], t = J[e[1] + 't'], px = lerp(h[0], t[0], Math.min(1, q * 1.1));
       var fx = -.2 * Math.cos(Math.PI * q) * F, L = .5;
       var x0 = ox + px * sc, y0 = gy, x1 = x0 + fx * L * sc, y1 = gy - F * L * sc;
-      ctx.strokeStyle = 'rgba(203,166,107,' + (.95 * a).toFixed(3) + ')'; ctx.lineWidth = 1.6;
+      ctx.strokeStyle = 'rgba(255,190,72,' + (.95 * a).toFixed(3) + ')'; ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
       var ang = Math.atan2(y1 - y0, x1 - x0), hl = 7;
       ctx.beginPath(); ctx.moveTo(x1, y1);
@@ -208,8 +217,8 @@
     });
     // Marqueurs de capture du mouvement.
     ctx.save();
-    ctx.shadowColor = 'rgba(143,208,197,.9)'; ctx.shadowBlur = 10;
-    ctx.fillStyle = 'rgba(143,208,197,' + a.toFixed(3) + ')';
+    ctx.shadowColor = 'rgba(61,219,200,.9)'; ctx.shadowBlur = 12;
+    ctx.fillStyle = 'rgba(61,219,200,' + a.toFixed(3) + ')';
     [J.head, J.sh, J.ne, J.nw, J.hip, J.nk, J.na, J.nt].forEach(function (p) { ctx.beginPath(); ctx.arc(X(p), Y(p), 3.2, 0, TAU); ctx.fill(); });
     ctx.restore();
   }
@@ -222,7 +231,7 @@
     var rows = [[K_SPEED, '1' + DEC + '24', 'm/s'], [K_CAD, '112', U_CAD]];
     for (var i = 0; i < 2; i++) {
       var yy = y + i * 46;
-      ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace'; ctx.fillStyle = ink(.5 * a);
+      ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace'; ctx.fillStyle = rgb(HUE[1], .85 * a);
       ctx.fillText(rows[i][0].toUpperCase(), x, yy);
       ctx.font = '300 22px Manrope, sans-serif'; ctx.fillStyle = ink(a);
       ctx.fillText(rows[i][1], x, yy + 24);
@@ -257,19 +266,41 @@
 
   /* Boucle */
   var ph = 0, g = 0, prevJ = null, s = 0, lastT = 0, snapT = 0, ghosts = [], trail = [], running = false, inView = false;
+  var nowT = 0, ripples = [], COL = HUE[0];
+  /* Attaque du talon : une onde s'ouvre sur le sol et quelques grains se soulèvent. */
+  function drawRipples(ox, gy, sc, a) {
+    var k = sc / 200;
+    for (var i = ripples.length - 1; i >= 0; i--) {
+      var r = ripples[i], age = (nowT - r.t) / 950;
+      if (age >= 1) { ripples.splice(i, 1); continue; }
+      var x = ox + (r.x - g) * sc, rx = (8 + 64 * age) * k + 4, al = a * Math.pow(1 - age, 1.6);
+      ctx.strokeStyle = rgb(r.c, .85 * al); ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.ellipse(x, gy, rx, rx * .2, 0, 0, TAU); ctx.stroke();
+      ctx.fillStyle = rgb(r.c, al);
+      for (var j = 0; j < 5; j++) {
+        var dir = (j - 2) * .5, h = Math.sin(Math.PI * Math.min(1, age * 1.4)) * (10 + 6 * (j % 3)) * k * 1.6;
+        ctx.beginPath(); ctx.arc(x - (6 + 30 * age) * k * (1 + dir) - 4 * k, gy - h, 1.6 + .6 * (j % 2), 0, TAU); ctx.fill();
+      }
+    }
+  }
   function target() {
     var r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
     return Math.min(6, clamp(span > 0 ? -r.top / span : 0, 0, 1) * 6.4);
   }
   function render(P, J, L) {
     ctx.clearRect(0, 0, W, H);
-    var ox = lerp(lay.cx, W * lay.slots[4], L), sc = lerp(lay.sc, lay.lsc, L), gy = lay.gy, lw = Math.max(1.15, sc * .0068);
+    var ox = lerp(lay.cx, W * lay.slots[4], L), sc = lerp(lay.sc, lay.lsc, L), gy = lay.gy, lw = Math.max(1.4, sc * .0078);
+    // Halo de l'époque, qui suit la figure.
+    var hx = lerp(ox, W * .5, L), hy = gy - .9 * sc, hr = Math.max(W, H) * .55, hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, hr);
+    hg.addColorStop(0, rgb(COL, .2)); hg.addColorStop(.45, rgb(COL, .06)); hg.addColorStop(1, rgb(COL, 0));
+    ctx.fillStyle = hg; ctx.fillRect(0, 0, W, H);
     ground(ox, gy, sc, g, 1 - L);
+    if (L < 1) drawRipples(ox, gy, sc, 1 - L);
     var n = Math.round(2 + P.strobe * 8), ga = P.strobe * (1 - L);
     if (ga > .01) {
       for (var k = n; k >= 1; k--) {
         var G = ghosts[k]; if (!G) continue;
-        drawFigure(G.J, G.head, G.jaw, ox - (g - G.g) * sc, gy, sc, ga * .55 * (1 - k / (n + 1)), lw * .8, false);
+        drawFigure(G.J, G.head, G.jaw, ox - (g - G.g) * sc, gy, sc, ga * .62 * (1 - k / (n + 1)), lw * .8, false, mixc(G.c, JOY[k % 5], clamp((P.strobe - .5) / .5, 0, 1)));
       }
     }
     if (P.trace > .01 && L < 1) trails(ox, gy, sc, P.trace * (1 - L), g);
@@ -278,26 +309,30 @@
       ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       for (var m = 0; m < 4; m++) {
         var Q = STAGES[LINE[m]], Jm = pose(Q, ph), xm = lerp(ox, W * lay.slots[m], L);
-        drawFigure(Jm, Q.head, Q.jaw, xm, gy, sc, L * (.55 + .1 * m), lw, true);
-        ctx.fillStyle = ink(.55 * la); ctx.fillText(labels[LINE[m]] || '', xm, gy + 18);
+        drawFigure(Jm, Q.head, Q.jaw, xm, gy, sc, L * (.72 + .07 * m), lw, true, HUE[LINE[m]]);
+        ctx.fillStyle = rgb(HUE[LINE[m]], .9 * la); ctx.fillText(labels[LINE[m]] || '', xm, gy + 18);
       }
-      ctx.fillStyle = 'rgba(143,208,197,' + la.toFixed(3) + ')'; ctx.fillText(labels[5], ox, gy + 18);
+      ctx.fillStyle = rgb(HUE[5], la); ctx.fillText(labels[5], ox, gy + 18);
     }
-    drawFigure(J, P.head, P.jaw, ox, gy, sc, 1, lw, true);
+    drawFigure(J, P.head, P.jaw, ox, gy, sc, 1, lw, true, COL);
     if (P.marker > .01) { sensors(J, ph, ox, gy, sc, P.marker); tags(J, ox, gy, sc, P.marker * (1 - L)); }
   }
   function frame(now) {
     if (!running) return;
     var dt = lastT ? Math.min(.05, (now - lastT) / 1000) : 1 / 60; lastT = now;
     var tg = target();
-    s += (tg - s) * Math.min(1, dt * 6);
+    s += (tg - s) * Math.min(1, dt * 9);
     if (Math.abs(tg - s) < 1e-4) s = tg;
-    var P = paramsAt(s), L = s > 5 ? ease(s - 5) : 0;
+    var P = paramsAt(s), L = s > 5 ? ease(s - 5) : 0, ph0 = ph;
+    nowT = now; COL = hueAt(s);
     ph = wrap(ph + dt * P.freq);
     var J = pose(P, ph);
+    // Attaque du talon : jambe proche au passage de la phase 0, jambe éloignée à 0,5.
+    var strike = ph < ph0 ? 'nh' : (ph0 < .5 && ph >= .5 ? 'fh' : '');
+    if (strike && L < .98) { ripples.push({ x: g + J[strike][0], t: now, c: COL }); if (ripples.length > 8) ripples.shift(); }
     if (prevJ) { var c = contact(J), dx = prevJ[c][0] - J[c][0]; if (dx > 0 && dx < .06) g += dx; }
     prevJ = J;
-    if (now - snapT > 70) { snapT = now; ghosts.unshift({ J: J, head: P.head, jaw: P.jaw, g: g }); if (ghosts.length > 12) ghosts.pop(); }
+    if (now - snapT > 70) { snapT = now; ghosts.unshift({ J: J, head: P.head, jaw: P.jaw, g: g, c: COL }); if (ghosts.length > 12) ghosts.pop(); }
     trail.push({ g: g, p: [J.head, J.hip, J.nw, J.nt] }); if (trail.length > 84) trail.shift();
     render(P, J, L);
     hud(s, L);
@@ -324,8 +359,8 @@
       ctx.beginPath(); ctx.moveTo(0, Math.round(gy) + .5); ctx.lineTo(WW, Math.round(gy) + .5); ctx.stroke();
       for (var x = 0; x < WW; x += 24) { ctx.strokeStyle = ink(x % 96 === 0 ? .2 : .08); ctx.beginPath(); ctx.moveTo(x + .5, gy); ctx.lineTo(x + .5, gy + (x % 96 === 0 ? 7 : 3)); ctx.stroke(); }
       var J = pose(P5, wph), lw = Math.max(1.1, sc * .0068);
-      for (var k = 7; k >= 1; k--) { var G = wgh[k]; if (G) drawFigure(G.J, P5.head, 0, ox - (wg - G.g) * sc, gy, sc, .3 * (1 - k / 8), lw * .8, false); }
-      drawFigure(J, P5.head, 0, ox, gy, sc, .95, lw, true);
+      for (var k = 7; k >= 1; k--) { var G = wgh[k]; if (G) drawFigure(G.J, P5.head, 0, ox - (wg - G.g) * sc, gy, sc, .42 * (1 - k / 8), lw * .8, false, JOY[k % 5]); }
+      drawFigure(J, P5.head, 0, ox, gy, sc, .95, lw, true, HUE[5]);
       sensors(J, wph, ox, gy, sc, .9, true);
       ctx = kc;
     };
@@ -364,8 +399,8 @@
       ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       for (var m = 0; m < 5; m++) {
         var Q = STAGES[LINE[m]], x = W * lay.slots[m], J = pose(Q, .12);
-        drawFigure(J, Q.head, Q.jaw, x, lay.gy, lay.lsc, m === 4 ? 1 : .6 + .1 * m, lw, true);
-        ctx.fillStyle = m === 4 ? 'rgba(143,208,197,1)' : ink(.55); ctx.fillText(labels[LINE[m]] || '', x, lay.gy + 18);
+        drawFigure(J, Q.head, Q.jaw, x, lay.gy, lay.lsc, 1, lw, true, HUE[LINE[m]]);
+        ctx.fillStyle = rgb(HUE[LINE[m]], .95); ctx.fillText(labels[LINE[m]] || '', x, lay.gy + 18);
       }
     };
     still();
