@@ -137,6 +137,26 @@
   /* ── Effets d'interface (pointeur fin uniquement, jamais en mouvement réduit) ───────────── */
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  /* Hero : la scène suit doucement le pointeur ; ses animations s'arrêtent hors écran. */
+  if (hero) {
+    if (io) new IntersectionObserver(function (en) { hero.classList.toggle('is-off', !en[0].isIntersecting); }).observe(hero);
+    var cam = hero.querySelector('[data-cam]');
+    if (cam && fine && !reduce) {
+      var tx = 0, ty = 0, cx = 0, cy = 0, camRaf = 0;
+      var camStep = function () {
+        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+        cam.style.setProperty('--px', cx.toFixed(3)); cam.style.setProperty('--py', cy.toFixed(3));
+        camRaf = Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002 ? requestAnimationFrame(camStep) : 0;
+      };
+      var camGo = function () { if (!camRaf) camRaf = requestAnimationFrame(camStep); };
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2; camGo();
+      });
+      hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; camGo(); });
+    }
+  }
+
   /* Titres : les mots montent de leur ligne de base à l'apparition. */
   if (io && !reduce) {
     var heads = d.querySelectorAll('main .k-h2');
