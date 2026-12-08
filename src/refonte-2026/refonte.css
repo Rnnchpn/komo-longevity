@@ -847,15 +847,20 @@ button,input,select{font:inherit;color:inherit}
 /* Ouverture : la personne d'abord, la mesure en surimpression. */
 .k-hero--photo{justify-content:flex-end;background:var(--abyss)}
 .k-hero--photo::before,.k-hero--photo::after{content:none}
-.k-hero__media{position:absolute;inset:0;z-index:-3;margin:0;display:block;overflow:hidden}
+/* La scène (photo, lumière, voile, repères) bouge d'un seul bloc : les repères restent posés sur le corps. */
+.k-hero__scene{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.k-hero__cam{position:absolute;inset:0;scale:1.035;transform-origin:80% 46%;translate:calc(var(--px,0) * -14px) calc(var(--py,0) * -9px)}
+.k-hero__media{position:absolute;inset:0;margin:0;display:block}
 .k-hero__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
-.js .k-hero__media img{transform:scale(1.06);transition:transform 2.8s var(--ease-out)}
-.js .k-hero.is-in .k-hero__media img{transform:none}
-.k-hero__shade{position:absolute;inset:0;z-index:-2;pointer-events:none;background:
-  linear-gradient(90deg,rgba(11,30,51,.9) 0%,rgba(11,30,51,.66) 32%,rgba(11,30,51,.16) 60%,rgba(11,30,51,0) 76%),
-  linear-gradient(0deg,rgba(11,30,51,.94) 0%,rgba(11,30,51,.42) 24%,rgba(11,30,51,0) 46%),
-  linear-gradient(180deg,rgba(11,30,51,.5) 0%,rgba(11,30,51,0) 16%)}
-.k-hero--photo .k-hud{z-index:-1}
+.js .k-hero__cam{transform:scale(1.07);transition:transform 2.8s var(--ease-out)}
+.js .k-hero.is-in .k-hero__cam{transform:none}
+.k-hero__sun,.k-hero__shade{position:absolute;inset:0;pointer-events:none}
+.k-hero__shade{background:
+  radial-gradient(60% 80% at 10% 62%,rgba(11,30,51,.8) 0%,rgba(11,30,51,.52) 50%,rgba(11,30,51,0) 100%),
+  linear-gradient(90deg,rgba(11,30,51,.6) 0%,rgba(11,30,51,.32) 36%,rgba(11,30,51,0) 60%),
+  linear-gradient(0deg,rgba(11,30,51,.94) 0%,rgba(11,30,51,.36) 22%,rgba(11,30,51,0) 42%),
+  linear-gradient(180deg,rgba(11,30,51,.42) 0%,rgba(11,30,51,0) 15%)}
+.k-hud--tall{display:none}
 .js .k-hero .k-hud > *{opacity:0;transition:opacity .9s var(--ease)}
 .js .k-hero.is-in .k-hud > *{opacity:1}
 .js .k-hero.is-in .k-hud__box{transition-delay:.7s}
@@ -890,20 +895,21 @@ button,input,select{font:inherit;color:inherit}
 }
 @media (max-width:760px){
   .k-header__in{margin-top:6px;padding-left:20px}
-  .k-hero--photo .k-hud{display:none}
+  .k-hero--photo .k-hud--wide{display:none}
   /* Sur téléphone : la photo en haut, le texte ensuite sur fond sombre, toujours lisible. */
   .k-hero--photo{min-height:0;padding-top:calc(var(--header-h) + 46svh)}
-  .k-hero__media{bottom:auto;height:70svh}
-  .k-hero__shade{bottom:auto;height:calc(70svh + 2px)}
+  .k-hero__scene{bottom:auto;height:calc(70svh + 2px)}
   .k-hero__media img{object-position:50% 28%}
-  .k-hero__shade{background:linear-gradient(0deg,var(--abyss) 0%,rgba(11,30,51,.78) 20%,rgba(11,30,51,0) 50%),linear-gradient(180deg,rgba(11,30,51,.55) 0%,rgba(11,30,51,0) 20%)}
+  .k-hero__shade{background:linear-gradient(0deg,var(--abyss) 0%,var(--abyss) 4%,rgba(11,30,51,.74) 22%,rgba(11,30,51,0) 50%),linear-gradient(180deg,rgba(11,30,51,.5) 0%,rgba(11,30,51,0) 18%)}
+  /* Les repères s'effacent avant le texte. */
+  .k-hud--tall{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 75%);mask-image:linear-gradient(180deg,#000 60%,transparent 75%)}
   .k-hero--photo .k-h1{font-size:clamp(54px,15.5vw,88px)}
   .k-hero--photo .k-specs{border-radius:20px}
   .k-hero--photo .k-specs div,.k-hero--photo .k-specs div + div{padding:16px 18px 18px}
   .k-ev,.k-ev:first-child,.k-ev + .k-ev,.k-rules li,.k-rules li:not(:nth-child(3n+1)),.k-rules li:nth-child(even),.k-venue{padding:22px}
 }
 @media (prefers-reduced-motion:reduce){
-  .js .k-hero__media img{transform:none;transition:none}
+  .js .k-hero__cam{transform:none;transition:none}
 }
 
 /* ══ Décembre 2026 · Riviera joyeuse : couleurs solaires, prologue plus vif, effets d'interface ══════════
@@ -1121,7 +1127,7 @@ button,input,select{font:inherit;color:inherit}
 /* Défilement : légère parallaxe de l'ouverture (navigateurs compatibles). */
 @supports (animation-timeline: view()){
   @media (prefers-reduced-motion:no-preference){
-    .k-hero__media{animation:k-par linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+    .k-hero__scene{animation:k-par linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
     .k-hero--photo .k-hero__text{animation:k-lift linear both;animation-timeline:view();animation-range:exit 10% exit 90%}
   }
 }
@@ -1137,3 +1143,60 @@ button,input,select{font:inherit;color:inherit}
   .k-hero--photo .k-h1{animation:none;background-position:0 0}
   .js .k-rv{opacity:1;transform:none}
 }
+
+/* ══ Décembre 2026 · Photo d'ouverture vivante : lumière dorée, repères de mouvement ══════════════════
+   La photo respire (zoom lent), suit légèrement le pointeur, une lueur de fin de journée passe sur la mer.
+   Les repères (cadre, articulations, centre de masse) sont dessinés dans le repère de l'image. */
+/* Lisibilité : un voile doux suit le bloc de texte ; le reste de la photo garde sa lumière. */
+.k-hero--photo .k-hero__text{position:relative}
+.k-hero--photo .k-hero__text::before{content:"";position:absolute;inset:-18% -26% -12% -40%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(11,30,51,.66),rgba(11,30,51,.42) 55%,rgba(11,30,51,0))}
+.k-hero--photo .k-eyebrow{color:rgba(246,242,236,.9)}
+.k-hero--photo .k-hero__lead{color:rgba(246,242,236,.93)}
+@media (max-width:760px){.k-hero--photo .k-hero__text::before{content:none}}
+/* En-tête sur la photo : une pilule de verre sombre garde le menu lisible (contraste ≥ 4,5:1). */
+:root:not(.k-menu-open) .k-header.is-dark:not(.is-solid) .k-header__in{background:rgba(11,30,51,.54);border-color:rgba(246,242,236,.1);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+/* Écran vertical : photo portrait cadrée en haut ; repères seulement sur téléphone (sur tablette, le texte passe devant la personne). */
+@media (max-aspect-ratio:3/4){
+  .k-hero--photo .k-hud--wide{display:none}
+  .k-hero__media img{object-position:50% 0}
+}
+@media (max-width:760px) and (max-aspect-ratio:3/4){
+  .k-hero--photo .k-hud--tall{display:block}
+}
+.k-hero__sun{background:radial-gradient(40% 52% at 56% 38%,rgba(255,198,112,.36),rgba(255,160,84,.12) 46%,rgba(255,160,84,0) 72%);mix-blend-mode:screen;overflow:hidden}
+.k-hero__sun::after{content:"";position:absolute;inset:-10% -60%;background:linear-gradient(104deg,rgba(255,214,150,0) 42%,rgba(255,214,150,.12) 47.5%,rgba(255,238,206,.2) 50%,rgba(255,214,150,.12) 52.5%,rgba(255,214,150,0) 58%);opacity:0}
+@media (max-width:760px){
+  .k-hero__sun{background:radial-gradient(70% 46% at 22% 30%,rgba(255,198,112,.34),rgba(255,160,84,.1) 50%,rgba(255,160,84,0) 76%)}
+}
+.k-hero .k-hud__box path{stroke:var(--sun);stroke-width:3.5}
+.k-hud__scan{fill:var(--sea);opacity:0}
+.k-hud__pose{fill:none;stroke:rgba(255,255,255,.78);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 0}
+.k-hud__joints circle{fill:var(--sea);stroke:#0B1E33;stroke-width:2}
+.k-hud__joints .is-head{fill:rgba(45,212,191,.18);stroke:var(--sea);stroke-width:3}
+.k-hero .k-hud__pin circle{fill:#fff}
+.k-hero .k-hud__pin .ring{fill:rgba(255,182,39,.16);stroke:var(--sun);stroke-width:2.5;opacity:1}
+.k-hero .k-hud__lead{stroke:rgba(255,255,255,.9)}
+.k-hero .k-hud__tag rect{fill:rgba(11,30,51,.74)}
+.k-hud__bar{fill:none;stroke:var(--sea);stroke-width:4;stroke-linecap:round}
+.k-hud--tall .k-hud__k{font-size:17px;letter-spacing:.08em}
+.k-hud--tall .k-hud__k.is-dim{font-size:15px}
+.k-hud--tall .k-hud__v{font-size:44px}
+.k-hud--tall .k-hud__u{font-size:18px}
+.js .k-hero .k-hud__pose{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease-out) .9s,opacity .6s var(--ease) .9s}
+.js .k-hero.is-in .k-hud__pose{stroke-dashoffset:0}
+.js .k-hero .k-hud__joints circle{transform-box:fill-box;transform-origin:center;scale:0;transition:scale .7s var(--ease-out) calc(1s + var(--j) * .09s)}
+.js .k-hero.is-in .k-hud__joints circle{scale:1}
+.js .k-hero.is-in .k-hud__joints{transition-delay:.9s}
+@media (prefers-reduced-motion:no-preference){
+  .js .k-hero.is-in .k-hero__cam{animation:k-breathe 24s 2.8s ease-in-out infinite alternate}
+  .js .k-hero.is-in .k-hero__sun{animation:k-glow 9s 1.5s ease-in-out infinite alternate}
+  .js .k-hero.is-in .k-hero__sun::after{animation:k-ray 16s 2.5s ease-in-out infinite}
+  .js .k-hero.is-in .k-hud__scan{animation:k-scan 6.5s 3.2s cubic-bezier(.45,0,.55,1) infinite backwards}
+  .js .k-hero.is-in .k-hud__lead{stroke-dasharray:5 6;animation:k-flow 1.4s linear infinite}
+  .js .k-hero.is-in.is-off .k-hero__cam,.js .k-hero.is-in.is-off .k-hero__sun,.js .k-hero.is-in.is-off .k-hero__sun::after,.js .k-hero.is-in.is-off .k-hud__scan,.js .k-hero.is-in.is-off .k-hud__lead,.js .k-hero.is-off .k-hud__pin .ring{animation-play-state:paused}
+}
+@keyframes k-breathe{from{scale:1.035}to{scale:1.085}}
+@keyframes k-glow{from{opacity:.62}to{opacity:1}}
+@keyframes k-ray{0%{transform:translateX(-34%);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateX(34%);opacity:0}}
+@keyframes k-scan{0%{transform:translateY(0);opacity:0}12%{opacity:.7}88%{opacity:.7}100%{transform:translateY(722px);opacity:0}}
+@keyframes k-flow{to{stroke-dashoffset:-22}}

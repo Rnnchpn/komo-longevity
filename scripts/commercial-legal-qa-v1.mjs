@@ -24,8 +24,14 @@ for (const [locale, file, marker] of pages) {
 }
 
 const fr = (await readFile(join(site, 'fr', 'cgv', 'index.html'), 'utf8')).toLocaleLowerCase('fr');
-for (const phrase of ['pulse free', 'motion', 'clinical', 'world / experience', '150 €', '500 €', 'à valider avant toute mise en vente', 'rétractation', 'données personnelles']) {
+for (const phrase of ['pulse free', 'motion', 'clinical', 'world / experience', 'confirmation de réservation', 'à valider avant toute mise en vente', 'rétractation', 'données personnelles']) {
   if (!fr.includes(phrase)) failures.push(`fr CGV missing: ${phrase}`);
+}
+
+// Aucun tarif public : le prix est communiqué avec la confirmation de réservation.
+for (const [locale, file] of pages) {
+  const text = (await readFile(file, 'utf8')).replace(/<style>[\s\S]*?<\/style>/g, '');
+  if (/\d[\s\u00a0\u202f]?€|€[\s\u00a0\u202f]?\d|\bEUR\b/.test(text)) failures.push(`${locale}: CGV must not show prices`);
 }
 
 const sitemap = await readFile(join(site, 'sitemap.xml'), 'utf8');
