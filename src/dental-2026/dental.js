@@ -91,6 +91,18 @@
     bad = err('consent', form.elements.consent.checked ? '' : M.consentReq) || bad;
     return !bad;
   }
+  // Envoi direct indisponible (service d'e-mail non configuré, erreur, hors ligne) : e-mail prérempli à envoyer soi-même.
+  function mailFallback(body) {
+    var vals = { firstName: body.firstName.trim(), email: body.email.trim(), postcode: body.postcode.trim() || '—', where: M.where[body.where] || '' };
+    var text = M.mailLines.map(function (l) { return l.replace(/\{(\w+)\}/g, function (_, k) { return vals[k] || ''; }); }).join('\n');
+    var a = d.createElement('a'), s = d.createElement('strong');
+    a.className = 'dx-btn dx-btn--light'; a.href = M.mail + '&body=' + encodeURIComponent(text); a.textContent = M.mailCta;
+    status.textContent = ''; status.classList.add('is-mail');
+    s.textContent = M.mailTitle; status.appendChild(s);
+    status.appendChild(d.createTextNode(M.mailLead));
+    status.appendChild(a);
+    a.focus();
+  }
   function failMsg() {
     status.textContent = '';
     status.appendChild(d.createTextNode(M.err + ' '));
@@ -106,7 +118,7 @@
       where: where ? where.value : 'any', consent: true, website: form.elements.website.value,
       lang: form.getAttribute('data-lang'), page: w.location.pathname
     };
-    btn.disabled = true; btn.textContent = btn.getAttribute('data-sending'); status.textContent = '';
+    btn.disabled = true; btn.textContent = btn.getAttribute('data-sending'); status.textContent = ''; status.classList.remove('is-mail');
     fetch('/api/dental-waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'send_failed'); }); })
       .then(function () {
@@ -116,7 +128,7 @@
         status.appendChild(d.createTextNode(M.okLead));
         status.setAttribute('tabindex', '-1'); status.focus();
       })
-      .catch(function () { failMsg(); })
+      .catch(function (e) { if (e && e.message === 'invalid_payload') failMsg(); else mailFallback(body); })
       .then(function () { btn.disabled = false; btn.textContent = btn.getAttribute('data-label'); });
   });
 })(window, document);

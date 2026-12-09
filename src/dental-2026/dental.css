@@ -474,6 +474,9 @@ a{color:inherit}
 .dx-form.is-done{display:block}
 .dx-form.is-done>*:not(.dx-form__status){display:none}
 .dx-form.is-done .dx-form__status{font-size:16px}
+.dx-form__status.is-mail{padding:22px 24px;border:1px solid var(--line-2);border-radius:18px;background:rgba(242,237,228,.04);font-size:15.5px;color:var(--ivory-2)}
+.dx-form__status.is-mail strong{font-size:28px;margin-bottom:10px}
+.dx-form__status.is-mail .dx-btn{margin-top:18px}
 .dx-form__status strong{display:block;font-family:var(--serif);font-weight:500;font-size:40px;line-height:1;color:var(--ivory);margin-bottom:12px}
 
 /* Questions */

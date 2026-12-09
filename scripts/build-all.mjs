@@ -320,11 +320,12 @@ const scripts = [
   'scripts/komo-site-layers-cleanup-20261122.mjs',
   // 20/11/2026 : retrait de l'offre Online et du Motion Age.
   'scripts/komo-retire-motion-online-20261120.mjs',
+  // 08/12/2026 : page /dental KŌMØ Dental (EN/FR/ES), séquence dents → courbe de vie → ECG.
+  // Avant la refonte : l'accueil et le pied de page renvoient vers /dental, que la refonte vérifie.
+  'scripts/komo-dental-20261208.mjs',
   // 25/11/2026 : refonte du site public (accueil, réservation, Monaco, Cannes en FR/EN/ES).
   // Toute dernière passe : remplace les accueils générés par les couches historiques.
-  'scripts/komo-refonte-riviera-20261125.mjs',
-  // 08/12/2026 : page /dental « The future of oral longevity » (EN/FR/ES), séquence dents → courbe de vie → ECG.
-  'scripts/komo-dental-20261208.mjs'
+  'scripts/komo-refonte-riviera-20261125.mjs'
 ];
 
 for (const script of scripts) {

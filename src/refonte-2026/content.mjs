@@ -6,6 +6,7 @@
 export const ORIGIN = 'https://komolongevity.com';
 export const EMAIL = 'contact@komolongevity.com';
 export const PULSE_URL = 'https://pulse.komolongevity.com/';
+export const DENTAL_URL = { fr: '/fr/dental/', en: '/dental/', es: '/es/dental/' };
 export const DURATIONS = { bilan: 60, controle: 45 };
 export const MAPS_CANNES = 'https://www.google.com/maps/search/?api=1&query=Maison%20Epigenetic%2C%20Place%20Franklin%20Roosevelt%2C%2006400%20Cannes';
 
@@ -31,6 +32,12 @@ const fr = {
   },
   skip: 'Aller au contenu',
   nav: { bilan: 'Le bilan', science: 'La science', deroule: 'Déroulé', adresses: 'Adresses', prestations: 'Prestations', questions: 'Questions' },
+  dental: {
+    tag: 'Nouveau', eyebrow: 'KŌMØ Dental · Paris, 2027', menu: 'KŌMØ Dental, nouveau',
+    title: 'Après le mouvement, la bouche.',
+    lead: 'Salive, force et agilité de la langue, mastication : OralScan mesure en 45 minutes environ comment votre bouche fonctionne, puis la suit d’année en année. Il ne remplace pas votre dentiste.',
+    cta: 'Découvrir KŌMØ Dental', wait: 'Rejoindre la liste d’attente', img: 'Gros plan de dents, image de synthèse'
+  },
   eyebrows: { bilan: 'Le bilan', science: 'La science', method: 'Méthode', deroule: 'Déroulé', passport: 'Passeport', traj: 'Suivi', adresses: 'Adresses', prestations: 'Prestations', founder: 'Fondateur', faq: 'Questions' },
   example: 'Exemple',
   space: 'Mon espace',
@@ -263,6 +270,12 @@ const en = {
   },
   skip: 'Skip to content',
   nav: { bilan: 'The assessment', science: 'The science', deroule: 'How it works', adresses: 'Locations', prestations: 'Services', questions: 'Questions' },
+  dental: {
+    tag: 'New', eyebrow: 'KŌMØ Dental · Paris, 2027', menu: 'KŌMØ Dental, new',
+    title: 'After movement, the mouth.',
+    lead: 'Saliva, tongue strength and agility, chewing: in about 45 minutes, OralScan measures how your mouth works, then follows it year after year. It does not replace your dentist.',
+    cta: 'Discover KŌMØ Dental', wait: 'Join the waitlist', img: 'Close-up of teeth, computer-generated image'
+  },
   eyebrows: { bilan: 'The assessment', science: 'The science', method: 'Method', deroule: 'How it works', passport: 'Passport', traj: 'Follow-up', adresses: 'Locations', prestations: 'Services', founder: 'Founder', faq: 'Questions' },
   example: 'Example',
   space: 'My account',
@@ -495,6 +508,12 @@ const es = {
   },
   skip: 'Ir al contenido',
   nav: { bilan: 'La evaluación', science: 'La ciencia', deroule: 'Cómo funciona', adresses: 'Direcciones', prestations: 'Servicios', questions: 'Preguntas' },
+  dental: {
+    tag: 'Novedad', eyebrow: 'KŌMØ Dental · París, 2027', menu: 'KŌMØ Dental, novedad',
+    title: 'Después del movimiento, la boca.',
+    lead: 'Saliva, fuerza y agilidad de la lengua, masticación: en unos 45 minutos, OralScan mide cómo funciona tu boca y la sigue año tras año. No sustituye a tu dentista.',
+    cta: 'Descubrir KŌMØ Dental', wait: 'Unirme a la lista de espera', img: 'Primer plano de dientes, imagen de síntesis'
+  },
   eyebrows: { bilan: 'La evaluación', science: 'La ciencia', method: 'Método', deroule: 'Cómo funciona', passport: 'Pasaporte', traj: 'Seguimiento', adresses: 'Direcciones', prestations: 'Servicios', founder: 'Fundador', faq: 'Preguntas' },
   example: 'Ejemplo',
   space: 'Mi espacio',

@@ -175,13 +175,14 @@ const en = {
     eyebrow: 'Waitlist',
     title: 'Be among the first.',
     lead: 'OralScan opens in Paris in 2027, first with a limited number of places. Pricing will be shared with the waitlist first.',
-    perks: ['Priority access to the first sessions', 'Pricing announced to you first', 'No commitment, unsubscribe in one click'],
+    perks: ['Priority access to the first sessions', 'Pricing announced to you first', 'No commitment, unsubscribe whenever you ask'],
     form: {
       first: 'First name', email: 'Email', zip: 'Postcode (optional)', where: 'Where would you prefer?',
       whereOpts: [['home', 'At home'], ['practice', 'At a partner practice'], ['any', 'No preference']],
       consent: 'I agree that KŌMØ may contact me about the launch of KŌMØ Dental. I can unsubscribe at any time.',
       submit: 'Join the waitlist', sending: 'Sending…', ok: 'You’re on the list.', okLead: 'We will write to you before the Paris opening.',
       err: 'Something went wrong. Please try again, or write to us:', required: 'Please fill in this field.', invalidEmail: 'Please enter a valid email.', consentReq: 'Please tick the box to continue.',
+      mailTitle: 'One last step: send your sign-up.', mailLead: 'Your request is ready in an email. Open it and send it: we will add you to the list as soon as it arrives.', mailCta: 'Open the email', mailIntro: 'Hello, I would like to join the KŌMØ Dental waitlist.',
       privacy: 'Privacy policy'
     },
     mail: mail('KŌMØ Dental — waitlist')
@@ -361,13 +362,14 @@ const fr = {
     eyebrow: 'Liste d’attente',
     title: 'Soyez parmi les premiers.',
     lead: 'OralScan ouvre à Paris en 2027, d’abord avec un nombre de places limité. Le tarif sera communiqué en priorité aux inscrits.',
-    perks: ['Un accès prioritaire aux premières sessions', 'Le tarif annoncé à vous en premier', 'Sans engagement, désinscription en un clic'],
+    perks: ['Un accès prioritaire aux premières sessions', 'Le tarif annoncé à vous en premier', 'Sans engagement, désinscription sur simple demande'],
     form: {
       first: 'Prénom', email: 'E-mail', zip: 'Code postal (facultatif)', where: 'Où préférez-vous faire le bilan ?',
       whereOpts: [['home', 'Chez moi'], ['practice', 'En cabinet partenaire'], ['any', 'Peu importe']],
       consent: 'J’accepte que KŌMØ me contacte au sujet du lancement de KŌMØ Dental. Je peux me désinscrire à tout moment.',
       submit: 'Rejoindre la liste d’attente', sending: 'Envoi…', ok: 'Vous êtes sur la liste.', okLead: 'Nous vous écrirons avant l’ouverture parisienne.',
       err: 'L’envoi n’a pas abouti. Réessayez, ou écrivez-nous :', required: 'Champ obligatoire.', invalidEmail: 'Adresse e-mail invalide.', consentReq: 'Cochez la case pour continuer.',
+      mailTitle: 'Dernière étape : envoyez votre inscription.', mailLead: 'Votre demande est prête dans un e-mail. Ouvrez-le et envoyez-le : nous vous inscrirons dès sa réception.', mailCta: 'Ouvrir l’e-mail', mailIntro: 'Bonjour, je souhaite rejoindre la liste d’attente KŌMØ Dental.',
       privacy: 'Politique de confidentialité'
     },
     mail: mail('KŌMØ Dental — liste d’attente')
@@ -547,13 +549,14 @@ const es = {
     eyebrow: 'Lista de espera',
     title: 'Sé de los primeros.',
     lead: 'OralScan abre en París en 2027, primero con plazas limitadas. El precio se comunicará primero a la lista de espera.',
-    perks: ['Acceso prioritario a las primeras sesiones', 'El precio, anunciado primero a ti', 'Sin compromiso, baja en un clic'],
+    perks: ['Acceso prioritario a las primeras sesiones', 'El precio, anunciado primero a ti', 'Sin compromiso, baja cuando lo pidas'],
     form: {
       first: 'Nombre', email: 'Correo electrónico', zip: 'Código postal (opcional)', where: '¿Dónde prefieres hacer la evaluación?',
       whereOpts: [['home', 'En casa'], ['practice', 'En una clínica asociada'], ['any', 'Me da igual']],
       consent: 'Acepto que KŌMØ me contacte sobre el lanzamiento de KŌMØ Dental. Puedo darme de baja en cualquier momento.',
       submit: 'Unirme a la lista de espera', sending: 'Enviando…', ok: 'Ya estás en la lista.', okLead: 'Te escribiremos antes de la apertura en París.',
       err: 'No se pudo enviar. Inténtalo de nuevo o escríbenos:', required: 'Campo obligatorio.', invalidEmail: 'Correo electrónico no válido.', consentReq: 'Marca la casilla para continuar.',
+      mailTitle: 'Último paso: envía tu inscripción.', mailLead: 'Tu solicitud está lista en un correo. Ábrelo y envíalo: te inscribiremos en cuanto llegue.', mailCta: 'Abrir el correo', mailIntro: 'Hola, quiero unirme a la lista de espera de KŌMØ Dental.',
       privacy: 'Política de privacidad'
     },
     mail: mail('KŌMØ Dental — lista de espera')

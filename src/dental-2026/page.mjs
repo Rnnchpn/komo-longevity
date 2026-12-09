@@ -19,7 +19,7 @@ const frTypo = (o) => {
 };
 frTypo(T.fr);
 
-export const ASSET_VERSION = '20261208n';
+export const ASSET_VERSION = '20261209a';
 export const THREE_VERSION = '0.180.0'; // = package.json ; vérifié au build
 const CSS = readFileSync(new URL('./dental.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -207,6 +207,12 @@ function footer(lang) {
 const eyebrow = (n, label) => `<p class="dx-eyebrow"><span>${String(n).padStart(2, '0')}</span>${esc(label)}</p>`;
 const refIndex = (id) => REFS.findIndex((r) => r.id === id) + 1;
 
+// Repli quand l'envoi direct n'est pas disponible : un e-mail prérempli que la personne envoie elle-même
+// (comme les formulaires de contact et de réservation du site). {firstName}, {email}… sont remplacés côté client.
+const mailLines = (lang, f) => {
+  const sep = lang === 'fr' ? '\u00a0: ' : ': ';
+  return [f.mailIntro, '', f.first + sep + '{firstName}', f.email + sep + '{email}', f.zip.replace(/\s*\(.*\)$/, '') + sep + '{postcode}', f.where + ' {where}', '', f.consent];
+};
 function waitlistForm(lang, w) {
   const f = w.form;
   return `<form class="dx-form" data-waitlist data-lang="${lang}" novalidate>
@@ -218,7 +224,7 @@ function waitlistForm(lang, w) {
  <label class="dx-consent"><input type="checkbox" name="consent" required><span>${esc(f.consent)} <a href="/${lang}/privacy/">${esc(f.privacy)}</a></span></label><small class="dx-consent-err" data-err-for="consent"></small>
  <button class="dx-btn dx-btn--light dx-btn--lg" type="submit" data-label="${esc(f.submit)}" data-sending="${esc(f.sending)}">${esc(f.submit)}</button>
  <p class="dx-form__status" data-status aria-live="polite"></p>
- <script type="application/json" data-msg>${JSON.stringify({ required: f.required, invalidEmail: f.invalidEmail, consentReq: f.consentReq, err: f.err, ok: f.ok, okLead: f.okLead, mail: w.mail, email: EMAIL }).replace(/</g, '\\u003c')}</script>
+ <script type="application/json" data-msg>${JSON.stringify({ required: f.required, invalidEmail: f.invalidEmail, consentReq: f.consentReq, err: f.err, ok: f.ok, okLead: f.okLead, mail: w.mail, email: EMAIL, mailTitle: f.mailTitle, mailLead: f.mailLead, mailCta: f.mailCta, mailLines: mailLines(lang, f), where: Object.fromEntries(f.whereOpts) }).replace(/</g, '\\u003c')}</script>
 </form>`;
 }
 
