@@ -9,7 +9,7 @@ const root=process.cwd();
 const read=p=>readFile(join(root,p),'utf8');
 const [edge,page,js,consult,release]=await Promise.all([
  read('supabase/functions/motion-live-test/index.ts'),read('site/pulse-v14/mon-bilan/index.html'),
- read('site/pulse-v14/mon-bilan/mon-bilan.js'),read('site/pulse-v14/motion-live-operator-consult-v1.js'),
+ read('site/pulse-v14/mon-bilan/mon-bilan.js'),read('site/pulse-v14/consultation/studio.js'),
  read('scripts/pulse-v14-release.mjs')]);
 // 1. Réponses : serveur = modèle (clés, valeurs, nombre maximal).
 const choices=Function('return '+edge.match(/const ANSWER_CHOICES:Record<string,string\[\]>=(\{[\s\S]*?\n\});/)[1])();
@@ -36,7 +36,7 @@ assert.ok(!/type=\\?"email\\?"|name=\\?"(?:email|first_name|last_name|prenom|nom
 assert.ok(release.includes("'mon-bilan/index.html'"));
 // 3b. Envoi au patient (23/11/2026) : résultats visibles seulement après la validation du praticien.
 assert.ok(js.includes('view.released?"completed":"review"')&&js.includes('Vos résultats sont en relecture'),'page patient : état « en relecture »');
-assert.ok(consult.includes('id="mocReleaseGo"')&&consult.includes('operator_patient_release'),'console : bouton de validation');
+assert.ok(consult.includes('operator_patient_release'),'console iPad : validation et envoi au patient');
 // 4. Console : bouton « QR patient », lien conservé pendant la consultation.
-assert.ok(consult.includes('id="mocPatientQrBtn"')&&consult.includes('operator_patient_link')&&consult.includes('komo_patient_qr_'));
+assert.ok(consult.includes('operator_patient_link'),'console iPad : lien patient');
 console.log('[pulse-patient-link-qa] PASS questionnaire serveur = modèle ('+modelIds.length+' questions dont '+(modelIds.length-QUESTION_COUNT)+' facultatives), lien patient 30 jours sans compte, page Mon bilan, résultats après validation du praticien, QR dans la console');

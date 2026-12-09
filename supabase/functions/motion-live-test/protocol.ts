@@ -3,200 +3,510 @@
 export const SPEC:any={
  "protocol": {
   "id": "KOMO_MOTION",
-  "version": "3.0.0",
-  "code": "KOMO_MOTION_V3",
+  "version": "4.0.0",
+  "code": "KOMO_MOTION_V4",
   "mode": "TRACKS",
   "device_set": [
+   "bp_monitor",
+   "body_scale",
+   "visia",
    "humantrak",
-   "forcedecks_mini",
    "dynamo_plus",
    "stopwatch",
    "tape",
+   "forcedecks_mini",
    "box"
   ]
  },
  "steps": [
   {
-   "id": "dynamo_grip",
+   "id": "blood_panel",
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "longevity",
-    "performance",
-    "complete",
-    "locomotor_longevity"
+    "longevity"
    ],
    "fields": [
     {
-     "key": "grip_left_n",
-     "min": 0,
-     "max": 1300,
-     "decimals": 1
+     "key": "bio_apob_gl",
+     "min": 0.1,
+     "max": 4,
+     "decimals": 2,
+     "optional": true
     },
     {
-     "key": "grip_right_n",
-     "min": 0,
-     "max": 1300,
-     "decimals": 1
-    }
-   ],
-   "choices": [],
-   "pair": [
-    "grip_left_n",
-    "grip_right_n"
-   ]
-  },
-  {
-   "id": "dynamo_knee_ext",
-   "kind": "fields",
-   "duration": 0,
-   "tracks": [
-    "longevity",
-    "performance",
-    "complete",
-    "locomotor_longevity"
-   ],
-   "fields": [
-    {
-     "key": "knee_ext_left_n",
-     "min": 0,
-     "max": 2500,
-     "decimals": 1
+     "key": "bio_ldl_gl",
+     "min": 0.1,
+     "max": 6,
+     "decimals": 2,
+     "optional": true
     },
     {
-     "key": "knee_ext_right_n",
-     "min": 0,
-     "max": 2500,
-     "decimals": 1
+     "key": "bio_hdl_gl",
+     "min": 0.1,
+     "max": 3,
+     "decimals": 2,
+     "optional": true
     },
     {
-     "key": "knee_pad_distance_cm",
+     "key": "bio_tg_gl",
+     "min": 0.1,
+     "max": 20,
+     "decimals": 2,
+     "optional": true
+    },
+    {
+     "key": "bio_lpa_nmol",
      "min": 0,
-     "max": 60,
+     "max": 1000,
+     "decimals": 0,
+     "optional": true
+    },
+    {
+     "key": "bio_glucose_gl",
+     "min": 0.3,
+     "max": 6,
+     "decimals": 2,
+     "optional": true
+    },
+    {
+     "key": "bio_hba1c_pct",
+     "min": 3,
+     "max": 18,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "bio_insulin_uiml",
+     "min": 0,
+     "max": 300,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "bio_crp_mgl",
+     "min": 0,
+     "max": 300,
+     "decimals": 2,
+     "optional": true
+    },
+    {
+     "key": "bio_ferritin_ugl",
+     "min": 0,
+     "max": 5000,
+     "decimals": 0,
+     "optional": true
+    },
+    {
+     "key": "bio_vitd_ngml",
+     "min": 0,
+     "max": 200,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "bio_b12_pgml",
+     "min": 0,
+     "max": 3000,
+     "decimals": 0,
+     "optional": true
+    },
+    {
+     "key": "bio_homocysteine_umol",
+     "min": 0,
+     "max": 200,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "bio_tsh_mui",
+     "min": 0,
+     "max": 100,
+     "decimals": 2,
+     "optional": true
+    },
+    {
+     "key": "bio_creatinine_mgl",
+     "min": 1,
+     "max": 150,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "bio_egfr",
+     "min": 5,
+     "max": 200,
+     "decimals": 0,
+     "optional": true
+    },
+    {
+     "key": "bio_alt_ui",
+     "min": 0,
+     "max": 2000,
+     "decimals": 0,
+     "optional": true
+    },
+    {
+     "key": "bio_ggt_ui",
+     "min": 0,
+     "max": 3000,
+     "decimals": 0,
+     "optional": true
+    },
+    {
+     "key": "bio_uric_mgl",
+     "min": 5,
+     "max": 200,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "bio_hb_gdl",
+     "min": 4,
+     "max": 25,
      "decimals": 1,
      "optional": true
     }
    ],
    "choices": [],
-   "pair": [
-    "knee_ext_left_n",
-    "knee_ext_right_n"
-   ]
+   "method": "BLOOD_PANEL_LAB_V1"
   },
   {
-   "id": "dynamo_knee_flex",
+   "id": "vitals",
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "performance",
-    "complete",
-    "locomotor_longevity"
+    "longevity"
    ],
    "fields": [
     {
-     "key": "knee_flex_left_n",
-     "min": 0,
-     "max": 2000,
-     "decimals": 1
+     "key": "bp_sys_mmhg",
+     "min": 60,
+     "max": 260,
+     "decimals": 0
     },
     {
-     "key": "knee_flex_right_n",
-     "min": 0,
-     "max": 2000,
-     "decimals": 1
+     "key": "bp_dia_mmhg",
+     "min": 30,
+     "max": 160,
+     "decimals": 0
+    },
+    {
+     "key": "hr_rest_bpm",
+     "min": 25,
+     "max": 200,
+     "decimals": 0
+    },
+    {
+     "key": "spo2_pct",
+     "min": 70,
+     "max": 100,
+     "decimals": 0,
+     "optional": true
+    },
+    {
+     "key": "hrv_rmssd_ms",
+     "min": 1,
+     "max": 300,
+     "decimals": 0,
+     "optional": true
     }
    ],
    "choices": [],
-   "pair": [
-    "knee_flex_left_n",
-    "knee_flex_right_n"
-   ]
+   "method": "VITALS_SEATED_AVG2_V1"
   },
   {
-   "id": "dynamo_hip_abd",
+   "id": "anthropometry",
    "kind": "fields",
    "duration": 0,
    "tracks": [
     "longevity",
-    "performance",
-    "complete",
-    "locomotor_longevity"
+    "performance"
    ],
    "fields": [
     {
-     "key": "hip_abd_left_n",
-     "min": 0,
-     "max": 2000,
+     "key": "body_mass_kg",
+     "min": 25,
+     "max": 250,
      "decimals": 1
     },
     {
-     "key": "hip_abd_right_n",
-     "min": 0,
-     "max": 2000,
+     "key": "height_cm",
+     "min": 100,
+     "max": 230,
      "decimals": 1
+    },
+    {
+     "key": "waist_cm",
+     "min": 40,
+     "max": 200,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "body_fat_pct",
+     "min": 2,
+     "max": 75,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "muscle_mass_kg",
+     "min": 5,
+     "max": 120,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "visceral_fat",
+     "min": 0,
+     "max": 60,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "body_water_pct",
+     "min": 20,
+     "max": 80,
+     "decimals": 1,
+     "optional": true
     }
    ],
-   "choices": [],
-   "pair": [
-    "hip_abd_left_n",
-    "hip_abd_right_n"
+   "choices": [
+    {
+     "key": "footwear",
+     "options": [
+      "barefoot",
+      "socks",
+      "shoes"
+     ]
+    },
+    {
+     "key": "walking_aid",
+     "options": [
+      "none",
+      "cane",
+      "walker",
+      "other"
+     ]
+    }
    ],
-   "method": "HIP_ABD_SEATED_90"
+   "method": "BODY_COMPOSITION_BIA_V1"
   },
   {
-   "id": "dynamo_hip_flex",
+   "id": "visia_skin",
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "complete",
-    "locomotor_longevity"
+    "longevity"
    ],
    "fields": [
     {
-     "key": "hip_flex_left_n",
+     "key": "visia_spots_pct",
      "min": 0,
-     "max": 2000,
-     "decimals": 1
+     "max": 99,
+     "decimals": 0
     },
     {
-     "key": "hip_flex_right_n",
+     "key": "visia_wrinkles_pct",
      "min": 0,
-     "max": 2000,
-     "decimals": 1
+     "max": 99,
+     "decimals": 0
+    },
+    {
+     "key": "visia_texture_pct",
+     "min": 0,
+     "max": 99,
+     "decimals": 0
+    },
+    {
+     "key": "visia_pores_pct",
+     "min": 0,
+     "max": 99,
+     "decimals": 0
+    },
+    {
+     "key": "visia_red_pct",
+     "min": 0,
+     "max": 99,
+     "decimals": 0
+    },
+    {
+     "key": "visia_uv_pct",
+     "min": 0,
+     "max": 99,
+     "decimals": 0,
+     "optional": true
+    },
+    {
+     "key": "visia_brown_pct",
+     "min": 0,
+     "max": 99,
+     "decimals": 0,
+     "optional": true
+    },
+    {
+     "key": "visia_porphyrins_pct",
+     "min": 0,
+     "max": 99,
+     "decimals": 0,
+     "optional": true
+    },
+    {
+     "key": "visia_skin_age",
+     "min": 10,
+     "max": 110,
+     "decimals": 0,
+     "optional": true
     }
    ],
    "choices": [],
-   "pair": [
-    "hip_flex_left_n",
-    "hip_flex_right_n"
-   ]
+   "method": "VISIA_PERCENTILES_V1"
   },
   {
-   "id": "dynamo_elbow_flex",
+   "id": "ht_posture",
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "complete"
+    "longevity"
    ],
    "fields": [
     {
-     "key": "elbow_flex_left_n",
-     "min": 0,
-     "max": 1500,
+     "key": "htp_shoulder_tilt_deg",
+     "min": -30,
+     "max": 30,
      "decimals": 1
     },
     {
-     "key": "elbow_flex_right_n",
-     "min": 0,
-     "max": 1500,
+     "key": "htp_pelvis_tilt_deg",
+     "min": -30,
+     "max": 30,
      "decimals": 1
+    },
+    {
+     "key": "htp_trunk_lean_deg",
+     "min": -30,
+     "max": 30,
+     "decimals": 1,
+     "optional": true
+    }
+   ],
+   "choices": [
+    {
+     "key": "htp_observation",
+     "options": [
+      "neutral",
+      "apparent_offset",
+      "not_interpretable"
+     ]
+    }
+   ],
+   "method": "HT_STANDING_POSTURE_V1"
+  },
+  {
+   "id": "unipodal_left",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [
+    "longevity"
+   ],
+   "fields": [
+    {
+     "key": "sls_left_hold_s",
+     "min": 0,
+     "max": 30,
+     "decimals": 1
+    },
+    {
+     "key": "sls_left_velocity_mms",
+     "min": 0,
+     "max": 1000,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "sls_left_cop_ml_mm",
+     "min": 0,
+     "max": 1000,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "sls_left_cop_ap_mm",
+     "min": 0,
+     "max": 1000,
+     "decimals": 1,
+     "optional": true
     }
    ],
    "choices": [],
-   "pair": [
-    "elbow_flex_left_n",
-    "elbow_flex_right_n"
-   ]
+   "method": "SLS_FORCEDECKS_EO_30S_BEST_OF_2",
+   "value_field": "sls_left_hold_s"
+  },
+  {
+   "id": "unipodal_right",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [
+    "longevity"
+   ],
+   "fields": [
+    {
+     "key": "sls_right_hold_s",
+     "min": 0,
+     "max": 30,
+     "decimals": 1
+    },
+    {
+     "key": "sls_right_velocity_mms",
+     "min": 0,
+     "max": 1000,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "sls_right_cop_ml_mm",
+     "min": 0,
+     "max": 1000,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "sls_right_cop_ap_mm",
+     "min": 0,
+     "max": 1000,
+     "decimals": 1,
+     "optional": true
+    }
+   ],
+   "choices": [],
+   "method": "SLS_FORCEDECKS_EO_30S_BEST_OF_2",
+   "value_field": "sls_right_hold_s"
+  },
+  {
+   "id": "ht_tandem",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [
+    "longevity"
+   ],
+   "fields": [
+    {
+     "key": "semi_tandem_s",
+     "min": 0,
+     "max": 10,
+     "decimals": 1
+    },
+    {
+     "key": "tandem_s",
+     "min": 0,
+     "max": 10,
+     "decimals": 1,
+     "optional": true
+    }
+   ],
+   "choices": [],
+   "method": "SPPB_TANDEM_10S_V1"
   },
   {
    "id": "ht_dorsiflexion",
@@ -204,8 +514,7 @@ export const SPEC:any={
    "duration": 0,
    "tracks": [
     "longevity",
-    "performance",
-    "complete"
+    "performance"
    ],
    "fields": [
     {
@@ -228,52 +537,12 @@ export const SPEC:any={
    ]
   },
   {
-   "id": "ht_hip_rotation",
-   "kind": "fields",
-   "duration": 0,
-   "tracks": [
-    "performance",
-    "complete"
-   ],
-   "fields": [
-    {
-     "key": "ht_hip_ir_left_deg",
-     "min": 0,
-     "max": 90,
-     "decimals": 1
-    },
-    {
-     "key": "ht_hip_ir_right_deg",
-     "min": 0,
-     "max": 90,
-     "decimals": 1
-    },
-    {
-     "key": "ht_hip_er_left_deg",
-     "min": 0,
-     "max": 90,
-     "decimals": 1
-    },
-    {
-     "key": "ht_hip_er_right_deg",
-     "min": 0,
-     "max": 90,
-     "decimals": 1
-    }
-   ],
-   "choices": [],
-   "pair": [
-    "ht_hip_ir_left_deg",
-    "ht_hip_ir_right_deg"
-   ]
-  },
-  {
    "id": "ht_squat",
    "kind": "fields",
    "duration": 0,
    "tracks": [
     "longevity",
-    "complete"
+    "performance"
    ],
    "fields": [
     {
@@ -316,12 +585,50 @@ export const SPEC:any={
    ]
   },
   {
+   "id": "ht_hip_rotation",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [
+    "performance"
+   ],
+   "fields": [
+    {
+     "key": "ht_hip_ir_left_deg",
+     "min": 0,
+     "max": 90,
+     "decimals": 1
+    },
+    {
+     "key": "ht_hip_ir_right_deg",
+     "min": 0,
+     "max": 90,
+     "decimals": 1
+    },
+    {
+     "key": "ht_hip_er_left_deg",
+     "min": 0,
+     "max": 90,
+     "decimals": 1
+    },
+    {
+     "key": "ht_hip_er_right_deg",
+     "min": 0,
+     "max": 90,
+     "decimals": 1
+    }
+   ],
+   "choices": [],
+   "pair": [
+    "ht_hip_ir_left_deg",
+    "ht_hip_ir_right_deg"
+   ]
+  },
+  {
    "id": "ht_overhead_squat",
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "performance",
-    "complete"
+    "performance"
    ],
    "fields": [
     {
@@ -375,8 +682,7 @@ export const SPEC:any={
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "performance",
-    "complete"
+    "performance"
    ],
    "fields": [
     {
@@ -425,252 +731,182 @@ export const SPEC:any={
    ]
   },
   {
-   "id": "anthropometry",
+   "id": "dynamo_grip",
    "kind": "fields",
    "duration": 0,
    "tracks": [
     "longevity",
-    "performance",
-    "complete",
-    "locomotor_longevity"
+    "performance"
    ],
    "fields": [
     {
-     "key": "body_mass_kg",
-     "min": 25,
-     "max": 250,
+     "key": "grip_left_n",
+     "min": 0,
+     "max": 1300,
      "decimals": 1
     },
     {
-     "key": "height_cm",
-     "min": 100,
-     "max": 230,
+     "key": "grip_right_n",
+     "min": 0,
+     "max": 1300,
      "decimals": 1
     }
    ],
-   "choices": [
-    {
-     "key": "footwear",
-     "options": [
-      "barefoot",
-      "socks",
-      "shoes"
-     ]
-    },
-    {
-     "key": "walking_aid",
-     "options": [
-      "none",
-      "cane",
-      "walker",
-      "other"
-     ]
-    }
+   "choices": [],
+   "pair": [
+    "grip_left_n",
+    "grip_right_n"
    ]
   },
   {
-   "id": "fd_quiet_stand",
+   "id": "dynamo_knee_ext",
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "longevity",
-    "complete",
-    "locomotor_longevity"
+    "performance"
    ],
    "fields": [
     {
-     "key": "fd_qs_cop_ml_mm",
+     "key": "knee_ext_left_n",
      "min": 0,
-     "max": 1000,
+     "max": 2500,
      "decimals": 1
     },
     {
-     "key": "fd_qs_cop_ap_mm",
+     "key": "knee_ext_right_n",
      "min": 0,
-     "max": 1000,
+     "max": 2500,
      "decimals": 1
     },
     {
-     "key": "fd_qs_velocity_mms",
+     "key": "knee_pad_distance_cm",
      "min": 0,
-     "max": 1000,
-     "decimals": 1
-    },
-    {
-     "key": "fd_qs_asym_pct",
-     "min": 0,
-     "max": 100,
-     "decimals": 1
-    }
-   ],
-   "choices": [
-    {
-     "key": "fd_qs_asym_side",
-     "options": [
-      "left",
-      "right",
-      "balanced"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "fd_quiet_stand_ec",
-   "kind": "fields",
-   "duration": 0,
-   "tracks": [
-    "longevity",
-    "complete",
-    "locomotor_longevity"
-   ],
-   "fields": [
-    {
-     "key": "fd_qsec_cop_ml_mm",
-     "min": 0,
-     "max": 1000,
-     "decimals": 1
-    },
-    {
-     "key": "fd_qsec_cop_ap_mm",
-     "min": 0,
-     "max": 1000,
-     "decimals": 1
-    },
-    {
-     "key": "fd_qsec_velocity_mms",
-     "min": 0,
-     "max": 1000,
-     "decimals": 1
-    }
-   ],
-   "choices": []
-  },
-  {
-   "id": "fd_sts",
-   "kind": "fields",
-   "duration": 0,
-   "tracks": [
-    "longevity",
-    "complete",
-    "locomotor_longevity"
-   ],
-   "fields": [
-    {
-     "key": "fd_sts_time_to_stand_s",
-     "min": 0,
-     "max": 20,
-     "decimals": 2
-    },
-    {
-     "key": "fd_sts_asym_pct",
-     "min": 0,
-     "max": 100,
-     "decimals": 1
-    }
-   ],
-   "choices": [
-    {
-     "key": "fd_sts_asym_side",
-     "options": [
-      "left",
-      "right",
-      "balanced"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "unipodal_left",
-   "kind": "fields",
-   "duration": 0,
-   "tracks": [
-    "longevity",
-    "complete",
-    "locomotor_longevity"
-   ],
-   "fields": [
-    {
-     "key": "sls_left_hold_s",
-     "min": 0,
-     "max": 30,
-     "decimals": 1
-    },
-    {
-     "key": "sls_left_velocity_mms",
-     "min": 0,
-     "max": 1000,
-     "decimals": 1,
-     "optional": true
-    },
-    {
-     "key": "sls_left_cop_ml_mm",
-     "min": 0,
-     "max": 1000,
-     "decimals": 1,
-     "optional": true
-    },
-    {
-     "key": "sls_left_cop_ap_mm",
-     "min": 0,
-     "max": 1000,
+     "max": 60,
      "decimals": 1,
      "optional": true
     }
    ],
    "choices": [],
-   "method": "SLS_FORCEDECKS_EO_30S_BEST_OF_2",
-   "value_field": "sls_left_hold_s"
+   "pair": [
+    "knee_ext_left_n",
+    "knee_ext_right_n"
+   ]
   },
   {
-   "id": "unipodal_right",
+   "id": "dynamo_knee_flex",
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "longevity",
-    "complete",
-    "locomotor_longevity"
+    "performance"
    ],
    "fields": [
     {
-     "key": "sls_right_hold_s",
+     "key": "knee_flex_left_n",
      "min": 0,
-     "max": 30,
+     "max": 2000,
      "decimals": 1
     },
     {
-     "key": "sls_right_velocity_mms",
+     "key": "knee_flex_right_n",
      "min": 0,
-     "max": 1000,
-     "decimals": 1,
-     "optional": true
-    },
-    {
-     "key": "sls_right_cop_ml_mm",
-     "min": 0,
-     "max": 1000,
-     "decimals": 1,
-     "optional": true
-    },
-    {
-     "key": "sls_right_cop_ap_mm",
-     "min": 0,
-     "max": 1000,
-     "decimals": 1,
-     "optional": true
+     "max": 2000,
+     "decimals": 1
     }
    ],
    "choices": [],
-   "method": "SLS_FORCEDECKS_EO_30S_BEST_OF_2",
-   "value_field": "sls_right_hold_s"
+   "pair": [
+    "knee_flex_left_n",
+    "knee_flex_right_n"
+   ]
+  },
+  {
+   "id": "dynamo_hip_abd",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [
+    "performance"
+   ],
+   "fields": [
+    {
+     "key": "hip_abd_left_n",
+     "min": 0,
+     "max": 2000,
+     "decimals": 1
+    },
+    {
+     "key": "hip_abd_right_n",
+     "min": 0,
+     "max": 2000,
+     "decimals": 1
+    }
+   ],
+   "choices": [],
+   "pair": [
+    "hip_abd_left_n",
+    "hip_abd_right_n"
+   ],
+   "method": "HIP_ABD_SEATED_90"
+  },
+  {
+   "id": "dynamo_hip_flex",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [
+    "performance"
+   ],
+   "fields": [
+    {
+     "key": "hip_flex_left_n",
+     "min": 0,
+     "max": 2000,
+     "decimals": 1
+    },
+    {
+     "key": "hip_flex_right_n",
+     "min": 0,
+     "max": 2000,
+     "decimals": 1
+    }
+   ],
+   "choices": [],
+   "pair": [
+    "hip_flex_left_n",
+    "hip_flex_right_n"
+   ]
+  },
+  {
+   "id": "dynamo_elbow_flex",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [
+    "performance"
+   ],
+   "fields": [
+    {
+     "key": "elbow_flex_left_n",
+     "min": 0,
+     "max": 1500,
+     "decimals": 1
+    },
+    {
+     "key": "elbow_flex_right_n",
+     "min": 0,
+     "max": 1500,
+     "decimals": 1
+    }
+   ],
+   "choices": [],
+   "pair": [
+    "elbow_flex_left_n",
+    "elbow_flex_right_n"
+   ]
   },
   {
    "id": "fd_cmj",
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "longevity",
-    "performance",
-    "complete"
+    "performance"
    ],
    "fields": [
     {
@@ -707,8 +943,7 @@ export const SPEC:any={
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "performance",
-    "complete"
+    "performance"
    ],
    "fields": [
     {
@@ -735,8 +970,7 @@ export const SPEC:any={
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "performance",
-    "complete"
+    "performance"
    ],
    "fields": [
     {
@@ -770,13 +1004,29 @@ export const SPEC:any={
    ]
   },
   {
+   "id": "sts_5x",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [
+    "longevity"
+   ],
+   "fields": [
+    {
+     "key": "sts5_time_s",
+     "min": 2,
+     "max": 60,
+     "decimals": 2
+    }
+   ],
+   "choices": [],
+   "method": "STS_5X_43CM_V1"
+  },
+  {
    "id": "gait_4m",
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "longevity",
-    "complete",
-    "locomotor_longevity"
+    "longevity"
    ],
    "fields": [
     {
@@ -790,45 +1040,35 @@ export const SPEC:any={
      "min": 1,
      "max": 30,
      "decimals": 2
+    },
+    {
+     "key": "gait_4m_fast_s",
+     "min": 0.8,
+     "max": 30,
+     "decimals": 2,
+     "optional": true
     }
    ],
    "choices": [],
    "method": "GAIT_4M_STANDING_START_BEST_OF_2"
   },
   {
-   "id": "posture_photography",
+   "id": "tug",
    "kind": "fields",
    "duration": 0,
    "tracks": [
-    "locomotor_longevity"
+    "longevity"
    ],
-   "fields": [],
-   "choices": [
+   "fields": [
     {
-     "key": "pp_front_status",
-     "options": [
-      "captured",
-      "not_captured",
-      "not_interpretable"
-     ]
-    },
-    {
-     "key": "pp_profile_status",
-     "options": [
-      "captured",
-      "not_captured",
-      "not_interpretable"
-     ]
-    },
-    {
-     "key": "pp_posterior_status",
-     "options": [
-      "captured",
-      "not_captured",
-      "not_interpretable"
-     ]
+     "key": "tug_s",
+     "min": 3,
+     "max": 120,
+     "decimals": 2
     }
-   ]
+   ],
+   "choices": [],
+   "method": "TUG_3M_USUAL_PACE_V1"
   },
   {
    "id": "ht_gait",
@@ -836,8 +1076,7 @@ export const SPEC:any={
    "duration": 0,
    "tracks": [
     "longevity",
-    "performance",
-    "complete"
+    "performance"
    ],
    "fields": [
     {
@@ -887,12 +1126,143 @@ export const SPEC:any={
    "kind": "count",
    "duration": 30,
    "tracks": [
-    "longevity",
-    "complete"
+    "longevity"
    ],
    "unit": "repetitions",
    "max": 100,
    "integer": true
+  },
+  {
+   "id": "fd_quiet_stand",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [],
+   "fields": [
+    {
+     "key": "fd_qs_cop_ml_mm",
+     "min": 0,
+     "max": 1000,
+     "decimals": 1
+    },
+    {
+     "key": "fd_qs_cop_ap_mm",
+     "min": 0,
+     "max": 1000,
+     "decimals": 1
+    },
+    {
+     "key": "fd_qs_velocity_mms",
+     "min": 0,
+     "max": 1000,
+     "decimals": 1
+    },
+    {
+     "key": "fd_qs_asym_pct",
+     "min": 0,
+     "max": 100,
+     "decimals": 1
+    }
+   ],
+   "choices": [
+    {
+     "key": "fd_qs_asym_side",
+     "options": [
+      "left",
+      "right",
+      "balanced"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fd_quiet_stand_ec",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [],
+   "fields": [
+    {
+     "key": "fd_qsec_cop_ml_mm",
+     "min": 0,
+     "max": 1000,
+     "decimals": 1
+    },
+    {
+     "key": "fd_qsec_cop_ap_mm",
+     "min": 0,
+     "max": 1000,
+     "decimals": 1
+    },
+    {
+     "key": "fd_qsec_velocity_mms",
+     "min": 0,
+     "max": 1000,
+     "decimals": 1
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "fd_sts",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [],
+   "fields": [
+    {
+     "key": "fd_sts_time_to_stand_s",
+     "min": 0,
+     "max": 20,
+     "decimals": 2
+    },
+    {
+     "key": "fd_sts_asym_pct",
+     "min": 0,
+     "max": 100,
+     "decimals": 1
+    }
+   ],
+   "choices": [
+    {
+     "key": "fd_sts_asym_side",
+     "options": [
+      "left",
+      "right",
+      "balanced"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "posture_photography",
+   "kind": "fields",
+   "duration": 0,
+   "tracks": [],
+   "fields": [],
+   "choices": [
+    {
+     "key": "pp_front_status",
+     "options": [
+      "captured",
+      "not_captured",
+      "not_interpretable"
+     ]
+    },
+    {
+     "key": "pp_profile_status",
+     "options": [
+      "captured",
+      "not_captured",
+      "not_interpretable"
+     ]
+    },
+    {
+     "key": "pp_posterior_status",
+     "options": [
+      "captured",
+      "not_captured",
+      "not_interpretable"
+     ]
+    }
+   ]
   }
  ],
  "complements": [
@@ -962,8 +1332,7 @@ export const SPEC:any={
  ],
  "tracks": [
   "longevity",
-  "locomotor_longevity",
-  "performance",
-  "complete"
- ]
+  "performance"
+ ],
+ "default_track": "longevity"
 };

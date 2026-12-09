@@ -284,7 +284,15 @@ export function dataView(stepId,v={}){
    extra:[['Valgus G',n('slsq_valgus_left_deg'),'°'],['Valgus D',n('slsq_valgus_right_deg'),'°'],['Bassin G',n('slsq_pelvis_left_deg'),'°'],['Bassin D',n('slsq_pelvis_right_deg'),'°']],trace:{j:'knee',unit:'°',ref:[n('slsq_knee_left_deg'),n('slsq_knee_right_deg')],label:'Flexion du genou'}};
   case 'ht_gait':return {arcs:[{j:'kneeL',kind:'knee',value:n('htg_knee_left_deg'),label:'Genou G'},{j:'kneeR',kind:'knee',value:n('htg_knee_right_deg'),label:'Genou D'}],
    extra:[['Ext. hanche G',n('htg_hip_ext_left_deg'),'°'],['Ext. hanche D',n('htg_hip_ext_right_deg'),'°']],trace:{j:'knee',unit:'°',ref:[n('htg_knee_left_deg'),n('htg_knee_right_deg')],label:'Flexion du genou en marche'}};
-  case 'anthropometry':return {mass:n('body_mass_kg'),height:n('height_cm')};
+  case 'anthropometry':return {mass:n('body_mass_kg'),height:n('height_cm'),extra:[['Tour de taille',n('waist_cm'),'cm'],['Masse grasse',n('body_fat_pct'),'%'],['Muscle',n('muscle_mass_kg'),'kg']]};
+  // v4.0.0 : nouvelles mesures, affichées en valeurs à côté de la silhouette.
+  case 'blood_panel':return {extra:[['ApoB',n('bio_apob_gl'),'g/L'],['HbA1c',n('bio_hba1c_pct'),'%'],['CRP us',n('bio_crp_mgl'),'mg/L'],['Vit. D',n('bio_vitd_ngml'),'ng/mL']]};
+  case 'vitals':return {extra:[['Systolique',n('bp_sys_mmhg'),'mmHg'],['Diastolique',n('bp_dia_mmhg'),'mmHg'],['FC repos',n('hr_rest_bpm'),'bpm'],['SpO₂',n('spo2_pct'),'%']]};
+  case 'visia_skin':return {extra:[['Taches',n('visia_spots_pct'),'c.'],['Rides',n('visia_wrinkles_pct'),'c.'],['Texture',n('visia_texture_pct'),'c.'],['Âge de peau',n('visia_skin_age'),'ans']]};
+  case 'ht_posture':return {extra:[['Épaules',n('htp_shoulder_tilt_deg'),'°'],['Bassin',n('htp_pelvis_tilt_deg'),'°'],['Tronc',n('htp_trunk_lean_deg'),'°']]};
+  case 'ht_tandem':return {extra:[['Semi-tandem',n('semi_tandem_s'),'s'],['Tandem',n('tandem_s'),'s']]};
+  case 'sts_5x':return {extra:[['5 levers',n('sts5_time_s'),'s']]};
+  case 'tug':return {extra:[['Timed Up and Go',n('tug_s'),'s']]};
   case 'fd_quiet_stand':return {cop:{ml:n('fd_qs_cop_ml_mm'),ap:n('fd_qs_cop_ap_mm'),vel:n('fd_qs_velocity_mms')},load:{pct:n('fd_qs_asym_pct'),side:v.fd_qs_asym_side||null}};
   case 'fd_quiet_stand_ec':return {cop:{ml:n('fd_qsec_cop_ml_mm'),ap:n('fd_qsec_cop_ap_mm'),vel:n('fd_qsec_velocity_mms')}};
   case 'fd_sts':return {load:{pct:n('fd_sts_asym_pct'),side:v.fd_sts_asym_side||null},sts:n('fd_sts_time_to_stand_s')};
@@ -293,7 +301,8 @@ export function dataView(stepId,v={}){
   case 'fd_cmj':return {apex:n('cmj_height_cm'),power:n('cmj_peak_power_wkg'),load:{pct:n('cmj_asym_pct'),side:null},extra:[['Puissance',n('cmj_peak_power_wkg'),'W/kg'],['RSI mod.',n('cmj_rsimod'),'m/s']]};
   case 'fd_sl_jump':return {columns:pair('slj_left_cm','slj_right_cm','cm','Saut sur une jambe'),apex:Math.max(n('slj_left_cm')||0,n('slj_right_cm')||0)||null};
   case 'fd_drop_jump':return {apex:n('dj_height_cm'),extra:[['RSI',n('dj_rsi'),'m/s'],['Contact',n('dj_contact_ms'),'ms'],['Box',num(Number(v.dj_box))||null,'cm']]};
-  case 'gait_4m':{const t=[n('gait_4m_s_1'),n('gait_4m_s_2')].filter(x=>x&&x>0);const best=t.length?Math.min(...t):null;return {speed:best?4/best:null,best};}
+  case 'gait_4m':{const t=[n('gait_4m_s_1'),n('gait_4m_s_2')].filter(x=>x&&x>0);const best=t.length?Math.min(...t):null;const fast=n('gait_4m_fast_s');
+   return {speed:best?4/best:null,best,...(fast&&fast>0?{extra:[['Allure rapide',Math.round(400/fast)/100,'m/s']]}:{})};}
   case 'sts':return {reps:n('__count')};
   default:return {};
  }

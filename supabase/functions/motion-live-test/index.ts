@@ -19,12 +19,15 @@ const STEPS:string[]=SPEC.steps.map((x:any)=>x.id);
 const COMPLEMENTS:string[]=(SPEC.complements||[]).map((x:any)=>x.id);
 const STEP_SPEC:Record<string,any>=Object.fromEntries([...SPEC.steps,...(SPEC.complements||[])].map((x:any)=>[x.id,x]));
 const SKIP_REASONS:string[]=SPEC.skip_reasons;
-const TRACKS:string[]=SPEC.tracks||["complete"];
+// Parcours proposés (v4.0.0) : longevity, performance. Les anciens dossiers gardent leur parcours.
+const TRACKS:string[]=SPEC.tracks||["longevity"];
+const DEFAULT_TRACK:string=SPEC.default_track||TRACKS[0];
 const PROTOCOL_STAMP={id:SPEC.protocol.id,version:SPEC.protocol.version,code:SPEC.protocol.code,
  mode:SPEC.protocol.mode,device_set:SPEC.protocol.device_set,test_order:STEPS};
 function protocolStampForTrack(track:string){
  const included=(SPEC.steps as any[]).filter(x=>!Array.isArray(x.tracks)||x.tracks.includes(track)).map(x=>x.id);
- const deviceSet=track==='locomotor_longevity'?['dynamo_plus','forcedecks_mini','stopwatch','tape']:PROTOCOL_STAMP.device_set;
+ const deviceSet=track==='performance'?PROTOCOL_STAMP.device_set.filter((d:string)=>!['bp_monitor','visia'].includes(d)):
+  PROTOCOL_STAMP.device_set.filter((d:string)=>!['forcedecks_mini','box'].includes(d));
  return {...PROTOCOL_STAMP,device_set:deviceSet,test_order:included};
 }
 type FieldSpec={key:string;min:number;max:number;decimals:number;optional?:boolean};
@@ -180,16 +183,19 @@ function cleanAnswers(answers:any):{cleaned?:Record<string,string>;error?:string
 // 60 jours (23/11/2026) : le lien couvre le programme de 6 semaines et le contrôle.
 const PATIENT_LINK_DAYS=60;
 // Consentement électronique : même version et mêmes clés que CONSENT dans pulse-v14-src/motion-protocol.mjs.
-const CONSENT_VERSION="KOMO_CONSENT_V2";
-const CONSENT_KEYS=["assessment","retention","photo","email"];
+// V3 (10/12/2026) ajoute « skin » (photos VISIA). Un client V2 encore ouvert reste accepté pendant la transition.
+const CONSENT_KEYS_V2=["assessment","retention","photo","email"];
+const CONSENT_KEYS_V3=[...CONSENT_KEYS_V2,"skin"];
+const consentVersionOf=(choices:any)=>choices&&typeof choices.skin==="boolean"?"KOMO_CONSENT_V3":"KOMO_CONSENT_V2";
 function cleanConsent(c:any){
  if(!c||typeof c!=="object"||Array.isArray(c))return null;
- if(Object.keys(c).some(k=>!CONSENT_KEYS.includes(k))||CONSENT_KEYS.some(k=>typeof c[k]!=="boolean"))return null;
+ const keys=typeof c.skin==="boolean"?CONSENT_KEYS_V3:CONSENT_KEYS_V2;
+ if(Object.keys(c).some(k=>!keys.includes(k))||keys.some(k=>typeof c[k]!=="boolean"))return null;
  if(c.assessment!==true)return null;
- return {assessment:true,retention:c.retention,photo:c.photo,email:c.email};
+ return {assessment:true,retention:c.retention,photo:c.photo,email:c.email,...(keys===CONSENT_KEYS_V3?{skin:c.skin}:{})};
 }
 function withConsent(prior:any,choices:any,by:string){
- return {...prior,consent:{version:CONSENT_VERSION,at:now(),by,choices,
+ return {...prior,consent:{version:consentVersionOf(choices),at:now(),by,choices,
   ...(prior.consent?.at?{previous:{at:prior.consent.at,by:prior.consent.by,choices:prior.consent.choices}}:{})}};
 }
 async function patientLinkLookup(req:Request,b:any){
@@ -216,13 +222,15 @@ function patientView(room:any,patient:any){
  const name=legacy?null:[patient?.first_name,patient?.last_name].filter((x:any)=>typeof x==="string"&&x.trim()).join(" ").slice(0,120)||null;
  // Envoi au patient (23/11/2026) : les résultats n'apparaissent sur « Mon bilan » qu'après validation du praticien.
  const released=room.status==="completed"&&typeof p.patient_release?.released_at==="string";
- return {status:room.status,stage_code:room.stage_code,steps:STEPS,completed_at:room.completed_at||null,code,
+ // Étapes du dossier (v4.0.0) : celles figées à la préparation pour son parcours, sinon toutes.
+ const dossierSteps=Array.isArray(p.protocol?.test_order)&&p.protocol?.track?STEPS.filter(id=>p.protocol.test_order.includes(id)):STEPS;
+ return {status:room.status,stage_code:room.stage_code,steps:dossierSteps,completed_at:room.completed_at||null,code,
   first_name:legacy?null:(typeof patient?.first_name==="string"?patient.first_name.slice(0,60):null),name,
   patient:{birth_date:patient?.birth_date||null,sex_at_birth:patient?.sex_at_birth||null,
    real:patient?.data_classification==="health_data"},
   questionnaire:{answers:p.questionnaire?.answers||{},updated_at:p.questionnaire?.updated_at||null,
    simulated:p.questionnaire?.simulated===true},
-  tests_done:STEPS.filter(id=>["done","skipped"].includes(results[id]?.status)).length,
+  tests_done:dossierSteps.filter((id:string)=>results[id]?.status==="done"||(results[id]?.status==="skipped"&&results[id]?.reason!=="not_in_track")).length,
   results:released?results:null,released,released_at:released?p.patient_release.released_at:null,
   consent:p.consent?.at?{at:p.consent.at,by:p.consent.by,choices:p.consent.choices}:null,
   link_expires_at:p.patient_link?.expires_at||null,track:typeof p.protocol?.track==="string"?p.protocol.track:null};
@@ -577,7 +585,7 @@ Deno.serve(async(req:Request)=>{
   }
   // Parcours (v3.0.0, 02/12/2026) : longevity, performance ou complete. Les étapes hors parcours sont enregistrées
   // « non réalisées · hors du parcours choisi » dès la création : elles ne bloquent pas la fin et ne s'affichent pas.
-  const track=TRACKS.includes(s(b.track,20))?s(b.track,20):"complete";
+  const track=TRACKS.includes(s(b.track,20))?s(b.track,20):DEFAULT_TRACK;
   const preset:Record<string,unknown>={};
   for(const x of SPEC.steps as any[]){
    if(Array.isArray(x.tracks)&&!x.tracks.includes(track))

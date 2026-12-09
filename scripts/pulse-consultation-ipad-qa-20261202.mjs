@@ -1,4 +1,4 @@
-// Consultation iPad v3 (02/12/2026) : protocole par parcours, HumanTrak, préhension, performance, questionnaires,
+// Consultation iPad v3 (02/12/2026), mis à jour pour le protocole v4 (10/12/2026) : protocole par parcours, HumanTrak, préhension, performance, questionnaires,
 // serveur synchronisé, page /consultation/ publiée, rapport et synthèse calculables sans réseau.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -11,21 +11,18 @@ import {buildLongevityPlan} from '../pulse-v14-src/motion-longevity-plan.mjs';
 import {renderReport} from '../pulse-v14-src/consultation/report.mjs';
 const root=process.cwd(),read=p=>readFile(join(root,p),'utf8');
 
-// 1. Protocole v3 : parcours, étapes, animations.
-assert.equal(PROTOCOL.code,'KOMO_MOTION_V3');
-assert.deepEqual(TRACK_IDS,['longevity','locomotor_longevity','performance','complete']);
-assert.equal(STEPS.length,24);
-assert.equal(stepsForTrack('complete').length,23);
-assert.equal(stepsForTrack('longevity').length,15);
-assert.equal(stepsForTrack('performance').length,13);
-assert.equal(stepsForTrack('locomotor_longevity').length,13);
+// 1. Protocole v4 (10/12/2026) : parcours Longévité et Performance actifs, anciens parcours retirés mais lisibles.
+assert.equal(PROTOCOL.code,'KOMO_MOTION_V4');
+assert.deepEqual(TRACK_IDS,['longevity','performance','complete','locomotor_longevity']);
+assert.ok(TRACKS.complete.retired&&TRACKS.locomotor_longevity.retired&&!TRACKS.longevity.retired&&!TRACKS.performance.retired);
+assert.equal(STEPS.length,31);
+assert.equal(stepsForTrack('longevity').length,16);
+assert.equal(stepsForTrack('performance').length,16);
 for(const s of STEPS){
- assert.ok(Array.isArray(s.tracks)&&s.tracks.length&&s.tracks.every(t=>TRACKS[t]),'parcours de '+s.id);
- if(s.id==='posture_photography')assert.deepEqual(s.tracks,['locomotor_longevity']);
- else assert.ok(s.tracks.includes('complete'),'parcours complet contient '+s.id);
+ assert.ok(Array.isArray(s.tracks)&&s.tracks.every(t=>TRACKS[t]&&!TRACKS[t].retired),'parcours de '+s.id);
  assert.ok(ANIMS[s.anim],'animation '+s.anim+' pour '+s.id);
 }
-for(const id of ['dynamo_grip','ht_dorsiflexion','ht_gait','fd_cmj'])assert.ok(stepsForTrack('longevity').some(s=>s.id===id)&&stepsForTrack('performance').some(s=>s.id===id),'socle commun : '+id);
+for(const id of ['dynamo_grip','ht_dorsiflexion','ht_gait','ht_squat','anthropometry'])assert.ok(stepsForTrack('longevity').some(s=>s.id===id)&&stepsForTrack('performance').some(s=>s.id===id),'socle commun : '+id);
 assert.ok(STEPS.filter(s=>s.humantrak).every(s=>s.vald?.app==='HumanTrak'),'tests HumanTrak décrits');
 assert.ok(STEPS.find(s=>s.id==='ht_gait').vald.tip.includes('Create custom test'),'test de marche personnalisé expliqué');
 assert.equal(STEPS.find(s=>s.id==='sts').vald.test,'Sit to Stand – 30-second');
@@ -38,7 +35,7 @@ const [edge,proto,vald,patientFn,release,app,page,monBilan]=await Promise.all([r
 assert.ok(proto.includes(JSON.stringify(serverSpec(),null,1)),'protocol.ts synchronisé');
 for(const s of ['const TRACKS:string[]=SPEC.tracks','reason:"not_in_track"','protocol:{...protocolStampForTrack(track),track,','["paper_transcription","studio"]','e.origin==="vald_api"?"vald_api_confirmed"',
  'track:typeof p.protocol?.track==="string"'])assert.ok(edge.includes(s),'serveur : '+s);
-assert.ok(edge.includes('const CONSENT_VERSION="'+CONSENT.version+'"'),'version du consentement');
+assert.ok(edge.includes('"'+CONSENT.version+'"')&&edge.includes('CONSENT_KEYS_V3'),'version du consentement');
 for(const k of ['sarcf_strength','fesi_social','frail_weight','evs_minutes','hooper_soreness','sportMain','footDominant'])assert.ok(edge.includes(' '+k+':['),'réponse acceptée : '+k);
 // 3. Synchronisation VALD : réservée aux praticiens, aucun nom envoyé, sans identifiants = repli.
 for(const s of ['operator_access_required','CODE_RE','configured:false','vald-api-external','prd-${REGION}-api-externalhumantrakv2','/v2022q2/teams/','/v2019q3/teams/'])
@@ -68,7 +65,7 @@ assert.ok(p.recos.length>=3&&p.hq.some(x=>x.ratio<0.5));
 const plan=buildLongevityPlan(results,{sex:'male',age:31});
 assert.ok(plan.capacities.some(c=>c.id==='mobility'),'capacité mobilité HumanTrak');
 assert.ok(!instrumentedRows(results).some(r=>r.id==='ht_hip_rotation'),'test hors parcours non affiché');
-const html=renderReport({results,answers:{},track:'complete',profile:{sex:'male',age:31},plan,perf:p,q:questionnaireScores({}),intake:null,sym,traj:null,
+const html=renderReport({results,answers:{},track:'performance',profile:{sex:'male',age:31},plan,perf:p,q:questionnaireScores({}),intake:null,sym,traj:null,
  room:{created_at:'2026-12-02T10:00:00Z'},patient:{},org:{name:'KŌMØ'},steps:STEPS,name:'Test',code:'HIRO-261202-01',age:31,operator:'x',tracks:TRACKS,protocol:PROTOCOL,qTiles:[]});
 assert.ok(html.includes('Bilan de mouvement')&&html.includes('Profil performance')&&html.includes('Symétrie gauche-droite')&&(html.match(/class="rp-page/g)||[]).length>=6);
 assert.ok(!/âge du mouvement/i.test(html.replace(/aucun « âge du mouvement »/gi,'')),'pas d’âge du mouvement');
@@ -76,4 +73,4 @@ assert.ok(!/âge du mouvement/i.test(html.replace(/aucun « âge du mouvement »
 assert.ok(release.includes("'consultation/index.html'")&&release.includes("'consultation/manifest.webmanifest'"));
 assert.ok(page.includes('./studio.js?v=')&&page.includes('noindex'));
 assert.ok(app.includes('href="./consultation/"'),'lien depuis PULSE');
-console.log('[pulse-consultation-ipad-qa] PASS protocole v3 (3 parcours, 23 étapes, animations), serveur synchronisé, VALD, questionnaires, performance, rapport, page /consultation/');
+console.log('[pulse-consultation-ipad-qa] PASS protocole v4 (Longévité + Performance, 31 étapes dont 4 retirées, animations), serveur synchronisé, VALD, questionnaires, performance, rapport, page /consultation/');

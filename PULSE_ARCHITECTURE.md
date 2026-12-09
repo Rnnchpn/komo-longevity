@@ -7,21 +7,21 @@ Ce fichier décrit ce qui est réellement en production. Il remplace les notes �
 | Couche | Emplacement | Rôle |
 | --- | --- | --- |
 | Application PULSE | `pulse-v14-src/` → `site/pulse-v14/` | Servie sur pulse.komolongevity.com (réécriture `middleware.js` et `vercel.json`). |
-| Caméra du cabinet | `pulse-v14-src/camera/` | Page iPhone : rejoint la consultation préparée sur l'ordinateur. |
-| Moteur de mouvement | `pulse-v14-src/motion-engine/` | Suivi de pose local, compteurs, équilibre, profil, voix, questionnaire. |
-| Protocole | `pulse-v14-src/motion-protocol.mjs` | **Source unique** : 13 étapes, consignes, bornes, motifs de non-réalisation. |
+| Console de consultation | `pulse-v14-src/consultation/` | **Seule console** (iPad) : dossier, consentement, tests, questionnaires, rapport. L'ancienne console ordinateur et la caméra iPhone ont été retirées le 10/12/2026. |
+| Questionnaires | `pulse-v14-src/motion-engine/intake-model.mjs` | Modèle des questionnaires (le suivi de pose iPhone et la voix ont été retirés avec l'ancienne console). |
+| Protocole | `pulse-v14-src/motion-protocol.mjs` | **Source unique** : parcours, étapes, consignes, bornes, motifs de non-réalisation. |
 | Serveur | `supabase/functions/motion-live-test/` | `index.ts` + `protocol.ts` (copie générée du protocole). |
 
 PULSE v12 et v13 ne sont plus publiées : `scripts/pulse-retire-legacy-generations.mjs` retire leurs dossiers du build et `vercel.json` redirige `/pulse-v12/*` et `/pulse-v13/*` vers pulse.komolongevity.com. `pulse-app/` et `pulse-v13-src/` restent des entrées de la chaîne de build, car des passes du site public en dépendent. Leur suppression complète demande un chantier dédié.
 
-## Protocole KŌMØ Motion
+## Protocole KŌMØ Longévité (v4.0.0, 10/12/2026)
 
-- Identifiant `KOMO_MOTION_V2`, version `2.0.0`, mode `CORE`.
-- Chaque consultation reçoit `progress.protocol` : identifiant, version, ordre des tests, appareils.
-- Chaque résultat porte `protocol` et `protocol_version`.
-- Un test non réalisé exige un motif : `safety`, `pain`, `refusal`, `device_unavailable`, `technical_error` ou `other`.
-- Les conditions d'acquisition sont saisies à l'étape 1 : chaussage et aide de marche. La distance pad–malléole est saisie au genou.
-- La trajectoire signale tout écart de chaussage, de version du protocole, de position du pad ou de source du comptage.
+- Identifiant `KOMO_MOTION_V4`, version `4.0.0`, mode `TRACKS`.
+- **Parcours Longévité** (standard, ≈ 90 min, 16 tests) : bilan sanguin, tension et fréquence cardiaque, composition corporelle et tour de taille, peau VISIA, posture et équilibre HumanTrak (appui sur un pied, semi-tandem, tandem), cheville et squat HumanTrak, préhension DynaMo, 5 levers de chaise, marche 4 m (habituelle et rapide), Timed Up and Go, marche 3D HumanTrak, lever de chaise 30 s.
+- **Option Performance** (≈ 60 min) : DynaMo complet, plateformes ForceDecks (sauts), mobilité HumanTrak.
+- Parcours retirés (`retired:true`) : « Complet » et « Longévité locomotrice ». Étapes retirées (`tracks:[]`) : Quiet Stand yeux ouverts et fermés, Sit to Stand sur plateformes, photographie posturale 3 vues. Elles restent décrites pour relire les anciens dossiers ; un dossier s'affiche avec les tests figés à sa préparation (`progress.protocol.test_order`).
+- Consentement `KOMO_CONSENT_V3` : ajoute l'accord pour les photos VISIA (`skin`). Le serveur accepte encore un consentement V2 pendant la transition.
+- Chaque résultat porte `protocol` et `protocol_version`. Un test non réalisé exige un motif : `safety`, `pain`, `refusal`, `device_unavailable`, `technical_error` ou `other`.
 
 Pour modifier le protocole :
 
