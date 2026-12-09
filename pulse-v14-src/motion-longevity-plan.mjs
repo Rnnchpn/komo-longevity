@@ -4,6 +4,10 @@
 // Sources des repères : EWGSOP2 (préhension, marche), AWGS 2019 (marche 1,0 m/s), Rikli & Jones / CDC STEADI
 // (lever de chaise 30 s), Araujo BJSM 2022 (appui unipodal 10 s), JOA (Two-Step), VALD (asymétrie > 10 %),
 // Alcazar 2020–2021 (puissance relative au lever de chaise : équation, seuils 2,6 / 2,1 W/kg, MCID).
+// v4.0.0 (10/12/2026) : 5 levers de chaise (EWGSOP2 > 15 s), Timed Up and Go (CDC STEADI ≥ 12 s), semi-tandem et
+// tandem (SPPB, 10 s), tension (ESH 2023), tour de taille (FID), HbA1c (ADA), glycémie à jeun (OMS), CRP ultrasensible
+// (AHA/CDC > 3 mg/L), Lp(a) (EAS 2022 > 125 nmol/L), vitamine D (< 20 ng/mL). Ces zones orientent la discussion avec
+// le médecin ; elles ne sont pas des diagnostics. Peau (VISIA) : centiles du logiciel, suivi personnel.
 import {stsRelativePower,stsRepsForPower,STS_POWER_LOW,STS_POWER_MCID} from './motion-protocol.mjs?v=20261203-consultation-3d';
 export const LONGEVITY_PLAN_VERSION='KOMO_LONGEVITY_PLAN_V1';
 export const ZONES={
@@ -51,6 +55,15 @@ export function assessCapacities(results={},profile={}){
  const speedZone=speed===null?'missing':speed<0.8?'priority':speed<1.0?'consolidate':'solid';
  const two=done(results,'two_step'),twoIdx=finite(two?.two_step_index)?two.two_step_index:null;
  const twoZone=twoIdx===null?(two?'follow':'missing'):twoIdx<1.1?'priority':twoIdx<1.3?'consolidate':'solid';
+ const fastSpeed=D(results,'gait_4m','gait_fast_speed_ms');
+ const tug=F(results,'tug','tug_s');
+ const tugZone=tug===null?'missing':tug>=12?'priority':tug>=10?'consolidate':'solid';
+ // 5 levers de chaise : force basse au-delà de 15 s (EWGSOP2) ; 12 à 15 s, à consolider.
+ const sts5=F(results,'sts_5x','sts5_time_s');
+ const sts5Zone=sts5===null?'missing':sts5>15?'priority':sts5>12?'consolidate':'solid';
+ // Pieds alignés (SPPB) : semi-tandem puis tandem, 10 s chacun.
+ const semi=F(results,'ht_tandem','semi_tandem_s'),tand=F(results,'ht_tandem','tandem_s');
+ const tandemZone=semi===null?'missing':semi<10?'priority':tand===null||tand<10?'consolidate':'solid';
  // Force des jambes
  const chair=V(results,'sts');
  const bi=bandIndex(age),chairSex=sex||'female';
@@ -97,7 +110,9 @@ export function assessCapacities(results={},profile={}){
  const asyms=[['Charge debout',qsAsym],['Lever sur plateformes',F(results,'fd_sts','fd_sts_asym_pct')],['Saut vertical',F(results,'fd_cmj','cmj_asym_pct')]].filter(([,v])=>v!==null);
  // Posture : photo de profil (complément 23/11/2026) ou ancien test caméra.
  const pp=done(results,'posture_photo')?.fields||null;
- const posture=pp?.pp_observation||done(results,'posture')?.observation||null;
+ const htp=done(results,'ht_posture')?.fields||null;
+ const posture=htp?.htp_observation||pp?.pp_observation||done(results,'posture')?.observation||null;
+ const shoulderTilt=finite(htp?.htp_shoulder_tilt_deg)?htp.htp_shoulder_tilt_deg:null,pelvisTilt=finite(htp?.htp_pelvis_tilt_deg)?htp.htp_pelvis_tilt_deg:null;
  const headFwd=finite(pp?.pp_head_forward_deg)?pp.pp_head_forward_deg:null;
  const symZones=[...lsis.map(([,v])=>v<80?'priority':v<90?'consolidate':'solid'),
   ...asyms.map(([,v])=>v>20?'priority':v>10?'consolidate':'solid'),
@@ -122,20 +137,25 @@ export function assessCapacities(results={},profile={}){
  const mobZone=dfZone!=='missing'?dfZone:mobilityMeasured?'follow':'missing';
 
  const capacities=[
-  {id:'walk',name:'Marche',zone:worst(speedZone,twoZone),
+  {id:'walk',name:'Marche',zone:worst(speedZone,twoZone,tugZone==='missing'?null:tugZone),
    why:'Chaque 0,1 m/s de vitesse de marche en plus est associé à 12 % de risque de décès en moins (34 485 personnes suivies). Elle progresse avec la marche rapide et la force des jambes.',
    measures:[measure('Vitesse de marche',speed===null?null:fr(speed,2),'m/s',speedZone,'repère : 1,0 m/s ou plus · priorité sous 0,8'),
+    ...(fastSpeed!==null?[measure('Vitesse de marche rapide',fr(fastSpeed,2),'m/s','follow','réserve de vitesse · suivi personnel')]:[]),
+    ...(tug!==null?[measure('Timed Up and Go',fr(tug,1),'s',tugZone,'repère : moins de 12 s · risque de chute à explorer à partir de 12 s')]:[]),
     ...(two?[measure('Two-Step (indice)',twoIdx===null?null:fr(twoIdx,2),'',twoZone,'repère : 1,3 ou plus · priorité sous 1,1')]:[])]},
-  {id:'legs',name:'Force des jambes',zone:worst(chairZone,powerZone==='missing'?null:powerZone),
+  {id:'legs',name:'Force des jambes',zone:worst(chairZone==='missing'?null:chairZone,powerZone==='missing'?null:powerZone,sts5Zone==='missing'?null:sts5Zone),
    why:'Se lever, monter un escalier, se relever : c’est la puissance des jambes qui garde autonome. Une puissance basse au lever de chaise est associée à un risque de décès plus que doublé sur 9 ans ; elle progresse en quelques semaines.',
-   measures:[measure('Levers de chaise en 30 s',chair,'levers',chairZone,'repère '+CHAIR_BANDS[bi]+' ans'+(age!==null&&age<60?' (le plus proche)':'')+' : '+standard+' levers ou plus · priorité sous '+below+sexNote),
+   measures:[...(sts5!==null?[measure('5 levers de chaise',fr(sts5,1),'s',sts5Zone,'repère : 15 s ou moins (consensus européen sur la sarcopénie) · solide sous 12 s')]:[]),
+    measure('Levers de chaise en 30 s',chair,'levers',chairZone,'repère '+CHAIR_BANDS[bi]+' ans'+(age!==null&&age<60?' (le plus proche)':'')+' : '+standard+' levers ou plus · priorité sous '+below+sexNote),
     measure('Puissance des jambes (estimée)',power===null?null:fr(power,1),'W/kg',powerZone,'repère : '+fr(powerLow,1)+' W/kg'+sexNote+' · calculée avec la taille'),
     measure('Temps pour se lever (plateformes)',tts===null?null:fr(tts,2),'s',tts===null?'missing':'follow','suivi personnel'),
     measure('Saut vertical · puissance',cmjPower===null?null:fr(cmjPower,1),'W/kg',cmjPower===null?'missing':'follow',
      (cmjHeight===null?'':'hauteur '+fr(cmjHeight,1)+' cm · ')+'mesurée par les plateformes · suivi personnel')]},
-  {id:'balance',name:'Équilibre',zone:worst(balZone,qsZone==='consolidate'?'consolidate':null)||balZone,
+  {id:'balance',name:'Équilibre',zone:worst(balZone==='missing'?null:balZone,qsZone==='consolidate'?'consolidate':null,tandemZone==='missing'?null:tandemZone),
    why:'Ne pas tenir 10 s sur un pied est associé à un risque de décès 1,8 fois plus élevé sur 7 ans (1 702 personnes suivies). L’équilibre s’entraîne : un quart de chutes en moins.',
    measures:[measure('Appui sur un pied (côté faible)',weak===null?null:fr(weak,1),'s',balZone,'repère : 10 s, maximum 30 s'),
+    ...(semi!==null?[measure('Pieds alignés · semi-tandem',fr(semi,1),'s',semi<10?'priority':'solid','repère : 10 s')]:[]),
+    ...(semi!==null&&semi>=10?[measure('Pieds alignés · tandem',tand===null?null:fr(tand,1),'s',tand===null?'missing':tand<10?'consolidate':'solid','repère : 10 s')]:[]),
     measure('Oscillations debout',qsVel===null?null:fr(qsVel,1),'mm/s',qsVel===null?'missing':'follow','suivi personnel'),
     measure('Yeux fermés / yeux ouverts',romberg===null?null:fr(romberg,1),'×',romberg===null?'missing':'follow','part de la vue · suivi personnel'),
     measure('Oscillations sur un pied (côté le plus instable)',slsVel===null?null:fr(slsVel,1),'mm/s',slsVel===null?'missing':'follow','essai tenu 30 s · suivi personnel'),
@@ -157,8 +177,10 @@ export function assessCapacities(results={},profile={}){
     measure('Plus grande asymétrie d’appui',largestAsym?fr(largestAsym[1],1):null,'%',largestAsym?(largestAsym[1]>20?'priority':largestAsym[1]>10?'consolidate':'solid'):'missing',
      largestAsym?largestAsym[0]+' · repère : 10 %':'repère : 10 %'),
     // Anciens tests caméra (avant v2.4) : affichés seulement s'ils ont été mesurés.
-    ...(posture?[measure('Posture de profil',posture==='apparent_offset'?'décalage apparent':posture==='neutral'?'alignement neutre':'non interprétable','',
-     posture==='apparent_offset'?'consolidate':posture==='neutral'?'solid':'follow',pp?'observation sur photo, relue par le praticien':'observation')]:[]),
+    ...(posture?[measure(htp?'Posture debout':'Posture de profil',posture==='apparent_offset'?'décalage apparent':posture==='neutral'?'alignement neutre':'non interprétable','',
+     posture==='apparent_offset'?'consolidate':posture==='neutral'?'solid':'follow',htp?'observation HumanTrak, relue par le praticien':pp?'observation sur photo, relue par le praticien':'observation')]:[]),
+    ...(shoulderTilt!==null?[measure('Inclinaison des épaules (HumanTrak)',fr(shoulderTilt,1),'°','follow','debout, de face · suivi personnel')]:[]),
+    ...(pelvisTilt!==null?[measure('Inclinaison du bassin (HumanTrak)',fr(pelvisTilt,1),'°','follow','debout, de face · suivi personnel')]:[]),
     ...(headFwd!==null?[measure('Avancée de la tête (photo de profil)',fr(headFwd,0),'°','follow','oreille par rapport à l’épaule · suivi personnel')]:[]),
     ...(arms!==null?[measure('Élévation des bras 30 s',arms,'mouvements','follow','suivi personnel')]:[])]}
  ];
@@ -172,6 +194,50 @@ export function assessCapacities(results={},profile={}){
    measure('Marche · flexion du genou en oscillation',gaitKnee===null?null:fr(gaitKnee,0),'°',gaitKnee===null?'missing':'follow','côté le plus faible · HumanTrak · suivi personnel'),
    measure('Marche · extension de hanche en fin d’appui',gaitHip===null?null:fr(gaitHip,0),'°',gaitHip===null?'missing':'follow','côté le plus faible · HumanTrak · suivi personnel'),
    measure('Rotation interne de hanche (côté le plus raide)',hipIr===null?null:fr(hipIr,0),'°',hipIr===null?'missing':'follow','HumanTrak · suivi personnel')]});
+// Cœur et métabolisme (v4.0.0) : constantes, composition corporelle et bilan sanguin. Listé seulement si mesuré.
+ const vit=done(results,'vitals')?.fields||{},bio=done(results,'blood_panel')?.fields||{},anth=done(results,'anthropometry')?.fields||{};
+ const num=x=>finite(x)?x:null;
+ const sys=num(vit.bp_sys_mmhg),dia=num(vit.bp_dia_mmhg),hrRest=num(vit.hr_rest_bpm);
+ const bpZone=sys===null||dia===null?'missing':sys>=140||dia>=90?'priority':sys>=130||dia>=85?'consolidate':'solid';
+ const waist=num(anth.waist_cm),waistCut=sex==='male'?[94,102]:[80,88];
+ const waistZone=waist===null?'missing':waist>=waistCut[1]?'priority':waist>=waistCut[0]?'consolidate':'solid';
+ const hba1c=num(bio.bio_hba1c_pct),glu=num(bio.bio_glucose_gl),crp=num(bio.bio_crp_mgl),lpa=num(bio.bio_lpa_nmol),vitd=num(bio.bio_vitd_ngml),apob=num(bio.bio_apob_gl);
+ const hbZone=hba1c===null?'missing':hba1c>=6.5?'priority':hba1c>=5.7?'consolidate':'solid';
+ const gluZone=glu===null?'missing':glu>=1.26?'priority':glu>=1.10?'consolidate':'solid';
+ const crpZone=crp===null?'missing':crp>3?'consolidate':'solid';
+ const lpaZone=lpa===null?'missing':lpa>125?'consolidate':'solid';
+ const vitdZone=vitd===null?'missing':vitd<20?'consolidate':'solid';
+ const fat=num(anth.body_fat_pct),muscle=num(anth.muscle_mass_kg),visc=num(anth.visceral_fat);
+ const cardioMeasures=[
+  ...(sys!==null&&dia!==null?[measure('Tension au repos',fr(sys,0)+'/'+fr(dia,0),'mmHg',bpZone,'repère : moins de 130/85 · hypertension à partir de 140/90')]:[]),
+  ...(hrRest!==null?[measure('Fréquence cardiaque au repos',fr(hrRest,0),'bpm','follow','suivi personnel')]:[]),
+  ...(waist!==null?[measure('Tour de taille',fr(waist,0),'cm',waistZone,'repère : moins de '+waistCut[0]+' cm'+(sex?'':' (sexe non précisé)'))]:[]),
+  ...(fat!==null?[measure('Masse grasse',fr(fat,1),'%','follow','balance à impédance · suivi personnel')]:[]),
+  ...(muscle!==null?[measure('Masse musculaire',fr(muscle,1),'kg','follow','balance à impédance · suivi personnel')]:[]),
+  ...(visc!==null?[measure('Graisse viscérale',fr(visc,1),'indice','follow','indice de la balance · suivi personnel')]:[]),
+  ...(hba1c!==null?[measure('HbA1c',fr(hba1c,1),'%',hbZone,'repère : moins de 5,7 %')]:[]),
+  ...(glu!==null?[measure('Glycémie à jeun',fr(glu,2),'g/L',gluZone,'repère : moins de 1,10 g/L')]:[]),
+  ...(apob!==null?[measure('Apolipoprotéine B',fr(apob,2),'g/L','follow','cible selon le risque global · avis médical')]:[]),
+  ...(lpa!==null?[measure('Lipoprotéine (a)',fr(lpa,0),'nmol/L',lpaZone,'repère : 125 nmol/L ou moins')]:[]),
+  ...(crp!==null?[measure('CRP ultrasensible',fr(crp,1),'mg/L',crpZone,'repère : 3 mg/L ou moins')]:[]),
+  ...(vitd!==null?[measure('Vitamine D',fr(vitd,0),'ng/mL',vitdZone,'repère : 20 ng/mL ou plus')]:[])];
+ if(cardioMeasures.length)capacities.push({id:'cardiometabolic',name:'Cœur et métabolisme',
+  zone:worst(...[bpZone,waistZone,hbZone,gluZone,crpZone,lpaZone,vitdZone].filter(z=>z!=='missing'))==='missing'?'follow':
+   worst(...[bpZone,waistZone,hbZone,gluZone,crpZone,lpaZone,vitdZone].filter(z=>z!=='missing')),
+  why:'La tension, le tour de taille, la glycémie et l’inflammation pèsent directement sur le risque cardiovasculaire, première cause de perte d’années en bonne santé. Ils progressent avec l’activité, l’alimentation et le sommeil ; votre médecin décide s’il faut aller plus loin.',
+  measures:cardioMeasures});
+ // Peau (VISIA) : centiles par rapport aux personnes de même âge et même type de peau ; plus haut = mieux.
+ const vs=done(results,'visia_skin')?.fields||null;
+ if(vs){
+  const feats=[['Taches','visia_spots_pct'],['Rides','visia_wrinkles_pct'],['Texture','visia_texture_pct'],['Pores','visia_pores_pct'],
+   ['Zones rouges','visia_red_pct'],['Taches UV','visia_uv_pct'],['Taches brunes','visia_brown_pct'],['Porphyrines','visia_porphyrins_pct']]
+   .filter(([,k])=>finite(vs[k])).map(([l,k])=>[l,vs[k]]).sort((a,b)=>a[1]-b[1]);
+  const skinAge=num(vs.visia_skin_age);
+  capacities.push({id:'skin',name:'Peau',zone:'follow',
+   why:'La peau du visage reflète l’exposition au soleil, au tabac et à l’inflammation. Ses centiles VISIA servent de point de départ pour suivre l’effet de la protection solaire et des soins.',
+   measures:[...feats.slice(0,3).map(([l,v])=>measure(l,fr(v,0),'centile','follow','par rapport à votre âge · plus haut = mieux')),
+    ...(skinAge!==null?[measure('Âge de peau (VISIA)',fr(skinAge,0),'ans','follow',age!==null?'âge réel '+age+' ans':'suivi personnel')]:[])]});
+ }
  // Jauges du passeport (23/11/2026) : valeur du patient sur une échelle à trois zones (priorité, à consolider,
  // solide) et objectif à 6 semaines, avec les mêmes seuils que les zones ci-dessus. Plus haut = mieux pour toutes.
  const G=(value,min,max,cuts,unit,decimals,target,label)=>value===null||value===undefined?null:
@@ -246,7 +312,7 @@ const EX={
   progression:'+5 min par semaine jusqu’à 30–45 min.',caution:'Adapter à la fatigue et aux symptômes.'})
 };
 const BY_CAPACITY={walk:['brisk','lunge'],legs:['chair','calf'],balance:['stand','tandem'],strength:['grip','knee'],symmetry:['hip','posture'],mobility:['ankle','squatmob']};
-const RELEVANCE=['walk','legs','balance','strength','symmetry','mobility'];
+const RELEVANCE=['walk','legs','balance','strength','symmetry','mobility','cardiometabolic','skin'];
 
 // Objectifs calés sur la reproductibilité (22/11/2026) : un objectif plus petit que la marge d'erreur
 // de la mesure ne pourrait pas être distingué du hasard au contrôle. Marche 0,1 m/s, chaise 2 levers,
@@ -277,6 +343,7 @@ function objective(c,ctx){
   if(ctx.dfGap!==null&&ctx.dfGap>=5)return 'Écart de dorsiflexion gauche-droite < 5°';
   return 'Garder la mobilité de cheville et de hanche';
  }
+ if(c.id==='cardiometabolic')return 'À revoir avec votre médecin : '+c.measures.filter(m=>['priority','consolidate'].includes(m.zone)).map(m=>m.label.replace(/^(Tension|Tour|Glycémie|Vitamine|Lipoprotéine)/,x=>x.toLowerCase())).join(', ');
  if(c.id==='symmetry'){
   if(ctx.weakestLsi&&ctx.weakestLsi[1]<90)return ctx.weakestLsi[0]+' : côté faible ≥ 90 % du côté fort';
   if(ctx.largestAsym&&ctx.largestAsym[1]>10)return ctx.largestAsym[0]+' : asymétrie ≤ 10 %';
@@ -301,7 +368,7 @@ export function buildLongevityPlan(results={},profile={}){
   const offsetOnly=context.posture==='apparent_offset'&&!(context.weakestLsi&&context.weakestLsi[1]<90)&&!(context.largestAsym&&context.largestAsym[1]>10);
   return offsetOnly?[b,a]:[a,b]};
  const legsZone=capacities.find(c=>c.id==='legs')?.zone;
- priorities.forEach((p,i)=>{const [a,b]=order(p.id);add(a,p.zone);if(i===0&&priorities.length<3)add(b,p.zone);});
+ priorities.forEach((p,i)=>{if(!BY_CAPACITY[p.id])return;const [a,b]=order(p.id);add(a,p.zone);if(i===0&&priorities.length<3)add(b,p.zone);});
  add('chair',ZONES[legsZone]?.rank>=2?legsZone:'solid');
  for(const id of ['legs','balance','strength','symmetry','walk']){
   const zone=capacities.find(c=>c.id===id)?.zone||'solid';

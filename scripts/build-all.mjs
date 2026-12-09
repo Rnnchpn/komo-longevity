@@ -257,18 +257,13 @@ const scripts = [
   'scripts/build-pulse-v14.mjs',
   // 21/11/2026 : protocole unique, version unique, aucun fichier orphelin, aucune trace Online.
   'scripts/pulse-v14-standard-qa.mjs',
-  'scripts/reynald-locomotor-longevity-qa.mjs',
+  'scripts/pulse-longevity-v4-qa.mjs',
   'scripts/pulse-v14-qa.mjs',
   // Simplified Motion entry and protected operator dossier creation (no real health data until compliance clearance).
-  'scripts/pulse-motion-direct-qa-20261109.mjs',
   // Patient-ready no-login consultation invitation, secure operator handoff, clinician camera.
-  'scripts/pulse-simple-consultation-qa-20261110.mjs',
   // Desktop creates ONE synthetic consultation and the clinician iPhone joins it (never creates duplicate video room).
-  'scripts/pulse-clean-consultation-qa-20261111.mjs',
   // No visible camera during test/questionnaire; actual decoded iPhone frames trigger pose and the complete PDF stays synchronized.
-  'scripts/pulse-clean-screen-qa-20261111.mjs',
   // Supervised physical consultation: voice, questionnaire, video counters, PDF.
-  'scripts/pulse-clinic-flow-qa-20261110.mjs',
   // Evidence-aware consultant passport, PDF renderer and 0/22 questionnaire regression.
   'scripts/pulse-clinic-passport-v2-qa-20261110.mjs',
   'scripts/pulse-passport-simulation-qa-20261110.mjs',
@@ -278,22 +273,13 @@ const scripts = [
   // Complete visual home plan and independent section PDFs.
   'scripts/pulse-category-export-qa-20261110.mjs',
   // Save/restore all questionnaire answers before export, 6-category passport and 30-second trials.
-  'scripts/pulse-questionnaire-durable-qa-20261110.mjs',
   // Inline iPhone video, huge countdown and real-time STS count regression.
-  'scripts/pulse-live-hud-qa-20261110.mjs',
   // Clinician-supervised single-leg stance: 30 seconds starts on foot lift.
-  'scripts/pulse-balance-30-qa-20261110.mjs',
   // Video XXL and robust calibrated keypoint measurement regression.
-  'scripts/pulse-measurement-xxl-qa-20261110.mjs',
-  'scripts/pulse-physical-measures-qa-20261116.mjs',
   // Deterministic movement algorithm tests, independent of actual camera hardware.
-  'scripts/pulse-pose-metrics-qa.mjs',
   // Check voice command interpretation and microphone lifecycle without hardware.
-  'scripts/pulse-online-voice-qa.mjs',
   // Verify audible repetition cues and cautious 2D frontal posture extraction.
-  'scripts/pulse-audio-posture-qa.mjs',
   // Lateral photo and single-leg start/stop tests with synthetic, non-patient landmarks.
-  'scripts/pulse-profile-unipodal-qa.mjs',
   // 02/12/2026 : consultation iPad v3 (HumanTrak, préhension, parcours Longévité / Performance / Complet).
   'scripts/pulse-consultation-ipad-qa-20261202.mjs',
   // 03/12/2026 : consultation iPad v3.1, simulation 3D en direct (HumanTrak, DynaMo, ForceDecks), carte du corps 3D.

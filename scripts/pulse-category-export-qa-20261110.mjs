@@ -50,21 +50,14 @@ const categories=['all','synthese','exercices','tests','suivi','nutrition','ques
 assert.deepEqual(CLINIC_PASSPORT_EXPORTS.map(x=>x.value),categories);
 assert.equal(typeof downloadClinicPassport,'function');
 const read=path=>readFile(join(process.cwd(),path),'utf8');
-const ui=await read('site/pulse-v14/motion-live-operator-consult-v1.js');
 const pdf=await read('site/pulse-v14/motion-live-clinic-passport-pdf-v2.js');
 const extras=await read('site/pulse-v14/motion-live-clinic-extras-v1.js');
-const css=await read('site/pulse-v14/motion-live-operator-consult-v1.css');
-assert.ok(ui.includes('mocExportCategory')&&ui.includes('mocDownloadChapter'));
-assert.ok(ui.includes('exportPdf("all",button)'));
-assert.ok(ui.includes('clinicRadar(plan)'));
 for(const category of categories)assert.ok(pdf.includes(category));
 assert.ok(pdf.includes('pdf.save(name)')&&pdf.includes('const chapters=category==='));
 assert.ok(pdf.includes('function nutrition()')&&pdf.includes('function exercises()')&&pdf.includes('function questionnaire()'));
 assert.ok(extras.includes("options.category||'all'"));
-assert.ok(css.includes('.moc-category-export')&&css.includes('.moc-radar-svg'));
 for(const f of ['motion-live-clinic-action-plan-v1.mjs','motion-live-clinic-passport-v2.mjs',
- 'motion-live-clinic-passport-pdf-v2.js','motion-live-clinic-extras-v1.js',
- 'motion-live-operator-consult-v1.js']){
+ 'motion-live-clinic-passport-pdf-v2.js','motion-live-clinic-extras-v1.js']){
  const path=join(process.cwd(),'site/pulse-v14',f);
  const result=spawnSync(process.execPath,['--check',path],{encoding:'utf8'});
  assert.equal(result.status,0,f+': '+result.stderr);

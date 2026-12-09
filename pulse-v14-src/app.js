@@ -1,5 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
-import { STEPS as PROTOCOL_STEPS } from './motion-protocol.mjs?v=20261203-consultation-3d';
+import { PROTOCOL, TRACKS, ACTIVE_TRACK_IDS } from './motion-protocol.mjs?v=20261203-consultation-3d';
 
 const SUPABASE_URL='https://uqlolefsiktbznnymriy.supabase.co';
 const SUPABASE_KEY='sb_publishable_3sUsinfJ_nMFI44OXozkKQ_jmGG8w7n';
@@ -10,10 +10,9 @@ let recoveryActive=recoveryLinkDetected;
 const PATIENT_NAV=[['home','Mon espace']];
 // Navigation praticien : trois entrées. La console (#operator) prolonge « Consultation ».
 const PRO_NAV=[['live','Consultation'],['patients','Patients'],['appointments','Rendez-vous']];
-const PRO_ROUTES=['live','operator','patients','appointments'];
-const navActive=id=>S.route===id||(id==='live'&&S.route==='operator');
+const PRO_ROUTES=['live','patients','appointments'];
+const navActive=id=>S.route===id;
 // Étapes de consultation : source unique motion-protocol.mjs (ordre, libellés, appareils).
-const OP_STEPS=PROTOCOL_STEPS.map(x=>[x.id,x.trials,x.title,x.device]);
 // Centre réel : dossiers nominatifs depuis le 23/11/2026 (prénom, nom, e-mail + code HIRO pour VALD). Centre test : dossiers fictifs.
 const isProductionCenter=()=>S.org?.clinical_data_status==='production_enabled';
 const consultablePatient=p=>!!p&&p.status==='active'&&(p.data_classification==='synthetic'||(p.data_classification==='health_data'&&isProductionCenter()));
@@ -31,7 +30,7 @@ const hasPro=()=>['professional','admin'].includes(S.role);
 const isOnlineTester=()=>S.user?.id==='eef2c1ed-3872-47a7-84da-0f70b975c96f'&&Boolean(S.user?.email_confirmed_at)&&S.role==='admin';
 const patientName=()=>S.patient?([S.patient.preferred_name||S.patient.first_name,S.patient.last_name].filter(Boolean).join(' ')||S.profile?.display_name||''):(S.profile?.display_name||'');
 const firstName=()=>patientName().split(' ')[0]||'Bonjour';
-const route=()=>location.hash.replace(/^#/,'')||((hasPro()&&S.mode==='pro')?'operator':'home');
+const route=()=>location.hash.replace(/^#/,'')||((hasPro()&&S.mode==='pro')?'live':'home');
 const score=()=>S.scores[0]||null;
 const subs=()=>score()?.subscores||{};
 const qdone=()=>S.questionnaires.filter(x=>x.status==='completed'||Number(x.completeness||0)>=100).length;
@@ -321,7 +320,7 @@ function shell(){
       await refresh();
     };
     const logout=$('#p-logout');
-    if(logout)logout.onclick=async()=>{window.dispatchEvent(new Event('pulse:operator-signout'));await sb.auth.signOut();location.hash='';authView()};
+    if(logout)logout.onclick=async()=>{await sb.auth.signOut();location.hash='';authView()};
     $('#pulse-mobile-start-motion')?.addEventListener('click',async event=>{
       const button=event.currentTarget;
       if(button.disabled)return;
@@ -356,20 +355,19 @@ function shell(){
   if(S.mode==='pro')document.querySelector('.app-shell').dataset.org=String(S.org?.id||'');
   document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.route});
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=async()=>{if(b.disabled||!hasPro())return;const next=b.dataset.mode;if(next==='patient'&&!S.ownPatient)return;S.mode=next;localStorage.setItem('komo_v14_mode',next);history.replaceState(null,'',location.pathname+location.search+'#'+(next==='pro'?'operator':'home'));await refresh()});
-  $('#logout').onclick=async()=>{window.dispatchEvent(new Event('pulse:operator-signout'));await sb.auth.signOut();location.hash='';authView()};
+  $('#logout').onclick=async()=>{await sb.auth.signOut();location.hash='';authView()};
   $('#pulse-mobile-logout').onclick=$('#logout').onclick;
   $('#centerSwitch')?.addEventListener('change',async event=>{
     const next=S.memberships.find(m=>m.organization_id===event.target.value);
     if(!next||next.organization_id===S.org?.id)return;
-    window.dispatchEvent(new Event('pulse:operator-signout'));
+    
     localStorage.setItem('komo_v14_org',next.organization_id);localStorage.removeItem('komo_v14_patient');
     S.membership=next;S.org=next.organizations;S.patient=null;
     await loadPro();render();toast('Lieu de consultation : '+next.organizations.name);
   });
   $('#pulse-mobile-start-motion')?.addEventListener('click',()=>{
-    // v2.4 (22/11/2026) : plus de caméra. Sur téléphone, le praticien ouvre la console (chrono de marche au toucher).
-    // L'ancienne page /camera/ reste accessible directement (Human Track plus tard) ; elle ne demande pas de dossier.
-    location.hash='operator';render();
+    // v4.0.0 : la consultation se fait sur la console iPad.
+    location.href='./consultation/';
   });
 }
 function heading(title,over='KŌMØ PULSE'){ $('#pageTitle').textContent=title;$('#pageOverline').textContent=over }
@@ -731,8 +729,6 @@ function patients(){
           throw Error(patientErrorText(info));
         }
         localStorage.setItem('komo_v14_patient',data.patient.id);
-        // Le dossier créé ouvre directement sa consultation (aucun clic supplémentaire).
-        sessionStorage.setItem('komo_autostart_patient',data.patient.id);
         await loadPro();
         location.hash='live';
         toast(real?'Dossier '+body.first_name+' '+body.last_name+' ('+code+') créé · ouverture de la consultation.':'Dossier créé · ouverture de la consultation.');
@@ -764,57 +760,21 @@ function patients(){
     if(noResult)noResult.hidden=!(query&&count===0);
   });
 }
-// Test-only live pairing monitor. Backend verifies the operator JWT and org membership.
-const MOTION_LIVE_ENDPOINT='https://uqlolefsiktbznnymriy.supabase.co/functions/v1/motion-live-test';
-let motionLiveTimer=null,motionLiveFetching=false,motionLiveSignature='';
-const liveRoomSeen=new Map();
-// Libellé d'un dossier : prénom et nom ; le code seul pour un ancien dossier pseudonymisé.
-const patientLabel=p=>nameOf(p)||codeOf(p);
-let operatorLiveTimer=null;
-async function motionLiveAPI(body){
-  const {data:{session}}=await sb.auth.getSession();
-  if(!session?.access_token)throw Error('Session Operator expirée. Connectez-vous à nouveau.');
-  const payload=S.org?.id&&!body.organization_id?{...body,organization_id:S.org.id}:body;
-  const res=await fetch(MOTION_LIVE_ENDPOINT,{method:'POST',cache:'no-store',headers:{
-    'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token
-  },body:JSON.stringify(payload)});
-  let data={};try{data=await res.json()}catch{throw Error('Réponse serveur illisible.')}
-  if(!res.ok||data.error){
-   const explain={
-    consultation_already_pending:'Une consultation est déjà ouverte. Réinitialise les essais en cours avant de recommencer.',
-    consultation_not_prepared:'Crée d’abord la consultation sur ton ordinateur.',
-    synthetic_patient_required:'Ce dossier n’est pas autorisé dans ce lieu : en démonstration, uniquement des dossiers fictifs ; en consultation réelle, uniquement les dossiers du centre.',
-    center_unavailable:'Ce lieu de consultation n’est pas ouvert dans PULSE.',
-    checkin_test_only:'La préparation par QR code est réservée à la démonstration.',
-    reset_close_failed:'La clôture des consultations en cours a échoué. Réessaie.',
-    invalid_instrumented_entry:'Valeur hors limites ou incomplète : vérifie la saisie VALD.',
-    operator_session_mismatch:'La consultation ne correspond pas au dossier sélectionné.',
-    reset_delete_failed:'Le nettoyage a échoué. Réessaie depuis la page Nouvelle consultation.',
-    camera_pairing_retry:'La caméra est en cours de connexion. Réessaie dans un instant.'
-   };
-   throw Error(explain[data.error]||data.error||'Serveur indisponible.');
-  }
-  return data;
-}
-async function openOperatorCamera(sessionId,containerId){
-  try{
-    const camera=await import('./motion-live-operator-video-v1.js?v=20261203-consultation-3d');
-    await camera.openMotionOperatorVideo({sessionId,signal:motionLiveAPI,containerId});
-  }catch(error){console.error('[Operator camera]',error);toast(error.message||'Connexion caméra momentanément indisponible.')}
-}
-// Préparation de la salle — protocole Motion 3.0, stations A / H / B / C.
-// Les coches sont mémorisées localement pour la journée ; elles ne remplacent pas le contrôle opérateur.
-const ROOM_PREP=[
- ['dynamo','<b>DynaMo Plus</b> chargé, poignée et pads disponibles, table d’examen libre'],
- ['humantrak','<b>HumanTrak</b> allumé, profil associé au code dossier, zone de capture dégagée (≈ 3 × 3 m), éclairage sans contre-jour'],
- ['humantrak_custom','<b>HumanTrak · test personnalisé KŌMØ</b> « Marche de profil » disponible dans Test Library si le parcours inclut ht_gait'],
- ['forcedecks','<b>ForceDecks</b> : les deux plateformes allumées, appairées à l’application, posées à plat et calibrées'],
- ['height','<b>Taille</b> : toise ou ruban fixé au mur'],
+// Consultation (v4.0.0, 10/12/2026) : une seule console, l'iPad /consultation/ (protocole KŌMØ Longévité).
+// L'ancienne console sur ordinateur, la caméra iPhone et les invitations par QR code sont retirées : elles faisaient
+// doublon avec l'iPad. Les dossiers déjà réalisés s'ouvrent dans l'historique de la console iPad.
+const CONSULT_PREP=[
+ ['lab','<b>Bilan sanguin</b> : compte rendu du laboratoire reçu (prise de sang à jeun 7 à 10 jours avant)'],
+ ['vitals','<b>Tensiomètre</b> validé et <b>oxymètre</b> prêts, chaise avec dossier pour les 5 minutes de repos'],
+ ['scale','<b>Balance à impédance</b>, toise murale et mètre ruban'],
+ ['visia','<b>VISIA</b> allumée, profil au code dossier (avant tout effort)'],
+ ['humantrak','<b>HumanTrak</b> allumé, zone de capture dégagée (≈ 3 × 3 m), éclairage sans contre-jour'],
+ ['dynamo','<b>DynaMo Plus</b> chargé, poignée de préhension'],
  ['chair','<b>Chaise</b> d’environ 43 cm, sans accoudoirs, calée contre le mur'],
- ['walkway','<b>Couloir</b> : ligne de départ, ligne à 4 m, repère à 6 m (scotch au sol)']
+ ['walkway','<b>Couloir</b> : départ, ligne à 4 m, repère à 6 m ; repère à 3 m pour le Timed Up and Go']
 ];
-function bindRoomPrep(){
- const key='komo_room_prep_'+new Date().toISOString().slice(0,10);
+function bindConsultPrep(){
+ const key='komo_room_prep_v4_'+new Date().toISOString().slice(0,10);
  let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
  const boxes=[...document.querySelectorAll('[data-prep]')];
  const count=()=>{const n=boxes.filter(b=>b.checked).length;const el=$('#opPrepCount');
@@ -823,349 +783,30 @@ function bindRoomPrep(){
   try{localStorage.setItem(key,JSON.stringify(saved))}catch{};count()}});
  count();
 }
-function motionLiveMonitor(){
-  heading('Consultation',isProductionCenter()?'Consultation réelle':'Démonstration');
-  const real=isProductionCenter();
-  $('#view').innerHTML=`<div class="op-live-dashboard" data-live-state="start">
-    <a class="op-ipad-entry" href="./consultation/"><span><b>Consultation iPad · protocole 3.0</b><small>HumanTrak, DynaMo et ForceDecks, parcours Longévité, Performance ou Complet, questionnaires sur l’iPad et rapport complet.</small></span><span class="button primary">Ouvrir</span></a>
-    <ol class="op-journey" aria-label="Étapes de la consultation">
-      <li data-journey="patient"><b>1</b><span>Patient</span></li>
-      <li data-journey="tests"><b>2</b><span>Tests</span></li>
-      <li data-journey="questionnaire"><b>3</b><span>Questionnaire</span></li>
-      <li data-journey="report"><b>4</b><span>Rapport</span></li>
-    </ol>
-    <header class="op-live-head"><div><h2>Nouvelle consultation</h2><p>Choisis le dossier du participant. Le parcours supervisé regroupe DynaMo, HumanTrak, ForceDecks et marche ; aucune liaison iPhone n’est nécessaire.</p></div><button type="button" class="button secondary" id="opLiveRefresh">Actualiser</button></header>
-    <section class="op-start-panel"><div><h3>Qui consultes-tu ?</h3><p>${real?'Code dossier du patient présent (créé dans Patients).':'Dossier fictif de démonstration.'}</p></div><label>${real?'Patient (code dossier)':'Patient de démonstration'}<select id="opLivePatientChoice"></select></label><button type="button" class="button primary" id="opLiveBegin">Démarrer la consultation</button><button type="button" class="button secondary" id="opLiveNewConsult">Nouveau patient · classique ou flash</button><p class="op-start-help" id="opLiveStartHelp" role="status">Une seule consultation à la fois · les bilans terminés restent archivés.</p></section>
-    <section class="op-prep" aria-label="Préparer la salle"><div class="op-prep-head"><h3>Salle prête ?</h3><span id="opPrepCount"></span></div>
-      <p>À vérifier avant la session. Ordre des stations : DynaMo assis, HumanTrak (mobilité et marche 3D), ForceDecks, marche chronométrée et lever de chaise.</p>
-      <ul class="op-prep-list">${ROOM_PREP.map(([id,label])=>'<li><label><input type="checkbox" data-prep="'+id+'"><span>'+label+'</span></label></li>').join('')}</ul>
-    </section>
-    <section class="op-checkin-section op-rooms-section"><h3>Consultation en cours</h3><div id="opLiveRooms" aria-live="polite"><p>Recherche de la consultation…</p></div></section>
-    <div class="op-live-toolbar"><span id="opLiveCount" aria-live="polite">Synchronisation…</span><button type="button" class="button secondary" id="opLiveReset">${real?'Clore les consultations en cours':'Réinitialiser les essais en cours'}</button><button type="button" class="button secondary" id="opLiveNewPatient">Gérer les dossiers</button></div>
-    <details class="op-live-advanced" ${real?'hidden':''}><summary>Option avancée : préparation fictive par QR code</summary><button type="button" class="button secondary" id="opLiveCreateCheckin">Créer une invitation fictive</button>
-    <div id="opLiveInvite" class="op-checkin-invitation" hidden></div>
-    <section class="op-checkin-section"><h3>Préparations reçues</h3><div id="opCheckinQueue" aria-live="polite"><p>Recherche des préparations…</p></div></section></details>
-    <p class="op-live-caution">${real?'Session réelle supervisée : les résultats sont relevés dans les applications VALD (DynaMo, HumanTrak, ForceDecks) puis saisis et validés dans Pulse. Vérifie le code dossier, le consentement et chaque mesure avant validation.':'Démonstration : les valeurs sont saisies manuellement depuis les applications VALD. Dossiers fictifs uniquement ; résultats exploratoires confirmés par l’opérateur.'}</p>
-  </div>`;
-  $('#opLiveRefresh').onclick=()=>loadMotionLiveRooms(true);
-  bindRoomPrep();
-  const demoPatients=S.patients.filter(consultablePatient);
-  const patientChoice=$('#opLivePatientChoice');
-  if(patientChoice){
-   patientChoice.innerHTML=demoPatients.map(p=>'<option value="'+esc(p.id)+'">'+esc(patientLabel(p))+'</option>').join('');
-   if(consultablePatient(S.patient)&&demoPatients.some(p=>p.id===S.patient.id))patientChoice.value=S.patient.id;
-   // Préselection pratique : Marcel uniquement si un seul dossier actif correspond exactement au prénom.
-   // Aucun dossier n'est créé automatiquement et le démarrage reste une action explicite de l'opérateur.
-   const marcelMatches=demoPatients.filter(p=>String(p.preferred_name||p.first_name||'').trim().toLocaleLowerCase('fr-FR')==='marcel');
-   if(marcelMatches.length===1){
-    patientChoice.value=marcelMatches[0].id;
-    $('#opLiveStartHelp').textContent='Dossier Marcel présélectionné : vérifie le code dossier et le consentement avant de démarrer.';
-   }else if(marcelMatches.length>1){
-    $('#opLiveStartHelp').textContent='Plusieurs dossiers Marcel : sélectionne manuellement le bon dossier avant de démarrer.';
-   }
-   if(!demoPatients.length){
-    $('#opLiveBegin').disabled=true;
-    $('#opLiveStartHelp').textContent=isProductionCenter()?'Aucun dossier : crée d’abord le dossier du patient dans Patients (code + année de naissance).':'Aucun dossier fictif : crée un dossier de démonstration dans Patients.';
-   }
-  }
-  $('#opLiveBegin').onclick=async()=>{
-   const button=$('#opLiveBegin'),patientId=$('#opLivePatientChoice')?.value||'';
-   const patient=S.patients.find(p=>p.id===patientId&&consultablePatient(p));
-   if(!patient)return toast(isProductionCenter()?'Sélectionne le dossier du patient.':'Sélectionne un dossier fictif actif.');
-   button.disabled=true;button.textContent='Création de la consultation…';
-   try{
-    const active=await motionLiveAPI({action:'operator_list'});
-    if((active.sessions||[]).some(x=>x.operator_user_id===S.user?.id&&
-      ['waiting','ready','active'].includes(x.status)&&x.progress?.kind==='physical_consultation')){
-     toast('Une consultation est déjà prête. Utilise-la ou réinitialise les essais en cours.');
-     await loadMotionLiveRooms(true);return;
-    }
-    const result=await sb.rpc('start_pulse_operator_session_v1',
-      {p_patient_id:patientId,p_assessment_id:null});
-    if(result.error||!result.data?.session_id)throw Error(result.error?.message||'Impossible de préparer le bilan.');
-    const prepared=await motionLiveAPI({action:'operator_consultation_prepare',
-      patient_id:patientId,operator_session_id:result.data.session_id});
-    if(prepared.session_id)sessionStorage.setItem('komo_motion_consult_room_'+patientId,prepared.session_id);
-    localStorage.setItem('komo_v14_patient',patientId);
-    $('#opLiveStartHelp').textContent='✓ Consultation prête · ouverture des tests.';
-    toast('Consultation créée · les tests s’ouvrent.');
-    // Sans caméra (v2.4) : la console de tests s'ouvre directement.
-    clearInterval(motionLiveTimer);motionLiveTimer=null;
-    await loadPro();location.hash='operator';render();return;
-   }catch(error){toast(error.message||'Création impossible.')}
-   finally{if(button.isConnected){button.disabled=false;button.textContent='Démarrer la consultation'}}
-  };
-  $('#opLiveReset').onclick=async()=>{
-   if(!confirm(isProductionCenter()?'Clore les consultations non terminées ? Rien n’est supprimé : les rapports terminés restent dans le dossier.':'Supprimer les essais fictifs non terminés ? Les rapports terminés seront conservés.'))return;
-   const button=$('#opLiveReset');button.disabled=true;
-   try{
-    const result=await motionLiveAPI({action:'operator_reset_demo_sessions'});
-    sessionStorage.removeItem('komo_pending_motion_checkin');
-    motionLiveSignature='';
-    $('#opLiveStartHelp').textContent=result.closed!==undefined?'✓ '+result.closed+' consultation(s) close(s). Nouvelle consultation possible.':'✓ '+result.removed+' session(s) supprimée(s). Nouvelle consultation possible.';
-    await loadMotionLiveRooms(true);
-    toast('Essais nettoyés. Tu peux recommencer.');
-   }catch(error){toast(error.message||'Réinitialisation impossible.')}
-   finally{if(button.isConnected)button.disabled=false}
-  };
-
-  $('#opLiveCreateCheckin').onclick=async()=>{
-    const button=$('#opLiveCreateCheckin');button.disabled=true;
-    try{
-      const r=await motionLiveAPI({action:'operator_checkin_invite'});
-      const invite=$('#opLiveInvite');if(!invite)return;
-      invite.hidden=false;
-      invite.innerHTML='<strong>Invitation prête</strong><p>Ouvre ce lien sur une tablette ou transmets-le au participant pour qu’il prépare son dossier fictif sans compte.</p>'+
-       '<canvas id="opLiveInviteQr" width="176" height="176" aria-label="QR code pour ouvrir la préparation sur tablette" hidden></canvas>'+
-       '<input id="opLiveInviteUrl" readonly value="'+esc(r.url)+'" aria-label="Lien de préparation">'+
-       '<div class="op-live-actions"><button type="button" class="button primary" id="opLiveInviteCopy">Copier le lien</button>'+
-       '<a class="button secondary" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">Ouvrir le formulaire</a></div>';
-      // Generate QR locally in-browser: the invitation token is never sent to an external QR API.
-      void import('https://esm.sh/qrcode@1.5.4').then(async module=>{
-       const qr=module.default?.toCanvas||module.toCanvas;
-       const canvas=$('#opLiveInviteQr');
-       if(canvas&&typeof qr==='function'){
-        await qr(canvas,r.url,{width:176,margin:2,color:{dark:'#203e32',light:'#ffffff'}});
-        canvas.hidden=false;
-       }
-      }).catch(()=>{});
-      $('#opLiveInviteCopy').onclick=async()=>{
-       try{await navigator.clipboard.writeText(r.url);toast('Lien de préparation copié.')}
-       catch{const input=$('#opLiveInviteUrl');input?.select();toast('Sélectionne et copie le lien.')}
-      };
-      toast('Invitation créée. Le participant peut commencer.');
-      loadMotionLiveRooms(true);
-    }catch(error){toast('Préparation impossible : '+(error.message||'réessayer'))}
-    finally{button.disabled=false}
-  };
-
-  if($('#opLiveCopyCameraLink'))$('#opLiveCopyCameraLink').onclick=async()=>{
-    const url='https://pulse.komolongevity.com/camera/';
-    try{await navigator.clipboard.writeText(url);toast('Lien caméra copié. Ouvre-le sur ton iPhone.')}
-    catch{window.prompt('Copie ce lien sur ton iPhone :',url)}
-  };
-  $('#opLiveNewPatient').onclick=()=>{clearInterval(motionLiveTimer);motionLiveTimer=null;location.hash='patients'};
-  $('#opLiveNewConsult').onclick=()=>{clearInterval(motionLiveTimer);motionLiveTimer=null;sessionStorage.setItem('komo_open_new_patient','1');location.hash='patients'};
-  // Dossier tout juste créé : la consultation démarre seule.
-  const autostart=sessionStorage.getItem('komo_autostart_patient');
-  if(autostart&&patientChoice&&[...patientChoice.options].some(o=>o.value===autostart)){
-   sessionStorage.removeItem('komo_autostart_patient');
-   patientChoice.value=autostart;
-   setTimeout(()=>{if(!$('#opLiveBegin')?.disabled)$('#opLiveBegin')?.click()},80);
-  }
-  clearInterval(motionLiveTimer);motionLiveSignature='';
-  loadMotionLiveRooms(true);
-  motionLiveTimer=setInterval(()=>loadMotionLiveRooms(false),2400);
-}
-async function loadMotionLiveRooms(force=false){
- if(motionLiveFetching||location.hash!=='#live')return;
- const host=$('#opLiveRooms');if(!host)return;
- motionLiveFetching=true;
- try{
-  const data=await motionLiveAPI({action:'operator_list'});
-  const owned=(data.sessions||[]).filter(x=>x.operator_user_id===S.user?.id);
-  const rooms=owned.filter(x=>x.progress?.camera_owner==='operator'&&['waiting','ready','active'].includes(x.status));
-  const checkins=owned.filter(x=>x.progress?.kind==='patient_checkin');
-  const signature=JSON.stringify([
-   ...rooms.map(x=>[x.id,x.status,x.stage_code,x.step_index,x.progress?.step_status,x.patient_id,x.updated_at,x.patient_last_seen_at]),
-   ...checkins.map(x=>[x.id,x.status,x.patient_id,x.progress?.patient_checkin?.state,x.updated_at])
-  ]);
-  const count=$('#opLiveCount');
-  if(count)count.textContent=rooms.length===0?'Aucun bilan en cours · prêt pour une nouvelle consultation':
-   (rooms.some(x=>x.status==='active')?'✓ Consultation en cours':
-    '✓ Consultation créée');
-  if(force||signature!==motionLiveSignature){
-   motionLiveSignature=signature;
-   const queue=$('#opCheckinQueue');
-   if(queue){
-    const visible=checkins.filter(x=>['invited','ready','accepted'].includes(x.progress?.patient_checkin?.state)&&x.status!=='closed');
-    queue.innerHTML=visible.length?visible.map(room=>{
-      const p=room.progress.patient_checkin,code=esc(room.display_code);
-      const status=p.state==='accepted'?'Dossier prêt':p.state==='ready'?'Prêt à démarrer':'Préparation attendue';
-      const label=p.alias?esc(p.alias)+' · '+esc(p.age_band||''):'Lien transmis · en attente du participant';
-      return '<article class="op-live-room op-checkin-card"><header><div><span class="overline">PRÉPARATION PARTICIPANT · '+code+'</span>'+
-       '<h3>'+esc(status)+'</h3></div><span class="op-live-tag">'+esc(p.state==='accepted'?'Prêt':p.state==='ready'?'À confirmer':'En attente')+'</span></header>'+
-       '<p>'+label+'</p>'+
-       (p.state==='ready'?'<button type="button" class="button primary" data-checkin-accept="'+esc(room.id)+'">Confirmer et démarrer →</button>':
-        p.state==='accepted'&&room.patient_id?'<button type="button" class="button secondary" data-checkin-open="'+esc(room.patient_id)+'">Reprendre ce dossier</button>':'')+
-       '</article>';
-    }).join(''):'<div class="op-live-empty">Aucun participant en attente. Clique sur « Nouvelle consultation » pour créer son lien de préparation.</div>';
-    queue.querySelectorAll('[data-checkin-accept]').forEach(btn=>btn.onclick=()=>acceptMotionCheckin(btn.dataset.checkinAccept,btn));
-    queue.querySelectorAll('[data-checkin-open]').forEach(btn=>btn.onclick=async()=>{
-      localStorage.setItem('komo_v14_patient',btn.dataset.checkinOpen);
-      await loadPro();location.hash='operator';render();
-    });
-   }
-   const selected=new Map([...host.querySelectorAll('[data-live-select]')].map(x=>[x.dataset.liveSelect,x.value]));
-   const statusLabels={waiting:'En attente',ready:'Prête',active:'En cours',completed:'Terminé',closed:'Fermé'};
-   const choices=S.patients.filter(consultablePatient);
-   host.innerHTML=rooms.length?rooms.map(room=>{
-    const patient=S.patients.find(p=>p.id===room.patient_id);
-    const online=room.patient_last_seen_at&&Date.now()-new Date(room.patient_last_seen_at).getTime()<18000;
-    const linked=room.status==='active';
-    const done=Math.min(OP_STEPS.length,Number(room.step_index)||0);
-    const stage=OP_STEPS.find(x=>x[0]===room.stage_code)?.[2]||(room.stage_code==='finished'?'Parcours terminé':'En préparation');
-    const pct=Math.round(done/OP_STEPS.length*100);
-    const patientName=patient?patientLabel(patient):'Aucun dossier associé';
-    const detail=room.status==='active'?(done?'Test '+(done+1)+' sur '+OP_STEPS.length+' · '+stage:'Prête pour le premier test'):'En préparation';
-    return `<article class="op-live-room ${linked?'is-linked':'is-waiting'}" data-room="${esc(room.id)}">
-      <header><div><h3>${esc(patientName)}</h3><p>${esc(detail)}</p></div><span class="op-live-tag" data-state="${linked?'live':'offline'}">${linked?'Consultation en cours':'En préparation'}</span></header>
-      ${done?`<div class="op-live-track" aria-label="${pct} % des tests"><i style="width:${pct}%"></i></div>`:''}
-      <div class="op-live-actions">${!room.patient_id&&['waiting','ready'].includes(room.status)?`<label>Associer à un dossier fictif<select data-live-select="${esc(room.id)}"><option value="">Choisir un patient</option>${choices.map(p=>`<option value="${esc(p.id)}">${esc([p.first_name,p.last_name].filter(Boolean).join(' '))}</option>`).join('')}</select></label><button type="button" class="button primary" data-live-attach="${esc(room.id)}">Associer et ouvrir la consultation</button>`:`${room.patient_id?(room.status==='active'?'<button type="button" class="button primary" data-live-operator="'+esc(room.patient_id)+'">Ouvrir les tests Motion</button>':'<button type="button" class="button secondary" data-live-operator="'+esc(room.patient_id)+'">Commencer par le questionnaire</button>'):''}`}
-      <button type="button" class="button quiet" data-live-close="${esc(room.id)}">Clore</button></div>
-    </article>`;
-   }).join(''):'<div class="op-live-empty">Aucune consultation en cours.</div>';
-   // Parcours : 1 Patient → 2 Tests (sans caméra depuis v2.4). L'écran s'adapte à l'étape atteinte.
-   const dashboard=document.querySelector('.op-live-dashboard');
-   const current=rooms[0];
-   const linkedRoom=rooms.find(r=>r.status==='active');
-   const state=!current?'start':linkedRoom?'linked':'waiting';
-   if(dashboard){
-    dashboard.dataset.liveState=state;
-    const steps={patient:state==='start'?'current':'done',tests:state==='linked'||state==='waiting'?'current':''};
-    dashboard.querySelectorAll('[data-journey]').forEach(li=>{li.dataset.state=steps[li.dataset.journey]||''});
-   }
-   // Consultation tout juste active : la console s'ouvre d'elle-même (une seule fois par consultation).
-   if(linkedRoom?.patient_id&&liveRoomSeen.get(linkedRoom.id)==='waiting'&&!sessionStorage.getItem('komo_auto_open_'+linkedRoom.id)){
-    sessionStorage.setItem('komo_auto_open_'+linkedRoom.id,'1');
-    toast('Ouverture des tests.');
-    setTimeout(()=>{if(location.hash==='#live')host.querySelector('[data-room="'+linkedRoom.id+'"] [data-live-operator]')?.click()},900);
-   }
-   for(const r of rooms)liveRoomSeen.set(r.id,r.status==='active'?'linked':'waiting');
-   for(const select of host.querySelectorAll('[data-live-select]')){
-    if(selected.has(select.dataset.liveSelect))select.value=selected.get(select.dataset.liveSelect);
-    else if(consultablePatient(S.patient))select.value=S.patient.id;
-   }
-   host.querySelectorAll('[data-live-attach]').forEach(b=>b.onclick=()=>attachMotionLive(b.dataset.liveAttach,b));
-   host.querySelectorAll('[data-live-operator]').forEach(b=>b.onclick=async()=>{
-     const patientId=b.dataset.liveOperator;
-     const roomId=b.closest('[data-room]')?.dataset.room;
-     if(roomId)sessionStorage.setItem('komo_motion_consult_room_'+patientId,roomId);
-     localStorage.setItem('komo_v14_patient',patientId);
-     await loadPro();location.hash='operator';render();
-   });
-   host.querySelectorAll('[data-live-close]').forEach(b=>b.onclick=async()=>{
-     if(!confirm('Fermer cette salle de test ?'))return;
-     b.disabled=true;
-     try{await motionLiveAPI({action:'operator_close',session_id:b.dataset.liveClose});await loadMotionLiveRooms(true)}
-     catch(e){toast(e.message||'Fermeture impossible.');b.disabled=false}
-   });
-  }
- }catch(error){if(host)host.innerHTML='<p class="op-live-error">'+esc(error.message||'Erreur de synchronisation')+'</p>'}
- finally{motionLiveFetching=false}
-}
-const DEMO_DOB_BY_AGE={
- under40:'1993-01-01','40-49':'1982-01-01','50-59':'1972-01-01',
- '60-69':'1962-01-01','70-79':'1952-01-01', '80plus':'1942-01-01'
-};
-async function acceptMotionCheckin(checkinId,button){
- if(!S.org?.id)return toast('Aucun centre associé à ton compte.');
- if(button.disabled)return;
- button.disabled=true;button.textContent='Préparation du dossier…';
- try{
-  const list=await motionLiveAPI({action:'operator_list'});
-  const intake=(list.sessions||[]).find(x=>x.id===checkinId&&
-   x.operator_user_id===S.user?.id&&x.progress?.patient_checkin?.state==='ready');
-  if(!intake)throw Error('Cette préparation a déjà été prise en charge.');
-  const checkin=intake.progress.patient_checkin;
-  const birthDate=DEMO_DOB_BY_AGE[checkin.age_band];
-  if(!birthDate||!checkin.synthetic)throw Error('Seuls les dossiers fictifs sont autorisés.');
-  if(!confirm('Créer un dossier fictif pour « '+checkin.alias+' Démo » et ouvrir la consultation ?'))return;
-  const {data, error}=await sb.functions.invoke('professional-patient',{body:{
-   action:'create',organization_id:S.org.id,
-   first_name:checkin.alias,last_name:'Démo',birth_date:birthDate,
-   sex_at_birth:'not_stated',create_account:false
-  }});
-  if(error||data?.error||!data?.patient?.id)
-   throw Error(data?.detail||data?.error||error?.message||'Création du dossier impossible.');
-  const patientId=data.patient.id;
-  const op=await sb.rpc('start_pulse_operator_session_v1',{p_patient_id:patientId,p_assessment_id:null});
-  if(op.error||!op.data?.session_id)throw Error(op.error?.message||'Préparation du bilan impossible.');
-  await motionLiveAPI({action:'operator_checkin_claim',session_id:checkinId,patient_id:patientId,
-   operator_session_id:op.data.session_id});
-  const prepared=await motionLiveAPI({action:'operator_consultation_prepare',
-   patient_id:patientId,operator_session_id:op.data.session_id,checkin_id:checkinId});
-  if(prepared.session_id)sessionStorage.setItem('komo_motion_consult_room_'+patientId,prepared.session_id);
-  localStorage.setItem('komo_v14_patient',patientId);
-  await loadPro();
-  toast('Consultation préparée.');
-  motionLiveSignature='';await loadMotionLiveRooms(true);
- }catch(error){toast(error.message||'Impossible de préparer le bilan.')}
- finally{if(button.isConnected){button.disabled=false;button.textContent='Confirmer et démarrer →'}}
-}
-async function attachMotionLive(id,button){
- const select=$('#opLiveRooms [data-live-select="'+id+'"]');
- const patientId=select?.value||'';
- if(!patientId)return toast('Sélectionnez un dossier fictif.');
- const patient=S.patients.find(p=>p.id===patientId);
- if(!consultablePatient(patient))return toast('Dossier non autorisé dans ce lieu.');
- button.disabled=true;button.textContent='Association…';
- try{
-  const result=await sb.rpc('start_pulse_operator_session_v1',{p_patient_id:patientId,p_assessment_id:null});
-  if(result.error||!result.data?.session_id)throw Error(result.error?.message||'Impossible de préparer la consultation.');
-  let checkin_id='';
-  try{
-    const pending=JSON.parse(sessionStorage.getItem('komo_pending_motion_checkin')||'null');
-    if(pending?.patientId===patientId&&typeof pending.checkinId==='string')checkin_id=pending.checkinId;
-  }catch{}
-  await motionLiveAPI({action:'operator_attach',session_id:id,patient_id:patientId,operator_session_id:result.data.session_id,
-   ...(checkin_id?{checkin_id}:{})});
-  if(checkin_id)sessionStorage.removeItem('komo_pending_motion_checkin');
-  localStorage.setItem('komo_v14_patient',patientId);
-  toast('Téléphone associé. La consultation est prête.');
-  await loadPro();motionLiveSignature='';location.hash='operator';
- }catch(error){toast(error.message||'Association impossible.');button.disabled=false;button.textContent='Associer et ouvrir la consultation'}
-}
-
-async function refreshOperatorLiveStatus(){
- const host=$('#operatorLiveStatus');
- if(!host||!S.patient)return;
- try{
-  const data=await motionLiveAPI({action:'operator_list'});
-  if(!host.isConnected)return;
-  const room=(data.sessions||[]).find(x=>x.patient_id===S.patient.id&&['waiting','ready','active','completed'].includes(x.status));
-  if(!room){host.innerHTML='<span class="overline">CONSULTATION MOTION</span><p>Aucune consultation en cours pour ce dossier.</p><button type="button" class="button secondary" data-open-live>Voir les sessions</button>';}
-  else{
-   const stage=OP_STEPS.find(x=>x[0]===room.stage_code)?.[2]||'Parcours terminé';
-   const pct=Math.round(Math.min(OP_STEPS.length,Number(room.step_index)||0)/OP_STEPS.length*100);
-   const online=room.patient_last_seen_at&&Date.now()-new Date(room.patient_last_seen_at).getTime()<18000;
-   host.innerHTML='<span class="overline">CONSULTATION MOTION · '+esc(room.display_code)+'</span><h4>'+esc(stage)+'</h4><p>'+esc(room.status==='active'?'Séance en cours':room.status==='completed'?'Étapes terminées':'Prêt à commencer')+(room.progress?.camera_state==='online'?' · '+(online?'Téléphone connecté':'Téléphone hors ligne'):'')+'</p><div class="op-live-track"><i style="width:'+pct+'%"></i></div>'+(room.status==='active'&&room.operator_user_id===S.user?.id&&room.progress?.camera_state==='online'?'<button type="button" class="button primary" data-operator-camera="'+esc(room.id)+'">◉ Voir la caméra du téléphone</button>':'')+'<button type="button" class="button secondary" data-open-live>Ouvrir le suivi détaillé</button>';
-  }
-  host.querySelector('[data-open-live]')?.addEventListener('click',()=>{location.hash='live';render()});
-  host.querySelector('[data-operator-camera]')?.addEventListener('click',event=>openOperatorCamera(event.currentTarget.dataset.operatorCamera));
- }catch(error){if(host.isConnected)host.textContent='Synchronisation indisponible : '+(error.message||'erreur réseau');}
-}
-let motionConsultModule=null;
-async function operator(){
-  heading('Consultation Motion','KŌMØ PULSE · CONSULTATION AU CABINET');
-  $('#view').innerHTML='<div id="motionConsultRoot"></div>';
-  const root=$('#motionConsultRoot');
-  try{
-    motionConsultModule=await import('./motion-live-operator-consult-v1.js?v=20261203-consultation-3d');
-    if(root?.isConnected&&S.mode==='pro'&&location.hash==='#operator')
-      await motionConsultModule.mountOperatorConsultation({root,patient:S.patient,api:motionLiveAPI,
-        practitioner:String(S.profile?.display_name||[S.profile?.first_name,S.profile?.last_name].filter(Boolean).join(' ')||'').trim(),
-        openVideo:openOperatorCamera,preferredSessionId:S.patient?.id?
-         sessionStorage.getItem('komo_motion_consult_room_'+S.patient.id):null});
-  }catch(error){console.error('[Motion consultation]',error);if(root?.isConnected)root.textContent='Consultation indisponible : '+(error.message||'erreur réseau')}
+function consultationHub(){
+ heading('Consultation',isProductionCenter()?'Consultation réelle':'Démonstration');
+ const tracks=ACTIVE_TRACK_IDS.map(id=>TRACKS[id]);
+ $('#view').innerHTML=`<div class="op-live-dashboard">
+  <a class="op-ipad-entry" href="./consultation/"><span><b>Ouvrir la consultation · ${esc(PROTOCOL.label)}</b><small>${tracks.map(t=>esc(t.label)+' '+esc(t.duration)).join(' · ')}. Dossier, consentement, tests, questionnaires et rapport sur l’iPad.</small></span><span class="button">Ouvrir</span></a>
+  <section class="op-prep" aria-label="Préparer la salle"><div class="op-prep-head"><h3>Salle prête ?</h3><span id="opPrepCount"></span></div>
+   <p>Ordre de la consultation : biologie, constantes et composition, peau, posture et équilibre, force, lever de chaise et marche.</p>
+   <ul class="op-prep-list">${CONSULT_PREP.map(([id,label])=>'<li><label><input type="checkbox" data-prep="'+id+'"><span>'+label+'</span></label></li>').join('')}</ul>
+  </section>
+  <p class="op-live-caution">${isProductionCenter()?'Consultation réelle : vérifie l’identité, le consentement et le code dossier avant le premier test.':'Centre de démonstration : utilise uniquement des dossiers fictifs.'}</p>
+ </div>`;
+ bindConsultPrep();
 }
 
 function render(){
   S.route=route();
-  // Close any remote camera when leaving the two monitored Operator workspaces.
-  if(S.mode!=='pro'||S.route!=='operator')
-    window.dispatchEvent(new Event('pulse:operator-signout'));
   if(S.mode==='patient'&&S.route!=='home'){
     // Older emails and bookmarked links still open the same patient screen.
     history.replaceState(null,'',location.pathname+location.search+'#home');
     S.route='home';
   }
   const allowed=S.mode==='pro'?PRO_ROUTES:navItems().map(x=>x[0]);if(!allowed.includes(S.route)){location.hash=allowed[0];return}
-  if(S.route!=='operator')motionConsultModule?.disposeOperatorConsultation();
   shell();
-  if(S.route!=='live'&&motionLiveTimer){clearInterval(motionLiveTimer);motionLiveTimer=null;}
-  if(S.route!=='operator'&&operatorLiveTimer){clearInterval(operatorLiveTimer);operatorLiveTimer=null;}
-  if(S.mode==='pro'){if(S.route==='live')motionLiveMonitor();else if(S.route==='operator')operator();else if(S.route==='patients')patients();else appointments()}
+  if(S.mode==='pro'){if(S.route==='live')consultationHub();else if(S.route==='patients')patients();else appointments()}
   else{if(S.route==='home'){if(!S.ownPatient)patientLobby();else patientHome()}else if(S.route==='baseline')baseline();else if(S.route==='results')results();else if(S.route==='plan')plan();else appointments()}
 }
 async function refresh(){if(S.loading)return;S.loading=true;try{await loadIdentity();await loadAll();render()}finally{S.loading=false}}

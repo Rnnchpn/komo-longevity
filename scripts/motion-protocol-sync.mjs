@@ -22,7 +22,7 @@ if(process.argv.includes('--check')){
   console.error('[motion-protocol] la copie serveur diverge de la source : lancer node scripts/motion-protocol-sync.mjs');
   process.exit(1);
  }
- if(STEPS.length!==24)throw new Error("[motion-protocol] 24 étapes attendues (v3 + longévité locomotrice)");
+ if(STEPS.length!==31)throw new Error("[motion-protocol] 31 étapes attendues (v4 : 27 actives + 4 retirées gardées pour les anciens dossiers)");
  console.log('[motion-protocol] PASS '+PROTOCOL.code+' '+PROTOCOL.version+' · serveur synchronisé · '+STEPS.length+' étapes');
 }else{
  await writeFile(target,body);

@@ -32,9 +32,9 @@ if(hits.length){console.error('[pulse-v14-standard] offre Online encore présent
 const edge=await readFile(join(root,'supabase/functions/motion-live-test/index.ts'),'utf8');
 if(!edge.includes('import { SPEC } from "./protocol.ts"')||/const STEPS=\[/.test(edge))
  throw new Error('[pulse-v14-standard] motion-live-test doit lire le protocole depuis protocol.ts');
-for(const consumer of ['app.js','motion-live-operator-consult-v1.js','motion-live-clinic-passport-v2.mjs']){
+for(const consumer of ['app.js','consultation/studio.js','motion-live-clinic-passport-v2.mjs']){
  const text=await readFile(join(built,consumer),'utf8');
- if(!text.includes('./motion-protocol.mjs'))throw new Error('[pulse-v14-standard] '+consumer+' doit lire motion-protocol.mjs');
+ if(!text.includes('motion-protocol.mjs'))throw new Error('[pulse-v14-standard] '+consumer+' doit lire motion-protocol.mjs');
 }
 // Consultation flash : la fonction serveur utilise une copie exacte des repères de la page.
 {

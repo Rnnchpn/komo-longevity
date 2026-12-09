@@ -75,7 +75,9 @@ export function buildClinicPassport(answers={},results={},options={}){
  // Du résultat à l'action : zones par capacité, 3 priorités, programme maison, objectifs à 6 semaines.
  const longevity=buildLongevityPlan(results,profileFrom(options.patient||{},when));
  // v3.0.0 : les tests hors du parcours choisi ne comptent pas (ils n'ont pas été proposés).
- const proposed=STEP_IDS.filter(id=>!(results[id]?.status==='skipped'&&results[id]?.reason==='not_in_track'));
+ // v4.0.0 : une étape retirée (tracks:[]) ne compte que si l'ancien dossier l'a réalisée.
+ const proposed=STEP_IDS.filter(id=>!(results[id]?.status==='skipped'&&results[id]?.reason==='not_in_track')&&
+  (stepById(id)?.tracks?.length!==0||results[id]));
  const stepsDone=proposed.filter(id=>results[id]?.status==='done').length,stepsTotal=proposed.length;
  const subject=safe(options.subject||'Dossier de démonstration').slice(0,100);
  const real=options.real===true;

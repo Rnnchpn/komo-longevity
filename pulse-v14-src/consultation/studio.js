@@ -7,7 +7,7 @@
 // Serveur : motion-live-test (mêmes règles et mêmes bornes que la console historique), professional-patient,
 // vald-sync. Les valeurs sont toujours validées par le praticien ; aucune interprétation diagnostique.
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.4';
-import {PROTOCOL,TRACKS,TRACK_IDS,STEPS,STATIONS,SKIP_REASONS,CONSENT,SAFETY_QUESTIONS,stepById,stepsForTrack,outOfTrack,
+import {PROTOCOL,TRACKS,ACTIVE_TRACK_IDS,stepsForDossier,trackOfDossier,STEPS,STATIONS,SKIP_REASONS,CONSENT,SAFETY_QUESTIONS,stepById,stepsForTrack,outOfTrack,
  validateInstrumented,plausibilityWarnings,symmetry,toNewton,fromNewton,optionLabel,skipReasonLabel} from '../motion-protocol.mjs?v=20261203-consultation-3d';
 import {INTAKE_GROUPS,groupsForTrack,questionnaireScores,scoreIntake,validAnswer} from '../motion-engine/intake-model.mjs?v=20261203-consultation-3d';
 import {buildLongevityPlan,profileFrom} from '../motion-longevity-plan.mjs?v=20261203-consultation-3d';
@@ -51,7 +51,7 @@ function getSim(){
  simPromise||=createSim().then(x=>(S.sim=x)).catch(()=>{S.simFailed=true;return null;});
  return simPromise;
 }
-const deviceOf=step=>step?.vald?.app||(step?.walkway||step?.holdTimer&&!step?.vald?'chrono':step?.id==='anthropometry'?'ForceDecks':null);
+const deviceOf=step=>step?.vald?.app||(step?.walkway||step?.chrono||step?.holdTimer&&!step?.vald?'chrono':null);
 // Monte la simulation dans un conteneur ; sans WebGL, silhouette 2D animée.
 async function mountSim(box,anim,{step=null,values={},map=null,fallback='stand'}={}){
  if(!box)return null;
@@ -72,7 +72,7 @@ function flashSaved(caption=''){let f=$('.saved-flash');if(!f){f=document.create
  f.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="52"/><path class="tick" d="M38 62l15 15 30-34"/></svg><b>Enregistré</b>${caption?`<span>${esc(caption)}</span>`:''}`;
  f.classList.remove('go');void f.offsetWidth;f.classList.add('go');navigator.vibrate?.(18);}
 // Changement de station : appareil, emplacement et tests de la station, 1,6 s (un appui pour passer).
-const STATION_DEV={A:['DynaMo','Force isométrique assise'],H:['HumanTrak','Mobilité · capture 3D'],B:['ForceDecks','Plateformes de force'],C:['Marche','Chrono et HumanTrak'],P:['Photographie','Trois vues posturales']};
+const STATION_DEV={L:['Biologie','Compte rendu du laboratoire'],V:['Constantes','Tension · balance · toise'],S:['VISIA','Analyse de la peau'],H:['HumanTrak','Posture, équilibre, mobilité'],A:['DynaMo','Force isométrique assise'],B:['ForceDecks','Plateformes de force'],C:['Chaise et marche','Chrono et HumanTrak'],P:['Photographie','Trois vues posturales']};
 const POSTURE_PHOTO_VIEWS=[{"id":"front","label":"Vue antérieure","status":"pp_front_status"},{"id":"profile","label":"Vue de profil","status":"pp_profile_status"},{"id":"posterior","label":"Vue postérieure","status":"pp_posterior_status"}];
 const posturePhotoUrls=new Map();
 function stationIntro(step){
@@ -107,9 +107,9 @@ const sexLabel=s=>s==='female'?'femme':s==='male'?'homme':'';
 const initials=p=>(nameOf(p).split(/\s+/).map(x=>x[0]).join('').slice(0,2)||'·').toUpperCase();
 const dateFr=d=>new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d));
 const timeFr=d=>new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit'}).format(new Date(d));
-const trackOf=room=>TRACKS[room?.progress?.protocol?.track]?room.progress.protocol.track:'complete';
+const trackOf=room=>trackOfDossier(room?.progress?.protocol);
 const resultsOf=room=>room?.progress?.results&&typeof room.progress.results==='object'?room.progress.results:{};
-function progressOf(room){const t=trackOf(room),r=resultsOf(room);const steps=stepsForTrack(t);
+function progressOf(room){const r=resultsOf(room);const steps=stepsForDossier(room?.progress?.protocol);
  const done=steps.filter(s=>r[s.id]&&!outOfTrack(r[s.id])).length;return {done,total:steps.length,pct:steps.length?Math.round(100*done/steps.length):0};}
 const isProd=()=>S.org?.clinical_data_status==='production_enabled';
 
@@ -271,8 +271,8 @@ async function patientView(pid){
  }catch(e){$('#hist').innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
 }
 function tracksMarkup(sel){
- return `<div class="tracks" role="radiogroup" aria-label="Parcours">${TRACK_IDS.map(id=>{const t=TRACKS[id];const n=stepsForTrack(id).length;
-  return `<button class="track" role="radio" data-track="${id}" aria-pressed="${id===sel}"><canvas data-anim="${id==='longevity'?'walk':id==='performance'?'cmj':'ohs'}"></canvas>
+ return `<div class="tracks" role="radiogroup" aria-label="Parcours">${ACTIVE_TRACK_IDS.map(id=>{const t=TRACKS[id];const n=stepsForTrack(id).length;
+  return `<button class="track" role="radio" data-track="${id}" aria-pressed="${id===sel}"><canvas data-anim="${id==='longevity'?'walk':'cmj'}"></canvas>
    <h3>${esc(t.label)}</h3><p>${esc(t.lead)}</p><span class="dur">${n} tests · ${esc(t.duration)}</span></button>`;}).join('')}</div>`;
 }
 function mountTrackFigures(){return $$('.track canvas').map(c=>mountFigure(c,c.dataset.anim));}
@@ -386,7 +386,7 @@ function prepView(){
  app.innerHTML=topBar({back:'#/',title:'Accueil'})+`<main class="prep">${headerWho()}
  <div class="steps3 prep-grid">
   <section class="pcard ${consent?'done':''}" style="grid-area:c"><span class="n">1</span><h2>Consentement</h2>
-   <p>${consent?'Donné le '+esc(dateFr(consent.at))+' à '+esc(timeFr(consent.at))+'. Photo de posture : '+(consent.choices?.photo?'oui':'non')+' · e-mail : '+(consent.choices?.email?'oui':'non')+'.':'Le patient lit et accepte sur l’iPad. Version '+esc(CONSENT.version)+'.'}</p>
+   <p>${consent?'Donné le '+esc(dateFr(consent.at))+' à '+esc(timeFr(consent.at))+'. Photo de posture : '+(consent.choices?.photo?'oui':'non')+(typeof consent.choices?.skin==='boolean'?' · photos VISIA : '+(consent.choices.skin?'oui':'non'):'')+' · e-mail : '+(consent.choices?.email?'oui':'non')+'.':'Le patient lit et accepte sur l’iPad. Version '+esc(CONSENT.version)+'.'}</p>
    <div class="actions"><button class="btn ${consent?'ghost':''} small" data-go="#/c/${c.room.id}/consent">${consent?'Revoir':'Remettre l’iPad au patient'}</button></div></section>
   <section class="pcard ${sf.confirmed?'done':''}" style="grid-area:s"><span class="n">2</span><h2>Sécurité</h2>
    <div class="safety">${SAFETY_QUESTIONS.map((t,i)=>`<div class="yn"><span>${esc(t)}</span><div class="seg"><button data-sq="${i}" data-v="no" aria-pressed="${sf.answers[i]==='no'}">Non</button><button data-sq="${i}" data-v="yes" aria-pressed="${sf.answers[i]==='yes'}">Oui</button></div></div>`).join('')}</div>
@@ -402,7 +402,7 @@ function prepView(){
  bindTop();
  $$('[data-sq]').forEach(b=>b.onclick=()=>{sf.answers[b.dataset.sq]=b.dataset.v;if(b.dataset.v==='yes')sf.confirmed=false;saveSafety();prepView();});
  $('#sfOk').onclick=()=>{sf.confirmed=true;sf.at=new Date().toISOString();saveSafety();toast('Feu vert confirmé.');prepView();};
- $('#goTests').onclick=async()=>{const n=nextPending()||stepsForTrack(trackOf(c.room))[0].id;if(!progressOf(c.room).done)await stationIntro(stepById(n));S.navDir=1;go('#/c/'+c.room.id+'/t/'+n);};
+ $('#goTests').onclick=async()=>{const n=nextPending()||stepsForDossier(c.room?.progress?.protocol)[0].id;if(!progressOf(c.room).done)await stationIntro(stepById(n));S.navDir=1;go('#/c/'+c.room.id+'/t/'+n);};
  $('#qrBtn').onclick=async()=>{
   const box=$('#qrBox');box.innerHTML='<p style="color:var(--muted);font-size:14px">Création du lien…</p>';
   try{const r=await api('operator_patient_link',{session_id:c.room.id});updateRoom(r.session);
@@ -439,7 +439,7 @@ function consentView(){
   $$('[data-ck]').forEach(b=>b.onclick=()=>{const k=b.dataset.ck;if(k==='assessment')ok=!ok;else choices[k]=!choices[k];draw();});
   $('#later').onclick=()=>go('#/c/'+c.room.id);
   $('#agree').onclick=async()=>{const b=$('#agree');b.disabled=true;
-   try{const r=await api('operator_consent_save',{session_id:c.room.id,consents:{assessment:true,retention:!!choices.retention,photo:!!choices.photo,email:!!choices.email}});
+   try{const r=await api('operator_consent_save',{session_id:c.room.id,consents:{assessment:true,retention:!!choices.retention,photo:!!choices.photo,skin:!!choices.skin,email:!!choices.email}});
     updateRoom(r.session);app.innerHTML=pmFrame(`<div class="kicker">Merci</div><h1>Votre accord est enregistré.</h1><p>${qProgress().n<qProgress().total?'Quelques questions maintenant, puis votre praticien reprend la main.':'Vous pouvez rendre l’iPad à votre praticien.'}</p>`,
      qProgress().n<qProgress().total?`<span style="flex:1"></span><button class="btn" id="toQ">Répondre aux questions</button>`:'');
     bindExit();$('#toQ')?.addEventListener('click',()=>go('#/c/'+c.room.id+'/patient'));
@@ -495,7 +495,7 @@ function questionnaireView(){
 // ── Tests ──
 const DYN_KEY='komo_dynamo_unit';
 let dynUnit=localStorage.getItem(DYN_KEY)==='kg'?'kg':'N';
-function trackSteps(){return stepsForTrack(trackOf(C().room));}
+function trackSteps(){return stepsForDossier(C().room?.progress?.protocol);}
 function nextPending(after){
  const steps=trackSteps(),r=resultsOf(C().room);const from=after?steps.findIndex(s=>s.id===after):-1;
  const order=[...steps.slice(from+1),...steps.slice(0,Math.max(0,from))];return order.find(s=>!r[s.id])?.id||null;
@@ -599,6 +599,8 @@ function bindPosturePhotoInputs(step,e,box){
 }
 window.addEventListener('pagehide',()=>clearPosturePhotos());
 
+// Champs remplis par le chrono, dans l'ordre (marche 4 m : deux passages habituels puis le passage rapide).
+const chronoKeys=step=>step.chrono||['gait_4m_s_1','gait_4m_s_2'];
 function entryPanel(step,e){
  const box=$('#entry');clearTimers();
  const fields=step.fields||[];
@@ -607,7 +609,7 @@ function entryPanel(step,e){
  const unitMarkup=step.dynamo?`<div class="unit-toggle">Écran DynaMo en <button data-unit="N" aria-pressed="${dynUnit==='N'}">N</button><button data-unit="kg" aria-pressed="${dynUnit==='kg'}">kg</button></div>`:'';
  let tool='';
  if(step.posturePhoto)tool=posturePhotoMarkup();
- if(step.walkway)tool=`<div class="chrono"><div class="t num" id="chT">0,00<small> s</small></div><div class="row2"><button class="btn go" id="chGo">Départ</button><button class="btn quiet go" id="chStop" disabled>Arrivée</button></div><div style="color:var(--muted);font-size:13px;text-align:center">Remplit le passage 1 puis le passage 2</div></div>`;
+ if(step.walkway||step.chrono)tool=`<div class="chrono"><div class="t num" id="chT">0,00<small> s</small></div><div class="row2"><button class="btn go" id="chGo">Départ</button><button class="btn quiet go" id="chStop" disabled>Arrivée</button></div><div style="color:var(--muted);font-size:13px;text-align:center">${chronoKeys(step).length>1?'Remplit '+chronoKeys(step).map(k=>esc(fields.find(f=>f.key===k)?.label||k).toLowerCase()).join(', puis '):'Remplit la durée'}</div></div>`;
  if(step.holdTimer)tool=`<div class="chrono"><div class="t num" id="hT">0,0<small> / 30 s</small></div><div class="meter"><i id="hM" style="width:0"></i></div><div class="row2"><button class="btn go" id="hGo">Départ · pied levé</button><button class="btn quiet go" id="hStop" disabled>Pied posé</button></div><div style="color:var(--muted);font-size:13px;text-align:center" id="hInfo">Meilleur de 2 essais retenu</div></div>`;
  if(step.kind==='count')tool=`<div class="chrono"><div class="t num" id="cT">30<small> s</small></div><button class="btn tap" id="cTap" disabled>+1 lever</button><div class="row2"><button class="btn quiet" id="cGo">Chrono 30 s</button><button class="btn quiet" id="cReset">Remettre à 0</button></div><div style="color:var(--muted);font-size:13px;text-align:center">Avec HumanTrak : saisis le nombre affiché. Sinon, chrono et +1 à chaque lever complet.</div></div>`;
  const valTile=(key,label,unit,opt,vald)=>{const v=key==='__count'?e.value:e.fields[key];const on=e.focus===key;
@@ -646,10 +648,10 @@ function entryPanel(step,e){
  document.onkeydown=ev=>{if(!$('#entry')||ev.target.tagName==='INPUT')return;
   if(/^[0-9]$/.test(ev.key))key(ev.key);else if(ev.key===','||ev.key==='.')key(',');else if(ev.key==='Backspace')key('⌫');else if(ev.key==='Enter')$('#save')?.click();else if(ev.key==='Tab'){ev.preventDefault();key('next');}};
  // Outils de chronométrage
- if(step.walkway){let t0=0,iv=null;
+ if(step.walkway||step.chrono){let t0=0,iv=null;const ks=chronoKeys(step);
   $('#chGo').onclick=()=>{t0=performance.now();$('#chGo').disabled=true;$('#chStop').disabled=false;iv=setInterval(()=>{$('#chT').innerHTML=frn((performance.now()-t0)/1000,2)+'<small> s</small>';},40);S.timers.add(iv);};
   $('#chStop').onclick=()=>{clearInterval(iv);const s=(performance.now()-t0)/1000;$('#chGo').disabled=false;$('#chStop').disabled=true;
-   const k=!e.fields.gait_4m_s_1?'gait_4m_s_1':!e.fields.gait_4m_s_2?'gait_4m_s_2':'gait_4m_s_2';e.fields[k]=frn(s,2).replace('−','-');e.focus=k;entryPanel(step,e);refresh();};}
+   const k=ks.find(x=>!e.fields[x])||ks[ks.length-1];e.fields[k]=frn(s,2).replace('−','-');e.focus=k;entryPanel(step,e);refresh();};}
  if(step.holdTimer){let t0=0,iv=null,att=e.attempts||0;const vf=step.value_field;
   const stop=(sec)=>{clearInterval(iv);$('#hGo').disabled=false;$('#hStop').disabled=true;att++;e.attempts=att;
    const best=Math.max(sec,parseNum(e.fields[vf])||0);e.fields[vf]=frn(Math.min(30,best),1);e.focus=vf;

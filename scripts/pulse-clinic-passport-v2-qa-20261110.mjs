@@ -67,22 +67,15 @@ assert.equal(complete.questionnaire.groups.length,5);
 assert.equal(complete.questionnaire.groups.reduce((n,g)=>n+g.items.length,0),22);
 const paths=['site/pulse-v14/motion-live-clinic-passport-v2.mjs',
  'site/pulse-v14/motion-live-clinic-passport-pdf-v2.js',
- 'site/pulse-v14/motion-live-clinic-extras-v1.js',
- 'site/pulse-v14/motion-live-operator-consult-v1.js'];
+ 'site/pulse-v14/motion-live-clinic-extras-v1.js'];
 for(const p of paths){
  const result=spawnSync(process.execPath,['--check',join(process.cwd(),p)],{encoding:'utf8'});
  assert.equal(result.status,0,p+' : '+result.stderr);
 }
 const pdf=await readFile(join(process.cwd(),paths[1]),'utf8');
-const ui=await readFile(join(process.cwd(),paths[3]),'utf8');
-const css=await readFile(join(process.cwd(),'site/pulse-v14/motion-live-operator-consult-v1.css'),'utf8');
 assert.ok(pdf.includes('pdf.save(name)'));
 assert.ok(pdf.includes('CLINIC_PASSPORT_EXPORTS')&&pdf.includes('const chapters=category==='));
 assert.ok(pdf.includes('Questionnaire incomplet')&&pdf.includes('drawRadar'));
 assert.ok(pdf.includes('sans score clinique inventé'));
-assert.ok(ui.includes('extras.clinicPassport(')&&ui.includes('extras.downloadClinicReport('));
-assert.ok(ui.includes('mocPassportAside')&&ui.includes('moc-show-passport'));
-assert.ok(ui.includes('Télécharger le passeport complet')&&ui.includes('mocExportCategory'));
-assert.ok(css.includes('.moc-passport-visual')&&css.includes('.moc-show-passport'));
 assert.equal(typeof downloadClinicReport,'function');
 console.log('[pulse-clinic-passport-v2-qa] PASS factual 6 tests, censored 30-s balance, 0/22, 22/22, measured provenance, premium PDF and auto-open UX');

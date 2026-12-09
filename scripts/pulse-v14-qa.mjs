@@ -12,14 +12,7 @@ const editorialCss=await readFile(join(root,'site','pulse-v14','pulse-patient-ed
 const maisonCss=await readFile(join(root,'site','pulse-v14','maison-entry-v1.css'),'utf8');
 const maisonJs=await readFile(join(root,'site','pulse-v14','maison-entry-v1.js'),'utf8');
 const maisonSyntax=spawnSync(process.execPath,['--check',join(root,'site','pulse-v14','maison-entry-v1.js')],{encoding:'utf8'});
-const poseEngine=await readFile(join(root,'site','pulse-v14','motion-engine','pose-engine.js'),'utf8');
-const metrics=await readFile(join(root,'site','pulse-v14','motion-engine','metrics.mjs'),'utf8');
-const voiceControl=await readFile(join(root,'site','pulse-v14','motion-engine','voice-control.js'),'utf8');
-const voiceCommands=await readFile(join(root,'site','pulse-v14','motion-engine','voice-commands.mjs'),'utf8');
 const intakeModel=await readFile(join(root,'site','pulse-v14','motion-engine','intake-model.mjs'),'utf8');
-const audioFeedback=await readFile(join(root,'site','pulse-v14','motion-engine','audio-feedback.js'),'utf8');
-const profileGeometry=await readFile(join(root,'site','pulse-v14','motion-engine','profile-photo-metrics.mjs'),'utf8');
-const unipodalGeometry=await readFile(join(root,'site','pulse-v14','motion-engine','unipodal-metrics.mjs'),'utf8');
 const vercel=JSON.parse(await readFile(join(root,'vercel.json'),'utf8'));
 const middleware=await readFile(join(root,'middleware.js'),'utf8');
 const appSyntax=spawnSync(process.execPath,['--check',join(root,'site','pulse-v14','app.js')],{encoding:'utf8'});
@@ -51,7 +44,7 @@ const checks=[
  ['booking-first responsive styles',css.includes('.pulse-offer-list')&&css.includes('.pulse-entry-panel')],
  ['patient title',html.includes('Votre santé en mouvement')],
  ['Maison choice and login script validates',maisonSyntax.status===0&&maisonJs.includes('data-maison-choice="hiro"')&&maisonJs.includes('data-maison-choice="cannes"')&&maisonJs.includes('id="maisonChooseMotion"')&&maisonJs.includes('sessionStorage')&&maisonCss.includes('.maison-choice')],
- ['consultation console reads the standard protocol',app.includes("from './motion-protocol.mjs")&&app.includes('PROTOCOL_STEPS')&&app.includes("start_pulse_operator_session_v1")&&app.includes("['live','Consultation']")],
+ ['consultation console reads the standard protocol',app.includes("from './motion-protocol.mjs")&&app.includes('function consultationHub')&&app.includes("href=\"./consultation/\"")&&!app.includes('motion-live-operator-consult')&&app.includes("['live','Consultation']")],
  ['canonical app plus isolated Maison patient entry',(html.match(/<script/g)||[]).length===2&&html.includes('src="./maison-entry-v1.js')&&html.includes('src="./app.js')],
  ['approved patient stylesheet loaded after mobile overrides',html.indexOf('pulse-patient-editorial-v1.css')>html.indexOf('pulse-mobile-first-v3.css')],
 
