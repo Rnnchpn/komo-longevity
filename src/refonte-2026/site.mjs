@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DURATIONS, MAPS_CANNES } from './content.mjs';
 
-export const ASSET_VERSION = '20261208c';
+export const ASSET_VERSION = '20261208k';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -40,6 +40,11 @@ function catmull(pts, close = false) {
 }
 function polyLen(pts) { let l = 0; for (let i = 1; i < pts.length; i++) l += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return Math.ceil(l * 1.08); }
 const dec = (lang) => (lang === 'en' ? '.' : ',');
+function mixHex(stops, t) {
+  const x = Math.max(0, Math.min(1, t)) * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(x)), f = x - i;
+  const a = stops[i].match(/\w\w/g).map((h) => parseInt(h, 16)), b = stops[i + 1].match(/\w\w/g).map((h) => parseInt(h, 16));
+  return '#' + a.map((v, k) => Math.round(v + (b[k] - v) * f).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
 const num = (lang, x, d = 0) => x.toFixed(d).replace('.', dec(lang));
 const pct = (lang, x, d = 1) => (lang === 'en' ? `${num(lang, x, d)}%` : `${num(lang, x, d)} %`);
 const asymOf = (a, b) => (Math.abs(a - b) / Math.max(a, b)) * 100;
@@ -90,7 +95,7 @@ function curveSvg(t, uid = 'a') {
   const area = catmull(P.slice(4, 11)) + 'L258,250L138,250Z';
   let grid = '';
   for (let x = 100; x < 600; x += 100) grid += `<line class="grid" x1="${x}" y1="0" x2="${x}" y2="250"/>`;
-  return `<div class="k-curve"><svg viewBox="0 0 600 300" aria-hidden="true"><defs><linearGradient id="k-brass-fade-${uid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B08A4E" stop-opacity=".32"/><stop offset="1" stop-color="#B08A4E" stop-opacity="0"/></linearGradient></defs>
+  return `<div class="k-curve"><svg viewBox="0 0 600 300" aria-hidden="true"><defs><linearGradient id="k-brass-fade-${uid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F2A33A" stop-opacity=".32"/><stop offset="1" stop-color="#F2A33A" stop-opacity="0"/></linearGradient></defs>
 <rect class="phase" x="70" y="0" width="68" height="250"/><rect class="phase" x="258" y="0" width="134" height="250"/>
 ${grid}<line class="axis" x1="0" y1="250" x2="600" y2="250"/><line class="base" x1="0" y1="170" x2="600" y2="170"/>
 <text class="bw" x="596" y="162" text-anchor="end">${esc(m.bodyWeight)}</text>
@@ -130,7 +135,7 @@ function head(lang, { title, desc, path, alt, canonical, ld, preload }) {
 <link rel="canonical" href="${ORIGIN}${canonical || path}">
 ${alts}
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0B1F26">
+<meta name="theme-color" content="#0B1E33">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KŌMØ Longevity">
 <meta property="og:locale" content="${LOCALE[lang]}">
@@ -260,16 +265,37 @@ function measureVisual(t, lang, key, uid = 'a') {
 <div class="k-gauge__legend"><span><i class="sw-low"></i>${esc(m.gaitLow)}</span><span><i class="sw-ref"></i>${esc(m.gaitRef)}</span></div></div>`;
 }
 
-function photoHud(t, lang) {
-  // Calque d'annotation dans le repère de l'image (1672 × 941), recadrée à droite comme la photo.
-  const p = t.photo, b = [1112, 158, 1392, 906], L = 34;
+// Repères du corps dans l'image (1672 × 941), placés à la main sur la photo : tête, cou, épaules, coudes, poignets, hanches, genoux, chevilles.
+const POSE = { head: [1250, 238], neck: [1251, 299], ls: [1190, 307], rs: [1320, 317], le: [1157, 433], re: [1343, 440], lw: [1143, 540], rw: [1343, 557], lh: [1196, 513], rh: [1300, 513], lk: [1212, 693], rk: [1280, 687], la: [1240, 870], ra: [1263, 843] };
+const BONES = [['head', 'neck'], ['neck', 'ls'], ['ls', 'le'], ['le', 'lw'], ['neck', 'rs'], ['rs', 're'], ['re', 'rw'], ['neck', [1248, 513]], ['lh', 'rh'], ['lh', 'lk'], ['lk', 'la'], ['rh', 'rk'], ['rk', 'ra']];
+
+function photoHud(t, lang, tall) {
+  // Calque d'annotation dans le repère de l'image : paysage (cadré à droite) ou portrait (recadrage x 960–1560, cadré en haut).
+  const p = t.photo, b = [1112, 158, 1392, 880], L = 34;
+  const pt = (k) => (Array.isArray(k) ? k : POSE[k]);
   const corners = [[b[0], b[1], 1, 1], [b[2], b[1], -1, 1], [b[0], b[3], 1, -1], [b[2], b[3], -1, -1]]
     .map(([x, y, sx, sy]) => `<path d="M${x},${y + sy * L}V${y}H${x + sx * L}"/>`).join('');
-  return `<svg class="k-hud" viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-<g class="k-hud__box">${corners}</g>
+  const bones = BONES.map(([a, c]) => `M${pt(a)}L${pt(c)}`).join('');
+  const joints = Object.keys(POSE).map((k, i) => `<circle${k === 'head' ? ' class="is-head"' : ''} cx="${POSE[k][0]}" cy="${POSE[k][1]}" r="${k === 'head' ? 11 : 6}" style="--j:${i}"/>`).join('');
+  const label = esc(p.hud).toUpperCase(), note = esc(p.hudNote).toUpperCase(), value = num(lang, 1.24, 2);
+  // Portrait : étiquette en haut à gauche, dans le ciel ; libellé sur deux lignes.
+  const words = label.split(' '), cut = Math.max(1, words.length - 1);
+  // Paysage : l'étiquette s'élargit avec le libellé (IBM Plex Mono 15 px, chasse fixe ≈ 10,8 unités par signe).
+  const tw = Math.max(226, Math.round(label.length * 10.8 + 44));
+  const tag = tall
+    ? `<path class="k-hud__lead" d="M1232,520H1060V300"/>
+<g class="k-hud__tag"><rect x="974" y="156" width="190" height="144" rx="18"/><path class="k-hud__bar" d="M992,156H1146"/><text class="k-hud__k" x="992" y="190">${words.slice(0, cut).join(' ')}</text><text class="k-hud__k" x="992" y="211">${words.slice(cut).join(' ')}</text><text class="k-hud__v" x="990" y="256">${value}<tspan class="k-hud__u" dx="6">m/s</tspan></text><text class="k-hud__k is-dim" x="992" y="283">${note}</text></g>`
+    : `<path class="k-hud__lead" d="M1268,520H1400V566"/>
+<g class="k-hud__tag"><rect x="1400" y="566" width="${tw}" height="128" rx="16"/><path class="k-hud__bar" d="M1418,566H${1400 + tw - 18}"/><text class="k-hud__k" x="1422" y="602">${label}</text><text class="k-hud__v" x="1420" y="652">${value}<tspan class="k-hud__u" dx="8">m/s</tspan></text><text class="k-hud__k is-dim" x="1422" y="678">${note}</text></g>`;
+  // Portrait : sans cadre ni balayage, le squelette et l'étiquette suffisent.
+  const frame = tall ? '' : `<g class="k-hud__box">${corners}</g>
+<rect class="k-hud__scan" x="${b[0] + 6}" y="${b[1]}" width="${b[2] - b[0] - 12}" height="2"/>`;
+  return `<svg class="k-hud k-hud--${tall ? 'tall' : 'wide'}" viewBox="${tall ? '960 0 600 941' : '0 0 1672 941'}" preserveAspectRatio="${tall ? 'xMidYMin' : 'xMaxYMid'} slice" aria-hidden="true">
+${frame}
+<path class="k-hud__pose" d="${bones}" pathLength="1"/>
+<g class="k-hud__joints">${joints}</g>
 <g class="k-hud__pin"><circle class="ring" cx="1250" cy="520" r="18"/><circle cx="1250" cy="520" r="5"/></g>
-<path class="k-hud__lead" d="M1268,520H1420V566"/>
-<g class="k-hud__tag"><rect x="1420" y="566" width="226" height="128" rx="16"/><text class="k-hud__k" x="1442" y="602">${esc(p.hud).toUpperCase()}</text><text class="k-hud__v" x="1440" y="652">${num(lang, 1.24, 2)}<tspan class="k-hud__u" dx="8">m/s</tspan></text><text class="k-hud__k is-dim" x="1442" y="678">${esc(p.hudNote).toUpperCase()}</text></g>
+${tag}
 </svg>`;
 }
 
@@ -292,13 +318,25 @@ function evoSection(t) {
     <p class="k-evo__fig"><span>${esc(e.fig)}</span><span class="k-evo__hint">${esc(e.scroll)}<i></i></span></p>
    </div>
   </div>
+  <a class="k-evo__skip" href="#k-apres-prologue">${esc(e.skip)}<i aria-hidden="true"></i></a>
  </div>
 </section>`;
 }
 
 export function home(lang, path) {
   const t = T[lang], R = ROUTES[lang];
-  const words = t.statement.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
+  // Manifeste : la dernière phrase passe du corail au framboise puis au bleu (couleurs foncées, contraste ≥ 3:1 en grand corps).
+  const sw = t.statement.split(' ');
+  let cut = -1; sw.slice(0, -1).forEach((w, i) => { if (/[.!?]$/.test(w)) cut = i + 1; });
+  const hl = (i) => (cut > 0 && i >= cut ? mixHex(['#E0452E', '#C2185B', '#2459D6'], (i - cut) / Math.max(1, sw.length - 1 - cut)) : '');
+  const words = sw.map((w, i) => (hl(i) ? `<span class="w is-hl" style="--c:${hl(i)}">${esc(w)}</span>` : `<span class="w">${esc(w)}</span>`)).join(' ');
+  // Bandeaux croisés : les quatre capacités, puis les repères pratiques.
+  const sparkle = '<i aria-hidden="true"></i>';
+  const band = (list, reps) => { const one = list.map((x) => `<span>${esc(x)}</span>${sparkle}`).join(''); return Array(reps).fill(one).join(''); };
+  const ribbons = `<div class="k-ribbons" data-ribbons aria-hidden="true">
+ <div class="k-ribbon k-ribbon--sun"><div class="k-ribbon__track">${band(t.ribbon[1], 6)}</div></div>
+ <div class="k-ribbon k-ribbon--ink"><div class="k-ribbon__track">${band(t.ribbon[0], 6)}</div></div>
+</div>`;
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -314,14 +352,20 @@ export function home(lang, path) {
   const v = t.venues, sc = t.science, me = t.method;
   const body = `
 <section class="k-hero k-hero--photo" data-hero aria-labelledby="k-hero-title">
+ <div class="k-hero__scene">
+ <div class="k-hero__cam" data-cam>
  <picture class="k-hero__media">
   <source media="(max-aspect-ratio: 3/4)" type="image/avif" srcset="/assets/refonte/img/hero-walk-portrait.avif">
   <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="/assets/refonte/img/hero-walk-portrait.webp">
   <source type="image/avif" srcset="${heroSet('avif')}" sizes="100vw">
   <img src="/assets/refonte/img/hero-walk-1280.webp" srcset="${heroSet('webp')}" sizes="100vw" alt="${esc(t.photo.alt)}" width="1672" height="941" fetchpriority="high" decoding="async">
  </picture>
+ <div class="k-hero__sun" aria-hidden="true"></div>
  <div class="k-hero__shade" aria-hidden="true"></div>
  ${photoHud(t, lang)}
+ ${photoHud(t, lang, true)}
+ </div>
+ </div>
  <div class="k-wrap k-hero__grid">
   <div class="k-hero__text">
    <p class="k-eyebrow k-eyebrow--light" data-in="1"><i class="k-pulse" aria-hidden="true"></i>${esc(t.hero.eyebrow)}</p>
@@ -335,9 +379,10 @@ export function home(lang, path) {
 
 ${evoSection(t)}
 
-<section class="k-section" aria-label="KŌMØ Motion">
+<section class="k-section k-statement-wrap" id="k-apres-prologue" aria-label="KŌMØ Motion">
  <div class="k-wrap"><p class="k-statement" data-statement>${words}</p></div>
 </section>
+${ribbons}
 
 <section class="k-section" id="bilan" aria-labelledby="k-measures-title">
  <div class="k-wrap">
