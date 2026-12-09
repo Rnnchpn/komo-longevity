@@ -23,13 +23,6 @@ await writeFile(join(folder,'index.html'),html,'utf8');
 const short=join(root,'site/motion-cannes');
 await mkdir(short,{recursive:true});
 await writeFile(join(short,'index.html'),'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=/fr/reserver-motion-cannes/"><title>KŌMØ Motion Cannes</title><link rel="canonical" href="https://komolongevity.com/fr/reserver-motion-cannes/"></head><body><p><a href="/fr/reserver-motion-cannes/">Découvrir KŌMØ Motion à Cannes — 200 € / 60 min</a></p></body></html>','utf8');
-// Offer bridge from the French Motion method page, after the existing build pipeline.
-const motionPath=join(root,'site/fr/motion/index.html');
-let motion=await readFile(motionPath,'utf8').catch(()=>null);
-if(motion&&!motion.includes('data-motion-cannes-booking-200')){
-  const teaser='<section data-motion-cannes-booking-200 style="background:#102f38;color:#f9f9f3;padding:clamp(50px,7vw,95px) 22px;text-align:center"><div style="max-width:780px;margin:auto"><p style="font-size:10px;letter-spacing:.2em;color:#bddbd2">CANNES · PALM BEACH · BILAN INDÉPENDANT</p><h2 style="font:500 clamp(36px,5vw,62px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:20px 0">Votre mouvement. Mesuré.</h2><p style="font-size:14px;line-height:1.7;color:#c4d6d1">Un bilan fonctionnel présentiel de 60 minutes. Marche, équilibre, capacité assis-debout et mobilité. 200 € · Synthèse personnalisée · Non médical.</p><a href="/fr/reserver-motion-cannes/" style="display:inline-block;margin-top:24px;padding:17px 26px;background:#f4eee3;color:#143a42;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.1em">DÉCOUVRIR ET DEMANDER UN CRÉNEAU ↗</a></div></section>';
-  if(motion.includes('</main>'))motion=motion.replace('</main>',teaser+'</main>');
-  else if(motion.includes('<footer'))motion=motion.replace('<footer',teaser+'<footer');
-  if(motion.includes('data-motion-cannes-booking-200'))await writeFile(motionPath,motion,'utf8');
-}
+// 09/12/2026 : plus d'encart « 60 min · 200 € » sur /fr/motion ; la page Motion décrit la consultation Longévité v4
+// et l'ancien formulaire n'est servi que derrière la redirection vers /fr/reserver/?lieu=cannes (vercel.json).
 console.log('[motion-cannes-booking] French booking request page and short alias built');

@@ -101,7 +101,8 @@
   }
 
   /* Scène des mesures : le visuel suit le texte lu. */
-  var stage = d.querySelector('[data-stage]');
+  // .k-stage : le prologue utilise aussi data-stage sur ses étapes, qu'il ne faut pas prendre pour la scène.
+  var stage = d.querySelector('.k-stage[data-stage]');
   var panels = d.querySelectorAll('[data-panel]');
   if (stage && panels.length) {
     var vis = stage.querySelectorAll('[data-vis]'), dots = stage.querySelectorAll('[data-dot]'), current = 0;

@@ -294,45 +294,18 @@ button,input,select{font:inherit;color:inherit}
 .k-fly__axis span{position:absolute;top:6px;transform:translateX(-50%);font:400 10px var(--mono);color:var(--slate)}
 .js .k-vis:not(.is-on) .k-fly i{transform:scaleX(.02)}
 
-/* Fig. 03 — stabilométrie */
-.k-sway{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,32px);margin-top:22px}
-.k-sway figure{margin:0;display:grid;gap:12px}
-.k-sway svg{width:100%;aspect-ratio:1;overflow:visible}
-.k-sway .bg{fill:var(--porcelain)}
-.k-sway .minor{stroke:rgba(15,36,56,.05)}
-.k-sway .major{stroke:rgba(15,36,56,.1)}
-.k-sway .axis{stroke:rgba(15,36,56,.28)}
-.k-sway .trace{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:0;transition:stroke-dashoffset 3.2s var(--ease)}
-.k-sway figure + figure .trace{stroke:var(--brass)}
-.k-sway .ell{fill:rgba(10,122,112,.06);stroke:var(--signal-ink);stroke-width:1.3;stroke-dasharray:4 3;transition:opacity .8s 2.6s}
-.k-sway text{font:400 8px var(--mono);fill:var(--slate)}
-.js .k-vis:not(.is-on) .k-sway .trace{stroke-dashoffset:var(--len)}
-.js .k-vis:not(.is-on) .k-sway .ell{opacity:0;transition:none}
-.k-sway figcaption{display:grid;gap:8px}
-.k-sway figcaption strong{font-size:14px;font-weight:620}
-.k-sway dl{margin:0;display:grid;gap:4px}
-.k-sway dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--mist);padding-top:5px}
-.k-sway dt{font:400 11px var(--mono);letter-spacing:.02em;color:var(--slate)}
-.k-sway dd{margin:0;font-size:14.5px;font-weight:560}
-.k-ratio{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px;padding-top:12px;border-top:1px solid var(--ink)}
-.k-ratio span{font:400 11.5px var(--mono);letter-spacing:.02em;color:var(--slate)}
-.k-ratio b{font-weight:300;font-size:34px;line-height:1;letter-spacing:-.03em}
+/* Fig. 02 et 03 — biologie, constantes et peau */
+.k-rows{margin-top:22px;display:grid;gap:12px}
+.k-row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 16px;border-top:1px solid var(--mist);padding-top:10px}
+.k-row span{font-size:14px;font-weight:620}
+.k-row b{font:300 26px/1 var(--sans);letter-spacing:-.03em;color:var(--ink)}
+.k-row b small{font:400 11px var(--mono);letter-spacing:.02em;color:var(--slate);margin-left:5px}
+.k-row em{grid-column:1/-1;font:400 11px var(--mono);font-style:normal;letter-spacing:.02em;color:var(--slate)}
+.k-pct{grid-column:1/-1;height:8px;border-radius:8px;background:var(--mist);position:relative;overflow:hidden}
+.k-pct i{position:absolute;inset:0 auto 0 0;width:calc(var(--w) * 100%);border-radius:8px;background:var(--signal-ink);transform-origin:left;transition:transform 1.2s var(--ease-out)}
+.js .k-vis:not(.is-on) .k-pct i{transform:scaleX(.02)}
 
-/* Fig. 04 — courbe force-temps */
-.k-curve{margin-top:20px}
-.k-curve svg{width:100%;height:auto;overflow:visible}
-.k-curve .phase{fill:rgba(15,36,56,.035)}
-.k-curve .grid{stroke:var(--mist);stroke-dasharray:2 4}
-.k-curve .axis{stroke:var(--ink);stroke-width:1}
-.k-curve .base{stroke:var(--signal-ink);stroke-dasharray:4 5;opacity:.8}
-.k-curve .bw{font:400 11px var(--mono);fill:var(--signal-ink)}
-.k-curve .line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:0;transition:stroke-dashoffset 2.4s var(--ease)}
-.k-curve .area{opacity:1;transition:opacity 1.2s 1.2s}
-.k-curve .peak{fill:var(--brass);transition:opacity .5s 1.6s}
-.js .k-vis:not(.is-on) .k-curve .line{stroke-dashoffset:var(--len)}
-.js .k-vis:not(.is-on) .k-curve .area,.js .k-vis:not(.is-on) .k-curve .peak{opacity:0;transition:none}
-.k-curve text{font:400 11px var(--mono);fill:var(--slate)}
-.k-curve .tag{fill:var(--brass-dark);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+/* Fig. 04 — force et équilibre : repères chiffrés */
 .k-stat{display:flex;gap:clamp(20px,4vw,56px);margin-top:20px;padding-top:14px;border-top:1px solid var(--mist)}
 .k-stat div{font:400 11.5px/1.4 var(--mono);letter-spacing:.02em;color:var(--slate)}
 .k-stat b{display:block;font:300 38px/1.05 var(--sans);letter-spacing:-.035em;color:var(--ink);text-transform:none;margin-bottom:4px}
@@ -411,14 +384,14 @@ button,input,select{font:inherit;color:inherit}
 
 /* Déroulé */
 .k-timeline{margin-top:8px}
-.k-tbar{display:grid;grid-template-columns:10fr 40fr 10fr;gap:4px;height:10px}
+.k-tbar{display:grid;grid-template-columns:15fr 60fr 15fr;gap:4px;height:10px}
 .k-tbar i{display:block;border-radius:10px;background:var(--ink);transform-origin:left;transform:scaleX(1);transition:transform 1s var(--ease-out)}
 .k-tbar i:nth-child(2){background:var(--brass)}
 .k-tbar i:nth-child(3){background:var(--signal-ink)}
 .js .k-timeline:not(.is-in) .k-tbar i{transform:scaleX(0)}
 .k-timeline.is-in .k-tbar i:nth-child(2){transition-delay:.45s;transition-duration:1.6s}
 .k-timeline.is-in .k-tbar i:nth-child(3){transition-delay:1.6s}
-.k-tscale{display:grid;grid-template-columns:10fr 40fr 10fr;gap:4px;margin-top:10px;font:400 11px var(--mono);color:var(--slate)}
+.k-tscale{display:grid;grid-template-columns:15fr 60fr 15fr;gap:4px;margin-top:10px;font:400 11px var(--mono);color:var(--slate)}
 .k-tscale span:last-child{display:flex;justify-content:space-between}
 .k-steps{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
 .k-step{display:grid;align-content:start;gap:12px;border-top:1px solid var(--ink);padding-top:18px}
@@ -702,9 +675,6 @@ button,input,select{font:inherit;color:inherit}
   .k-rules li,.k-rules li:nth-child(even){padding-left:0;border-left:0}
   .k-fly{padding-inline:30px}
   .k-fly__legend,.k-fly__name{margin-inline:-30px}
-  .k-sway{gap:14px}
-  .k-sway dt{font-size:9.5px;letter-spacing:.02em}
-  .k-sway dd{font-size:13px}
   .k-coast text{font-size:40px}
   .k-coast text.faint{font-size:32px}
   .k-coast text.coord{display:none}
@@ -712,9 +682,6 @@ button,input,select{font:inherit;color:inherit}
   .k-coast text.sea-label{font-size:26px;letter-spacing:.3em}
   .k-coast .dot{r:13px}
   .k-coast .shore{stroke-width:2.6}
-  .k-curve text{font-size:20px}
-  .k-curve .tag{font-size:18px}
-  .k-curve .bw{font-size:18px}
   .k-traj text{font-size:20px}
   .k-traj .val{font-size:34px}
   .k-tscale{grid-template-columns:1fr auto}
@@ -1014,6 +981,7 @@ button,input,select{font:inherit;color:inherit}
 .k-panel:nth-child(2){--c:var(--sea);--ci:var(--sea-ink);--ct:var(--sea-tint)}
 .k-panel:nth-child(3){--c:var(--sun);--ci:var(--sun-ink);--ct:var(--sun-tint)}
 .k-panel:nth-child(4){--c:var(--sky);--ci:var(--sky-ink);--ct:var(--sky-tint)}
+.k-panel:nth-child(5){--c:var(--coral);--ci:var(--coral-ink);--ct:var(--coral-tint)}
 .k-panel__n{align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--ct);color:var(--ci)}
 .k-panel .k-h3{position:relative}
 .k-stage .k-vis{z-index:1}
@@ -1023,12 +991,10 @@ button,input,select{font:inherit;color:inherit}
 .k-stage:has([data-vis="2"].is-on){--stage-c:rgba(255,182,39,.32)}
 .k-stage:has([data-vis="3"].is-on){--stage-c:rgba(127,176,255,.32)}
 .k-stage__dots i:nth-child(1).is-on{background:var(--coral)}.k-stage__dots i:nth-child(2).is-on{background:var(--sea)}
-.k-stage__dots i:nth-child(3).is-on{background:var(--sun)}.k-stage__dots i:nth-child(4).is-on{background:var(--sky)}
-.k-sway figure + figure .trace{stroke:var(--coral)}
+.k-stage__dots i:nth-child(3).is-on{background:var(--sun)}.k-stage__dots i:nth-child(4).is-on{background:var(--sky)}.k-stage__dots i:nth-child(5).is-on{background:var(--coral)}
 .k-gauge__you{background:var(--coral);box-shadow:0 0 0 4px var(--white),0 0 0 5px var(--coral),0 6px 16px -4px rgba(255,122,89,.8)}
 .k-walk__steps i{background:var(--coral)}
 .k-walk__steps i:nth-child(even){background:var(--sea)}
-.k-curve .peak{fill:var(--coral)}
 
 /* Science : cartes teintées, chiffre en couleur. */
 .k-ev:nth-child(1){--c:var(--sky);--ci:var(--sky-ink);--ct:var(--sky-tint)}
