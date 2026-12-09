@@ -1,6 +1,6 @@
 // KŌMØ Motion — gabarits de la refonte. Génère toutes les pages (FR, EN, ES) à partir de content.mjs.
 import { readFileSync } from 'node:fs';
-import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DURATIONS, MAPS_CANNES } from './content.mjs';
+import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES } from './content.mjs';
 
 export const ASSET_VERSION = '20261208k';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
@@ -183,6 +183,7 @@ function header(lang, page, alt) {
  ${links.map(([id, label], i) => `<a class="k-sheet__big" href="${h}#${id}"><span class="k-mono">${String(i + 1).padStart(2, '0')}</span>${esc(label)}</a>`).join('')}
  <div class="k-sheet__foot">
   <a class="k-btn k-btn--ink" href="${R.book}">${esc(t.book)}</a>
+  <a class="k-sheet__dental" href="${DENTAL_URL[lang]}">${esc(t.dental.menu)}<i aria-hidden="true">→</i></a>
   <div class="k-sheet__row"><a class="k-link" href="${PULSE_URL}">${esc(t.space)}</a><div class="k-lang">${langs}</div></div>
  </div>
 </div>`;
@@ -196,7 +197,7 @@ function footer(lang) {
    <div class="k-footer__brand"><a class="k-logo" href="${R.home}">KŌMØ <small>Motion</small></a><p>${esc(f.tagline)}</p></div>
    <div><h2>${esc(f.colBilan)}</h2><ul><li><a href="${R.home}#bilan">${esc(f.measures)}</a></li><li><a href="${R.home}#science">${esc(f.science)}</a></li><li><a href="${R.home}#deroule">${esc(f.timeline)}</a></li><li><a href="${R.home}#prestations">${esc(f.offer)}</a></li><li><a href="${R.book}">${esc(f.book)}</a></li></ul></div>
    <div><h2>${esc(f.colPlaces)}</h2><ul><li><a href="${R.monaco}">${esc(t.venues.monaco.city)}</a></li><li><a href="${R.cannes}">${esc(t.venues.cannes.city)}</a></li></ul></div>
-   <div><h2>${esc(f.colKomo)}</h2><ul><li><a href="${PULSE_URL}">${esc(f.pulse)}</a></li><li><a href="/${lang}/partners/">${esc(f.pros)}</a></li><li><a href="/${lang}/contact/">${esc(f.contact)}</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul></div>
+   <div><h2>${esc(f.colKomo)}</h2><ul><li><a href="${PULSE_URL}">${esc(f.pulse)}</a></li><li><a href="${DENTAL_URL[lang]}">KŌMØ Dental</a></li><li><a href="/${lang}/partners/">${esc(f.pros)}</a></li><li><a href="/${lang}/contact/">${esc(f.contact)}</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul></div>
    <div><h2>${esc(f.colInfo)}</h2><ul><li><a href="/${lang}/legal/">${esc(f.legal)}</a></li><li><a href="/${lang}/privacy/">${esc(f.privacy)}</a></li><li><a href="/${lang}/cookies/">${esc(f.cookies)}</a></li><li><a href="/${lang}/terms/">${esc(f.terms)}</a></li><li><a href="/${lang}/medical-information/">${esc(f.medical)}</a></li><li><a href="/${lang}/cgv/">${esc(f.cgv)}</a></li></ul></div>
   </div>
   <div class="k-footer__bottom"><p>${esc(f.company)} ${esc(f.disclaimer)}</p><p class="k-mono">© 2026 KŌMØ</p></div>
@@ -484,6 +485,18 @@ ${ribbons}
  <div class="k-wrap k-founder">
   <div class="k-founder__head">${eyebrow(t, 'founder')}<h2 class="k-h2" id="k-founder-title">${esc(t.founder.title)}</h2></div>
   <div class="k-founder__text"><p>${esc(t.founder.p1)}</p><p>${esc(t.founder.p2)}</p><div class="k-founder__sign"><img src="/assets/refonte/founder.webp" alt="${esc(t.founder.portrait)}" width="400" height="400" loading="lazy" decoding="async"><div><strong>${esc(t.founder.name)}</strong><span>${esc(t.founder.role)}</span></div></div></div>
+ </div>
+</section>
+
+<section class="k-section k-dark k-dental" aria-labelledby="k-dental-title">
+ <div class="k-wrap k-dental__in">
+  <div class="k-dental__text">
+   <p class="k-eyebrow k-eyebrow--light"><span>${esc(t.dental.tag)}</span>${esc(t.dental.eyebrow)}</p>
+   <h2 class="k-h2" id="k-dental-title" data-reveal>${esc(t.dental.title)}</h2>
+   <p class="k-lead" data-reveal>${esc(t.dental.lead)}</p>
+   <div class="k-dental__cta"><a class="k-btn k-btn--light" href="${DENTAL_URL[lang]}">${esc(t.dental.cta)}</a><a class="k-link" href="${DENTAL_URL[lang]}#waitlist">${esc(t.dental.wait)}</a></div>
+  </div>
+  <a class="k-dental__img" href="${DENTAL_URL[lang]}" tabindex="-1" aria-hidden="true"><img src="/assets/dental/img/hero-macro.jpg?v=20261209" alt="" width="2400" height="1350" loading="lazy" decoding="async"></a>
  </div>
 </section>
 

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KŌMØ OralScan Box V1 — vue 3D</title>
+<style>
+html,body{margin:0;height:100%;background:#FAF8F4;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;color:#0B0B0C}
+#c{display:block;width:100%;height:100%}
+.ui{position:fixed;left:20px;top:18px;max-width:420px}
+h1{font-size:16px;margin:0 0 4px;letter-spacing:.02em}
+p{font-size:12px;margin:0 0 10px;color:#6B675F;line-height:1.45}
+.bt{display:flex;gap:6px;flex-wrap:wrap}
+button{font:600 12px Manrope, 'Helvetica Neue', Arial, sans-serif;border:1px solid #0B0B0C;background:#FAF8F4;color:#0B0B0C;padding:7px 11px;border-radius:999px;cursor:pointer}
+button.on{background:#0B0B0C;color:#FAF8F4}
+.warn{position:fixed;right:20px;bottom:16px;font:700 11px Manrope, 'Helvetica Neue', Arial, sans-serif;color:#E8442E}
+.lab{position:fixed;font:500 10px 'IBM Plex Mono', Menlo, Consolas, monospace;background:rgba(250,248,244,.86);padding:1px 4px;border-radius:3px;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c"></canvas>
+<div class="ui"><h1>KŌMØ OralScan Box V1 — vue 3D</h1>
+<p>Peli 1560 (intérieur 506 × 380 × 229 mm). Logements générés depuis box-layout.mjs. Glisser pour tourner, molette pour zoomer.</p>
+<div class="bt"><button data-m="closed">Fermée</button><button data-m="open" class="on">Ouverte</button><button data-m="exploded">Plateau sorti</button><button data-m="labels" class="on">Codes</button></div></div>
+<div class="warn">PROVISOIRE — cotes des appareils non mesurées</div>
+<div id="labs"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const D = {"CASE":{"ref":"Peli 1560 Protector (référence prototype)","interior":{"w":506,"d":380,"h":229},"exterior":{"w":561,"d":455,"h":265},"weightWithFoamKg":9.1,"lidDepth":45,"upperTrayDepth":75,"lowerDepth":109,"margin":16},"LEVELS":{"upper":[{"code":"S09","key":"S09","kind":"device","x":16,"y":16,"w":262,"h":192,"depth":20,"dim":"Apple : iPad Air 11\" 247,6 × 178,5 × 6,1 mm + étui"},{"code":"S01","key":"S01","kind":"device","x":294,"y":16,"w":196,"h":136,"depth":60,"dim":"provisoire — analyseur salivaire non mesuré"},{"code":"S03","key":"S03","kind":"device","x":294,"y":168,"w":196,"h":106,"depth":45,"dim":"provisoire — catalogue JMS : W100 × L110 mm, 45 g (à vérifier)"},{"code":"S05","key":"S05","kind":"device","x":16,"y":224,"w":170,"h":62,"depth":40,"dim":"provisoire — humidimètre non mesuré"},{"code":"S00","key":"DOC","kind":"kit","x":202,"y":224,"w":76,"h":62,"depth":30,"dim":"fiches A6 plastifiées"},{"code":"S04","key":"S04","kind":"device","x":16,"y":302,"w":140,"h":62,"depth":40,"dim":"provisoire — compteur oro-moteur non mesuré"},{"code":"S04","key":"S04m","kind":"device","x":172,"y":302,"w":106,"h":62,"depth":40,"dim":"provisoire — microphone à choisir"},{"code":"S03","key":"S03p","kind":"kit","x":294,"y":290,"w":196,"h":74,"depth":45,"dim":"boîtes de sondes et tubes (à mesurer)"}],"lower":[{"code":"S02","key":"S02","kind":"device","x":16,"y":16,"w":250,"h":184,"depth":60,"dim":"provisoire — balance 200 g / 0,01 g non mesurée"},{"code":"S01","key":"S01k","kind":"kit","x":282,"y":16,"w":208,"h":100,"depth":90,"dim":"boîtes de kits (à mesurer)"},{"code":"S06","key":"S06","kind":"kit","x":282,"y":132,"w":208,"h":68,"depth":60,"dim":"gommes, sachets, fond photo"},{"code":"S08","key":"S08","kind":"device","x":16,"y":216,"w":190,"h":148,"depth":90,"dim":"provisoire — éclairage photo dans son étui"},{"code":"S02","key":"S02c","kind":"kit","x":222,"y":216,"w":120,"h":70,"depth":90,"dim":"tubes 50 mL, godets, paraffine"},{"code":"HYG","key":"HYG","kind":"hygiene","x":222,"y":302,"w":120,"h":62,"depth":90,"dim":"gants, lingettes compatibles"},{"code":"RET","key":"RET","kind":"used","x":358,"y":216,"w":132,"h":80,"depth":90,"dim":"bac PP fermé, matériel utilisé"},{"code":"S07","key":"S07","kind":"reserved","x":358,"y":312,"w":132,"h":52,"depth":60,"dim":"réservé V2"}]},"names":{"S09":"Tablette","S01":"Analyse salivaire","S03":"Pression linguale","S05":"Humidité buccale","DOC":"Fiches protocole","S04":"Oro-motricité","S04m":"Microphone","S03p":"Sondes et tubes","S02":"Balance 0,01 g","S01k":"Kits salivaires","S06":"Mastication","S08":"Photographie","S02c":"Recueil","HYG":"Hygiène","RET":"Bac retour","S07":"Morsure (V2)"}};
+const K = {"device":"#3B3936","kit":"#EDE7DC","hygiene":"#E4E7E3","used":"#F4D3CC","reserved":"#8F8A83"};
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#FAF8F4');
+const camera = new THREE.PerspectiveCamera(32, 1, 10, 12000);
+const controls = new OrbitControls(camera, canvas);
+const VIEWS = { closed: [[980, 900, 1300], [0, 110, 0]], open: [[1050, 1250, 1450], [0, 210, -60]], exploded: [[1350, 1450, 1900], [330, 120, 0]] };
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b3a8, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(500, 1200, 700); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -900, right: 900, top: 900, bottom: -900 });
+scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.ShadowMaterial({ opacity: .12 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const mat = (c, r = .85) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
+const M = { shell: mat('#1D1C1D', .7), foam: mat('#9C978F', 1), foam2: mat('#85807A', 1), bone: mat('#F1EDE5', 1), alu: new THREE.MeshStandardMaterial({ color: '#C9CBCC', roughness: .35, metalness: .8 }) };
+const E = D.CASE.exterior, I = D.CASE.interior, tx = (E.w - I.w) / 2, ty = (E.d - I.d) / 2, floor = 18;
+const baseH = floor + D.CASE.upperTrayDepth + D.CASE.lowerDepth, lidT = D.CASE.lidDepth + 18;
+const box = (w, h, d, m, x, y, z, parent) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x + w / 2, y + h / 2, z + d / 2); o.castShadow = o.receiveShadow = true; parent.add(o); return o; };
+// Repère : x = largeur, y = hauteur, z = profondeur (z = 0 à l'arrière, charnière)
+const root = new THREE.Group(); root.position.set(-E.w / 2, 0, -E.d / 2); scene.add(root);
+const base = new THREE.Group(); root.add(base);
+box(E.w, floor, E.d, M.shell, 0, 0, 0, base);
+box(tx, baseH, E.d, M.shell, 0, 0, 0, base); box(tx, baseH, E.d, M.shell, E.w - tx, 0, 0, base);
+box(E.w - 2 * tx, baseH, ty, M.shell, tx, 0, 0, base); box(E.w - 2 * tx, baseH, ty, M.shell, tx, 0, E.d - ty, base);
+const labels = [];
+// Mousse avec logements : un bloc par cellule d'une grille, en retirant les logements (profondeur variable)
+function foamLevel(items, h, parent, yb) {
+  const xs = [0, I.w, ...items.flatMap((c) => [c.x, c.x + c.w])].sort((a, b) => a - b).filter((v, i, a) => i === 0 || v !== a[i - 1]);
+  const zs = [0, I.d, ...items.flatMap((c) => [c.y, c.y + c.h])].sort((a, b) => a - b).filter((v, i, a) => i === 0 || v !== a[i - 1]);
+  for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < zs.length - 1; j++) {
+    const cx = (xs[i] + xs[i + 1]) / 2, cz = (zs[j] + zs[j + 1]) / 2;
+    const it = items.find((c) => cx > c.x && cx < c.x + c.w && cz > c.y && cz < c.y + c.h);
+    const hh = it ? h - it.depth : h;
+    box(xs[i + 1] - xs[i], hh, zs[j + 1] - zs[j], it ? mat(K[it.kind], 1) : M.foam, tx + xs[i], yb, ty + zs[j], parent);
+  }
+  for (const c of items) {
+    const kind = c.kind === 'reserved' ? null : c.kind;
+    if (kind === 'device') box(c.w - 14, Math.max(c.depth - 8, 6), c.h - 14, mat('#2B292A', .5), tx + c.x + 7, yb + h - c.depth, ty + c.y + 7, parent);
+    else if (kind) box(c.w - 10, Math.max(c.depth - 16, 6), c.h - 10, mat(kind === 'used' ? '#E8442E' : '#F1EDE5', .9), tx + c.x + 5, yb + h - c.depth, ty + c.y + 5, parent);
+    labels.push({ code: c.code, name: D.names[c.key], p: new THREE.Vector3(tx + c.x + c.w / 2, yb + h + 4, ty + c.y + c.h / 2), parent });
+  }
+}
+foamLevel(D.LEVELS.lower, D.CASE.lowerDepth, base, floor);
+const tray = new THREE.Group(); root.add(tray);
+foamLevel(D.LEVELS.upper, D.CASE.upperTrayDepth, tray, floor + D.CASE.lowerDepth);
+const lid = new THREE.Group(); lid.position.set(0, baseH, 0); root.add(lid);
+const lidIn = new THREE.Group(); lid.add(lidIn);
+box(E.w, 18, E.d, M.shell, 0, lidT - 18, 0, lidIn);
+box(tx, lidT, E.d, M.shell, 0, 0, 0, lidIn); box(tx, lidT, E.d, M.shell, E.w - tx, 0, 0, lidIn);
+box(E.w - 2 * tx, lidT, ty, M.shell, tx, 0, 0, lidIn); box(E.w - 2 * tx, lidT, ty, M.shell, tx, 0, E.d - ty, lidIn);
+box(I.w, 12, I.d, M.bone, tx, lidT - 30, ty, lidIn);
+box(170, 2, 44, M.alu, (E.w - 170) / 2, lidT, (E.d - 44) / 2, lidIn);
+const labEl = document.getElementById('labs');
+labels.forEach((l) => { l.el = document.createElement('div'); l.el.className = 'lab'; l.el.textContent = l.code; l.el.title = l.name; labEl.appendChild(l.el); });
+let mode = 'open', showLabels = true;
+function apply(moveCamera = true) {
+  if (moveCamera) { camera.position.set(...VIEWS[mode][0]); controls.target.set(...VIEWS[mode][1]); }
+  lid.rotation.x = mode === 'closed' ? 0 : -1.92;
+  tray.position.set(mode === 'exploded' ? E.w + 90 : 0, mode === 'exploded' ? -(floor + D.CASE.lowerDepth) : 0, 0);
+  document.querySelectorAll('button[data-m]').forEach((b) => { if (b.dataset.m !== 'labels') b.classList.toggle('on', b.dataset.m === mode); });
+}
+document.querySelectorAll('button[data-m]').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.m === 'labels') { showLabels = !showLabels; b.classList.toggle('on', showLabels); } else { mode = b.dataset.m; apply(); }
+}));
+const params = new URLSearchParams(location.search);
+if (params.get('mode')) mode = params.get('mode');
+apply();
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+const v = new THREE.Vector3(), w = new THREE.Vector3(), ray = new THREE.Raycaster();
+function frame() {
+  controls.update(); renderer.render(scene, camera);
+  for (const l of labels) {
+    const hidden = !showLabels || mode === 'closed' || (l.parent === base && mode === 'open');
+    w.copy(l.p).applyMatrix4(l.parent.matrixWorld);
+    let occluded = false;
+    if (!hidden) {
+      ray.set(camera.position, w.clone().sub(camera.position).normalize());
+      const hit = ray.intersectObjects(root.children, true)[0];
+      occluded = !!hit && hit.distance < camera.position.distanceTo(w) - 6;
+    }
+    v.copy(w).project(camera);
+    l.el.style.display = hidden || occluded || v.z > 1 ? 'none' : 'block';
+    l.el.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; l.el.style.top = ((1 - v.y) / 2 * innerHeight) + 'px';
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+window.__ready = true;
+</script></body></html>

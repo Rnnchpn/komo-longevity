@@ -527,6 +527,16 @@
       "permanent": true
     },
     {
+      "source": "/en/dental",
+      "destination": "/dental/",
+      "permanent": true
+    },
+    {
+      "source": "/en/dental/:path*",
+      "destination": "/dental/",
+      "permanent": true
+    },
+    {
       "source": "/en/world",
       "destination": "/world/",
       "permanent": true

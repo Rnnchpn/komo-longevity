@@ -1200,3 +1200,15 @@ button,input,select{font:inherit;color:inherit}
 @keyframes k-ray{0%{transform:translateX(-34%);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateX(34%);opacity:0}}
 @keyframes k-scan{0%{transform:translateY(0);opacity:0}12%{opacity:.7}88%{opacity:.7}100%{transform:translateY(722px);opacity:0}}
 @keyframes k-flow{to{stroke-dashoffset:-22}}
+
+/* Encart KŌMØ Dental (accueil) et lien du menu mobile */
+.k-dental{background:#000;overflow:hidden}
+.k-dental__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(36px,5vw,88px);align-items:center}
+.k-dental .k-lead{margin-top:26px}
+.k-dental__cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:38px}
+.k-dental__img{display:block;border-radius:26px;overflow:hidden;aspect-ratio:16/10;background:#050505;box-shadow:0 0 0 1px rgba(246,242,236,.08)}
+.k-dental__img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease-out)}
+.k-dental__img:hover img{transform:scale(1.035)}
+@media (max-width:900px){.k-dental__in{grid-template-columns:1fr}.k-dental__img{order:-1;aspect-ratio:16/9}}
+.k-sheet__dental{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);font-weight:620;text-decoration:none}
+.k-sheet__dental i{font-style:normal;opacity:.6}
