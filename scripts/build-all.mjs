@@ -311,7 +311,9 @@ const scripts = [
   'scripts/komo-dental-20261208.mjs',
   // 25/11/2026 : refonte du site public (accueil, réservation, Monaco, Cannes en FR/EN/ES).
   // Toute dernière passe : remplace les accueils générés par les couches historiques.
-  'scripts/komo-refonte-riviera-20261125.mjs'
+  'scripts/komo-refonte-riviera-20261125.mjs',
+  // 09/12/2026 : contrôle final, le site public ne décrit que la consultation Longévité v4.
+  'scripts/komo-consultation-v4-site-qa.mjs'
 ];
 
 for (const script of scripts) {

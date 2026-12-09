@@ -1,13 +1,17 @@
 // KŌMØ Motion — contenus de la refonte (FR, EN, ES).
-// Sources : protocole PULSE KOMO_MOTION 2.5.0 (14 étapes), offres validées (bilan 60 min,
-// contrôle 45 min ; aucun tarif affiché sur le site), lieux : Clinique HIRO (Beausoleil, Monaco) et Maison Epigenetic (Palm Beach, Cannes).
+// Sources : protocole PULSE KOMO_MOTION_V4 (consultation Longévité clé en main, parcours par défaut), offres :
+// consultation 90 min, contrôle 60 min, option Performance 60 min sur demande ; aucun tarif affiché sur le site, lieux : Clinique HIRO (Beausoleil, Monaco) et Maison Epigenetic (Palm Beach, Cannes).
 // Règles éditoriales : pas de diagnostic, pas de promesse, pas de score composite ni d'« âge » du mouvement.
+
+import { stepsForTrack, DEFAULT_TRACK } from '../../pulse-v14-src/motion-protocol.mjs';
 
 export const ORIGIN = 'https://komolongevity.com';
 export const EMAIL = 'contact@komolongevity.com';
 export const PULSE_URL = 'https://pulse.komolongevity.com/';
 export const DENTAL_URL = { fr: '/fr/dental/', en: '/dental/', es: '/es/dental/' };
-export const DURATIONS = { bilan: 60, controle: 45 };
+// Nombre de mesures : lu dans le protocole PULSE, pour que le site ne puisse pas s'en écarter.
+export const N_MEASURES = stepsForTrack(DEFAULT_TRACK).length;
+export const DURATIONS = { bilan: 90, controle: 60 };
 export const MAPS_CANNES = 'https://www.google.com/maps/search/?api=1&query=Maison%20Epigenetic%2C%20Place%20Franklin%20Roosevelt%2C%2006400%20Cannes';
 
 export const LANGS = ['fr', 'en', 'es'];
@@ -21,14 +25,14 @@ export const LOCALE = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES' };
 const fr = {
   langName: 'Français',
   meta: {
-    homeTitle: 'Bilan du mouvement à Monaco et Cannes : force, équilibre, marche | KŌMØ Motion',
-    homeDesc: 'En 60 minutes, sachez où en sont votre force, votre équilibre et votre marche, mesurés sur plateformes de force et au dynamomètre. À Monaco et à Cannes.',
-    bookTitle: 'Réserver un bilan KŌMØ Motion — Monaco ou Cannes',
-    bookDesc: 'Demandez votre créneau pour un bilan KŌMØ Motion (60 min) ou un contrôle (45 min), à Monaco ou à Cannes.',
-    monacoTitle: 'Bilan KŌMØ Motion à Monaco — Clinique HIRO, Beausoleil',
-    monacoDesc: 'Votre bilan du mouvement KŌMØ Motion à la Clinique HIRO, aux portes de Monaco : 14 mesures en 60 minutes.',
-    cannesTitle: 'Bilan KŌMØ Motion à Cannes — Maison Epigenetic, Palm Beach',
-    cannesDesc: 'Votre bilan du mouvement KŌMØ Motion à la Maison Epigenetic, Palm Beach, Cannes : 14 mesures en 60 minutes.'
+    homeTitle: 'Consultation longévité à Monaco et Cannes : cœur, peau, équilibre, force, marche | KŌMØ',
+    homeDesc: 'En 90 minutes : bilan sanguin relu, tension, composition corporelle, peau, posture, équilibre, force et marche, avec la caméra 3D HumanTrak, le dynamomètre et le VISIA. À Monaco et à Cannes.',
+    bookTitle: 'Réserver une consultation KŌMØ Longévité — Monaco ou Cannes',
+    bookDesc: 'Demandez votre créneau pour une consultation Longévité (90 min) ou un contrôle (60 min), à Monaco ou à Cannes.',
+    monacoTitle: 'Consultation KŌMØ Longévité à Monaco — Clinique HIRO, Beausoleil',
+    monacoDesc: `Votre consultation KŌMØ Longévité à la Clinique HIRO, aux portes de Monaco : ${N_MEASURES} mesures en 90 minutes.`,
+    cannesTitle: 'Consultation KŌMØ Longévité à Cannes — Maison Epigenetic, Palm Beach',
+    cannesDesc: `Votre consultation KŌMØ Longévité à la Maison Epigenetic, Palm Beach, Cannes : ${N_MEASURES} mesures en 90 minutes.`
   },
   skip: 'Aller au contenu',
   nav: { bilan: 'Le bilan', science: 'La science', deroule: 'Déroulé', adresses: 'Adresses', prestations: 'Prestations', questions: 'Questions' },
@@ -46,22 +50,27 @@ const fr = {
   close: 'Fermer',
   hero: {
     title: 'Gardez votre élan.',
-    lead: 'Marcher d’un bon pas, porter vos valises, rester sûr de vos appuis. En 60 minutes, vous savez où en sont votre force, votre équilibre et votre marche, et ce qu’il faut travailler.',
-    cta: 'Réserver mon bilan',
+    lead: 'Marcher d’un bon pas, porter vos valises, rester sûr de vos appuis. En 90 minutes, du bilan sanguin à la marche, vous savez où vous en êtes et ce qu’il faut travailler.',
+    cta: 'Réserver ma consultation',
     more: 'Comment ça se passe',
-    eyebrow: 'Bilan du mouvement · Monaco · Cannes',
-    fig: 'Fig. 01 — Stabilométrie',
+    eyebrow: 'Consultation longévité · Monaco · Cannes',
+    fig: 'Fig. 01 — Équilibre debout',
     cond: 'Debout, yeux fermés, 30 s',
     live: 'En direct',
     ml: 'Médio-latéral', ap: 'Antéro-postérieur',
     ellipse: 'Ellipse de confiance à 95 %',
     read: { t: 'Temps', area: 'Surface 95 %', vel: 'Vitesse moyenne', load: 'Appui G / D' },
-    caption: 'Le centre de pression d’une personne debout, les yeux fermés, sur deux plateformes de force.',
+    caption: 'Les oscillations d’une personne debout, les yeux fermés : des écarts de quelques millimètres, invisibles à l’œil.',
     illus: 'Tracé d’illustration, simulé dans votre navigateur.',
     canvasLabel: 'Animation : tracé du centre de pression d’une personne debout, qui oscille légèrement, avec son ellipse de confiance à 95 % et ses déplacements médio-latéral et antéro-postérieur.'
   },
-  specs: [['14', 'mesures instrumentées'], ['4', 'capacités de votre quotidien : force, équilibre, puissance, marche'], ['60', 'minutes, résultats compris'], ['0 · 6 · 12', 'semaines : trois rendez-vous pour suivre votre évolution']],
-  ribbon: [['Force', 'Équilibre', 'Puissance', 'Marche'], ['60 minutes', '14 mesures', 'Monaco', 'Cannes']],
+  specs: [
+    [`${N_MEASURES}`, 'mesures, du bilan sanguin à la marche'],
+    ['5', 'domaines : cœur et métabolisme, peau, équilibre, force, marche'],
+    ['90', 'minutes, résultats compris'],
+    ['0 · 6 · 12', 'semaines : trois rendez-vous pour suivre votre évolution']
+  ],
+  ribbon: [['Cœur', 'Peau', 'Équilibre', 'Force', 'Marche'], ['90 minutes', `${N_MEASURES} mesures`, 'Monaco', 'Cannes']],
   statement: 'Vous ne le sentez pas venir. Avec les années, la force, l’équilibre et la vitesse de marche baissent sans bruit, jusqu’au jour où l’escalier paraît plus long et le pas moins sûr. Mesurer tôt, c’est le voir avant de le sentir.',
   evo: {
     eyebrow: 'Prologue',
@@ -74,61 +83,127 @@ const fr = {
       { label: '−1,9 Ma', when: 'Il y a 1,9 million d’années', title: 'Aller loin', text: 'Homo erectus : de longues jambes et des proportions proches des nôtres. Un corps fait pour marcher longtemps.' },
       { label: '−300 000', when: 'Il y a environ 300 000 ans', title: 'Homo sapiens', text: 'Notre espèce apparaît en Afrique. La marche prend la forme que nous lui connaissons.' },
       { label: '1882', when: '1882', title: 'Décomposer le geste', text: 'Étienne-Jules Marey habille un marcheur de noir, des repères blancs sur les membres, et superpose ses poses sur une seule plaque : la chronophotographie. Le mouvement devient une mesure.' },
-      { label: '2026', when: 'Aujourd’hui', title: 'Mesurer le vôtre', text: 'Plateformes de force et dynamomètre : votre force, votre équilibre et votre marche, en chiffres, en 60 minutes.' },
+      { label: '2026', when: 'Aujourd’hui', title: 'Mesurer le vôtre', text: 'Bilan sanguin, caméra 3D et dynamomètre : votre corps en chiffres, en 90 minutes.' },
       { label: '', when: 'Sept millions d’années de marche', title: 'Un héritage à entretenir', text: 'Se tenir debout et marcher loin sont nos plus anciennes capacités. Elles se mesurent, et se suivent dans le temps.' }
     ]
   },
   photo: { alt: 'Une femme marche sur une terrasse face à la Méditerranée.', caption: 'Mesurer aujourd’hui, pour continuer à avancer.', hud: 'Vitesse de marche', hudNote: 'Exemple' },
   measures: {
-    title: 'mesures de ce qui vous porte au quotidien.',
-    figs: ['Fig. 02 — Force isométrique maximale', 'Fig. 03 — Stabilométrie, 30 s', 'Fig. 04 — Courbe force-temps du saut', 'Fig. 05 — Vitesse de marche sur 4 m'],
-    asym: 'Écart', asymRule: 'Repère : écart gauche-droite ≤ 10 %',
-    area: 'Surface 95 %', vel: 'Vitesse', romberg: 'Quotient yeux fermés / ouverts',
-    bodyWeight: 'Poids du corps',
-    gaitLow: 'Performance basse ≤ 0,8 m/s · EWGSOP2', gaitRef: 'Repère 1,0 m/s · AWGS 2019', gaitScale: 'Vitesse de marche, en m/s',
-    lead: 'Porter, vous relever, tenir debout, marcher : chaque capacité est mesurée sur deux plateformes de force VALD ForceDecks et un dynamomètre VALD DynaMo, les instruments des équipes sportives et des laboratoires de recherche.',
-    foot: 'S’y ajoutent votre taille et votre poids, pour situer chaque résultat. Les valeurs affichées sont des exemples.',
-    left: 'Gauche', right: 'Droite',
-    panels: [
-      { key: 'force', title: 'Porter, pousser, vous relever.',
-        body: 'Vos valises, vos courses, un enfant dans les bras : tout commence par la force. Assis au dynamomètre, vous poussez et tirez de toutes vos forces, hanche, genou et coude, côté par côté ; puis la gauche est comparée à la droite.',
-        meta: 'Dynamomètre VALD DynaMo. Cinq mouvements, à gauche et à droite.' },
-      { key: 'balance', title: 'Rester sûr de vos pas.',
-        body: 'Sur un ponton, un sentier ou un trottoir mouillé, l’équilibre se joue au millimètre. Debout sur les plateformes, yeux ouverts puis fermés, pendant 30 secondes ; puis sur un pied, jusqu’à 30 secondes de chaque côté.',
-        meta: 'Plateformes de force VALD ForceDecks. Quatre mesures.' },
-      { key: 'power', title: 'Monter l’escalier sans y penser.',
-        body: 'Se relever vite, rattraper un faux pas : c’est la puissance des jambes. Vous vous levez d’une chaise, vous sautez le plus haut possible, et les plateformes enregistrent la force à chaque instant. Puis le nombre de levers de chaise en 30 secondes.',
-        meta: 'Plateformes de force et chronomètre. Trois mesures.' },
-      { key: 'gait', title: 'Marcher d’un bon pas.',
-        body: 'Traverser au feu vert, suivre le rythme des autres. Votre vitesse de marche, chronométrée sur quatre mètres en deux passages, est l’un des repères les plus étudiés du vieillissement en bonne santé.',
-        meta: 'Couloir balisé et chronomètre. Le meilleur des deux passages est retenu.' }
+    title: 'mesures, du bilan sanguin à la marche.',
+    lead: 'Cœur, peau, posture, équilibre, force et marche, en une seule consultation : la caméra 3D HumanTrak, le dynamomètre VALD DynaMo et l’analyseur de peau Canfield VISIA, des instruments de clinique et de laboratoire.',
+    foot: 'Vos résultats sont situés face aux repères publiés quand ils existent, sinon suivis d’une séance à l’autre. Les valeurs affichées sont des exemples.',
+    figs: [
+      'Fig. 02 — Cœur et métabolisme',
+      'Fig. 03 — Peau, centiles pour l’âge',
+      'Fig. 04 — Équilibre et mobilité',
+      'Fig. 05 — Force',
+      'Fig. 06 — Vitesse de marche sur 4 m'
     ],
-    force: [['Flexion de hanche', 212, 236], ['Abduction de hanche', 168, 174], ['Extension de genou', 301, 288], ['Flexion de genou', 154, 149], ['Flexion du coude', 142, 151]],
-    forceUnit: 'N',
-    eyesOpen: 'Yeux ouverts', eyesClosed: 'Yeux fermés', swayUnit: 'mm',
-    curve: { force: 'Force', time: 'Temps', dip: 'Élan', push: 'Poussée', flight: 'Envol', land: 'Réception', height: 'Hauteur du saut', chairs: 'Levers en 30 s' },
-    gaitUnit: 'm/s', gaitLabel: 'Vitesse de marche, meilleur passage', m: 'm'
+    asym: 'Écart',
+    asymRule: 'Repère : écart gauche-droite ≤ 10 %',
+    left: 'Gauche',
+    right: 'Droite',
+    panels: [
+      {
+        key: 'bio',
+        title: 'Le cœur et le métabolisme, en clair.',
+        body: 'Votre prise de sang, faite en laboratoire avant la consultation, est relue avec vous : lipides, glycémie, inflammation, vitamines. Nous prenons votre tension et votre pouls au repos, puis votre composition corporelle et votre tour de taille.',
+        meta: 'Compte rendu du laboratoire, tensiomètre validé, balance à impédance. Trois mesures.'
+      },
+      {
+        key: 'skin',
+        title: 'Votre peau, comparée à votre âge.',
+        body: 'Trois photos du visage, en lumière standard, polarisée et UV. Le VISIA compare taches, rides, texture, pores et rougeurs à ceux des personnes de votre âge. Les images restent dans l’appareil, sous un code.',
+        meta: 'Canfield VISIA. Une mesure, huit indicateurs.'
+      },
+      {
+        key: 'balance',
+        title: 'Rester sûr de vos pas.',
+        body: 'Sur un ponton, un sentier ou un trottoir mouillé, l’équilibre se joue au millimètre. Face à la caméra 3D, sans capteur sur vous : votre posture, l’appui sur chaque pied jusqu’à 30 secondes, les pieds alignés, la souplesse des chevilles et un squat.',
+        meta: 'Caméra 3D HumanTrak. Six mesures.'
+      },
+      {
+        key: 'force',
+        title: 'Porter, pousser, vous relever.',
+        body: 'Vos valises, vos courses, un enfant dans les bras : tout commence par la force. Votre poigne au dynamomètre, à gauche et à droite, puis vos levers de chaise : cinq le plus vite possible, et le plus grand nombre en 30 secondes.',
+        meta: 'Dynamomètre VALD DynaMo et chronomètre. Trois mesures.'
+      },
+      {
+        key: 'gait',
+        title: 'Marcher d’un bon pas.',
+        body: 'Traverser au feu vert, suivre le rythme des autres. Votre vitesse sur quatre mètres, à allure habituelle puis rapide, l’aller-retour chronométré du Timed Up and Go, et votre pas analysé par la caméra 3D.',
+        meta: 'Couloir balisé, chronomètre et HumanTrak. Trois mesures.'
+      }
+    ],
+    bio: {
+      tool: 'Laboratoire · tensiomètre · balance',
+      rows: [
+        ['Tension au repos', '124/78', 'mmHg', 'Repère : moins de 140/90 · ESH 2023'],
+        ['Tour de taille', '84', 'cm', 'Repère : moins de 94 cm chez l’homme, 80 cm chez la femme · FID'],
+        ['Hémoglobine glyquée', '5,4', '%', 'Repère : moins de 5,7 %'],
+        ['Masse musculaire', '31,8', 'kg', 'Suivie d’une séance à l’autre']
+      ]
+    },
+    skin: {
+      tool: 'Canfield VISIA',
+      note: 'Centile pour votre âge, de 0 à 99 : plus il est haut, mieux c’est.',
+      rows: [['Taches', 62], ['Rides', 48], ['Texture', 71], ['Pores', 55], ['Zones rouges', 39], ['Taches UV', 44]]
+    },
+    balance: {
+      tool: 'HumanTrak · caméra 3D',
+      rows: [['Appui sur un pied, en s', 30, 24, 30], ['Dorsiflexion de cheville, en °', 41, 38, 50]],
+      stats: [['10 s', 'pieds alignés'], ['1,2°', 'inclinaison du bassin']]
+    },
+    force: {
+      tool: 'VALD DynaMo · chronomètre',
+      rows: [['Préhension, en N', 312, 338, 400]],
+      stats: [['9,8 s', '5 levers de chaise'], ['16', 'levers en 30 s']]
+    },
+    gaitLow: 'Performance basse ≤ 0,8 m/s · EWGSOP2',
+    gaitRef: 'Repère 1,0 m/s · AWGS 2019',
+    gaitScale: 'Vitesse de marche, en m/s',
+    gaitUnit: 'm/s',
+    gaitLabel: 'Vitesse de marche, meilleur passage',
+    m: 'm'
   },
   timeline: {
-    title: 'Votre heure, en quatre temps.',
+    title: 'Votre consultation, en quatre temps.',
     lead: 'Le même déroulé à chaque séance, pour que vos chiffres d’aujourd’hui se comparent à ceux de demain.',
-    scale: ['0', '10', '50', '60 min'],
+    scale: ['0', '15', '75', '90 min'],
     steps: [
-      { t: 'Accueil', d: '10 min', b: 'Vos objectifs, votre contexte et quelques questions de sécurité. Vous donnez votre consentement.' },
-      { t: 'Mesures', d: '40 min', b: 'La force assise d’abord, puis les plateformes, la marche et le lever de chaise. Chaque test peut être interrompu.' },
-      { t: 'Restitution', d: '10 min', b: 'Nous lisons vos résultats ensemble et fixons trois priorités.' },
-      { t: 'Ensuite', d: '6 et 12 sem.', b: 'Votre passeport arrive par e-mail, avec un programme de six semaines. Puis deux contrôles, pour mesurer l’évolution.' }
+      {
+        t: 'Accueil',
+        d: '15 min',
+        b: 'Vos objectifs, votre contexte et quelques questions de sécurité. Vous donnez votre consentement ; nous relisons votre bilan sanguin et prenons votre tension.'
+      },
+      {
+        t: 'Mesures',
+        d: '60 min',
+        b: 'Composition corporelle et peau d’abord, puis posture et équilibre devant la caméra 3D, la force de la main, les levers de chaise et la marche. Chaque test peut être interrompu.'
+      },
+      { t: 'Restitution', d: '15 min', b: 'Nous lisons vos résultats ensemble et fixons trois priorités.' },
+      {
+        t: 'Ensuite',
+        d: '6 et 12 sem.',
+        b: 'Votre passeport arrive par e-mail, avec un programme de six semaines. Puis deux contrôles, pour mesurer l’évolution.'
+      }
     ]
   },
   passport: {
     title: 'Vous repartez avec vos chiffres.',
     body: 'Votre passeport KŌMØ Motion arrive par un lien personnel : vos résultats, vos priorités et votre programme, à garder et à partager avec qui vous voulez.',
     list: ['Chaque mesure avec son unité, à gauche et à droite.', 'Vos résultats situés par rapport à des repères publiés.', 'Trois priorités claires.', 'Un programme de six semaines.'],
-    note: 'Le bilan décrit ce que vous réalisez le jour du test. Il ne pose pas de diagnostic.',
+    note: 'La consultation décrit ce que vous réalisez le jour du test. Elle ne pose pas de diagnostic : une valeur à surveiller vous est signalée, pour en parler à votre médecin.',
     card: {
-      title: 'Passeport KŌMØ Motion', sub: 'Bilan initial, exemple', ref: 'Réf. KM-0417', asym: 'Écart',
-      rows: [['Vitesse de marche', '', '1,24', 'm/s'], ['Levers de chaise en 30 s', '', '16', ''], ['Flexion de hanche, en N', 'G 212', '236', 'D'], ['Appui sur un pied, en s', 'G 30', '24', 'D'], ['Saut vertical', '', '27', 'cm']],
-      prio: 'Vos priorités', prios: ['Force de la hanche gauche', 'Équilibre sur le pied droit', 'Endurance au lever de chaise'],
+      title: 'Passeport KŌMØ Longévité', sub: 'Consultation initiale, exemple', ref: 'Réf. KM-0417', asym: 'Écart',
+      rows: [
+        ['Vitesse de marche', '', '1,24', 'm/s'],
+        ['Tension au repos', '', '124/78', 'mmHg'],
+        ['Préhension, en N', 'G 312', '338', 'D'],
+        ['Appui sur un pied, en s', 'G 30', '24', 'D'],
+        ['Peau, texture', '', '71', 'centile']
+      ],
+      prio: 'Vos priorités', prios: ['Équilibre sur le pied droit', 'Force des jambes au lever de chaise', 'Tour de taille'],
       fake: 'Données fictives', unitN: 'N', unitS: 's'
     }
   },
@@ -139,7 +214,7 @@ const fr = {
     within: 'Dans la marge : on ne conclut pas', beyond: 'Au-delà : changement réel', fig: 'Fig. 06 — Trajectoire'
   },
   science: {
-    title: 'Pourquoi ces quatre capacités comptent.',
+    title: 'Pourquoi ces capacités comptent.',
     lead: 'La recherche les relie, plus que toute autre mesure, à une vie longue et autonome. Voici quelques-uns des travaux sur lesquels repose votre bilan.',
     items: [
       { tag: 'Marche', fig: '−12 %', text: 'de risque de décès pour chaque 0,1 m/s de vitesse de marche en plus.', who: '34 485 personnes de 65 ans et plus, neuf cohortes.', ref: 1 },
@@ -147,7 +222,7 @@ const fr = {
       { tag: 'Puissance', fig: '2,6 · 2,1', unit: 'W/kg', text: 'seuils de puissance au lever de chaise, chez l’homme et chez la femme, sous lesquels les limitations de mobilité étaient plus fréquentes.', who: 'Puissance estimée à partir du lever de chaise.', ref: 3 },
       { tag: 'Agir', fig: '−¼', text: 'de chutes, environ, avec des programmes d’exercice d’équilibre et de renforcement.', who: 'Revue Cochrane d’essais randomisés.', ref: 4 }
     ],
-    note: 'Ces chiffres décrivent des associations observées dans de grandes populations. Ils ne prédisent pas un parcours individuel, et le bilan KŌMØ Motion ne pose pas de diagnostic.',
+    note: 'Ces chiffres décrivent des associations observées dans de grandes populations. Ils ne prédisent pas un parcours individuel, et la consultation KŌMØ Longévité ne pose pas de diagnostic.',
     refsTitle: 'Références',
     refs: [
       ['Studenski S. et al.', 'JAMA, 2011.', 'Vitesse de marche et survie chez l’adulte âgé.', 'https://pubmed.ncbi.nlm.nih.gov/21205966/'],
@@ -163,7 +238,7 @@ const fr = {
     lead: 'Six règles, appliquées à chaque bilan, pour qu’un changement soit réel, et pas une impression.',
     items: [
       ['Standardisé', 'Même protocole, mêmes consignes, même ordre à chaque séance : chaque bilan est comparable au suivant.'],
-      ['Instrumenté', 'Plateformes de force et dynamomètre : des newtons, des millimètres et des secondes, pas une estimation à l’œil.'],
+      ['Instrumenté', 'Caméra 3D, dynamomètre, tensiomètre et VISIA : des degrés, des newtons et des secondes, pas une estimation à l’œil.'],
       ['Bilatéral', 'Chaque côté est mesuré, puis comparé à l’autre. Un écart de plus de 10 % est signalé.'],
       ['Situé', 'Vos résultats sont placés face aux repères publiés quand ils existent ; sinon, suivis d’une séance à l’autre.'],
       ['Significatif', 'Un changement ne compte que s’il dépasse la marge d’erreur de la mesure.'],
@@ -175,17 +250,21 @@ const fr = {
     lead: 'Monaco ou Cannes : le même protocole et les mêmes appareils, au plus près de chez vous.',
     note: 'KŌMØ réalise ses bilans en toute indépendance dans les lieux qui l’accueillent. Le lieu ne reçoit vos résultats qu’avec votre accord écrit.',
     nice: 'Nice', sea: 'Méditerranée',
-    monaco: { coords: '43,74° N · 7,42° E', city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, aux portes de Monaco.', detail: 'Adresse exacte et accès envoyés avec la confirmation.', cta: 'Réserver à Monaco', more: 'Le bilan à Monaco' },
-    cannes: { coords: '43,54° N · 7,03° E', city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'Sur la pointe de la Croisette.', cta: 'Réserver à Cannes', more: 'Le bilan à Cannes', maps: 'Itinéraire' }
+    monaco: { coords: '43,74° N · 7,42° E', city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, aux portes de Monaco.', detail: 'Adresse exacte et accès envoyés avec la confirmation.', cta: 'Réserver à Monaco', more: 'La consultation à Monaco' },
+    cannes: { coords: '43,54° N · 7,03° E', city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'Sur la pointe de la Croisette.', cta: 'Réserver à Cannes', more: 'La consultation à Cannes', maps: 'Itinéraire' }
   },
   offer: {
-    title: 'Un bilan, puis des contrôles.',
+    title: 'Une consultation, puis des contrôles.',
     items: [
-      { key: 'bilan', name: 'Bilan KŌMØ Motion', what: 'Les 14 mesures, la restitution, votre passeport et votre programme de six semaines.' },
+      {
+        key: 'bilan',
+        name: 'Consultation Longévité',
+        what: `Les ${N_MEASURES} mesures, votre bilan sanguin relu avec vous, la restitution, votre passeport et votre programme de six semaines.`
+      },
       { key: 'controle', name: 'Contrôle', what: 'Les mêmes mesures à 6 ou 12 semaines, votre évolution comparée et le programme ajusté.' }
     ],
-    note: 'Le même bilan à Monaco et à Cannes. Le tarif vous est communiqué avec la confirmation ; le règlement se fait sur place, le jour du bilan.',
-    cta: 'Réserver un bilan'
+    note: 'La même consultation à Monaco et à Cannes. Sportif ? L’option Performance (60 min, force complète, plateformes de force et sauts) se demande à la réservation. Le tarif vous est communiqué avec la confirmation ; le règlement se fait sur place.',
+    cta: 'Réserver une consultation'
   },
   founder: {
     title: 'Conçu par un neurochirurgien.',
@@ -196,16 +275,35 @@ const fr = {
   faq: {
     title: 'Vos questions.',
     items: [
-      ['Est-ce une consultation médicale ?', 'Non. KŌMØ Motion est un bilan fonctionnel du mouvement, réalisé selon un protocole conçu par un neurochirurgien. Il ne pose pas de diagnostic et ne remplace pas votre médecin, avec qui vous pouvez partager votre passeport.'],
-      ['Faut-il être sportif ?', 'Non. Les tests reprennent des gestes du quotidien : se lever, tenir debout, marcher. Chaque test est adapté à vos capacités, et il peut être interrompu ou non réalisé si la sécurité l’exige.'],
-      ['Comment m’habiller ?', 'Une tenue souple dans laquelle vous bougez facilement, et des chaussures plates. Prévoyez d’arriver cinq minutes en avance.'],
-      ['Quand et comment payer ?', 'Sur place, le jour du bilan. Aucun paiement n’est demandé en ligne.'],
-      ['Que deviennent mes données ?', 'Vos résultats sont conservés dans votre dossier KŌMØ PULSE ; dans les appareils de mesure, ils sont enregistrés sous un code. Le lieu qui vous accueille ne les reçoit qu’avec votre accord écrit. Pour y accéder, les corriger ou les faire effacer, écrivez à contact@komolongevity.com.'],
-      ['Pourquoi revenir à 6 et 12 semaines ?', 'Parce qu’une seule mesure ne dit pas si quelque chose change. Refaire les mêmes tests, dans les mêmes conditions, montre ce qui progresse vraiment, au-delà de la marge d’erreur.'],
+      [
+        'Est-ce une consultation médicale ?',
+        'Non. La consultation KŌMØ Longévité est un bilan de prévention, réalisé selon un protocole conçu par un neurochirurgien. Elle ne pose pas de diagnostic et ne remplace pas votre médecin : une valeur à surveiller vous est signalée, et vous pouvez lui partager votre passeport.'
+      ],
+      [
+        'Faut-il une prise de sang ?',
+        'C’est préférable : faites-la à jeun en laboratoire dans les semaines qui précèdent, et apportez le compte rendu. Sans elle, la consultation a lieu sans la partie biologie, que vous pourrez ajouter ensuite.'
+      ],
+      [
+        'Faut-il être sportif ?',
+        'Non. Les tests reprennent des gestes du quotidien : se lever, tenir debout, marcher. Chaque test est adapté à vos capacités, et il peut être interrompu ou non réalisé si la sécurité l’exige.'
+      ],
+      [
+        'Comment m’habiller ?',
+        'Une tenue souple dans laquelle vous bougez facilement, des chaussures plates, et le visage sans maquillage pour l’analyse de la peau. Prévoyez d’arriver cinq minutes en avance.'
+      ],
+      ['Quand et comment payer ?', 'Sur place, le jour de la consultation. Aucun paiement n’est demandé en ligne.'],
+      [
+        'Que deviennent mes données ?',
+        'Vos résultats sont conservés dans votre dossier KŌMØ PULSE ; dans les appareils de mesure, ils sont enregistrés sous un code, et les photos du visage restent dans le VISIA. Le lieu qui vous accueille ne reçoit vos résultats qu’avec votre accord écrit. Pour y accéder, les corriger ou les faire effacer, écrivez à contact@komolongevity.com.'
+      ],
+      [
+        'Pourquoi revenir à 6 et 12 semaines ?',
+        'Parce qu’une seule mesure ne dit pas si quelque chose change. Refaire les mêmes tests, dans les mêmes conditions, montre ce qui progresse vraiment, au-delà de la marge d’erreur.'
+      ],
       ['Comment modifier ou annuler ?', 'Répondez simplement à l’e-mail de confirmation, ou écrivez à contact@komolongevity.com.']
     ]
   },
-  final: { title: 'Et vous, où en êtes-vous ?', lead: '60 minutes pour le savoir, à Monaco ou à Cannes.' },
+  final: { title: 'Et vous, où en êtes-vous ?', lead: '90 minutes pour le savoir, à Monaco ou à Cannes.' },
   footer: {
     tagline: 'Mesurer, comprendre et préserver le mouvement, tout au long de la vie.',
     colBilan: 'Le bilan', colPlaces: 'Adresses', colKomo: 'KŌMØ', colInfo: 'Informations',
@@ -213,26 +311,26 @@ const fr = {
     pulse: 'Mon espace PULSE', pros: 'Professionnels', contact: 'Contact',
     legal: 'Mentions légales', privacy: 'Confidentialité', cookies: 'Cookies', terms: 'Conditions d’utilisation', medical: 'Informations médicales', cgv: 'Conditions générales de vente',
     company: 'KŌMØ SAS, 45 boulevard de la Croisette, 06400 Cannes.',
-    disclaimer: 'Le bilan KŌMØ Motion est un bilan fonctionnel. Il ne constitue pas un diagnostic médical.'
+    disclaimer: 'La consultation KŌMØ Longévité est un bilan de prévention. Elle ne constitue pas un diagnostic médical.'
   },
   city: {
-    monaco: { sub: 'Votre bilan KŌMØ Motion à la Clinique HIRO, à Beausoleil, aux portes de Monaco.', placeTitle: 'Le lieu',
-      place: 'La Clinique HIRO accueille les bilans KŌMØ Motion sur rendez-vous. KŌMØ y réalise ses mesures en toute indépendance.',
-      address: 'Adresse exacte et accès envoyés avec la confirmation.', crossQ: 'Plus près de Cannes ?', crossA: 'Le même bilan vous attend à la Maison Epigenetic, à Palm Beach.', crossLink: 'Voir Cannes' },
-    cannes: { sub: 'Votre bilan KŌMØ Motion à la Maison Epigenetic, à Palm Beach, sur la pointe de la Croisette.', placeTitle: 'Le lieu',
-      place: 'La Maison Epigenetic accueille les bilans KŌMØ Motion sur rendez-vous. KŌMØ y réalise ses mesures en toute indépendance.',
-      address: 'Place Franklin-Roosevelt, 06400 Cannes.', crossQ: 'Plus près de Monaco ?', crossA: 'Le même bilan vous attend à la Clinique HIRO, à Beausoleil.', crossLink: 'Voir Monaco' },
-    facts: [['60 min', 'pour le bilan complet'], ['14', 'mesures'], ['6', 'semaines de programme']],
-    bilanTitle: 'Le bilan', bilan: 'Force, équilibre, puissance et marche : 14 mesures en 60 minutes, sur plateformes de force et au dynamomètre, puis la lecture de vos résultats.', bilanLink: 'Tout savoir sur le bilan',
-    comeTitle: 'Pour venir', come: 'Une tenue souple et des chaussures plates. Arrivez cinq minutes en avance ; le reste est sur place.',
-    titleSr: 'Bilan KŌMØ Motion à'
+    monaco: { sub: 'Votre consultation KŌMØ Longévité à la Clinique HIRO, à Beausoleil, aux portes de Monaco.', placeTitle: 'Le lieu',
+      place: 'La Clinique HIRO accueille les consultations KŌMØ Longévité sur rendez-vous. KŌMØ y réalise ses mesures en toute indépendance.',
+      address: 'Adresse exacte et accès envoyés avec la confirmation.', crossQ: 'Plus près de Cannes ?', crossA: 'La même consultation vous attend à la Maison Epigenetic, à Palm Beach.', crossLink: 'Voir Cannes' },
+    cannes: { sub: 'Votre consultation KŌMØ Longévité à la Maison Epigenetic, à Palm Beach, sur la pointe de la Croisette.', placeTitle: 'Le lieu',
+      place: 'La Maison Epigenetic accueille les consultations KŌMØ Longévité sur rendez-vous. KŌMØ y réalise ses mesures en toute indépendance.',
+      address: 'Place Franklin-Roosevelt, 06400 Cannes.', crossQ: 'Plus près de Monaco ?', crossA: 'La même consultation vous attend à la Clinique HIRO, à Beausoleil.', crossLink: 'Voir Monaco' },
+    facts: [['90 min', 'pour la consultation complète'], [`${N_MEASURES}`, 'mesures'], ['6', 'semaines de programme']],
+    bilanTitle: 'La consultation', bilan: `Bilan sanguin relu, tension, composition corporelle, peau, posture, équilibre, force et marche : ${N_MEASURES} mesures en 90 minutes, puis la lecture de vos résultats.`, bilanLink: 'Tout savoir sur la consultation',
+    comeTitle: 'Pour venir', come: 'Une tenue souple, des chaussures plates, le visage sans maquillage et le compte rendu de votre prise de sang. Arrivez cinq minutes en avance ; le reste est sur place.',
+    titleSr: 'Consultation KŌMØ Longévité à'
   },
   booking: {
     title: 'Réserver votre bilan.',
     lead: 'Choisissez un lieu, une prestation et vos disponibilités. Nous vous répondons pour confirmer le créneau.',
     s1: 'Le lieu', s2: 'La prestation', s3: 'Vos disponibilités', s4: 'Vos coordonnées',
     monaco: ['Monaco', 'Clinique HIRO, Beausoleil'], cannes: ['Cannes', 'Maison Epigenetic, Palm Beach'],
-    bilan: ['Bilan KŌMØ Motion', 'Premier bilan complet'], controle: ['Contrôle', 'Après un premier bilan'],
+    bilan: ['Consultation Longévité', 'Première consultation complète'], controle: ['Contrôle', 'Après un premier bilan'],
     date1: 'Date souhaitée', date2: 'Autre date possible', optional: '(facultatif)', slot: 'Moment de la journée',
     slots: ['Indifférent', 'Matin', 'Après-midi', 'Fin de journée'],
     first: 'Prénom', last: 'Nom', email: 'E-mail', phone: 'Téléphone',
@@ -259,14 +357,14 @@ const fr = {
 const en = {
   langName: 'English',
   meta: {
-    homeTitle: 'Movement assessment in Monaco and Cannes: strength, balance, gait | KŌMØ Motion',
-    homeDesc: 'In 60 minutes, find out where your strength, balance and gait stand, measured on force platforms and a dynamometer. In Monaco and Cannes.',
-    bookTitle: 'Book a KŌMØ Motion assessment — Monaco or Cannes',
-    bookDesc: 'Request a slot for a KŌMØ Motion assessment (60 min) or a follow-up (45 min), in Monaco or Cannes.',
-    monacoTitle: 'KŌMØ Motion assessment in Monaco — Clinique HIRO, Beausoleil',
-    monacoDesc: 'Your KŌMØ Motion movement assessment at Clinique HIRO, on the doorstep of Monaco: 14 measurements in 60 minutes.',
-    cannesTitle: 'KŌMØ Motion assessment in Cannes — Maison Epigenetic, Palm Beach',
-    cannesDesc: 'Your KŌMØ Motion movement assessment at Maison Epigenetic, Palm Beach, Cannes: 14 measurements in 60 minutes.'
+    homeTitle: 'Longevity consultation in Monaco and Cannes: heart, skin, balance, strength, gait | KŌMØ',
+    homeDesc: 'In 90 minutes: your blood test reviewed, blood pressure, body composition, skin, posture, balance, strength and gait, with the HumanTrak 3D camera, a dynamometer and VISIA. In Monaco and Cannes.',
+    bookTitle: 'Book a KŌMØ Longevity consultation — Monaco or Cannes',
+    bookDesc: 'Request a slot for a Longevity consultation (90 min) or a follow-up (60 min), in Monaco or Cannes.',
+    monacoTitle: 'KŌMØ Longevity consultation in Monaco — Clinique HIRO, Beausoleil',
+    monacoDesc: `Your KŌMØ Longevity consultation at Clinique HIRO, on the doorstep of Monaco: ${N_MEASURES} measurements in 90 minutes.`,
+    cannesTitle: 'KŌMØ Longevity consultation in Cannes — Maison Epigenetic, Palm Beach',
+    cannesDesc: `Your KŌMØ Longevity consultation at Maison Epigenetic, Palm Beach, Cannes: ${N_MEASURES} measurements in 90 minutes.`
   },
   skip: 'Skip to content',
   nav: { bilan: 'The assessment', science: 'The science', deroule: 'How it works', adresses: 'Locations', prestations: 'Services', questions: 'Questions' },
@@ -284,22 +382,27 @@ const en = {
   close: 'Close',
   hero: {
     title: 'Keep your stride.',
-    lead: 'Walking at a good pace, carrying your bags, staying sure on your feet. In 60 minutes, you know where your strength, balance and gait stand, and what to work on.',
-    cta: 'Book my assessment',
+    lead: 'Walking at a good pace, carrying your bags, staying sure on your feet. In 90 minutes, from blood test to gait, you know where you stand and what to work on.',
+    cta: 'Book my consultation',
     more: 'How it works',
-    eyebrow: 'Movement assessment · Monaco · Cannes',
-    fig: 'Fig. 01 — Stabilometry',
+    eyebrow: 'Longevity consultation · Monaco · Cannes',
+    fig: 'Fig. 01 — Standing balance',
     cond: 'Standing, eyes closed, 30 s',
     live: 'Live',
     ml: 'Mediolateral', ap: 'Anteroposterior',
     ellipse: '95% confidence ellipse',
     read: { t: 'Time', area: '95% area', vel: 'Mean velocity', load: 'Load L / R' },
-    caption: 'The centre of pressure of a person standing with eyes closed, on two force platforms.',
+    caption: 'The sway of a person standing with eyes closed: shifts of a few millimetres, invisible to the eye.',
     illus: 'Illustrative trace, simulated in your browser.',
     canvasLabel: 'Animation: the centre-of-pressure trace of a person standing still, swaying slightly, with its 95% confidence ellipse and its mediolateral and anteroposterior displacement.'
   },
-  specs: [['14', 'instrumented measurements'], ['4', 'everyday capacities: strength, balance, power, gait'], ['60', 'minutes, results included'], ['0 · 6 · 12', 'weeks: three visits to track change over time']],
-  ribbon: [['Strength', 'Balance', 'Power', 'Gait'], ['60 minutes', '14 measurements', 'Monaco', 'Cannes']],
+  specs: [
+    [`${N_MEASURES}`, 'measurements, from blood test to gait'],
+    ['5', 'areas: heart and metabolism, skin, balance, strength, gait'],
+    ['90', 'minutes, results included'],
+    ['0 · 6 · 12', 'weeks: three visits to track change over time']
+  ],
+  ribbon: [['Heart', 'Skin', 'Balance', 'Strength', 'Gait'], ['90 minutes', `${N_MEASURES} measurements`, 'Monaco', 'Cannes']],
   statement: 'You don’t feel it coming. With the years, strength, balance and walking speed decline quietly, until the day the stairs feel longer and your step less certain. Measuring early means seeing it before you feel it.',
   evo: {
     eyebrow: 'Prologue',
@@ -312,61 +415,127 @@ const en = {
       { label: '−1.9 Ma', when: '1.9 million years ago', title: 'Going far', text: 'Homo erectus: long legs and proportions close to ours. A body built to walk for a long time.' },
       { label: '−300,000', when: 'About 300,000 years ago', title: 'Homo sapiens', text: 'Our species appears in Africa. Walking takes the form we know today.' },
       { label: '1882', when: '1882', title: 'Breaking down the gesture', text: 'Étienne-Jules Marey dresses a walker in black with white markers on the limbs, and overlays each pose on a single plate: chronophotography. Movement becomes a measurement.' },
-      { label: '2026', when: 'Today', title: 'Measuring yours', text: 'Force plates and a dynamometer: your strength, balance and walking, in numbers, in 60 minutes.' },
+      { label: '2026', when: 'Today', title: 'Measuring yours', text: 'A blood test, a 3D camera and a dynamometer: your body in numbers, in 90 minutes.' },
       { label: '', when: 'Seven million years of walking', title: 'A legacy worth maintaining', text: 'Standing upright and walking far are our oldest abilities. They can be measured, and followed over time.' }
     ]
   },
   photo: { alt: 'A woman walks along a terrace overlooking the Mediterranean.', caption: 'Measure today, to keep moving forward.', hud: 'Walking speed', hudNote: 'Example' },
   measures: {
-    title: 'measurements of what carries you through the day.',
-    figs: ['Fig. 02 — Maximal isometric strength', 'Fig. 03 — Stabilometry, 30 s', 'Fig. 04 — Jump force-time curve', 'Fig. 05 — Walking speed over 4 m'],
-    asym: 'Gap', asymRule: 'Reference: left-right gap ≤ 10%',
-    area: '95% area', vel: 'Velocity', romberg: 'Eyes closed / open ratio',
-    bodyWeight: 'Body weight',
-    gaitLow: 'Low performance ≤ 0.8 m/s · EWGSOP2', gaitRef: 'Reference 1.0 m/s · AWGS 2019', gaitScale: 'Walking speed, in m/s',
-    lead: 'Carrying, getting up, standing steady, walking: each capacity is measured on two VALD ForceDecks force platforms and a VALD DynaMo dynamometer, the instruments of sports teams and research laboratories.',
-    foot: 'Plus your height and weight, to put every result in context. The values shown are examples.',
-    left: 'Left', right: 'Right',
-    panels: [
-      { key: 'force', title: 'Carry, push, get back up.',
-        body: 'Your suitcases, your shopping, a child in your arms: it all starts with strength. Seated at the dynamometer, you push and pull as hard as you can, hip, knee and elbow, side by side; then left is compared with right.',
-        meta: 'VALD DynaMo dynamometer. Five movements, left and right.' },
-      { key: 'balance', title: 'Stay sure on your feet.',
-        body: 'On a jetty, a trail or a wet pavement, balance is a matter of millimetres. Standing on the platforms, eyes open then closed, for 30 seconds; then on one foot, for up to 30 seconds on each side.',
-        meta: 'VALD ForceDecks force platforms. Four measurements.' },
-      { key: 'power', title: 'Take the stairs without thinking.',
-        body: 'Getting up quickly, catching a stumble: that is leg power. You rise from a chair, jump as high as you can, and the platforms record force at every instant. Then the number of chair rises in 30 seconds.',
-        meta: 'Force platforms and stopwatch. Three measurements.' },
-      { key: 'gait', title: 'Walk at a good pace.',
-        body: 'Crossing before the lights change, keeping up with others. Your walking speed, timed over four metres in two passes, is one of the most studied markers of healthy ageing.',
-        meta: 'Marked corridor and stopwatch. The better of the two passes is kept.' }
+    title: 'measurements, from blood test to gait.',
+    lead: 'Heart, skin, posture, balance, strength and gait, in a single consultation: the HumanTrak 3D camera, the VALD DynaMo dynamometer and the Canfield VISIA skin analyser, clinical and laboratory instruments.',
+    foot: 'Your results are placed against published reference values when they exist, and otherwise followed from one session to the next. The values shown are examples.',
+    figs: [
+      'Fig. 02 — Heart and metabolism',
+      'Fig. 03 — Skin, percentiles for age',
+      'Fig. 04 — Balance and mobility',
+      'Fig. 05 — Strength',
+      'Fig. 06 — Walking speed over 4 m'
     ],
-    force: [['Hip flexion', 212, 236], ['Hip abduction', 168, 174], ['Knee extension', 301, 288], ['Knee flexion', 154, 149], ['Elbow flexion', 142, 151]],
-    forceUnit: 'N',
-    eyesOpen: 'Eyes open', eyesClosed: 'Eyes closed', swayUnit: 'mm',
-    curve: { force: 'Force', time: 'Time', dip: 'Dip', push: 'Push', flight: 'Flight', land: 'Landing', height: 'Jump height', chairs: 'Rises in 30 s' },
-    gaitUnit: 'm/s', gaitLabel: 'Walking speed, best pass', m: 'm'
+    asym: 'Gap',
+    asymRule: 'Reference: left-right gap ≤ 10%',
+    left: 'Left',
+    right: 'Right',
+    panels: [
+      {
+        key: 'bio',
+        title: 'Heart and metabolism, made clear.',
+        body: 'Your blood test, done at a laboratory before the consultation, is reviewed with you: lipids, blood sugar, inflammation, vitamins. We take your resting blood pressure and pulse, then your body composition and waist.',
+        meta: 'Laboratory report, validated blood-pressure monitor, impedance scale. Three measurements.'
+      },
+      {
+        key: 'skin',
+        title: 'Your skin, compared with your age.',
+        body: 'Three photos of the face, in standard, polarised and UV light. VISIA compares spots, wrinkles, texture, pores and redness with people of your age. The images stay in the device, under a code.',
+        meta: 'Canfield VISIA. One measurement, eight indicators.'
+      },
+      {
+        key: 'balance',
+        title: 'Stay sure on your feet.',
+        body: 'On a jetty, a trail or a wet pavement, balance is a matter of millimetres. In front of the 3D camera, with no sensors on you: your posture, standing on each foot for up to 30 seconds, feet in line, ankle flexibility and a squat.',
+        meta: 'HumanTrak 3D camera. Six measurements.'
+      },
+      {
+        key: 'force',
+        title: 'Carry, push, get back up.',
+        body: 'Your suitcases, your shopping, a child in your arms: it all starts with strength. Your grip on the dynamometer, left and right, then chair rises: five as fast as you can, and as many as possible in 30 seconds.',
+        meta: 'VALD DynaMo dynamometer and stopwatch. Three measurements.'
+      },
+      {
+        key: 'gait',
+        title: 'Walk at a good pace.',
+        body: 'Crossing before the lights change, keeping up with others. Your speed over four metres, at usual then fast pace, the timed Up and Go, and your stride analysed by the 3D camera.',
+        meta: 'Marked corridor, stopwatch and HumanTrak. Three measurements.'
+      }
+    ],
+    bio: {
+      tool: 'Laboratory · BP monitor · scale',
+      rows: [
+        ['Resting blood pressure', '124/78', 'mmHg', 'Reference: below 140/90 · ESH 2023'],
+        ['Waist', '84', 'cm', 'Reference: below 94 cm in men, 80 cm in women · IDF'],
+        ['HbA1c', '5.4', '%', 'Reference: below 5.7%'],
+        ['Muscle mass', '31.8', 'kg', 'Followed from one session to the next']
+      ]
+    },
+    skin: {
+      tool: 'Canfield VISIA',
+      note: 'Percentile for your age, from 0 to 99: the higher, the better.',
+      rows: [['Spots', 62], ['Wrinkles', 48], ['Texture', 71], ['Pores', 55], ['Red areas', 39], ['UV spots', 44]]
+    },
+    balance: {
+      tool: 'HumanTrak · 3D camera',
+      rows: [['Single-leg stance, in s', 30, 24, 30], ['Ankle dorsiflexion, in °', 41, 38, 50]],
+      stats: [['10 s', 'feet in line'], ['1.2°', 'pelvic tilt']]
+    },
+    force: {
+      tool: 'VALD DynaMo · stopwatch',
+      rows: [['Grip, in N', 312, 338, 400]],
+      stats: [['9.8 s', '5 chair rises'], ['16', 'rises in 30 s']]
+    },
+    gaitLow: 'Low performance ≤ 0.8 m/s · EWGSOP2',
+    gaitRef: 'Reference 1.0 m/s · AWGS 2019',
+    gaitScale: 'Walking speed, in m/s',
+    gaitUnit: 'm/s',
+    gaitLabel: 'Walking speed, best pass',
+    m: 'm'
   },
   timeline: {
-    title: 'Your hour, in four steps.',
+    title: 'Your consultation, in four steps.',
     lead: 'The same sequence at every session, so today’s figures can be compared with tomorrow’s.',
-    scale: ['0', '10', '50', '60 min'],
+    scale: ['0', '15', '75', '90 min'],
     steps: [
-      { t: 'Welcome', d: '10 min', b: 'Your goals, your context and a few safety questions. You give your consent.' },
-      { t: 'Measurements', d: '40 min', b: 'Seated strength first, then the platforms, walking and chair rises. Any test can be stopped.' },
-      { t: 'Review', d: '10 min', b: 'We go through your results together and set three priorities.' },
-      { t: 'Afterwards', d: '6 and 12 wks', b: 'Your passport arrives by email, with a six-week programme. Then two follow-ups, to measure the change.' }
+      {
+        t: 'Welcome',
+        d: '15 min',
+        b: 'Your goals, your context and a few safety questions. You give your consent; we review your blood test and take your blood pressure.'
+      },
+      {
+        t: 'Measurements',
+        d: '60 min',
+        b: 'Body composition and skin first, then posture and balance in front of the 3D camera, grip strength, chair rises and walking. Any test can be stopped.'
+      },
+      { t: 'Review', d: '15 min', b: 'We go through your results together and set three priorities.' },
+      {
+        t: 'Afterwards',
+        d: '6 and 12 wks',
+        b: 'Your passport arrives by email, with a six-week programme. Then two follow-ups, to measure the change.'
+      }
     ]
   },
   passport: {
     title: 'You leave with your figures.',
     body: 'Your KŌMØ Motion passport arrives through a personal link: your results, your priorities and your programme, to keep and to share with whomever you choose.',
     list: ['Every measurement with its unit, left and right.', 'Your results placed against published reference values.', 'Three clear priorities.', 'A six-week programme.'],
-    note: 'The assessment describes what you do on the day of the test. It does not make a diagnosis.',
+    note: 'The consultation describes what you do on the day of the test. It does not make a diagnosis: any value worth watching is pointed out, so you can discuss it with your doctor.',
     card: {
-      title: 'KŌMØ Motion passport', sub: 'Initial assessment, example', ref: 'Ref. KM-0417', asym: 'Gap',
-      rows: [['Walking speed', '', '1.24', 'm/s'], ['Chair rises in 30 s', '', '16', ''], ['Hip flexion, in N', 'L 212', '236', 'R'], ['Single-leg stance, in s', 'L 30', '24', 'R'], ['Vertical jump', '', '27', 'cm']],
-      prio: 'Your priorities', prios: ['Left hip strength', 'Balance on the right foot', 'Chair-rise endurance'],
+      title: 'KŌMØ Longevity passport', sub: 'Initial consultation, example', ref: 'Ref. KM-0417', asym: 'Gap',
+      rows: [
+        ['Walking speed', '', '1.24', 'm/s'],
+        ['Resting blood pressure', '', '124/78', 'mmHg'],
+        ['Grip, in N', 'L 312', '338', 'R'],
+        ['Single-leg stance, in s', 'L 30', '24', 'R'],
+        ['Skin, texture', '', '71', 'percentile']
+      ],
+      prio: 'Your priorities', prios: ['Balance on the right foot', 'Leg strength in chair rises', 'Waist'],
       fake: 'Fictitious data', unitN: 'N', unitS: 's'
     }
   },
@@ -377,7 +546,7 @@ const en = {
     within: 'Within the margin: no conclusion', beyond: 'Beyond it: a real change', fig: 'Fig. 06 — Trajectory'
   },
   science: {
-    title: 'Why these four capacities matter.',
+    title: 'Why these capacities matter.',
     lead: 'Research links them, more than any other measurement, to a long and independent life. Here are some of the studies your assessment is built on.',
     items: [
       { tag: 'Gait', fig: '−12%', text: 'risk of death for every additional 0.1 m/s of walking speed.', who: '34,485 people aged 65 and over, nine cohorts.', ref: 1 },
@@ -385,7 +554,7 @@ const en = {
       { tag: 'Power', fig: '2.6 · 2.1', unit: 'W/kg', text: 'chair-rise power thresholds, in men and in women, below which mobility limitations were more frequent.', who: 'Power estimated from the chair-rise test.', ref: 3 },
       { tag: 'Acting', fig: '−¼', text: 'falls, roughly, with exercise programmes built on balance and strength.', who: 'Cochrane review of randomised trials.', ref: 4 }
     ],
-    note: 'These figures describe associations observed in large populations. They do not predict an individual path, and the KŌMØ Motion assessment does not make a diagnosis.',
+    note: 'These figures describe associations observed in large populations. They do not predict an individual path, and the KŌMØ Longevity consultation does not make a diagnosis.',
     refsTitle: 'References',
     refs: [
       ['Studenski S. et al.', 'JAMA, 2011.', 'Gait speed and survival in older adults.', 'https://pubmed.ncbi.nlm.nih.gov/21205966/'],
@@ -401,7 +570,7 @@ const en = {
     lead: 'Six rules, applied at every assessment, so that a change is real and not an impression.',
     items: [
       ['Standardised', 'Same protocol, same instructions, same order at every session: each assessment can be compared with the next.'],
-      ['Instrumented', 'Force platforms and a dynamometer: newtons, millimetres and seconds, not an estimate by eye.'],
+      ['Instrumented', 'A 3D camera, a dynamometer, a blood-pressure monitor and VISIA: degrees, newtons and seconds, not an estimate by eye.'],
       ['Bilateral', 'Each side is measured, then compared with the other. A gap of more than 10% is flagged.'],
       ['Referenced', 'Your results are placed against published reference values where they exist; otherwise, followed from one session to the next.'],
       ['Meaningful', 'A change only counts if it exceeds the measurement’s margin of error.'],
@@ -413,17 +582,21 @@ const en = {
     lead: 'Monaco or Cannes: the same protocol and the same instruments, close to home.',
     note: 'KŌMØ carries out its assessments independently in the venues that host it. The venue only receives your results with your written consent.',
     nice: 'Nice', sea: 'Mediterranean',
-    monaco: { coords: '43.74° N · 7.42° E', city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, on the doorstep of Monaco.', detail: 'Exact address and directions sent with your confirmation.', cta: 'Book in Monaco', more: 'The assessment in Monaco' },
-    cannes: { coords: '43.54° N · 7.03° E', city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'At the tip of the Croisette.', cta: 'Book in Cannes', more: 'The assessment in Cannes', maps: 'Directions' }
+    monaco: { coords: '43.74° N · 7.42° E', city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, on the doorstep of Monaco.', detail: 'Exact address and directions sent with your confirmation.', cta: 'Book in Monaco', more: 'The consultation in Monaco' },
+    cannes: { coords: '43.54° N · 7.03° E', city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'At the tip of the Croisette.', cta: 'Book in Cannes', more: 'The consultation in Cannes', maps: 'Directions' }
   },
   offer: {
-    title: 'One assessment, then follow-ups.',
+    title: 'One consultation, then follow-ups.',
     items: [
-      { key: 'bilan', name: 'KŌMØ Motion assessment', what: 'All 14 measurements, the review, your passport and your six-week programme.' },
+      {
+        key: 'bilan',
+        name: 'Longevity consultation',
+        what: `All ${N_MEASURES} measurements, your blood test reviewed with you, the review, your passport and your six-week programme.`
+      },
       { key: 'controle', name: 'Follow-up', what: 'The same measurements at 6 or 12 weeks, your progress compared and your programme adjusted.' }
     ],
-    note: 'The same assessment in Monaco and Cannes. The price is given with your confirmation; payment is made on site, on the day.',
-    cta: 'Book an assessment'
+    note: 'The same consultation in Monaco and Cannes. Into sport? The Performance option (60 min, full strength testing, force plates and jumps) can be requested when booking. The price is given with your confirmation; payment is made on site.',
+    cta: 'Book a consultation'
   },
   founder: {
     title: 'Designed by a neurosurgeon.',
@@ -434,16 +607,35 @@ const en = {
   faq: {
     title: 'Your questions.',
     items: [
-      ['Is this a medical consultation?', 'No. KŌMØ Motion is a functional movement assessment, carried out under a protocol designed by a neurosurgeon. It does not make a diagnosis and does not replace your doctor, with whom you can share your passport.'],
-      ['Do I need to be sporty?', 'No. The tests use everyday movements: standing up, standing still, walking. Each test is adapted to you, and it can be stopped or skipped whenever safety requires.'],
-      ['What should I wear?', 'Comfortable clothes you can move in easily, and flat shoes. Please arrive five minutes early.'],
-      ['When and how do I pay?', 'On site, on the day of the assessment. No online payment is required.'],
-      ['What happens to my data?', 'Your results are kept in your KŌMØ PULSE record; in the measuring devices they are stored under a code. The venue that hosts you only receives them with your written consent. To access, correct or delete them, write to contact@komolongevity.com.'],
-      ['Why come back at 6 and 12 weeks?', 'Because a single measurement cannot tell whether something is changing. Repeating the same tests, in the same conditions, shows what is really improving, beyond the margin of error.'],
+      [
+        'Is this a medical consultation?',
+        'No. The KŌMØ Longevity consultation is a prevention check, carried out under a protocol designed by a neurosurgeon. It does not make a diagnosis and does not replace your doctor: any value worth watching is pointed out, and you can share your passport with them.'
+      ],
+      [
+        'Do I need a blood test?',
+        'It is best: have it done fasting at a laboratory in the weeks before, and bring the report. Without it, the consultation goes ahead without the biology part, which you can add later.'
+      ],
+      [
+        'Do I need to be sporty?',
+        'No. The tests use everyday movements: standing up, standing still, walking. Each test is adapted to you, and it can be stopped or skipped whenever safety requires.'
+      ],
+      [
+        'What should I wear?',
+        'Comfortable clothes you can move in easily, flat shoes, and no make-up on your face for the skin analysis. Please arrive five minutes early.'
+      ],
+      ['When and how do I pay?', 'On site, on the day of the consultation. No online payment is required.'],
+      [
+        'What happens to my data?',
+        'Your results are kept in your KŌMØ PULSE record; in the measuring devices they are stored under a code, and the face photos stay in VISIA. The venue that hosts you only receives your results with your written consent. To access, correct or delete them, write to contact@komolongevity.com.'
+      ],
+      [
+        'Why come back at 6 and 12 weeks?',
+        'Because a single measurement cannot tell whether something is changing. Repeating the same tests, in the same conditions, shows what is really improving, beyond the margin of error.'
+      ],
       ['How do I change or cancel?', 'Simply reply to the confirmation email, or write to contact@komolongevity.com.']
     ]
   },
-  final: { title: 'And you, where do you stand?', lead: '60 minutes to find out, in Monaco or Cannes.' },
+  final: { title: 'And you, where do you stand?', lead: '90 minutes to find out, in Monaco or Cannes.' },
   footer: {
     tagline: 'Measuring, understanding and preserving movement, throughout life.',
     colBilan: 'The assessment', colPlaces: 'Locations', colKomo: 'KŌMØ', colInfo: 'Information',
@@ -451,26 +643,26 @@ const en = {
     pulse: 'My PULSE account', pros: 'Professionals', contact: 'Contact',
     legal: 'Legal notice', privacy: 'Privacy', cookies: 'Cookies', terms: 'Terms of use', medical: 'Medical information', cgv: 'Terms of sale',
     company: 'KŌMØ SAS, 45 boulevard de la Croisette, 06400 Cannes, France.',
-    disclaimer: 'The KŌMØ Motion assessment is a functional assessment. It is not a medical diagnosis.'
+    disclaimer: 'The KŌMØ Longevity consultation is a prevention check. It is not a medical diagnosis.'
   },
   city: {
-    monaco: { sub: 'Your KŌMØ Motion assessment at Clinique HIRO, in Beausoleil, on the doorstep of Monaco.', placeTitle: 'The venue',
-      place: 'Clinique HIRO hosts KŌMØ Motion assessments by appointment. KŌMØ carries out its measurements there independently.',
-      address: 'Exact address and directions sent with your confirmation.', crossQ: 'Closer to Cannes?', crossA: 'The same assessment is available at Maison Epigenetic, Palm Beach.', crossLink: 'See Cannes' },
-    cannes: { sub: 'Your KŌMØ Motion assessment at Maison Epigenetic, Palm Beach, at the tip of the Croisette.', placeTitle: 'The venue',
-      place: 'Maison Epigenetic hosts KŌMØ Motion assessments by appointment. KŌMØ carries out its measurements there independently.',
-      address: 'Place Franklin-Roosevelt, 06400 Cannes.', crossQ: 'Closer to Monaco?', crossA: 'The same assessment is available at Clinique HIRO, Beausoleil.', crossLink: 'See Monaco' },
-    facts: [['60 min', 'for the full assessment'], ['14', 'measurements'], ['6', 'week programme']],
-    bilanTitle: 'The assessment', bilan: 'Strength, balance, power and gait: 14 measurements in 60 minutes, on force platforms and a dynamometer, followed by a review of your results.', bilanLink: 'All about the assessment',
-    comeTitle: 'Before you come', come: 'Comfortable clothes and flat shoes. Arrive five minutes early; everything else is on site.',
-    titleSr: 'KŌMØ Motion assessment in'
+    monaco: { sub: 'Your KŌMØ Longevity consultation at Clinique HIRO, in Beausoleil, on the doorstep of Monaco.', placeTitle: 'The venue',
+      place: 'Clinique HIRO hosts KŌMØ Longevity consultations by appointment. KŌMØ carries out its measurements there independently.',
+      address: 'Exact address and directions sent with your confirmation.', crossQ: 'Closer to Cannes?', crossA: 'The same consultation is available at Maison Epigenetic, Palm Beach.', crossLink: 'See Cannes' },
+    cannes: { sub: 'Your KŌMØ Longevity consultation at Maison Epigenetic, Palm Beach, at the tip of the Croisette.', placeTitle: 'The venue',
+      place: 'Maison Epigenetic hosts KŌMØ Longevity consultations by appointment. KŌMØ carries out its measurements there independently.',
+      address: 'Place Franklin-Roosevelt, 06400 Cannes.', crossQ: 'Closer to Monaco?', crossA: 'The same consultation is available at Clinique HIRO, Beausoleil.', crossLink: 'See Monaco' },
+    facts: [['90 min', 'for the full consultation'], [`${N_MEASURES}`, 'measurements'], ['6', 'week programme']],
+    bilanTitle: 'The consultation', bilan: `Your blood test reviewed, blood pressure, body composition, skin, posture, balance, strength and gait: ${N_MEASURES} measurements in 90 minutes, followed by a review of your results.`, bilanLink: 'All about the consultation',
+    comeTitle: 'Before you come', come: 'Comfortable clothes, flat shoes, no make-up and your blood test report. Arrive five minutes early; everything else is on site.',
+    titleSr: 'KŌMØ Longevity consultation in'
   },
   booking: {
     title: 'Book your assessment.',
     lead: 'Choose a location, a service and when you are available. We will reply to confirm your slot.',
     s1: 'Location', s2: 'Service', s3: 'Your availability', s4: 'Your details',
     monaco: ['Monaco', 'Clinique HIRO, Beausoleil'], cannes: ['Cannes', 'Maison Epigenetic, Palm Beach'],
-    bilan: ['KŌMØ Motion assessment', 'First full assessment'], controle: ['Follow-up', 'After a first assessment'],
+    bilan: ['Longevity consultation', 'First full consultation'], controle: ['Follow-up', 'After a first assessment'],
     date1: 'Preferred date', date2: 'Another possible date', optional: '(optional)', slot: 'Time of day',
     slots: ['Any time', 'Morning', 'Afternoon', 'Early evening'],
     first: 'First name', last: 'Last name', email: 'Email', phone: 'Phone',
@@ -497,14 +689,14 @@ const en = {
 const es = {
   langName: 'Español',
   meta: {
-    homeTitle: 'Evaluación del movimiento en Mónaco y Cannes: fuerza, equilibrio, marcha | KŌMØ Motion',
-    homeDesc: 'En 60 minutos, descubre cómo están tu fuerza, tu equilibrio y tu marcha, medidos con plataformas de fuerza y dinamómetro. En Mónaco y en Cannes.',
-    bookTitle: 'Reservar una evaluación KŌMØ Motion — Mónaco o Cannes',
-    bookDesc: 'Solicita tu cita para una evaluación KŌMØ Motion (60 min) o un control (45 min), en Mónaco o en Cannes.',
-    monacoTitle: 'Evaluación KŌMØ Motion en Mónaco — Clinique HIRO, Beausoleil',
-    monacoDesc: 'Tu evaluación del movimiento KŌMØ Motion en la Clinique HIRO, a las puertas de Mónaco: 14 mediciones en 60 minutos.',
-    cannesTitle: 'Evaluación KŌMØ Motion en Cannes — Maison Epigenetic, Palm Beach',
-    cannesDesc: 'Tu evaluación del movimiento KŌMØ Motion en la Maison Epigenetic, Palm Beach, Cannes: 14 mediciones en 60 minutos.'
+    homeTitle: 'Consulta de longevidad en Mónaco y Cannes: corazón, piel, equilibrio, fuerza, marcha | KŌMØ',
+    homeDesc: 'En 90 minutos: tu análisis de sangre revisado, tensión, composición corporal, piel, postura, equilibrio, fuerza y marcha, con la cámara 3D HumanTrak, un dinamómetro y VISIA. En Mónaco y en Cannes.',
+    bookTitle: 'Reservar una consulta KŌMØ Longevidad — Mónaco o Cannes',
+    bookDesc: 'Solicita tu cita para una consulta de Longevidad (90 min) o un control (60 min), en Mónaco o en Cannes.',
+    monacoTitle: 'Consulta KŌMØ Longevidad en Mónaco — Clinique HIRO, Beausoleil',
+    monacoDesc: `Tu consulta KŌMØ Longevidad en la Clinique HIRO, a las puertas de Mónaco: ${N_MEASURES} mediciones en 90 minutos.`,
+    cannesTitle: 'Consulta KŌMØ Longevidad en Cannes — Maison Epigenetic, Palm Beach',
+    cannesDesc: `Tu consulta KŌMØ Longevidad en la Maison Epigenetic, Palm Beach, Cannes: ${N_MEASURES} mediciones en 90 minutos.`
   },
   skip: 'Ir al contenido',
   nav: { bilan: 'La evaluación', science: 'La ciencia', deroule: 'Cómo funciona', adresses: 'Direcciones', prestations: 'Servicios', questions: 'Preguntas' },
@@ -522,22 +714,27 @@ const es = {
   close: 'Cerrar',
   hero: {
     title: 'Conserva tu impulso.',
-    lead: 'Caminar a buen paso, cargar tus maletas, pisar con seguridad. En 60 minutos sabes cómo están tu fuerza, tu equilibrio y tu marcha, y qué conviene trabajar.',
-    cta: 'Reservar mi evaluación',
+    lead: 'Caminar a buen paso, cargar tus maletas, pisar con seguridad. En 90 minutos, del análisis de sangre a la marcha, sabes en qué punto estás y qué conviene trabajar.',
+    cta: 'Reservar mi consulta',
     more: 'Cómo funciona',
-    eyebrow: 'Evaluación del movimiento · Mónaco · Cannes',
-    fig: 'Fig. 01 — Estabilometría',
+    eyebrow: 'Consulta de longevidad · Mónaco · Cannes',
+    fig: 'Fig. 01 — Equilibrio de pie',
     cond: 'De pie, ojos cerrados, 30 s',
     live: 'En directo',
     ml: 'Mediolateral', ap: 'Anteroposterior',
     ellipse: 'Elipse de confianza del 95 %',
     read: { t: 'Tiempo', area: 'Superficie 95 %', vel: 'Velocidad media', load: 'Apoyo I / D' },
-    caption: 'El centro de presión de una persona de pie, con los ojos cerrados, sobre dos plataformas de fuerza.',
+    caption: 'Las oscilaciones de una persona de pie, con los ojos cerrados: desplazamientos de pocos milímetros, invisibles a simple vista.',
     illus: 'Trazado ilustrativo, simulado en tu navegador.',
     canvasLabel: 'Animación: trazado del centro de presión de una persona de pie, que oscila ligeramente, con su elipse de confianza del 95 % y sus desplazamientos mediolateral y anteroposterior.'
   },
-  specs: [['14', 'mediciones instrumentadas'], ['4', 'capacidades de tu día a día: fuerza, equilibrio, potencia, marcha'], ['60', 'minutos, resultados incluidos'], ['0 · 6 · 12', 'semanas: tres citas para seguir tu evolución']],
-  ribbon: [['Fuerza', 'Equilibrio', 'Potencia', 'Marcha'], ['60 minutos', '14 mediciones', 'Mónaco', 'Cannes']],
+  specs: [
+    [`${N_MEASURES}`, 'mediciones, del análisis de sangre a la marcha'],
+    ['5', 'áreas: corazón y metabolismo, piel, equilibrio, fuerza, marcha'],
+    ['90', 'minutos, resultados incluidos'],
+    ['0 · 6 · 12', 'semanas: tres citas para seguir tu evolución']
+  ],
+  ribbon: [['Corazón', 'Piel', 'Equilibrio', 'Fuerza', 'Marcha'], ['90 minutos', `${N_MEASURES} mediciones`, 'Mónaco', 'Cannes']],
   statement: 'No lo notas venir. Con los años, la fuerza, el equilibrio y la velocidad de marcha disminuyen sin hacer ruido, hasta el día en que la escalera parece más larga y el paso menos seguro. Medir pronto es verlo antes de sentirlo.',
   evo: {
     eyebrow: 'Prólogo',
@@ -550,61 +747,127 @@ const es = {
       { label: '−1,9 Ma', when: 'Hace 1,9 millones de años', title: 'Llegar lejos', text: 'Homo erectus: piernas largas y proporciones cercanas a las nuestras. Un cuerpo hecho para caminar mucho tiempo.' },
       { label: '−300 000', when: 'Hace unos 300 000 años', title: 'Homo sapiens', text: 'Nuestra especie aparece en África. La marcha adopta la forma que conocemos.' },
       { label: '1882', when: '1882', title: 'Descomponer el gesto', text: 'Étienne-Jules Marey viste de negro a un caminante, con marcas blancas en los miembros, y superpone sus poses en una sola placa: la cronofotografía. El movimiento se convierte en una medida.' },
-      { label: '2026', when: 'Hoy', title: 'Medir el tuyo', text: 'Plataformas de fuerza y dinamómetro: tu fuerza, tu equilibrio y tu marcha, en cifras, en 60 minutos.' },
+      { label: '2026', when: 'Hoy', title: 'Medir el tuyo', text: 'Análisis de sangre, cámara 3D y dinamómetro: tu cuerpo en cifras, en 90 minutos.' },
       { label: '', when: 'Siete millones de años de marcha', title: 'Un legado que cuidar', text: 'Mantenerse de pie y caminar lejos son nuestras capacidades más antiguas. Se pueden medir y seguir en el tiempo.' }
     ]
   },
   photo: { alt: 'Una mujer camina por una terraza frente al Mediterráneo.', caption: 'Medir hoy, para seguir avanzando.', hud: 'Velocidad de marcha', hudNote: 'Ejemplo' },
   measures: {
-    title: 'mediciones de lo que te sostiene cada día.',
-    figs: ['Fig. 02 — Fuerza isométrica máxima', 'Fig. 03 — Estabilometría, 30 s', 'Fig. 04 — Curva fuerza-tiempo del salto', 'Fig. 05 — Velocidad de marcha en 4 m'],
-    asym: 'Diferencia', asymRule: 'Referencia: diferencia izquierda-derecha ≤ 10 %',
-    area: 'Superficie 95 %', vel: 'Velocidad', romberg: 'Cociente ojos cerrados / abiertos',
-    bodyWeight: 'Peso corporal',
-    gaitLow: 'Rendimiento bajo ≤ 0,8 m/s · EWGSOP2', gaitRef: 'Referencia 1,0 m/s · AWGS 2019', gaitScale: 'Velocidad de marcha, en m/s',
-    lead: 'Cargar, levantarte, mantenerte en pie, caminar: cada capacidad se mide con dos plataformas de fuerza VALD ForceDecks y un dinamómetro VALD DynaMo, los instrumentos de equipos deportivos y laboratorios de investigación.',
-    foot: 'A ello se suman tu estatura y tu peso, para situar cada resultado. Los valores mostrados son ejemplos.',
-    left: 'Izquierda', right: 'Derecha',
-    panels: [
-      { key: 'force', title: 'Cargar, empujar, levantarte.',
-        body: 'Tus maletas, la compra, un niño en brazos: todo empieza por la fuerza. Sentado en el dinamómetro, empujas y tiras con todas tus fuerzas, cadera, rodilla y codo, lado a lado; después se compara la izquierda con la derecha.',
-        meta: 'Dinamómetro VALD DynaMo. Cinco movimientos, izquierda y derecha.' },
-      { key: 'balance', title: 'Pisar con seguridad.',
-        body: 'En un pantalán, un sendero o una acera mojada, el equilibrio se juega al milímetro. De pie sobre las plataformas, con los ojos abiertos y luego cerrados, durante 30 segundos; después sobre un pie, hasta 30 segundos de cada lado.',
-        meta: 'Plataformas de fuerza VALD ForceDecks. Cuatro mediciones.' },
-      { key: 'power', title: 'Subir la escalera sin pensarlo.',
-        body: 'Levantarte rápido, recuperar un tropiezo: eso es la potencia de las piernas. Te levantas de una silla, saltas lo más alto posible y las plataformas registran la fuerza en cada instante. Después, cuántas veces te levantas de la silla en 30 segundos.',
-        meta: 'Plataformas de fuerza y cronómetro. Tres mediciones.' },
-      { key: 'gait', title: 'Caminar a buen paso.',
-        body: 'Cruzar antes de que cambie el semáforo, seguir el ritmo de los demás. Tu velocidad de marcha, cronometrada en cuatro metros y dos pasadas, es uno de los indicadores más estudiados del envejecimiento saludable.',
-        meta: 'Pasillo señalizado y cronómetro. Se conserva la mejor de las dos pasadas.' }
+    title: 'mediciones, del análisis de sangre a la marcha.',
+    lead: 'Corazón, piel, postura, equilibrio, fuerza y marcha, en una sola consulta: la cámara 3D HumanTrak, el dinamómetro VALD DynaMo y el analizador de piel Canfield VISIA, instrumentos de clínica y de laboratorio.',
+    foot: 'Tus resultados se sitúan frente a las referencias publicadas cuando existen; si no, se siguen de una sesión a otra. Los valores mostrados son ejemplos.',
+    figs: [
+      'Fig. 02 — Corazón y metabolismo',
+      'Fig. 03 — Piel, percentiles para la edad',
+      'Fig. 04 — Equilibrio y movilidad',
+      'Fig. 05 — Fuerza',
+      'Fig. 06 — Velocidad de marcha en 4 m'
     ],
-    force: [['Flexión de cadera', 212, 236], ['Abducción de cadera', 168, 174], ['Extensión de rodilla', 301, 288], ['Flexión de rodilla', 154, 149], ['Flexión del codo', 142, 151]],
-    forceUnit: 'N',
-    eyesOpen: 'Ojos abiertos', eyesClosed: 'Ojos cerrados', swayUnit: 'mm',
-    curve: { force: 'Fuerza', time: 'Tiempo', dip: 'Impulso', push: 'Empuje', flight: 'Vuelo', land: 'Caída', height: 'Altura del salto', chairs: 'Levantadas en 30 s' },
-    gaitUnit: 'm/s', gaitLabel: 'Velocidad de marcha, mejor pasada', m: 'm'
+    asym: 'Diferencia',
+    asymRule: 'Referencia: diferencia izquierda-derecha ≤ 10 %',
+    left: 'Izquierda',
+    right: 'Derecha',
+    panels: [
+      {
+        key: 'bio',
+        title: 'El corazón y el metabolismo, con claridad.',
+        body: 'Tu análisis de sangre, hecho en un laboratorio antes de la consulta, se revisa contigo: lípidos, glucosa, inflamación, vitaminas. Tomamos tu tensión y tu pulso en reposo, y después tu composición corporal y tu cintura.',
+        meta: 'Informe del laboratorio, tensiómetro validado, báscula de impedancia. Tres mediciones.'
+      },
+      {
+        key: 'skin',
+        title: 'Tu piel, comparada con tu edad.',
+        body: 'Tres fotos del rostro, con luz estándar, polarizada y UV. VISIA compara manchas, arrugas, textura, poros y rojeces con las de personas de tu edad. Las imágenes se quedan en el aparato, bajo un código.',
+        meta: 'Canfield VISIA. Una medición, ocho indicadores.'
+      },
+      {
+        key: 'balance',
+        title: 'Pisar con seguridad.',
+        body: 'En un pantalán, un sendero o una acera mojada, el equilibrio se juega al milímetro. Frente a la cámara 3D, sin sensores sobre ti: tu postura, el apoyo sobre cada pie hasta 30 segundos, los pies alineados, la flexibilidad de los tobillos y una sentadilla.',
+        meta: 'Cámara 3D HumanTrak. Seis mediciones.'
+      },
+      {
+        key: 'force',
+        title: 'Cargar, empujar, levantarte.',
+        body: 'Tus maletas, la compra, un niño en brazos: todo empieza por la fuerza. Tu fuerza de agarre con el dinamómetro, izquierda y derecha, y después tus levantadas de silla: cinco lo más rápido posible, y el máximo en 30 segundos.',
+        meta: 'Dinamómetro VALD DynaMo y cronómetro. Tres mediciones.'
+      },
+      {
+        key: 'gait',
+        title: 'Caminar a buen paso.',
+        body: 'Cruzar con el semáforo en verde, seguir el ritmo de los demás. Tu velocidad en cuatro metros, a ritmo habitual y rápido, el Timed Up and Go cronometrado y tu paso analizado por la cámara 3D.',
+        meta: 'Pasillo señalizado, cronómetro y HumanTrak. Tres mediciones.'
+      }
+    ],
+    bio: {
+      tool: 'Laboratorio · tensiómetro · báscula',
+      rows: [
+        ['Tensión en reposo', '124/78', 'mmHg', 'Referencia: menos de 140/90 · ESH 2023'],
+        ['Cintura', '84', 'cm', 'Referencia: menos de 94 cm en hombres, 80 cm en mujeres · FID'],
+        ['Hemoglobina glicada', '5,4', '%', 'Referencia: menos de 5,7 %'],
+        ['Masa muscular', '31,8', 'kg', 'Seguida de una sesión a otra']
+      ]
+    },
+    skin: {
+      tool: 'Canfield VISIA',
+      note: 'Percentil para tu edad, de 0 a 99: cuanto más alto, mejor.',
+      rows: [['Manchas', 62], ['Arrugas', 48], ['Textura', 71], ['Poros', 55], ['Zonas rojas', 39], ['Manchas UV', 44]]
+    },
+    balance: {
+      tool: 'HumanTrak · cámara 3D',
+      rows: [['Apoyo sobre un pie, en s', 30, 24, 30], ['Dorsiflexión de tobillo, en °', 41, 38, 50]],
+      stats: [['10 s', 'pies alineados'], ['1,2°', 'inclinación de la pelvis']]
+    },
+    force: {
+      tool: 'VALD DynaMo · cronómetro',
+      rows: [['Agarre, en N', 312, 338, 400]],
+      stats: [['9,8 s', '5 levantadas de silla'], ['16', 'levantadas en 30 s']]
+    },
+    gaitLow: 'Rendimiento bajo ≤ 0,8 m/s · EWGSOP2',
+    gaitRef: 'Referencia 1,0 m/s · AWGS 2019',
+    gaitScale: 'Velocidad de marcha, en m/s',
+    gaitUnit: 'm/s',
+    gaitLabel: 'Velocidad de marcha, mejor pasada',
+    m: 'm'
   },
   timeline: {
-    title: 'Tu hora, en cuatro tiempos.',
+    title: 'Tu consulta, en cuatro tiempos.',
     lead: 'El mismo desarrollo en cada sesión, para que tus cifras de hoy se puedan comparar con las de mañana.',
-    scale: ['0', '10', '50', '60 min'],
+    scale: ['0', '15', '75', '90 min'],
     steps: [
-      { t: 'Bienvenida', d: '10 min', b: 'Tus objetivos, tu contexto y algunas preguntas de seguridad. Das tu consentimiento.' },
-      { t: 'Mediciones', d: '40 min', b: 'Primero la fuerza sentado, después las plataformas, la marcha y la silla. Cualquier prueba puede interrumpirse.' },
-      { t: 'Resultados', d: '10 min', b: 'Revisamos juntos tus resultados y fijamos tres prioridades.' },
-      { t: 'Después', d: '6 y 12 sem.', b: 'Tu pasaporte llega por correo, con un programa de seis semanas. Después, dos controles para medir la evolución.' }
+      {
+        t: 'Acogida',
+        d: '15 min',
+        b: 'Tus objetivos, tu contexto y algunas preguntas de seguridad. Das tu consentimiento; revisamos tu análisis de sangre y tomamos tu tensión.'
+      },
+      {
+        t: 'Mediciones',
+        d: '60 min',
+        b: 'Primero composición corporal y piel, después postura y equilibrio frente a la cámara 3D, fuerza de la mano, levantadas de silla y marcha. Cada prueba puede interrumpirse.'
+      },
+      { t: 'Resultados', d: '15 min', b: 'Revisamos juntos tus resultados y fijamos tres prioridades.' },
+      {
+        t: 'Después',
+        d: '6 y 12 sem.',
+        b: 'Tu pasaporte llega por correo electrónico, con un programa de seis semanas. Después, dos controles para medir la evolución.'
+      }
     ]
   },
   passport: {
     title: 'Te llevas tus cifras.',
     body: 'Tu pasaporte KŌMØ Motion llega mediante un enlace personal: tus resultados, tus prioridades y tu programa, para guardarlos y compartirlos con quien quieras.',
     list: ['Cada medición con su unidad, a la izquierda y a la derecha.', 'Tus resultados situados respecto a valores de referencia publicados.', 'Tres prioridades claras.', 'Un programa de seis semanas.'],
-    note: 'La evaluación describe lo que realizas el día de la prueba. No establece ningún diagnóstico.',
+    note: 'La consulta describe lo que realizas el día de la prueba. No establece ningún diagnóstico: si un valor merece vigilancia, se te indica para que lo hables con tu médico.',
     card: {
-      title: 'Pasaporte KŌMØ Motion', sub: 'Evaluación inicial, ejemplo', ref: 'Ref. KM-0417', asym: 'Dif.',
-      rows: [['Velocidad de marcha', '', '1,24', 'm/s'], ['Levantadas de silla en 30 s', '', '16', ''], ['Flexión de cadera, en N', 'I 212', '236', 'D'], ['Apoyo sobre un pie, en s', 'I 30', '24', 'D'], ['Salto vertical', '', '27', 'cm']],
-      prio: 'Tus prioridades', prios: ['Fuerza de la cadera izquierda', 'Equilibrio sobre el pie derecho', 'Resistencia al levantarse de la silla'],
+      title: 'Pasaporte KŌMØ Longevidad', sub: 'Consulta inicial, ejemplo', ref: 'Ref. KM-0417', asym: 'Dif.',
+      rows: [
+        ['Velocidad de marcha', '', '1,24', 'm/s'],
+        ['Tensión en reposo', '', '124/78', 'mmHg'],
+        ['Agarre, en N', 'I 312', '338', 'D'],
+        ['Apoyo sobre un pie, en s', 'I 30', '24', 'D'],
+        ['Piel, textura', '', '71', 'percentil']
+      ],
+      prio: 'Tus prioridades', prios: ['Equilibrio sobre el pie derecho', 'Fuerza de piernas al levantarse de la silla', 'Cintura'],
       fake: 'Datos ficticios', unitN: 'N', unitS: 's'
     }
   },
@@ -615,7 +878,7 @@ const es = {
     within: 'Dentro del margen: no se concluye', beyond: 'Más allá: cambio real', fig: 'Fig. 06 — Trayectoria'
   },
   science: {
-    title: 'Por qué importan estas cuatro capacidades.',
+    title: 'Por qué importan estas capacidades.',
     lead: 'La investigación las relaciona, más que cualquier otra medición, con una vida larga y autónoma. Estos son algunos de los trabajos en los que se basa tu evaluación.',
     items: [
       { tag: 'Marcha', fig: '−12 %', text: 'de riesgo de muerte por cada 0,1 m/s más de velocidad de marcha.', who: '34 485 personas de 65 años o más, nueve cohortes.', ref: 1 },
@@ -623,7 +886,7 @@ const es = {
       { tag: 'Potencia', fig: '2,6 · 2,1', unit: 'W/kg', text: 'umbrales de potencia al levantarse de la silla, en hombres y en mujeres, por debajo de los cuales las limitaciones de movilidad eran más frecuentes.', who: 'Potencia estimada a partir de la prueba de la silla.', ref: 3 },
       { tag: 'Actuar', fig: '−¼', text: 'de caídas, aproximadamente, con programas de ejercicio de equilibrio y fuerza.', who: 'Revisión Cochrane de ensayos aleatorizados.', ref: 4 }
     ],
-    note: 'Estas cifras describen asociaciones observadas en grandes poblaciones. No predicen un recorrido individual, y la evaluación KŌMØ Motion no establece ningún diagnóstico.',
+    note: 'Estas cifras describen asociaciones observadas en grandes poblaciones. No predicen un recorrido individual, y la consulta KŌMØ Longevidad no establece ningún diagnóstico.',
     refsTitle: 'Referencias',
     refs: [
       ['Studenski S. et al.', 'JAMA, 2011.', 'Velocidad de marcha y supervivencia en personas mayores.', 'https://pubmed.ncbi.nlm.nih.gov/21205966/'],
@@ -639,7 +902,7 @@ const es = {
     lead: 'Seis reglas, aplicadas en cada evaluación, para que un cambio sea real y no una impresión.',
     items: [
       ['Estandarizada', 'El mismo protocolo, las mismas instrucciones y el mismo orden en cada sesión: cada evaluación se puede comparar con la siguiente.'],
-      ['Instrumentada', 'Plataformas de fuerza y dinamómetro: newtons, milímetros y segundos, no una estimación a ojo.'],
+      ['Instrumentada', 'Cámara 3D, dinamómetro, tensiómetro y VISIA: grados, newtons y segundos, no una estimación a ojo.'],
       ['Bilateral', 'Se mide cada lado y se compara con el otro. Una diferencia de más del 10 % se señala.'],
       ['Situada', 'Tus resultados se sitúan frente a los valores de referencia publicados cuando existen; si no, se siguen de una sesión a otra.'],
       ['Significativa', 'Un cambio solo cuenta si supera el margen de error de la medición.'],
@@ -651,17 +914,21 @@ const es = {
     lead: 'Mónaco o Cannes: el mismo protocolo y los mismos aparatos, cerca de ti.',
     note: 'KŌMØ realiza sus evaluaciones con total independencia en los lugares que la acogen. El lugar solo recibe tus resultados con tu consentimiento por escrito.',
     nice: 'Niza', sea: 'Mediterráneo',
-    monaco: { coords: '43,74° N · 7,42° E', city: 'Mónaco', name: 'Clinique HIRO', place: 'Beausoleil, a las puertas de Mónaco.', detail: 'Dirección exacta y acceso enviados con la confirmación.', cta: 'Reservar en Mónaco', more: 'La evaluación en Mónaco' },
-    cannes: { coords: '43,54° N · 7,03° E', city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'En la punta de la Croisette.', cta: 'Reservar en Cannes', more: 'La evaluación en Cannes', maps: 'Cómo llegar' }
+    monaco: { coords: '43,74° N · 7,42° E', city: 'Mónaco', name: 'Clinique HIRO', place: 'Beausoleil, a las puertas de Mónaco.', detail: 'Dirección exacta y acceso enviados con la confirmación.', cta: 'Reservar en Mónaco', more: 'La consulta en Mónaco' },
+    cannes: { coords: '43,54° N · 7,03° E', city: 'Cannes', name: 'Maison Epigenetic', place: 'Palm Beach, place Franklin-Roosevelt, 06400 Cannes.', detail: 'En la punta de la Croisette.', cta: 'Reservar en Cannes', more: 'La consulta en Cannes', maps: 'Cómo llegar' }
   },
   offer: {
-    title: 'Una evaluación, luego controles.',
+    title: 'Una consulta, y después controles.',
     items: [
-      { key: 'bilan', name: 'Evaluación KŌMØ Motion', what: 'Las 14 mediciones, la revisión, tu pasaporte y tu programa de seis semanas.' },
+      {
+        key: 'bilan',
+        name: 'Consulta de Longevidad',
+        what: `Las ${N_MEASURES} mediciones, tu análisis de sangre revisado contigo, los resultados, tu pasaporte y tu programa de seis semanas.`
+      },
       { key: 'controle', name: 'Control', what: 'Las mismas mediciones a las 6 o 12 semanas, tu evolución comparada y el programa ajustado.' }
     ],
-    note: 'La misma evaluación en Mónaco y en Cannes. El precio se te indica con la confirmación; el pago se realiza en el lugar, el día de la evaluación.',
-    cta: 'Reservar una evaluación'
+    note: 'La misma consulta en Mónaco y en Cannes. ¿Deportista? La opción Performance (60 min, fuerza completa, plataformas de fuerza y saltos) se solicita al reservar. El precio se te indica con la confirmación; el pago se realiza en el lugar.',
+    cta: 'Reservar una consulta'
   },
   founder: {
     title: 'Diseñado por un neurocirujano.',
@@ -672,16 +939,35 @@ const es = {
   faq: {
     title: 'Tus preguntas.',
     items: [
-      ['¿Es una consulta médica?', 'No. KŌMØ Motion es una evaluación funcional del movimiento, realizada según un protocolo diseñado por un neurocirujano. No establece diagnósticos ni sustituye a tu médico, con quien puedes compartir tu pasaporte.'],
-      ['¿Hay que ser deportista?', 'No. Las pruebas retoman gestos cotidianos: levantarse, mantenerse de pie, caminar. Cada prueba se adapta a ti y puede interrumpirse u omitirse si la seguridad lo exige.'],
-      ['¿Cómo debo vestirme?', 'Con ropa cómoda en la que te muevas con facilidad y calzado plano. Llega cinco minutos antes.'],
-      ['¿Cuándo y cómo se paga?', 'En el lugar, el día de la evaluación. No se pide ningún pago en línea.'],
-      ['¿Qué pasa con mis datos?', 'Tus resultados se conservan en tu expediente KŌMØ PULSE; en los aparatos de medición se registran bajo un código. El lugar que te acoge solo los recibe con tu consentimiento por escrito. Para consultarlos, corregirlos o borrarlos, escribe a contact@komolongevity.com.'],
-      ['¿Por qué volver a las 6 y 12 semanas?', 'Porque una sola medición no dice si algo cambia. Repetir las mismas pruebas, en las mismas condiciones, muestra lo que mejora de verdad, más allá del margen de error.'],
+      [
+        '¿Es una consulta médica?',
+        'No. La consulta KŌMØ Longevidad es una revisión de prevención, realizada según un protocolo diseñado por un neurocirujano. No establece diagnósticos ni sustituye a tu médico: si un valor merece vigilancia, se te indica, y puedes compartir con él tu pasaporte.'
+      ],
+      [
+        '¿Hace falta un análisis de sangre?',
+        'Es preferible: hazlo en ayunas en un laboratorio en las semanas previas y trae el informe. Sin él, la consulta se realiza sin la parte de biología, que podrás añadir después.'
+      ],
+      [
+        '¿Hay que ser deportista?',
+        'No. Las pruebas retoman gestos cotidianos: levantarse, mantenerse de pie, caminar. Cada prueba se adapta a ti y puede interrumpirse u omitirse si la seguridad lo exige.'
+      ],
+      [
+        '¿Cómo debo vestirme?',
+        'Con ropa cómoda en la que te muevas con facilidad, calzado plano y el rostro sin maquillaje para el análisis de la piel. Llega cinco minutos antes.'
+      ],
+      ['¿Cuándo y cómo se paga?', 'En el lugar, el día de la consulta. No se pide ningún pago en línea.'],
+      [
+        '¿Qué pasa con mis datos?',
+        'Tus resultados se conservan en tu expediente KŌMØ PULSE; en los aparatos de medición se registran bajo un código, y las fotos del rostro se quedan en VISIA. El lugar que te acoge solo recibe tus resultados con tu consentimiento por escrito. Para consultarlos, corregirlos o borrarlos, escribe a contact@komolongevity.com.'
+      ],
+      [
+        '¿Por qué volver a las 6 y 12 semanas?',
+        'Porque una sola medición no dice si algo cambia. Repetir las mismas pruebas, en las mismas condiciones, muestra lo que mejora de verdad, más allá del margen de error.'
+      ],
       ['¿Cómo modificar o cancelar?', 'Responde al correo de confirmación o escribe a contact@komolongevity.com.']
     ]
   },
-  final: { title: '¿Y tú, en qué punto estás?', lead: '60 minutos para saberlo, en Mónaco o en Cannes.' },
+  final: { title: '¿Y tú, en qué punto estás?', lead: '90 minutos para saberlo, en Mónaco o en Cannes.' },
   footer: {
     tagline: 'Medir, comprender y preservar el movimiento, a lo largo de la vida.',
     colBilan: 'La evaluación', colPlaces: 'Direcciones', colKomo: 'KŌMØ', colInfo: 'Información',
@@ -689,26 +975,26 @@ const es = {
     pulse: 'Mi espacio PULSE', pros: 'Profesionales', contact: 'Contacto',
     legal: 'Aviso legal', privacy: 'Privacidad', cookies: 'Cookies', terms: 'Condiciones de uso', medical: 'Información médica', cgv: 'Condiciones de venta',
     company: 'KŌMØ SAS, 45 boulevard de la Croisette, 06400 Cannes, Francia.',
-    disclaimer: 'La evaluación KŌMØ Motion es una evaluación funcional. No constituye un diagnóstico médico.'
+    disclaimer: 'La consulta KŌMØ Longevidad es una revisión de prevención. No constituye un diagnóstico médico.'
   },
   city: {
-    monaco: { sub: 'Tu evaluación KŌMØ Motion en la Clinique HIRO, en Beausoleil, a las puertas de Mónaco.', placeTitle: 'El lugar',
-      place: 'La Clinique HIRO acoge las evaluaciones KŌMØ Motion con cita previa. KŌMØ realiza allí sus mediciones con total independencia.',
-      address: 'Dirección exacta y acceso enviados con la confirmación.', crossQ: '¿Más cerca de Cannes?', crossA: 'La misma evaluación te espera en la Maison Epigenetic, en Palm Beach.', crossLink: 'Ver Cannes' },
-    cannes: { sub: 'Tu evaluación KŌMØ Motion en la Maison Epigenetic, en Palm Beach, en la punta de la Croisette.', placeTitle: 'El lugar',
-      place: 'La Maison Epigenetic acoge las evaluaciones KŌMØ Motion con cita previa. KŌMØ realiza allí sus mediciones con total independencia.',
-      address: 'Place Franklin-Roosevelt, 06400 Cannes.', crossQ: '¿Más cerca de Mónaco?', crossA: 'La misma evaluación te espera en la Clinique HIRO, en Beausoleil.', crossLink: 'Ver Mónaco' },
-    facts: [['60 min', 'para la evaluación completa'], ['14', 'mediciones'], ['6', 'semanas de programa']],
-    bilanTitle: 'La evaluación', bilan: 'Fuerza, equilibrio, potencia y marcha: 14 mediciones en 60 minutos, con plataformas de fuerza y dinamómetro, y después la revisión de tus resultados.', bilanLink: 'Todo sobre la evaluación',
-    comeTitle: 'Antes de venir', come: 'Ropa cómoda y calzado plano. Llega cinco minutos antes; todo lo demás está en el lugar.',
-    titleSr: 'Evaluación KŌMØ Motion en'
+    monaco: { sub: 'Tu consulta KŌMØ Longevidad en la Clinique HIRO, en Beausoleil, a las puertas de Mónaco.', placeTitle: 'El lugar',
+      place: 'La Clinique HIRO acoge las consultas KŌMØ Longevidad con cita previa. KŌMØ realiza allí sus mediciones con total independencia.',
+      address: 'Dirección exacta y acceso enviados con la confirmación.', crossQ: '¿Más cerca de Cannes?', crossA: 'La misma consulta te espera en la Maison Epigenetic, en Palm Beach.', crossLink: 'Ver Cannes' },
+    cannes: { sub: 'Tu consulta KŌMØ Longevidad en la Maison Epigenetic, en Palm Beach, en la punta de la Croisette.', placeTitle: 'El lugar',
+      place: 'La Maison Epigenetic acoge las consultas KŌMØ Longevidad con cita previa. KŌMØ realiza allí sus mediciones con total independencia.',
+      address: 'Place Franklin-Roosevelt, 06400 Cannes.', crossQ: '¿Más cerca de Mónaco?', crossA: 'La misma consulta te espera en la Clinique HIRO, en Beausoleil.', crossLink: 'Ver Mónaco' },
+    facts: [['90 min', 'para la consulta completa'], [`${N_MEASURES}`, 'mediciones'], ['6', 'semanas de programa']],
+    bilanTitle: 'La consulta', bilan: `Tu análisis de sangre revisado, tensión, composición corporal, piel, postura, equilibrio, fuerza y marcha: ${N_MEASURES} mediciones en 90 minutos, y después la revisión de tus resultados.`, bilanLink: 'Todo sobre la consulta',
+    comeTitle: 'Antes de venir', come: 'Ropa cómoda, calzado plano, el rostro sin maquillaje y el informe de tu análisis de sangre. Llega cinco minutos antes; todo lo demás está en el lugar.',
+    titleSr: 'Consulta KŌMØ Longevidad en'
   },
   booking: {
     title: 'Reserva tu evaluación.',
     lead: 'Elige un lugar, un servicio y tu disponibilidad. Te responderemos para confirmar la cita.',
     s1: 'El lugar', s2: 'El servicio', s3: 'Tu disponibilidad', s4: 'Tus datos',
     monaco: ['Mónaco', 'Clinique HIRO, Beausoleil'], cannes: ['Cannes', 'Maison Epigenetic, Palm Beach'],
-    bilan: ['Evaluación KŌMØ Motion', 'Primera evaluación completa'], controle: ['Control', 'Tras una primera evaluación'],
+    bilan: ['Consulta de Longevidad', 'Primera consulta completa'], controle: ['Control', 'Tras una primera evaluación'],
     date1: 'Fecha deseada', date2: 'Otra fecha posible', optional: '(opcional)', slot: 'Momento del día',
     slots: ['Indiferente', 'Mañana', 'Tarde', 'Última hora de la tarde'],
     first: 'Nombre', last: 'Apellidos', email: 'Correo electrónico', phone: 'Teléfono',

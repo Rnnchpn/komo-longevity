@@ -2,7 +2,7 @@
 // 1. Retire le sélecteur flottant « Écosystème / Accéder à Pulse » (v1) : l'en-tête actuel porte déjà le menu
 //    et l'accès Pulse ; les deux boutons flottants se superposaient au contenu sur téléphone.
 // 2. Pages Motion (fr, en, es) : décrivent la consultation réelle, générée depuis le protocole PULSE
-//    (plateformes de force, dynamomètre, chrono ; plus de capteurs Myodev, de Two-Step ni de GLFS-25).
+//    (consultation Longévité v4 : HumanTrak, DynaMo, VISIA, constantes ; plus de capteurs Myodev, de Two-Step ni de GLFS-25).
 // 3. Contrôles : aucun script inline cassé, aucune feuille de style injectée deux fois, aucune trace
 //    du sélecteur flottant, pages Motion conformes au protocole.
 import {readFile,writeFile,readdir} from 'node:fs/promises';
@@ -53,7 +53,8 @@ const COPY={
   ['<article><strong>Muscles</strong><p>Activité musculaire enregistrée pendant les tâches évaluées.</p></article>','<article><strong>Posture</strong><p>Alignement debout et mobilité, mesurés par la caméra 3D.</p></article>'],
   ['<h2 class="kt-h2">Questionnaires, tests, capteurs, analyse et restitution</h2>','<h2 class="kt-h2">Tests, questionnaire, analyse et restitution</h2>'],
   ['<p>Recueil du contexte, des objectifs et du questionnaire GLFS-25.</p>','<p>Recueil du contexte et des objectifs, puis vérification de sécurité.</p>'],
-  ['<p>Stand-Up Test, Two-Step Test, marche sur 4 mètres et acquisition par 6 capteurs.</p>','<p>Constantes, composition corporelle, peau, posture et équilibre HumanTrak, force de la main, levers de chaise et marche.</p>']
+  ['<p>Stand-Up Test, Two-Step Test, marche sur 4 mètres et acquisition par 6 capteurs.</p>','<p>Constantes, composition corporelle, peau, posture et équilibre HumanTrak, force de la main, levers de chaise et marche.</p>'],
+  ['<p class="kt-copy">Motion est une évaluation fonctionnelle non diagnostique. Lorsqu’une indication médicale existe, la consultation et l’interprétation clinique relèvent de KŌMØ Clinical.</p>','<p class="kt-copy">Commencez par Motion pour établir un point de référence. Si votre situation demande une consultation médicale, KŌMØ Clinical est un parcours distinct.</p>'],
  ],
  'motion/index.html':[
   ['<p class="kt-lead">KŌMØ assesses gait, balance, strength, mobility and muscle activity. You leave with a baseline, three priorities and a clear plan.</p>',

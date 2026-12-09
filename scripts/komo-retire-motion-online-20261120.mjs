@@ -17,9 +17,9 @@ const SKIP = new Set(['bilan-en-ligne/index.html', 'fr/bilan-en-ligne/index.html
   'en/motion-online/index.html', 'es/motion-online/index.html']);
 
 const META = {
-  fr: 'Bilan fonctionnel du mouvement KŌMØ Motion : 60 minutes avec un opérateur et les instruments VALD, à Monaco et à Cannes. Non médical, sans diagnostic.',
-  en: 'KŌMØ Motion functional movement assessment: 60 minutes with an operator and VALD instruments, in Monaco and Cannes. Non-medical, no diagnosis.',
-  es: 'Evaluación funcional del movimiento KŌMØ Motion: 60 minutos con un operador e instrumentos VALD, en Mónaco y Cannes. No médica, sin diagnóstico.'
+  fr: 'Consultation KŌMØ Longévité : 90 minutes, du bilan sanguin à la marche (HumanTrak, DynaMo, VISIA), à Monaco et à Cannes. Non médicale, sans diagnostic.',
+  en: 'KŌMØ Longevity consultation: 90 minutes, from blood test to gait (HumanTrak, DynaMo, VISIA), in Monaco and Cannes. Non-medical, no diagnosis.',
+  es: 'Consulta KŌMØ Longevidad: 90 minutos, del análisis de sangre a la marcha (HumanTrak, DynaMo, VISIA), en Mónaco y Cannes. No médica, sin diagnóstico.'
 };
 const TITLES = {
   fr: 'KŌMØ Longevity — Bilan Motion à Monaco et à Cannes',

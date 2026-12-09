@@ -1,8 +1,8 @@
 // KŌMØ Motion — gabarits de la refonte. Génère toutes les pages (FR, EN, ES) à partir de content.mjs.
 import { readFileSync } from 'node:fs';
-import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES } from './content.mjs';
+import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES, N_MEASURES } from './content.mjs';
 
-export const ASSET_VERSION = '20261208k';
+export const ASSET_VERSION = '20261209a';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -15,19 +15,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 // Les deux prestations, sans tarif : la durée tient lieu de repère.
 const offerCards = (t) => `<div class="k-prices">${t.offer.items.map((p) => `<div class="k-price"><div class="k-price__name">${esc(p.name)}</div><div class="k-price__amount k-num">${DURATIONS[p.key]}<span class="k-price__unit">min</span></div><p class="k-price__what">${esc(p.what)}</p></div>`).join('')}</div>`;
 
-// ── Générateurs déterministes (tracés d'illustration) ────────────────────────────────────────────
-function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
-function gauss(r) { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
-function swayPoints(seed, n, amp) {
-  // Processus d'Ornstein-Uhlenbeck 2D : ressemble au déplacement du centre de pression en station debout.
-  const r = rng(seed); let x = 0, y = 0, vx = 0, vy = 0; const pts = [];
-  for (let i = 0; i < n; i++) {
-    vx = vx * 0.86 - x * 0.045 + gauss(r) * 0.55; vy = vy * 0.86 - y * 0.03 + gauss(r) * 0.75;
-    x += vx * 0.35; y += vy * 0.35; pts.push([x, y]);
-  }
-  const m = Math.max(...pts.map(([a, b]) => Math.hypot(a, b))) || 1;
-  return pts.map(([a, b]) => [a / m * amp, b / m * amp]);
-}
+// ── Tracés d'illustration ────────────────────────────────────────────
 function catmull(pts, close = false) {
   let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
   for (let i = 0; i < pts.length - 1; i++) {
@@ -49,27 +37,6 @@ const num = (lang, x, d = 0) => x.toFixed(d).replace('.', dec(lang));
 const pct = (lang, x, d = 1) => (lang === 'en' ? `${num(lang, x, d)}%` : `${num(lang, x, d)} %`);
 const asymOf = (a, b) => (Math.abs(a - b) / Math.max(a, b)) * 100;
 
-// Statistiques de stabilométrie : ellipse de confiance à 95 % (χ² à 2 ddl = 5,991) et vitesse moyenne.
-function copStats(pts, seconds) {
-  const n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
-  let sxx = 0, syy = 0, sxy = 0, path = 0;
-  pts.forEach((p, i) => { sxx += (p[0] - mx) ** 2; syy += (p[1] - my) ** 2; sxy += (p[0] - mx) * (p[1] - my); if (i) path += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]); });
-  sxx /= n - 1; syy /= n - 1; sxy /= n - 1;
-  const tr = (sxx + syy) / 2, dt = Math.sqrt(((sxx - syy) / 2) ** 2 + sxy ** 2), l1 = tr + dt, l2 = Math.max(tr - dt, 1e-9);
-  return { mx, my, a: Math.sqrt(5.991 * l1), b: Math.sqrt(5.991 * l2), angle: 0.5 * Math.atan2(2 * sxy, sxx - syy) * 180 / Math.PI, area: Math.PI * 5.991 * Math.sqrt(l1 * l2), vel: path / seconds };
-}
-// Statokinésigramme : ±25 mm dans une boîte de 200 (rayon utile 84).
-function scopeFigure(lang, seed, ampMm, jitter, label, m) {
-  const K = 84 / 25, r = rng(seed * 7 + 1);
-  const mm = swayPoints(seed, 360, ampMm).map(([x, y]) => [x + gauss(r) * jitter, y + gauss(r) * jitter]);
-  const st = copStats(mm, 30);
-  const px = mm.map(([x, y]) => [100 + x * K, 100 + y * K]);
-  let grid = '';
-  for (let k = -5; k <= 5; k++) { const v = (100 + k * 5 * K).toFixed(1), cls = k === 0 ? 'axis' : k % 2 ? 'minor' : 'major'; grid += `<line class="${cls}" x1="${v}" y1="16" x2="${v}" y2="184"/><line class="${cls}" x1="16" y1="${v}" x2="184" y2="${v}"/>`; }
-  const svg = `<svg viewBox="0 0 200 200" aria-hidden="true"><rect class="bg" x="16" y="16" width="168" height="168" rx="6"/>${grid}<path class="trace" d="${catmull(px)}" style="--len:${polyLen(px)}"/><ellipse class="ell" cx="${(100 + st.mx * K).toFixed(1)}" cy="${(100 + st.my * K).toFixed(1)}" rx="${(st.a * K).toFixed(1)}" ry="${(st.b * K).toFixed(1)}" transform="rotate(${st.angle.toFixed(1)} ${(100 + st.mx * K).toFixed(1)} ${(100 + st.my * K).toFixed(1)})"/><text x="184" y="196" text-anchor="end">±25 mm</text></svg>`;
-  return { st, html: `<figure>${svg}<figcaption><strong>${esc(label)}</strong><dl><div><dt>${esc(m.area)}</dt><dd class="k-num">${Math.round(st.area)}&nbsp;mm²</dd></div><div><dt>${esc(m.vel)}</dt><dd class="k-num">${num(lang, st.vel, 1)}&nbsp;mm/s</dd></div></dl></figcaption></figure>` };
-}
-
 const COAST = [[0,236],[60,232],[105,226],[128,224],[150,240],[172,226],[215,214],[262,212],[300,218],[330,236],[352,244],[366,226],[360,204],[352,190],[358,160],[372,132],[400,112],[460,108],[520,110],[575,100],[630,86],[668,76],[690,82],[702,76],[722,62],[740,70],[752,92],[764,96],[772,74],[790,58],[830,48],[870,50],[900,52],[925,40],[945,34],[1000,24]];
 function coastSvg(t, highlight = '', light = false) {
   const d = catmull(COAST);
@@ -86,23 +53,6 @@ ${grat}
 <circle class="halo" cx="150" cy="240" r="6"/><circle class="dot${dim('cannes')}" cx="150" cy="240" r="6.5"/><text${lab('cannes')} x="150" y="280" text-anchor="middle">${esc(t.venues.cannes.city)}</text><text class="coord${dim('cannes')}" x="150" y="298" text-anchor="middle">${esc(t.venues.cannes.coords)}</text>
 <circle class="halo" cx="945" cy="34" r="6"/><circle class="dot${dim('monaco')}" cx="945" cy="34" r="6.5"/><text${lab('monaco')} x="945" y="74" text-anchor="middle">${esc(t.venues.monaco.city)}</text><text class="coord${dim('monaco')}" x="945" y="92" text-anchor="middle">${esc(t.venues.monaco.coords)}</text>
 </svg></div>`;
-}
-
-function curveSvg(t, uid = 'a') {
-  const c = t.measures.curve, m = t.measures;
-  const P = [[0,170],[70,170],[95,176],[118,214],[138,196],[160,92],[188,44],[208,70],[226,58],[246,150],[258,250],[380,250],[388,250],[396,14],[410,120],[424,196],[440,158],[458,176],[480,168],[520,170],[600,170]];
-  const d = catmull(P);
-  const area = catmull(P.slice(4, 11)) + 'L258,250L138,250Z';
-  let grid = '';
-  for (let x = 100; x < 600; x += 100) grid += `<line class="grid" x1="${x}" y1="0" x2="${x}" y2="250"/>`;
-  return `<div class="k-curve"><svg viewBox="0 0 600 300" aria-hidden="true"><defs><linearGradient id="k-brass-fade-${uid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F2A33A" stop-opacity=".32"/><stop offset="1" stop-color="#F2A33A" stop-opacity="0"/></linearGradient></defs>
-<rect class="phase" x="70" y="0" width="68" height="250"/><rect class="phase" x="258" y="0" width="134" height="250"/>
-${grid}<line class="axis" x1="0" y1="250" x2="600" y2="250"/><line class="base" x1="0" y1="170" x2="600" y2="170"/>
-<text class="bw" x="596" y="162" text-anchor="end">${esc(m.bodyWeight)}</text>
-<path class="area" d="${area}" fill="url(#k-brass-fade-${uid})"/><path class="line" d="${d}" style="--len:${polyLen(P) + 120}"/>
-<circle class="peak" cx="396" cy="14" r="4"/>
-<text class="tag" x="104" y="236" text-anchor="middle">${esc(c.dip)}</text><text class="tag" x="188" y="30" text-anchor="middle">${esc(c.push)}</text><text class="tag" x="325" y="238" text-anchor="middle">${esc(c.flight)}</text><text class="tag" x="412" y="18">${esc(c.land)}</text>
-<text x="0" y="284">${esc(c.time)}</text><text x="600" y="284" text-anchor="end">${esc(c.force)}&#8202;/&#8202;${esc(c.time).toLowerCase()}</text></svg></div>`;
 }
 
 function trajSvg(t, lang) {
@@ -234,31 +184,28 @@ function refLabel(url) {
 const eyebrow = (t, key, light = false) => `<p class="k-eyebrow${light ? ' k-eyebrow--light' : ''}"><span>${String(ORDER.indexOf(key) + 1).padStart(2, '0')}</span>${esc(t.eyebrows[key])}</p>`;
 
 // ── Accueil ──────────────────────────────────────────────────────────────────────────────────────
-function measureVisual(t, lang, key, uid = 'a') {
-  const m = t.measures;
-  if (key === 'force') {
-    const max = 320;
-    const rows = m.force.map(([name, l, r]) => {
-      const as = asymOf(l, r), flag = as > 10;
-      return `<div class="k-fly__row"><div class="k-fly__name"><span>${esc(name)}</span><em class="k-num${flag ? ' is-flag' : ''}">${esc(m.asym)} ${pct(lang, as)}</em></div><div class="k-fly__bars"><div class="k-fly__l" style="--w:${(l / max).toFixed(3)}"><b class="k-num">${l}</b><i></i></div><div class="k-fly__r" style="--w:${(r / max).toFixed(3)}"><i></i><b class="k-num">${r}</b></div></div></div>`;
-    }).join('');
-    const ticks = [-300, -200, -100, 0, 100, 200, 300].map((v) => `<span style="left:${(50 + (v / max) * 50).toFixed(2)}%">${Math.abs(v)}</span>`).join('');
-    return `<div class="k-vis__label"><span>${esc(m.figs[0])}</span><span>VALD DynaMo · ${esc(m.forceUnit)}</span></div>
-<div class="k-fly"><div class="k-fly__legend"><span><i></i>${esc(m.left)}</span><span>${esc(m.right)}<i></i></span></div>${rows}<div class="k-fly__axis">${ticks}</div></div>
+// Visuels des cinq domaines de la consultation (valeurs d'exemple, dans content.mjs).
+const pairRows = (m, rows) => rows.map(([name, l, r, max]) => {
+  const as = asymOf(l, r), flag = as > 10, w = (v) => (v / max).toFixed(3);
+  return `<div class="k-fly__row"><div class="k-fly__name"><span>${esc(name)}</span><em class="k-num${flag ? ' is-flag' : ''}">${esc(m.asym)} ${pct(m.lang, as)}</em></div><div class="k-fly__bars"><div class="k-fly__l" style="--w:${w(l)}"><b class="k-num">${esc(m.fmt(l))}</b><i></i></div><div class="k-fly__r" style="--w:${w(r)}"><i></i><b class="k-num">${esc(m.fmt(r))}</b></div></div></div>`;
+}).join('');
+const pairs = (m, rows) => `<div class="k-fly"><div class="k-fly__legend"><span><i></i>${esc(m.left)}</span><span>${esc(m.right)}<i></i></span></div>${pairRows(m, rows)}</div>
 <p class="k-vis__note"><i></i>${esc(m.asymRule)}</p>`;
+const stats = (list) => `<div class="k-stat">${list.map(([v, l]) => `<div><b class="k-num">${esc(v)}</b>${esc(l)}</div>`).join('')}</div>`;
+function measureVisual(t, lang, key) {
+  const m = { ...t.measures, lang, fmt: (v) => num(lang, v, Number.isInteger(v) ? 0 : 1) };
+  const fig = (i, tool) => `<div class="k-vis__label"><span>${esc(m.figs[i])}</span><span>${esc(tool)}</span></div>`;
+  if (key === 'bio') {
+    return `${fig(0, m.bio.tool)}<div class="k-rows">${m.bio.rows.map(([name, v, unit, ref]) => `<div class="k-row"><span>${esc(name)}</span><b class="k-num">${esc(v)}<small>${esc(unit)}</small></b><em>${esc(ref)}</em></div>`).join('')}</div>`;
   }
-  if (key === 'balance') {
-    const eo = scopeFigure(lang, 7, 7.5, 0.35, m.eyesOpen, m), ec = scopeFigure(lang, 23, 12.5, 0.6, m.eyesClosed, m);
-    return `<div class="k-vis__label"><span>${esc(m.figs[1])}</span><span>VALD ForceDecks</span></div>
-<div class="k-sway">${eo.html}${ec.html}</div>
-<div class="k-ratio"><span>${esc(m.romberg)}</span><b class="k-num">${num(lang, ec.st.vel / eo.st.vel, 1)}</b></div>`;
+  if (key === 'skin') {
+    return `${fig(1, m.skin.tool)}<div class="k-rows">${m.skin.rows.map(([name, v]) => `<div class="k-row"><span>${esc(name)}</span><b class="k-num">${v}</b><div class="k-pct" aria-hidden="true"><i style="--w:${(v / 99).toFixed(3)}"></i></div></div>`).join('')}</div>
+<p class="k-vis__note"><i></i>${esc(m.skin.note)}</p>`;
   }
-  if (key === 'power') {
-    return `<div class="k-vis__label"><span>${esc(m.figs[2])}</span><span>VALD ForceDecks · ${esc(m.curve.force)}</span></div>${curveSvg(t, uid)}
-<div class="k-stat"><div><b class="k-num">27&nbsp;cm</b>${esc(m.curve.height)}</div><div><b class="k-num">16</b>${esc(m.curve.chairs)}</div></div>`;
-  }
+  if (key === 'balance') return `${fig(2, m.balance.tool)}${pairs(m, m.balance.rows)}${stats(m.balance.stats)}`;
+  if (key === 'force') return `${fig(3, m.force.tool)}${pairs(m, m.force.rows)}${stats(m.force.stats)}`;
   const speed = 1.24, top = 1.6, at = (v) => `${((v / top) * 100).toFixed(2)}%`;
-  return `<div class="k-vis__label"><span>${esc(m.figs[3])}</span><span>4&nbsp;${esc(m.m)} · ${esc(m.gaitUnit)}</span></div>
+  return `${fig(4, `4\u00A0${m.m} · ${m.gaitUnit}`)}
 <div class="k-walk"><div class="k-walk__track"><div class="k-walk__steps">${Array.from({ length: 7 }, (_, i) => `<i style="left:${(4 + i * 14.6).toFixed(1)}%;transition-delay:${(0.25 + i * 0.32).toFixed(2)}s"></i>`).join('')}</div><div class="k-walk__line"></div><div class="k-walk__ticks">${[0, 1, 2, 3, 4].map((n) => `<span><b>${n}&nbsp;${esc(m.m)}</b></span>`).join('')}</div></div></div>
 <div class="k-gauge"><div class="k-gauge__head"><span>${esc(m.gaitScale)}</span><b class="k-num">${num(lang, speed, 2)}<small>&nbsp;${esc(m.gaitUnit)}</small></b></div>
 <div class="k-gauge__bar"><span class="k-gauge__low" style="width:${at(0.8)}"></span><span class="k-gauge__ref" style="left:${at(1.0)}"></span><span class="k-gauge__you" style="left:${at(speed)}"></span></div>
@@ -388,13 +335,13 @@ ${ribbons}
 <section class="k-section" id="bilan" aria-labelledby="k-measures-title">
  <div class="k-wrap">
   ${eyebrow(t, 'bilan')}
-  <div class="k-measures__head"><span class="k-measures__14" aria-hidden="true" data-count="14">14</span><div class="k-head" style="margin:0"><h2 class="k-h2" id="k-measures-title"><span class="k-sr">14 </span>${esc(t.measures.title)}</h2><p class="k-lead">${esc(t.measures.lead)}</p></div></div>
+  <div class="k-measures__head"><span class="k-measures__14" aria-hidden="true" data-count="${N_MEASURES}">${N_MEASURES}</span><div class="k-head" style="margin:0"><h2 class="k-h2" id="k-measures-title"><span class="k-sr">${N_MEASURES} </span>${esc(t.measures.title)}</h2><p class="k-lead">${esc(t.measures.lead)}</p></div></div>
   <div class="k-measures__grid">
    <div class="k-panels">
-    ${t.measures.panels.map((p, i) => `<article class="k-panel" data-panel="${i}"><div class="k-panel__vis" aria-hidden="true"><div class="k-vis" data-vis-inline>${measureVisual(t, lang, p.key, 'i')}</div></div><span class="k-panel__n" aria-hidden="true">${String(i + 1).padStart(2, '0')} / 04</span><h3 class="k-h3">${esc(p.title)}</h3><p class="k-body">${esc(p.body)}</p><p class="k-panel__meta">${esc(p.meta)}</p></article>`).join('\n    ')}
+    ${t.measures.panels.map((p, i) => `<article class="k-panel" data-panel="${i}"><div class="k-panel__vis" aria-hidden="true"><div class="k-vis" data-vis-inline>${measureVisual(t, lang, p.key)}</div></div><span class="k-panel__n" aria-hidden="true">${String(i + 1).padStart(2, '0')} / ${String(t.measures.panels.length).padStart(2, '0')}</span><h3 class="k-h3">${esc(p.title)}</h3><p class="k-body">${esc(p.body)}</p><p class="k-panel__meta">${esc(p.meta)}</p></article>`).join('\n    ')}
    </div>
    <div class="k-stage" data-stage aria-hidden="true">
-    ${t.measures.panels.map((p, i) => `<div class="k-vis${i === 0 ? ' is-on' : ''}" data-vis="${i}">${measureVisual(t, lang, p.key, 's')}</div>`).join('\n    ')}
+    ${t.measures.panels.map((p, i) => `<div class="k-vis${i === 0 ? ' is-on' : ''}" data-vis="${i}">${measureVisual(t, lang, p.key)}</div>`).join('\n    ')}
     <div class="k-stage__dots">${t.measures.panels.map((_, i) => `<i data-dot="${i}"${i === 0 ? ' class="is-on"' : ''}></i>`).join('')}</div>
    </div>
   </div>
