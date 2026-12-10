@@ -31,29 +31,29 @@
       <div class="maison-screen" data-maison-screen="choice">
         <span class="maison-panel-label">VOTRE ESPACE DE CONSULTATION</span>
         <h2>Choisissez votre<br><em>lieu de consultation.</em></h2>
-        <p class="maison-panel-lead">Le même bilan KŌMØ Motion, les mêmes appareils VALD, deux adresses.</p>
+        <p class="maison-panel-lead">La même consultation KŌMØ Longévité, deux adresses.</p>
         <div class="maison-choice-list">
           <a class="maison-choice" data-maison-choice="hiro" href="${contact}" target="_blank" rel="noopener noreferrer" aria-label="Prendre contact pour un bilan à la Clinique HIRO, Beausoleil">
-            <span class="maison-choice-top"><small>01 · BEAUSOLEIL · MONACO</small><strong>60 min</strong></span>
+            <span class="maison-choice-top"><small>01 · BEAUSOLEIL · MONACO</small><strong>90 min</strong></span>
             <span class="maison-choice-title">Clinique HIRO</span>
-            <span class="maison-choice-desc">Marche, équilibre, force et plateformes de mesure, sur rendez-vous.</span>
+            <span class="maison-choice-desc">Du bilan sanguin à la marche, sur rendez-vous.</span>
             <span class="maison-choice-action">NOUS CONTACTER <b aria-hidden="true">→</b></span>
           </a>
           <a class="maison-choice" data-maison-choice="cannes" href="${cannes}" target="_blank" rel="noopener noreferrer" aria-label="Demander un créneau à la Maison Epigenetic, Cannes">
-            <span class="maison-choice-top"><small>02 · CANNES · PALM BEACH</small><strong>60 min</strong></span>
+            <span class="maison-choice-top"><small>02 · CANNES · PALM BEACH</small><strong>90 min</strong></span>
             <span class="maison-choice-title">Maison Epigenetic</span>
             <span class="maison-choice-desc">Le même protocole, avec un contrôle à 6 et 12 semaines.</span>
             <span class="maison-choice-action">DEMANDER UN CRÉNEAU <b aria-hidden="true">→</b></span>
           </a>
         </div>
-        <button type="button" class="maison-choice-note maison-how" id="maisonChooseMotion">Comment se déroule le bilan ? →</button>
+        <button type="button" class="maison-choice-note maison-how" id="maisonChooseMotion">Comment se déroule la consultation ? →</button>
         <div class="maison-entry-inline"><span>Vous avez déjà un compte ?</span> <button type="button" data-maison-login>Connectez-vous</button></div>
       </div>
       <div class="maison-screen maison-account-screen" data-maison-screen="motion" hidden>
         <button type="button" class="maison-login-back" data-maison-back="choice">← Revenir aux lieux</button>
-        <span class="maison-panel-label">LE BILAN KŌMØ MOTION</span>
-        <h2>Une heure en cabinet.<br><em>Rien à installer.</em></h2>
-        <p class="maison-panel-lead">Votre praticien crée votre dossier et conduit quatorze mesures : marche, équilibre, force des bras, des genoux et des hanches, plateformes de force VALD et questionnaire. Un iPhone fixé sur trépied suit le mouvement, sans enregistrement vidéo. Votre rapport vous est remis à la fin du bilan, puis un contrôle est proposé à 6 et 12 semaines.</p>
+        <span class="maison-panel-label">LA CONSULTATION KŌMØ LONGÉVITÉ</span>
+        <h2>90 minutes en cabinet.<br><em>Rien à installer.</em></h2>
+        <p class="maison-panel-lead">Votre praticien crée votre dossier et conduit seize mesures : bilan sanguin relu avec vous, tension, composition corporelle, analyse de la peau VISIA, posture et équilibre devant la caméra 3D HumanTrak, force de la main, levers de chaise et marche. Aucune vidéo n’est enregistrée dans PULSE. Votre rapport vous est remis à la fin de la consultation, puis un contrôle est proposé à 6 et 12 semaines.</p>
         <div class="maison-account-actions">
           <button class="maison-action-primary" type="button" id="maisonLiveStart">Praticien · se connecter <span>→</span></button>
           <button class="maison-action-secondary" type="button" data-maison-back="choice">Retour aux lieux <span>→</span></button>

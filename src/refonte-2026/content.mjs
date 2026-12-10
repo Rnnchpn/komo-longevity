@@ -247,7 +247,7 @@ const fr = {
   },
   venues: {
     title: 'Deux adresses sur la Riviera.',
-    lead: 'Monaco ou Cannes : le même protocole et les mêmes appareils, au plus près de chez vous.',
+    lead: 'Monaco ou Cannes : la même consultation, le même protocole, au plus près de chez vous.',
     note: 'KŌMØ réalise ses bilans en toute indépendance dans les lieux qui l’accueillent. Le lieu ne reçoit vos résultats qu’avec votre accord écrit.',
     nice: 'Nice', sea: 'Méditerranée',
     monaco: { coords: '43,74° N · 7,42° E', city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, aux portes de Monaco.', detail: 'Adresse exacte et accès envoyés avec la confirmation.', cta: 'Réserver à Monaco', more: 'La consultation à Monaco' },
@@ -281,7 +281,7 @@ const fr = {
       ],
       [
         'Faut-il une prise de sang ?',
-        'C’est préférable : faites-la à jeun en laboratoire dans les semaines qui précèdent, et apportez le compte rendu. Sans elle, la consultation a lieu sans la partie biologie, que vous pourrez ajouter ensuite.'
+        'C’est préférable : faites-la à jeun en laboratoire dans le mois qui précède, sur prescription de votre médecin, et apportez le compte rendu. Les analyses que nous relisons : bilan lipidique avec ApoB et Lp(a), glycémie, HbA1c et insuline à jeun, CRP ultrasensible, ferritine, vitamines D et B12, homocystéine, TSH, créatinine et DFG, ALAT, gamma-GT, acide urique et hémoglobine. Sans prise de sang, la consultation a lieu sans la partie biologie, que vous pourrez ajouter ensuite.'
       ],
       [
         'Faut-il être sportif ?',
@@ -326,7 +326,7 @@ const fr = {
     titleSr: 'Consultation KŌMØ Longévité à'
   },
   booking: {
-    title: 'Réserver votre bilan.',
+    title: 'Réserver votre consultation.',
     lead: 'Choisissez un lieu, une prestation et vos disponibilités. Nous vous répondons pour confirmer le créneau.',
     s1: 'Le lieu', s2: 'La prestation', s3: 'Vos disponibilités', s4: 'Vos coordonnées',
     monaco: ['Monaco', 'Clinique HIRO, Beausoleil'], cannes: ['Cannes', 'Maison Epigenetic, Palm Beach'],
@@ -579,7 +579,7 @@ const en = {
   },
   venues: {
     title: 'Two addresses on the Riviera.',
-    lead: 'Monaco or Cannes: the same protocol and the same instruments, close to home.',
+    lead: 'Monaco or Cannes: the same consultation and the same protocol, close to home.',
     note: 'KŌMØ carries out its assessments independently in the venues that host it. The venue only receives your results with your written consent.',
     nice: 'Nice', sea: 'Mediterranean',
     monaco: { coords: '43.74° N · 7.42° E', city: 'Monaco', name: 'Clinique HIRO', place: 'Beausoleil, on the doorstep of Monaco.', detail: 'Exact address and directions sent with your confirmation.', cta: 'Book in Monaco', more: 'The consultation in Monaco' },
@@ -613,7 +613,7 @@ const en = {
       ],
       [
         'Do I need a blood test?',
-        'It is best: have it done fasting at a laboratory in the weeks before, and bring the report. Without it, the consultation goes ahead without the biology part, which you can add later.'
+        'It is best: have it done fasting at a laboratory in the month before, on your doctor’s prescription, and bring the report. The tests we review: lipid panel with ApoB and Lp(a), fasting glucose, HbA1c and insulin, high-sensitivity CRP, ferritin, vitamins D and B12, homocysteine, TSH, creatinine and eGFR, ALT, gamma-GT, uric acid and haemoglobin. Without a blood test, the consultation goes ahead without the biology part, which you can add later.'
       ],
       [
         'Do I need to be sporty?',
@@ -658,7 +658,7 @@ const en = {
     titleSr: 'KŌMØ Longevity consultation in'
   },
   booking: {
-    title: 'Book your assessment.',
+    title: 'Book your consultation.',
     lead: 'Choose a location, a service and when you are available. We will reply to confirm your slot.',
     s1: 'Location', s2: 'Service', s3: 'Your availability', s4: 'Your details',
     monaco: ['Monaco', 'Clinique HIRO, Beausoleil'], cannes: ['Cannes', 'Maison Epigenetic, Palm Beach'],
@@ -911,7 +911,7 @@ const es = {
   },
   venues: {
     title: 'Dos direcciones en la Riviera.',
-    lead: 'Mónaco o Cannes: el mismo protocolo y los mismos aparatos, cerca de ti.',
+    lead: 'Mónaco o Cannes: la misma consulta y el mismo protocolo, cerca de ti.',
     note: 'KŌMØ realiza sus evaluaciones con total independencia en los lugares que la acogen. El lugar solo recibe tus resultados con tu consentimiento por escrito.',
     nice: 'Niza', sea: 'Mediterráneo',
     monaco: { coords: '43,74° N · 7,42° E', city: 'Mónaco', name: 'Clinique HIRO', place: 'Beausoleil, a las puertas de Mónaco.', detail: 'Dirección exacta y acceso enviados con la confirmación.', cta: 'Reservar en Mónaco', more: 'La consulta en Mónaco' },
@@ -945,7 +945,7 @@ const es = {
       ],
       [
         '¿Hace falta un análisis de sangre?',
-        'Es preferible: hazlo en ayunas en un laboratorio en las semanas previas y trae el informe. Sin él, la consulta se realiza sin la parte de biología, que podrás añadir después.'
+        'Es preferible: hazlo en ayunas en un laboratorio durante el mes previo, con la prescripción de tu médico, y trae el informe. Los análisis que revisamos: perfil lipídico con ApoB y Lp(a), glucosa, HbA1c e insulina en ayunas, PCR ultrasensible, ferritina, vitaminas D y B12, homocisteína, TSH, creatinina y FG, ALT, gamma-GT, ácido úrico y hemoglobina. Sin análisis de sangre, la consulta se realiza sin la parte de biología, que podrás añadir después.'
       ],
       [
         '¿Hay que ser deportista?',
@@ -990,7 +990,7 @@ const es = {
     titleSr: 'Consulta KŌMØ Longevidad en'
   },
   booking: {
-    title: 'Reserva tu evaluación.',
+    title: 'Reserva tu consulta.',
     lead: 'Elige un lugar, un servicio y tu disponibilidad. Te responderemos para confirmar la cita.',
     s1: 'El lugar', s2: 'El servicio', s3: 'Tu disponibilidad', s4: 'Tus datos',
     monaco: ['Mónaco', 'Clinique HIRO, Beausoleil'], cannes: ['Cannes', 'Maison Epigenetic, Palm Beach'],

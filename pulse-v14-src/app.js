@@ -170,11 +170,11 @@ function installPulseBookingEntry(){
     <div class="pulse-entry-monogram" aria-hidden="true"><span class="pulse-entry-monogram-halo"></span><span class="pulse-entry-monogram-letter">K</span><small>LONGEVITY IN MOTION</small></div>
     <span class="overline pulse-entry-onboarding-kicker">BIENVENUE CHEZ KŌMØ</span>
     <h2 id="pulseCreateTitle">Votre espace.<br><em>Votre trajectoire.</em></h2>
-    <p class="pulse-entry-panel-intro">Le bilan KŌMØ Motion se réalise en cabinet, à la Clinique HIRO de Beausoleil ou à la Maison Epigenetic de Cannes.</p>
+    <p class="pulse-entry-panel-intro">La consultation KŌMØ Longévité se réalise en cabinet, à la Clinique HIRO de Beausoleil ou à la Maison Epigenetic de Cannes.</p>
     <ol class="pulse-entry-steps">
       <li><span>01</span><div><strong>Choisissez votre lieu</strong><small>Clinique HIRO à Beausoleil ou Maison Epigenetic à Cannes.</small></div></li>
-      <li><span>02</span><div><strong>Votre bilan en cabinet</strong><small>Environ une heure : marche, équilibre, force, plateformes de mesure VALD et questionnaire.</small></div></li>
-      <li><span>03</span><div><strong>Vos résultats et votre suivi</strong><small>Votre rapport vous est remis à la fin du bilan ; un contrôle est proposé à 6 et 12 semaines.</small></div></li>
+      <li><span>02</span><div><strong>Votre consultation en cabinet</strong><small>Environ 90 minutes : bilan sanguin relu, tension, composition corporelle, peau, posture, équilibre, force et marche.</small></div></li>
+      <li><span>03</span><div><strong>Vos résultats et votre suivi</strong><small>Votre rapport vous est remis à la fin de la consultation ; un contrôle est proposé à 6 et 12 semaines.</small></div></li>
     </ol>
     <a id="pulseAcuityEntry" class="button primary wide pulse-booking-button" href="${cannesOfferUrl}" target="_blank" rel="noopener noreferrer">Demander un créneau à Cannes <span aria-hidden="true">↗</span></a>
     <a class="pulse-entry-online-shortcut" href="${hiroUrl}" target="_blank" rel="noopener noreferrer" aria-label="Prendre contact pour un bilan à la Clinique HIRO, Beausoleil">Clinique HIRO · <strong>Beausoleil</strong> <span aria-hidden="true">↗</span></a>
@@ -450,7 +450,7 @@ function patientHome(){
       </div>
       ${heroPhoto}
     </section>
-    <section class="p-live-cta"><div><span class="p-card-kicker">CONSULTATION MOTION · CANNES</span><h3>Prêt pour votre bilan ?</h3><p>Le professionnel mène la consultation avec des plateformes de force et un dynamomètre, sans caméra. Votre téléphone n’est pas nécessaire.</p></div><button type="button" class="p-primary" id="pulseHomeLiveStart">Informations sur le bilan <span>→</span></button></section>
+    <section class="p-live-cta"><div><span class="p-card-kicker">CONSULTATION LONGÉVITÉ · EN CABINET</span><h3>Prêt pour votre consultation ?</h3><p>Le professionnel mène la consultation avec la caméra 3D HumanTrak, un dynamomètre et l’analyseur de peau VISIA. Apportez le compte rendu de votre prise de sang ; votre téléphone n’est pas nécessaire.</p></div><button type="button" class="p-primary" id="pulseHomeLiveStart">Informations sur le bilan <span>→</span></button></section>
     <div class="p-section-label"><h3>Votre dossier</h3></div>
     <div class="p-two-cards">
       <section class="p-info-card"><div class="p-card-top"><span class="p-card-kicker">RÉSULTATS</span>
@@ -584,7 +584,7 @@ function patients(){
     <section id="opNewPatientChooser" class="op-new-chooser" ${S.patients.length?'hidden':''} aria-label="Nouveau patient : type de consultation">
       <h3>Nouveau patient · quelle consultation ?</h3>
       <div class="op-new-chooser-options">
-        <button type="button" data-consult-type="classic" aria-pressed="false"><strong>Consultation KŌMØ classique</strong><small>Bilan complet · 14 mesures · environ 60 min · dossier PULSE</small></button>
+        <button type="button" data-consult-type="classic" aria-pressed="false"><strong>Consultation KŌMØ Longévité</strong><small>16 mesures · environ 90 min · dossier PULSE</small></button>
         <button type="button" data-consult-type="flash" aria-pressed="false"><strong>Consultation flash</strong><small>5 min · préhension, debout yeux fermés, appui sur une jambe · mini-rapport par e-mail</small></button>
       </div>
     </section>
