@@ -459,7 +459,7 @@ const NEW_V4_STEPS=[
   device:'Tensiomètre validé · oxymètre',trials:'2 mesures à 1 minute d’intervalle, moyenne saisie',duration:0,method:'VITALS_SEATED_AVG2_V1',
   setup:'Assis, dos appuyé, jambes non croisées, pieds à plat, bras posé à hauteur du cœur, après 5 minutes de repos sans parler. Brassard adapté au tour de bras, sur peau nue.',
   script:'« Restez assis tranquillement, sans parler. Je prends votre tension deux fois. »',
-  instruction:'Deux mesures à 1 minute d’intervalle au même bras ; saisir la moyenne. Saturation à l’oxymètre, doigt au repos. La variabilité cardiaque (RMSSD) se saisit seulement si une ceinture ou une app validée l’a mesurée au repos.',
+  instruction:'Après 5 minutes assis au calme : dos appuyé, jambes décroisées, brassard adapté au tour de bras, bras soutenu à hauteur du cœur, sans parler. Deux mesures à 1 minute d’intervalle au même bras ; saisir la moyenne. 180/110 mmHg ou plus, ou douleur thoracique : pas de test d’effort, avis du médecin partenaire le jour même. Saturation à l’oxymètre, doigt au repos. La variabilité cardiaque (RMSSD) se saisit seulement si une ceinture ou une app validée l’a mesurée au repos.',
   fields:[
    {key:'bp_sys_mmhg',label:'Tension systolique (moyenne)',unit:'mmHg',min:60,max:260,decimals:0},
    {key:'bp_dia_mmhg',label:'Tension diastolique (moyenne)',unit:'mmHg',min:30,max:160,decimals:0},
@@ -473,7 +473,7 @@ const NEW_V4_STEPS=[
   device:'Canfield VISIA · 3 vues du visage',trials:'1 capture (face, profil gauche, profil droit)',duration:0,method:'VISIA_PERCENTILES_V1',
   setup:'Visage démaquillé et sec, cheveux attachés, sans lunettes, avant tout effort (la transpiration fausse la capture). Menton et front contre les appuis de la cabine, yeux fermés.',
   script:'« Fermez les yeux et ne bougez plus ; il y aura quelques flashs. »',
-  instruction:'Capturer les trois vues dans VISIA sous le code PULSE, lancer l’analyse puis recopier les centiles de la vue de face (0 à 99, plus haut = mieux pour l’âge). Les photos restent dans VISIA, sous le code ; PULSE n’enregistre que les scores.',
+  instruction:'Visage démaquillé et sec, cheveux attachés, sans lunettes ; même pièce et même éclairage à chaque contrôle. Capturer les trois vues dans VISIA sous le code PULSE, lancer l’analyse puis recopier les centiles de la vue de face (0 à 99, plus haut = mieux pour l’âge). Les photos restent dans VISIA, sous le code ; PULSE n’enregistre que les scores.',
   fields:[
    {key:'visia_spots_pct',label:'Taches',unit:'centile',min:0,max:99,decimals:0},
    {key:'visia_wrinkles_pct',label:'Rides',unit:'centile',min:0,max:99,decimals:0},
@@ -515,7 +515,7 @@ const NEW_V4_STEPS=[
   chrono:['sts5_time_s'],
   setup:'Chaise d’environ 43 cm sans accoudoirs, calée contre un mur, dans la zone HumanTrak, de face. Assis au milieu de l’assise, pieds à plat, bras croisés sur la poitrine.',
   script:'« Levez-vous complètement et rasseyez-vous cinq fois, le plus vite possible, bras croisés. Prêt ? Partez. »',
-  instruction:'Chrono au « Partez », arrêt quand le patient est debout la 5e fois (hanches et genoux tendus). HumanTrak donne le temps : le recopier. Arrêt si le patient utilise les bras.',
+  instruction:'Chaise de 43 cm calée contre un mur, bras croisés sur la poitrine. Chrono au « Partez », arrêt quand le patient est debout la 5e fois (hanches et genoux tendus). HumanTrak donne le temps : le recopier. Arrêt si le patient utilise les bras.',
   vald:{app:'HumanTrak',test:'Sit to Stand – 5 repetition',settings:'Face à la caméra'},
   fields:[{key:'sts5_time_s',label:'Temps pour 5 levers',unit:'s',min:2,max:60,decimals:2}]},
  // Timed Up and Go (CDC STEADI : 12 s ou plus = risque de chute à explorer).
@@ -524,7 +524,7 @@ const NEW_V4_STEPS=[
   chrono:['tug_s'],
   setup:'Chaise à accoudoirs ou chaise de 43 cm contre le mur, repère au sol à 3 m. Mêmes chaussures et même aide de marche que pour la marche 4 m.',
   script:'« Au signal, levez-vous, marchez à votre allure habituelle jusqu’au repère, faites demi-tour, revenez et rasseyez-vous. Partez. »',
-  instruction:'Chrono au « Partez », arrêt quand le dos touche le dossier. Noter dans la note du test toute instabilité observée.',
+  instruction:'Chaise à accoudoirs (assise d’environ 46 cm) et repère au sol à 3 m. Consigne : « levez-vous, marchez à votre allure habituelle jusqu’au repère, faites demi-tour et revenez vous asseoir ». Chaussures habituelles, aide de marche autorisée (la noter). Chrono au « Partez », arrêt quand le dos touche le dossier. Noter dans la note du test toute instabilité observée.',
   fields:[{key:'tug_s',label:'Durée',unit:'s',min:3,max:120,decimals:2}]}
 ];
 // Ordre de la consultation v4.0.0 : biologie, constantes et composition, peau (avant tout effort), posture et

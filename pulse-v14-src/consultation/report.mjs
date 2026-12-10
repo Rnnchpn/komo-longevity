@@ -21,7 +21,13 @@ const SOURCES=[
  'Pope R et al. Ankle dorsiflexion range and injury risk. Aust J Physiother 1998 — dorsiflexion en charge.',
  'Malmstrom TK, Morley JE. SARC-F. J Am Med Dir Assoc 2013 · Kempen GI et al. Short FES-I. Age Ageing 2008 · Morley JE et al. FRAIL. J Nutr Health Aging 2012.',
  'Coleman KJ et al. Exercise Vital Sign. Med Sci Sports Exerc 2012 · Hooper SL, Mackinnon LT. Sports Med 1995.',
- 'VALD Performance : protocoles HumanTrak, ForceDecks et DynaMo (base de connaissances VALD, 2026).'
+ 'Guralnik JM et al. Short Physical Performance Battery. J Gerontol 1994 — équilibre pieds alignés, 5 levers de chaise.',
+ 'Podsiadlo D, Richardson S. The timed « Up & Go ». J Am Geriatr Soc 1991.',
+ 'Mancia G et al. 2023 ESH Guidelines for the management of arterial hypertension. J Hypertens 2023 — tension artérielle.',
+ 'Alberti KGMM et al. The metabolic syndrome, a new worldwide definition (FID). Lancet 2005 — tour de taille.',
+ 'American Diabetes Association. Standards of Care in Diabetes. Diabetes Care, édition annuelle — HbA1c et glycémie à jeun.',
+ 'Canfield Scientific : VISIA Skin Analysis, centiles par âge (base de référence du fabricant).',
+ 'VALD Performance : protocoles HumanTrak, DynaMo et ForceDecks (base de connaissances VALD, 2026).'
 ];
 
 function page(title,body,{n,total,name,date,cover=false}={}){
@@ -102,7 +108,7 @@ export function renderReport(A){
  pages.push(['Résultats détaillés',`<div class="rp-raw">${rows.map(r=>`<div class="rp-rr"><b>${esc(r.name)}</b><span class="rp-ref">${esc(r.device)}</span>
    ${r.lines.map(l=>`<span>${esc(l)}</span>`).join('')}${r.note?`<span class="rp-ref">Note : ${esc(r.note)}</span>`:''}</div>`).join('')}</div>
   ${condText?`<p class="rp-note">Conditions de mesure : ${esc(condText)}. Mêmes conditions à chaque contrôle.</p>`:''}${traj}`]);
- pages.push(['Méthode et sources',`<p class="rp-why">Mesures réalisées avec VALD HumanTrak (caméra 3D sans marqueur), DynaMo Plus (dynamomètre) et ForceDecks Mini (plateformes de force), selon le protocole KŌMØ Motion ${esc(A.protocol.version)}. Chaque valeur est relue par le praticien. L’analyse de la marche HumanTrak est un test personnalisé (angles mesurés sur des images clés) : valeurs indicatives, comparables d’un bilan à l’autre dans les mêmes conditions.</p>
+ pages.push(['Méthode et sources',`<p class="rp-why">Mesures réalisées avec VALD HumanTrak (caméra 3D sans marqueur) et DynaMo Plus (dynamomètre), complétées des constantes, de la composition corporelle, de l’analyse de peau Canfield VISIA et du compte rendu de laboratoire ; les plateformes de force ForceDecks Mini ne servent qu’à l’option Performance. Protocole KŌMØ ${esc(A.protocol.version)}. Chaque valeur est relue par le praticien. L’analyse de la marche HumanTrak est un test personnalisé (angles mesurés sur des images clés) : valeurs indicatives, comparables d’un bilan à l’autre dans les mêmes conditions.</p>
   <ol class="rp-src">${SOURCES.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
   <div class="rp-sign"><div><span>${A.track==='locomotor_longevity'?'Opérateur KŌMØ Motion':'Praticien'}</span><b>${esc(A.operator)}</b></div><div><span>Lieu</span><b>${esc(A.org?.name||'')}</b></div><div><span>Prochain contrôle</span><b>${A.traj?.nextControl?esc(dateFr(A.traj.nextControl)):'dans 6 semaines'}</b></div></div>
   <p class="rp-note">Ce document ne remplace pas un avis médical. En cas de douleur, de malaise, de chute ou de symptôme nouveau, consultez votre médecin.</p>`]);

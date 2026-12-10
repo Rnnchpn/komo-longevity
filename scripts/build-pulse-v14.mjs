@@ -5,7 +5,7 @@ import { join } from 'node:path';
 const root=process.cwd();
 const src=join(root,'pulse-v14-src');
 const out=join(root,'site','pulse-v14');
-const release=spawnSync(process.execPath,['scripts/pulse-v14-release.mjs','20261210-longevite-v4'],{cwd:root,stdio:'inherit'});
+const release=spawnSync(process.execPath,['scripts/pulse-v14-release.mjs','20261210-longevite-v4b'],{cwd:root,stdio:'inherit'});
 if(release.status!==0)throw new Error('[pulse-v14] release versioning failed');
 
 await rm(out,{recursive:true,force:true});
