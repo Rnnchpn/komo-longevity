@@ -1,18 +1,18 @@
 /* KŌMØ Pulse consultation guide · operator-first, synthetic-only onboarding. */
 .op-live-dashboard{max-width:none!important}
 .op-live-checklist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 18px}
-.op-live-checklist>div{display:flex;align-items:flex-start;gap:12px;background:#111111;border:1px solid #3B362F;border-radius:13px;padding:15px}
+.op-live-checklist>div{display:flex;align-items:flex-start;gap:12px;background:#0A0A0A;border:1px solid #3B362F;border-radius:13px;padding:15px}
 .op-live-checklist b{font:620 27px/1 var(--n-sans);color:#E0CCAE}
 .op-live-checklist strong{display:block;font-size:12px;color:#D8DAD9;line-height:1.5}
 .op-live-checklist small{display:block;font-size:10px;color:#C8C7C6;line-height:1.6}
 .op-live-toolbar{flex-wrap:wrap!important;gap:9px}
-#opLiveCreateCheckin{background:#0E0E0E;border-color:#4C4C4C}
+#opLiveCreateCheckin{background:#080808;border-color:#4C4C4C}
 #opLiveCount{font-size:11px;color:#B9B9B9}
-.op-checkin-invitation{background:#101010;border:1px solid #4B4B4B;border-radius:13px;padding:16px 18px;margin:12px 0 20px}
+.op-checkin-invitation{background:#0A0A0A;border:1px solid #4B4B4B;border-radius:13px;padding:16px 18px;margin:12px 0 20px}
 .op-checkin-invitation[hidden]{display:none!important}
 .op-checkin-invitation>strong{color:#DADCDB;font-size:14px}
 .op-checkin-invitation p{color:#BEC0BF;font-size:11px;line-height:1.6;max-width:65ch;margin:6px 0 11px}
-.op-checkin-invitation input{border:1px solid #424242;border-radius:8px;background:#121212;
+.op-checkin-invitation input{border:1px solid #424242;border-radius:8px;background:#0B0B0B;
  width:100%;padding:12px;font:500 12px var(--n-sans);color:#D6D9D7;min-height:44px}
 .op-checkin-invitation .op-live-actions{margin-top:11px;display:flex;align-items:center;flex-wrap:wrap;gap:7px}
 .op-checkin-invitation .button{display:inline-flex;justify-content:center;align-items:center;min-height:42px;cursor:pointer;text-decoration:none}
@@ -34,27 +34,27 @@
 
 .op-checkin-invitation:after{content:"";display:block;clear:both}
 .op-checkin-invitation canvas{float:right;max-width:176px;height:auto;margin:0 0 12px 20px;
- padding:6px;background:#121212;border-radius:11px;border:1px solid #3D3D3D}
+ padding:6px;background:#0B0B0B;border-radius:11px;border:1px solid #3D3D3D}
 .op-checkin-invitation canvas[hidden]{display:none}
 @media(max-width:650px){.op-checkin-invitation canvas{float:none;margin:0 auto 12px;display:block}}
 
 /* November 11 clean start: make PC-first the only prominent consultation pathway. */
-.op-start-panel{background:#111111;border:1px solid #3E3B34;border-radius:16px;
+.op-start-panel{background:#0A0A0A;border:1px solid #3E3B34;border-radius:16px;
  padding:clamp(16px,3vw,25px);margin:14px 0;display:grid;grid-template-columns:minmax(210px,1.25fr) minmax(170px,.75fr);
  gap:12px 19px;align-items:end;box-shadow:0 14px 36px rgba(0,0,0,0.25)}
 .op-start-panel>div{grid-column:1/-1}.op-start-panel h3{font:620 clamp(25px,2.8vw,34px)/1.15 var(--n-sans);
  color:#DADCDB;margin:6px 0 8px}.op-start-panel p{margin:0;font-size:12px;line-height:1.6;color:#B8B9B8}
 .op-start-panel label{display:grid;gap:7px;color:#C9CAC9;font-size:11px;font-weight:750;align-self:stretch}
-.op-start-panel select{background:#121212;border:1px solid #48433B;border-radius:9px;min-height:46px;
+.op-start-panel select{background:#0B0B0B;border:1px solid #48433B;border-radius:9px;min-height:46px;
  padding:10px;font:600 13px/1.4 var(--n-sans);color:#D9DCDB;min-width:0;width:100%}
 .op-start-panel .button.primary{display:flex;align-items:center;justify-content:center;min-height:47px;
- background:#0E0E0E;color:#FFFFFF;border-color:#4C4C4C;white-space:normal}
+ background:#080808;color:#FFFFFF;border-color:#4C4C4C;white-space:normal}
 .op-start-panel .op-start-help{grid-column:1/-1;font-size:11px;line-height:1.5;color:#BABAB8}
 .op-live-advanced{border:1px solid #3B3730;border-radius:10px;margin:18px 0;padding:11px 15px;
- background:#111111;color:#C4C5C4}
+ background:#0A0A0A;color:#C4C5C4}
 .op-live-advanced summary{cursor:pointer;font-size:11px;font-weight:700;min-height:25px}
 .op-live-advanced>button{margin:11px 0;min-height:42px}
-.op-live-waiting{display:inline-flex;align-items:center;border:1px solid #454545;background:#101010;
+.op-live-waiting{display:inline-flex;align-items:center;border:1px solid #454545;background:#0A0A0A;
  color:#CFD2D0;font-size:11px;font-weight:750;border-radius:8px;padding:10px 13px;line-height:1.4}
 .op-live-room .op-live-actions .op-live-waiting{flex:1}
 @media(max-width:760px){

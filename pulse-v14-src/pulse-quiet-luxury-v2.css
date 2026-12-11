@@ -1,14 +1,14 @@
 /* KŌMØ PULSE — QUIET LUXURY 2026
    Presentation-only design system. No booking, auth, measurements or scoring changes. */
 :root {
- --bg:#101010;--paper:#121212;--ink:#E6E6E6;--muted:#BBBBBA;
+ --bg:#0A0A0A;--paper:#0B0B0B;--ink:#E6E6E6;--muted:#BBBBBA;
  --line:#343434;--forest:#E0E0E1;--forest2:#D6D6D6;
- --sage:#101010;--sage2:#0F0F0F;--sand:#0F0F0F;
+ --sage:#0A0A0A;--sage2:#090909;--sand:#090909;
  --gold:#E0CCAE;--shadow:0 24px 65px rgba(0,0,0,0.325);
  --lux-ink:#E6E6E6;--lux-black:#E8E8E8;--lux-charcoal:#E0E0E1;
- --lux-ivory:#101010;--lux-paper:#121212;
+ --lux-ivory:#0A0A0A;--lux-paper:#0B0B0B;
  --lux-champagne:#E0CCAE;--lux-champagne-light:#E0CCAE;
- --lux-soft:#0E0E0E;--lux-muted:#BBBBBA;
+ --lux-soft:#080808;--lux-muted:#BBBBBA;
  --lux-serif:var(--n-sans);
  --lux-sans:var(--n-sans);
  --r:17px;--r2:23px;
@@ -31,27 +31,27 @@ button,.button {letter-spacing:.005em}
 .page-head h1{font-size:clamp(45px,5.2vw,72px);line-height:.95}
 .soft-card h3,.journey-card h3,.priority-card h3{font-size:clamp(27px,3vw,35px)}
 .button,.nav-item,.mode-switch button {border-radius:11px}
-.button.primary,.nav-item.active {background:#0C0C0C;border-color:#4C4C4C;color:#FCFCFB}
-.button.light {background:#111111;color:#E0E0E1;border-color:#282828}
-.button.secondary{background:#101010;color:#DADAD9}
+.button.primary,.nav-item.active {background:#070707;border-color:#4C4C4C;color:#FCFCFB}
+.button.light {background:#0A0A0A;color:#E0E0E1;border-color:#282828}
+.button.secondary{background:#0A0A0A;color:#DADAD9}
 .text-button,.info-note summary{color:#DDC7A6}
 a:focus-visible,button:focus-visible,input:focus-visible,[role="button"]:focus-visible{
  outline:2px solid #5B5449;outline-offset:3px
 }
 .login-card input:focus{border-color:#5C5448;box-shadow:0 0 0 4px rgba(0,0,0,0.65)}
-.toast{background:#0C0C0C;color:#FCFCFB}
+.toast{background:#070707;color:#FCFCFB}
 
 /* Public entry: near-black storytelling, champagne detailing. */
 .login-page:has(.pulse-entry-panel){
  --pulse-champagne:#B89B6A;--pulse-cream:#FFFDF8;
  --pulse-ink:#1C1A19;--pulse-forest:#242426;--pulse-display:var(--lux-serif);
- background:#101010
+ background:#0A0A0A
 }
 .login-page:has(.pulse-entry-panel) .login-story{
  background:
  radial-gradient(ellipse at 10% 4%,rgba(190,165,119,0.15),transparent 43%),
  radial-gradient(ellipse at 97% 85%,rgba(160,142,122,0.08),transparent 41%),
- linear-gradient(143deg,#0A0A0A 0%,#0C0C0C 53%,#0D0D0D 100%);
+ linear-gradient(143deg,#060606 0%,#070707 53%,#080808 100%);
  box-shadow:inset -1px 0 0 rgba(225,204,173,0.06)
 }
 .login-page:has(.pulse-entry-panel) .login-story::before{
@@ -103,7 +103,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[role="button"]:focus-v
 .login-page:has(.pulse-entry-panel) .pulse-offer-art{background:linear-gradient(155deg,rgba(228,204,158,0.12),rgba(255,255,255,0.015));border-color:rgba(226,209,180,0.15)}
 .login-page:has(.pulse-entry-panel) .pulse-offer-art-ring{border-color:rgba(75,70,59,0.57)}
 .login-page:has(.pulse-entry-panel) .pulse-offer-art-path{border-color:rgba(75,70,59,0.48)}
-.login-page:has(.pulse-entry-panel) .pulse-offer-art-core{background:#0D0C0A;box-shadow:0 0 14px rgba(217,198,163,0.17)}
+.login-page:has(.pulse-entry-panel) .pulse-offer-art-core{background:#080706;box-shadow:0 0 14px rgba(217,198,163,0.17)}
 .login-page:has(.pulse-entry-panel) .pulse-offer-content small{color:#E0CCAE}
 .login-page:has(.pulse-entry-panel) .pulse-offer-content strong{
  font-family:var(--lux-serif);font-size:clamp(28px,2.8vw,38px);
@@ -114,17 +114,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,[role="button"]:focus-v
 .login-page:has(.pulse-entry-panel) .pulse-offer-arrow{color:#E0CCAE}
 .pulse-entry-kinetic svg{filter:saturate(.62) sepia(.19)}
 .login-page:has(.pulse-entry-panel) .login-panel{
- background:radial-gradient(circle at 88% 11%,#121212,transparent 37%),linear-gradient(159deg,#111111,#101010)
+ background:radial-gradient(circle at 88% 11%,#0B0B0B,transparent 37%),linear-gradient(159deg,#0A0A0A,#0A0A0A)
 }
 .login-page:has(.pulse-entry-panel) .login-panel::before{opacity:.17}
 .login-page:has(.pulse-entry-panel) .pulse-entry-panel{
- background:linear-gradient(150deg,#121212,#111111);border:1px solid #3C3731;
+ background:linear-gradient(150deg,#0B0B0B,#0A0A0A);border:1px solid #3C3731;
  border-radius:22px;box-shadow:0 33px 85px rgba(0,0,0,0.375)
 }
 .pulse-entry-panel::before{background:linear-gradient(90deg,transparent,#080706,transparent)}
 .pulse-entry-wordmark{color:#E1E1E1}.pulse-entry-wordmark b{font-family:var(--lux-serif);font-size:20px;color:#D8BF98}
 .pulse-entry-secure{color:#B2B1B0}.pulse-entry-secure::before{background:#080706;box-shadow:0 0 0 3px rgba(0,0,0,0.7)}
-.pulse-entry-monogram{border-color:#464038;background:radial-gradient(circle at 25% 20%,#121212,#0F0F0F)}
+.pulse-entry-monogram{border-color:#464038;background:radial-gradient(circle at 25% 20%,#0B0B0B,#090909)}
 .pulse-entry-monogram::before{border-color:rgba(184,155,106,0.26)}
 .pulse-entry-monogram::after,.pulse-entry-monogram-halo{border-color:rgba(184,155,106,0.14)}
 .pulse-entry-monogram-letter{font-family:var(--lux-serif);font-size:49px;color:#E0CCAE}
@@ -137,27 +137,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,[role="button"]:focus-v
 .login-page:has(.pulse-entry-panel) .pulse-entry-panel h2 em{color:#D8BE97}
 .pulse-entry-panel-intro{color:#BBBBBA;font-family:var(--lux-sans);line-height:1.75}
 .pulse-entry-steps,.pulse-entry-steps li{border-color:#3B372F}
-.pulse-entry-steps::before{background:linear-gradient(#080706,#100F0D)}
-.pulse-entry-steps li>span{border-color:#474037;background:#101010;color:#D8BE97;box-shadow:0 0 0 4px rgba(0,0,0,0.7)}
-.pulse-entry-steps li:first-child>span{background:#0D0D0D;border-color:#4C4C4C;color:#E7CDA7}
+.pulse-entry-steps::before{background:linear-gradient(#080706,#0A0908)}
+.pulse-entry-steps li>span{border-color:#474037;background:#0A0A0A;color:#D8BE97;box-shadow:0 0 0 4px rgba(0,0,0,0.7)}
+.pulse-entry-steps li:first-child>span{background:#080808;border-color:#4C4C4C;color:#E7CDA7}
 .pulse-entry-steps strong{color:#E0E0DF;font-weight:650}
 .pulse-entry-steps small{color:#B8B8B7}
 .login-page:has(.pulse-entry-panel) .pulse-booking-button{
- border-color:#4C4C4C;background:linear-gradient(110deg,#0B0B0B,#0E0E0E);
+ border-color:#4C4C4C;background:linear-gradient(110deg,#070707,#080808);
  box-shadow:0 12px 30px rgba(0,0,0,0.7);color:#FCFCFB
 }
 .login-page:has(.pulse-entry-panel) .pulse-booking-button:hover,.login-page:has(.pulse-entry-panel) .pulse-booking-button:focus-visible{box-shadow:0 18px 38px rgba(0,0,0,0.7)}
 .login-page:has(.pulse-entry-panel) .pulse-booking-button span{color:#E0CCAE}
 .login-page:has(.pulse-entry-panel) .pulse-entry-online-shortcut{
- border-color:#423C34;background:linear-gradient(115deg,#101010,#121212);color:#E0CCAE
+ border-color:#423C34;background:linear-gradient(115deg,#0A0A0A,#0B0B0B);color:#E0CCAE
 }
 .login-page:has(.pulse-entry-panel) .pulse-entry-online-shortcut strong,.login-page:has(.pulse-entry-panel) .pulse-entry-online-shortcut span{color:#D9BF9A}
-.login-page:has(.pulse-entry-panel) .pulse-entry-online-shortcut:hover{background:#0F0F0F;border-color:#5C5448}
-.login-page:has(.pulse-entry-panel) .pulse-entry-activation-link{border-color:#3F3A33;background:#101010;color:#E0CCAE}
-.login-page:has(.pulse-entry-panel) .pulse-entry-activation-link:hover{background:#0F0F0F;border-color:#585245}
+.login-page:has(.pulse-entry-panel) .pulse-entry-online-shortcut:hover{background:#090909;border-color:#5C5448}
+.login-page:has(.pulse-entry-panel) .pulse-entry-activation-link{border-color:#3F3A33;background:#0A0A0A;color:#E0CCAE}
+.login-page:has(.pulse-entry-panel) .pulse-entry-activation-link:hover{background:#090909;border-color:#585245}
 .login-page:has(.pulse-entry-panel) .pulse-entry-activation-link span{color:#E0CCAE}
 .login-page:has(.pulse-entry-panel) .pulse-entry-prep-link{color:#DCC5A3}
-.login-page:has(.pulse-entry-panel) .pulse-entry-prep-link:hover{color:#E0CCAE;background:#0F0F0F}
+.login-page:has(.pulse-entry-panel) .pulse-entry-prep-link:hover{color:#E0CCAE;background:#090909}
 .login-page:has(.pulse-entry-panel) .pulse-entry-prep-link span{color:#E0CCAE}
 .login-page:has(.pulse-entry-panel) .pulse-entry-assurance{color:#B6B5B4}
 .login-page:has(.pulse-entry-panel) .pulse-entry-assurance span{color:#D8BE97}
@@ -165,7 +165,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[role="button"]:focus-v
 .login-page:has(.pulse-entry-panel) .pulse-login-link{color:#E0CCAE;border-color:#4D473C}
 .login-page:has(.pulse-entry-panel) .pulse-entry-legal{color:#B5B5B4}
 .login-page:has(.pulse-entry-panel) .pulse-entry-legal a:hover{color:#E0CCAE}
-.login-page:has(.pulse-entry-panel) .login-card{background:#121212;border-color:#343434;box-shadow:0 25px 75px rgba(0,0,0,0.35)}
+.login-page:has(.pulse-entry-panel) .login-card{background:#0B0B0B;border-color:#343434;box-shadow:0 25px 75px rgba(0,0,0,0.35)}
 .login-page:has(.pulse-entry-panel) .login-card h2{font-family:var(--lux-serif);font-size:54px}
 .login-page:has(.pulse-entry-panel) .pulse-login-back{color:#E0CBAD}
 .login-page:has(.pulse-entry-panel) .login-card input:focus{border-color:#5C5448;box-shadow:0 0 0 4px rgba(0,0,0,0.7)}
@@ -174,8 +174,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,[role="button"]:focus-v
  .login-page:has(.pulse-entry-panel) .pulse-offer-content strong{font-size:clamp(27px,3vw,34px)}
 }
 @media(max-width:790px){
- .login-page:has(.pulse-entry-panel) .login-story{background:linear-gradient(144deg,#0A0A0A,#0E0E0E)}
- .login-page:has(.pulse-entry-panel) .login-panel{background:#101010}
+ .login-page:has(.pulse-entry-panel) .login-story{background:linear-gradient(144deg,#060606,#080808)}
+ .login-page:has(.pulse-entry-panel) .login-panel{background:#0A0A0A}
  .login-page:has(.pulse-entry-panel) .pulse-entry-story h1{font-size:clamp(62px,11.5vw,91px)!important;line-height:.86!important}
  .login-page:has(.pulse-entry-panel) .pulse-offer-content strong{font-size:30px}
 }
@@ -187,42 +187,42 @@ a:focus-visible,button:focus-visible,input:focus-visible,[role="button"]:focus-v
 /* Signed-in patient and professional surfaces */
 .sidebar{background:rgba(18,18,18,0.94);border-color:#343434}
 .nav-item{color:#BBBABA;font-weight:600}
-.nav-item:hover{background:#101010}
-.nav-item.active{background:#0C0C0C;color:#FCFCFB}
-.nav-dot{background:#0F0F0F;color:#DDC6A5}
-.user-chip>span{background:#0C0C0C;color:#F1F1F0}
+.nav-item:hover{background:#0A0A0A}
+.nav-item.active{background:#070707;color:#FCFCFB}
+.nav-dot{background:#090909;color:#DDC6A5}
+.user-chip>span{background:#070707;color:#F1F1F0}
 .welcome-card,.result-hero,.plan-head,.operator-head,.pulse-online-tester-welcome{
- background:linear-gradient(130deg,#0A0A0A 0%,#0D0D0D 100%);
+ background:linear-gradient(130deg,#060606 0%,#080808 100%);
  border:1px solid rgba(184,155,106,0.18);
  box-shadow:0 18px 48px rgba(0,0,0,0.475)
 }
 .welcome-card h2,.plan-head h2{font-size:clamp(49px,6.3vw,86px);line-height:.9}
 .welcome-card p,.result-hero p,.plan-head p,.operator-head p,.pulse-online-tester-welcome p{color:#E0CCAE}
 .welcome-mark{color:#E0CCAE;font-family:var(--lux-serif);font-size:83px;border-color:rgba(217,198,163,0.32)}
-.score-orb{background:#101010;color:#E0E0E0;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.7)}
+.score-orb{background:#0A0A0A;color:#E0E0E0;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.7)}
 .score-orb strong{font-family:var(--lux-serif);font-size:78px}
 .progress-line i,.meter i{background:#080706}
-.progress-step.current{background:#101010;border-color:#464038}
-.progress-step.done b,.journey-card.done .journey-num{background:#0D0D0D;color:#F1F1F0}
+.progress-step.current{background:#0A0A0A;border-color:#464038}
+.progress-step.done b,.journey-card.done .journey-num{background:#080808;color:#F1F1F0}
 .journey-card.current{border-color:#5A5246;box-shadow:0 20px 50px rgba(0,0,0,0.45)}
-.journey-card.current .status-label{background:#0F0F0F;color:#DEC8A7}
-.journey-card.done{background:#111111}
+.journey-card.current .status-label{background:#090909;color:#DEC8A7}
+.journey-card.done{background:#0A0A0A}
 .soft-card,.priority-card,.domain-card,.info-note,.checkpoint-card,.progress-card,.appointment-card,
 .journey-card,.patient-list button,.operator-aside,.phase-list article{
- background:#121212;border-color:#343434;box-shadow:0 10px 36px rgba(0,0,0,0.25)
+ background:#0B0B0B;border-color:#343434;box-shadow:0 10px 36px rgba(0,0,0,0.25)
 }
-.priority-card.primary-priority{background:#101010;border-color:#4A433A}
-.lock-symbol{background:#0F0F0F;color:#E0CCAE}
+.priority-card.primary-priority{background:#0A0A0A;border-color:#4A433A}
+.lock-symbol{background:#090909;color:#E0CCAE}
 .result-score strong{font-family:var(--lux-serif);font-size:clamp(93px,11.5vw,148px);font-weight:400}
 .result-score span{color:#E0CCAE}.result-summary span{color:#E0CCAE}
 .result-summary strong{font-family:var(--lux-serif);font-size:33px;font-weight:500}
-.meter{background:#0F0F0F}
-.phase-list b{background:#0F0F0F;color:#DCC6A4}
-.patient-avatar{background:#0F0F0F;color:#E0CCAE}
-.op-step.running,.op-step.complete{background:#101010;border-color:#4D473C}
-.pulse-online-tester-link{background:#101010;border-color:#4D473C;color:#E0CCAE}
+.meter{background:#090909}
+.phase-list b{background:#090909;color:#DCC6A4}
+.patient-avatar{background:#090909;color:#E0CCAE}
+.op-step.running,.op-step.complete{background:#0A0A0A;border-color:#4D473C}
+.pulse-online-tester-link{background:#0A0A0A;border-color:#4D473C;color:#E0CCAE}
 .pulse-online-tester-link small{color:#D8BE97}
-.pulse-online-tester-link:hover{background:#0F0F0F;border-color:#5C5448}
+.pulse-online-tester-link:hover{background:#090909;border-color:#5C5448}
 .pulse-online-tester-welcome span{color:#E0CCAE}
 .pulse-online-tester-welcome h3{font-family:var(--lux-serif);font-size:39px}
 .button:hover{filter:brightness(.96)}
@@ -230,7 +230,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[role="button"]:focus-v
  .page-head h1{font-size:48px}
  .welcome-card h2,.plan-head h2{font-size:55px}
  .sidebar{background:rgba(18,18,18,0.96)}
- .nav-item.active{background:#0C0C0C}
+ .nav-item.active{background:#070707}
 }
 @media(prefers-reduced-motion:reduce){
  .login-page:has(.pulse-entry-panel) .pulse-offer,

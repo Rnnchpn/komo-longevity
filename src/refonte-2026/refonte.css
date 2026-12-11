@@ -1226,7 +1226,7 @@ button,input,select{font:inherit;color:inherit}
    Les variables historiques sont réaffectées : les règles plus anciennes héritent du système sans être réécrites. */
 :root{
   color-scheme:dark;
-  --n0:#050506;--n1:#0B0C0E;--n2:#111215;--n3:#18191D;
+  --n0:#000000;--n1:#070708;--n2:#0C0C0E;--n3:#131316;
   --nl:rgba(255,255,255,.08);--nl2:rgba(255,255,255,.14);
   --tx:#F4F3F0;--tx2:rgba(244,243,240,.66);--tx3:rgba(244,243,240,.44);
   --gold:#D9B47A;--gold-2:#EED3A3;--alert:#FF6A55;
@@ -1266,7 +1266,7 @@ body{background:var(--n0);color:var(--tx);font-feature-settings:"ss01","cv11"}
 .k-lab::before{opacity:.5}
 .k-lab::after,.k-final-wrap::after{animation:none;inset:0;background:radial-gradient(60% 50% at 50% 0%,rgba(217,180,122,.07),transparent 70%)}
 .k-final-wrap::before{background:radial-gradient(46% 60% at 50% 100%,rgba(217,180,122,.10),transparent 72%)}
-.k-evo__pin{background:radial-gradient(44% 56% at 64% 60%,rgba(217,180,122,.06),transparent 70%),linear-gradient(180deg,var(--n0) 0%,#08090B 100%)}
+.k-evo__pin{background:radial-gradient(44% 56% at 64% 60%,rgba(217,180,122,.06),transparent 70%),linear-gradient(180deg,var(--n0) 0%,#030304 100%)}
 
 /* Boutons : pilule blanche sur noir, texte noir. Aucun dégradé, aucun reflet en boucle. */
 .k-btn{font-weight:640;letter-spacing:-.01em;min-height:52px}
@@ -1294,15 +1294,15 @@ body{background:var(--n0);color:var(--tx);font-feature-settings:"ss01","cv11"}
 /* Ouverture : photo désaturée, voile noir neutre, titre blanc plein. */
 .k-hero__media img{filter:saturate(.82) contrast(1.05) brightness(.92)}
 .k-hero__shade{background:
-  radial-gradient(60% 80% at 10% 62%,rgba(5,5,6,.82) 0%,rgba(5,5,6,.5) 50%,rgba(5,5,6,0) 100%),
-  linear-gradient(90deg,rgba(5,5,6,.62) 0%,rgba(5,5,6,.3) 36%,rgba(5,5,6,0) 60%),
-  linear-gradient(0deg,rgba(5,5,6,1) 0%,rgba(5,5,6,.4) 24%,rgba(5,5,6,0) 44%),
-  linear-gradient(180deg,rgba(5,5,6,.5) 0%,rgba(5,5,6,0) 16%)}
+  radial-gradient(60% 80% at 10% 62%,rgba(0,0,0,.82) 0%,rgba(0,0,0,.5) 50%,rgba(0,0,0,0) 100%),
+  linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.3) 36%,rgba(0,0,0,0) 60%),
+  linear-gradient(0deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.4) 24%,rgba(0,0,0,0) 44%),
+  linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 16%)}
 .k-hero__sun{opacity:.45}
-.k-hero--photo .k-hero__text::before{background:radial-gradient(closest-side,rgba(5,5,6,.62),rgba(5,5,6,.36) 55%,rgba(5,5,6,0))}
+.k-hero--photo .k-hero__text::before{background:radial-gradient(closest-side,rgba(0,0,0,.62),rgba(0,0,0,.36) 55%,rgba(0,0,0,0))}
 .k-hero--photo .k-h1{background:none;color:var(--tx);-webkit-background-clip:border-box;background-clip:border-box;animation:none}
 .k-hero .k-pulse{background:var(--gold);box-shadow:0 0 12px rgba(217,180,122,.7)}
-.k-hero--photo .k-specs{background:rgba(5,5,6,.5);border-color:var(--nl);border-radius:20px}
+.k-hero--photo .k-specs{background:rgba(0,0,0,.5);border-color:var(--nl);border-radius:20px}
 .k-hero--photo .k-specs div::before{height:1px;background:var(--gold);transform:scaleX(.12)}
 .k-hero--photo .k-specs dt{color:var(--tx);font-weight:250}
 .k-hero--photo .k-specs div:first-child dt{color:var(--gold)}
@@ -1310,10 +1310,10 @@ body{background:var(--n0);color:var(--tx);font-feature-settings:"ss01","cv11"}
 .k-hud__joints circle{fill:var(--tx);stroke:var(--n0)}
 .k-hud__joints .is-head{fill:rgba(255,255,255,.12);stroke:var(--tx)}
 .k-hero .k-hud__pin .ring{fill:rgba(217,180,122,.14);stroke:var(--gold)}
-.k-hero .k-hud__tag rect{fill:rgba(5,5,6,.78)}
+.k-hero .k-hud__tag rect{fill:rgba(0,0,0,.78)}
 .k-hud__bar{stroke:var(--gold)}
 @media (max-width:760px){
-  .k-hero__shade{background:linear-gradient(0deg,var(--n0) 0%,var(--n0) 4%,rgba(5,5,6,.76) 22%,rgba(5,5,6,0) 50%),linear-gradient(180deg,rgba(5,5,6,.5) 0%,rgba(5,5,6,0) 18%)}
+  .k-hero__shade{background:linear-gradient(0deg,var(--n0) 0%,var(--n0) 4%,rgba(0,0,0,.76) 22%,rgba(0,0,0,0) 50%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 18%)}
 }
 
 /* Prologue */

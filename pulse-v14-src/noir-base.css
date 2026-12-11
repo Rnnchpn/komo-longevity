@@ -13,7 +13,7 @@
   src:url(./fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
 :root{
   color-scheme:dark;
-  --n0:#050506;--n1:#0B0C0E;--n2:#111215;--n3:#18191D;--n4:#202227;
+  --n0:#000000;--n1:#070708;--n2:#0C0C0E;--n3:#131316;--n4:#202227;
   --nl:rgba(255,255,255,.08);--nl2:rgba(255,255,255,.14);--nl3:rgba(255,255,255,.24);
   --tx:#F4F3F0;--tx2:rgba(244,243,240,.66);--tx3:rgba(244,243,240,.44);
   --gold:#D9B47A;--gold-2:#EED3A3;--gold-soft:rgba(217,180,122,.12);

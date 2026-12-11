@@ -35,7 +35,7 @@ fieldset.mb-q.is-done{border-color:var(--nl3);background:var(--n2)}
 .mb-eva .mb-opts label:has(input:checked){background:var(--tx);border-color:var(--tx);color:var(--n2)}
 .mb-eva .mb-opts label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
 .mb-eva-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--tx3);margin:6px 2px 8px}
-.mb-save{position:sticky;bottom:0;margin:10px -18px 0;padding:12px 18px max(12px,env(safe-area-inset-bottom));background:rgba(5,5,6,.88);border-top:1px solid var(--nl);font-size:13px;font-weight:600;color:var(--tx2);backdrop-filter:blur(8px)}
+.mb-save{position:sticky;bottom:0;margin:10px -18px 0;padding:12px 18px max(12px,env(safe-area-inset-bottom));background:rgba(0,0,0,.88);border-top:1px solid var(--nl);font-size:13px;font-weight:600;color:var(--tx2);backdrop-filter:blur(8px)}
 .mb-save[data-state="error"]{color:var(--alert)}
 .mb-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--tx);color:var(--n2);font:700 16px/1 var(--n-sans);cursor:pointer;margin:6px 0 10px;text-decoration:none}
 .mb-btn.secondary{background:var(--n2);color:var(--tx);border:1px solid var(--nl3)}

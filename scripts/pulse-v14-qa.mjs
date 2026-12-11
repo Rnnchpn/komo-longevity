@@ -30,7 +30,7 @@ const checks=[
 
  ['quiet luxury stylesheet loaded after canonical CSS',html.indexOf('pulse-quiet-luxury-v2.css')>html.indexOf('styles.css')],
  // 11/12/2026 : système NOIR (même matière que le site public), polices auto-hébergées, plus aucun appel à Google Fonts.
- ['noir palette and self-hosted fonts',noirBase.includes('--n0:#050506')&&noirBase.includes('--gold:#D9B47A')&&noirBase.includes('./fonts/manrope-latin-wght-normal.woff2')&&html.includes('noir-base.css')&&!html.includes('fonts.googleapis.com')&&html.indexOf('noir-base.css')<html.indexOf('styles.css')],
+ ['noir palette and self-hosted fonts',noirBase.includes('--n0:#000000')&&noirBase.includes('--gold:#D9B47A')&&noirBase.includes('./fonts/manrope-latin-wght-normal.woff2')&&html.includes('noir-base.css')&&!html.includes('fonts.googleapis.com')&&html.indexOf('noir-base.css')<html.indexOf('styles.css')],
  ['noir finish layer loaded last',[...html.matchAll(/href="\.\/([^"?]+\.css)/g)].map(m=>m[1]).at(-1)==='pulse-noir-v1.css'&&noirCss.includes('.button.primary')],
  ['two consultation places, no remote offer',['Clinique HIRO','Maison Epigenetic'].every(x=>app.includes(x)&&maisonJs.includes(x))&&!/Motion Online|39 €|bilan-en-ligne/.test(app+maisonJs)&&!app.includes('Bilan Gratuit')],
  ['luxury motion art',app.includes('pulse-entry-kinetic')&&app.includes('pulse-offer-art-ring')],

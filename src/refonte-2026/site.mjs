@@ -85,7 +85,7 @@ function head(lang, { title, desc, path, alt, canonical, ld, preload }) {
 <link rel="canonical" href="${ORIGIN}${canonical || path}">
 ${alts}
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#050506">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KŌMØ Longevity">
