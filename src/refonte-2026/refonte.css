@@ -957,6 +957,47 @@ button,input,select{font:inherit;color:inherit}
   .js .k-evo__skip{top:auto;right:var(--gutter);bottom:clamp(13px,2.6vh,27px);padding:5px 11px;font-size:10px;gap:8px}
 }
 
+/* Prologue en deux chapitres (11/12/2026) : l'espèce, puis une vie ; titre et chapitre changent avec le défilement. */
+.k-evo__ch{display:none}
+.k-evo__t1,.k-evo__t2{display:inline}
+.k-evo__ax{display:none}
+.k-evo[data-active="4"] .k-evo__pin::after{opacity:0}
+.k-evo[data-active="4"] .k-evo__pin::before{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .js .k-evo{height:calc(100vh + 8 * 40vh);height:calc(100svh + 8 * 40svh)}
+  .js .k-evo__ch{display:inline-grid;margin-left:14px;padding-left:14px;border-left:1px solid var(--line-ink);font-weight:500}
+  .js .k-evo__ch em{grid-area:1/1;font-style:normal;color:var(--sun);opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .6s var(--ease-out)}
+  .js .k-evo[data-chapter="1"] .k-evo__ch1,.js .k-evo[data-chapter="2"] .k-evo__ch2{opacity:1;transform:none}
+  .js .k-evo[data-chapter="2"] .k-evo__ch2{color:var(--signal,#3DDBC8)}
+  .js .k-evo__head .k-h2{display:grid;max-width:13em}
+  .js .k-evo__t1,.js .k-evo__t2{display:block;grid-area:1/1;transition:opacity .6s var(--ease),transform .8s var(--ease-out),filter .6s var(--ease)}
+  .js .k-evo__t2{opacity:0;transform:translateY(14px);filter:blur(5px)}
+  .js .k-evo[data-chapter="2"] .k-evo__t1{opacity:0;transform:translateY(-14px);filter:blur(5px)}
+  .js .k-evo[data-chapter="2"] .k-evo__t2{opacity:1;transform:none;filter:none}
+  .js [data-tick]{left:var(--x)}
+  .js [data-tick="5"]{align-items:center;transform:translateX(-50%)}
+  .js [data-tick="6"]{align-items:flex-end;transform:translateX(calc(-100% + 3px))}
+  .js .k-evo__ax{display:block;position:absolute;left:var(--x);bottom:calc(100% + 8px);font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--on-ink-3);white-space:nowrap;transition:color .5s}
+  .js .k-evo__ax--2{padding-left:10px;border-left:1px solid var(--line-ink)}
+  .js .k-evo[data-chapter="1"] .k-evo__ax:not(.k-evo__ax--2),.js .k-evo[data-chapter="2"] .k-evo__ax--2{color:var(--on-ink)}
+  .js .k-evo__axis{margin-top:22px}
+  .js .k-evo[data-active="5"] .k-evo__pin::after{opacity:.35;background:#1A0A10}
+  .js .k-evo[data-active="7"] .k-evo__hint{opacity:0;transition:opacity .4s}
+  .js .k-evo[data-active="7"] .k-evo__skip{opacity:0;pointer-events:none}
+  .js .k-evo[data-active="6"] .k-evo__hint,.js .k-evo[data-active="6"] .k-evo__skip{opacity:1;pointer-events:auto}
+  .js .k-evo__stages li[data-stage="7"] h3{font-size:clamp(22px,2vw,30px)}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:760px){
+  .js .k-evo{height:calc(100vh + 8 * 34vh);height:calc(100svh + 8 * 34svh)}
+  .js .k-evo__head .k-h2{font-size:24px}
+  .js .k-evo__ch{display:grid;margin:6px 0 0;padding:0;border:0}
+  .js [data-tick]:not([data-tick="0"]):not([data-tick="6"]) span{display:none}
+  .js [data-tick="5"] span{display:none}
+  .js [data-tick="6"]:not([data-tick="0"]):not([data-tick="5"]) span{display:inline}
+  .js .k-evo__ax{font-size:9px;letter-spacing:.06em}
+  .js .k-evo__ax:not(.k-evo__ax--2){max-width:50%;overflow:hidden;text-overflow:ellipsis}
+}
+
 /* Manifeste : la dernière phrase en couleurs. */
 .k-statement .w.is-hl{color:var(--c)}
 

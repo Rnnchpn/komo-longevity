@@ -247,22 +247,24 @@ ${tag}
 </svg>`;
 }
 
-// Prologue : sept millions d'années de marche, en une figure qui évolue au défilement (evolution.js).
+// Prologue en deux chapitres : l'espèce apprend à marcher, puis une vie apprend à ne pas perdre sa mobilité (evolution.js).
+const EVO_POS = [0, 17, 34, 55, 70, 85, 100];
 function evoSection(t) {
   const e = t.evo, st = e.stages;
-  const ticks = st.slice(0, 6).map((x, i) => `<li data-tick="${i}" style="--i:${i}"><i></i><span>${esc(x.label)}</span></li>`).join('');
-  return `<section class="k-evo" data-evo aria-labelledby="k-evo-title" data-unit="${esc(e.unit)}" data-k-speed="${esc(e.speed)}" data-k-cadence="${esc(e.cadence)}" data-u-cadence="${esc(e.cadenceUnit)}">
+  const ticks = st.slice(0, 7).map((x, i) => `<li data-tick="${i}" style="--x:${EVO_POS[i]}%"><i></i><span>${esc(x.label)}</span></li>`).join('');
+  const axisCh = `<li class="k-evo__ax" style="--x:0%">${esc(e.axis[0])}</li><li class="k-evo__ax k-evo__ax--2" style="--x:${EVO_POS[3]}%">${esc(e.axis[1])}</li>`;
+  return `<section class="k-evo" data-evo data-chapter="1" aria-labelledby="k-evo-title" data-unit="${esc(e.unit)}" data-u-age="${esc(e.age)}" data-now="${esc(e.now)}" data-k-speed="${esc(e.speed)}" data-k-cone="${esc(e.cone)}" data-k-effort="${esc(e.effort)}" data-k-states="${esc(e.states.join('|'))}" data-lineup="${esc(e.lineup.join('|'))}">
  <div class="k-evo__pin">
   <canvas class="k-evo__cv" aria-hidden="true"></canvas>
   <div class="k-wrap k-evo__ui">
    <div class="k-evo__head">
-    <p class="k-eyebrow k-eyebrow--light"><span>00</span>${esc(e.eyebrow)}</p>
-    <h2 class="k-h2" id="k-evo-title">${esc(e.title)}</h2>
+    <p class="k-eyebrow k-eyebrow--light"><span>00</span>${esc(e.eyebrow)}<b class="k-evo__ch" aria-hidden="true"><em class="k-evo__ch1">${esc(e.chapters[0])}</em><em class="k-evo__ch2">${esc(e.chapters[1])}</em></b></p>
+    <h2 class="k-h2" id="k-evo-title"><span class="k-evo__t1">${esc(e.title)}</span> <span class="k-evo__t2">${esc(e.title2)}</span></h2>
    </div>
-   <p class="k-evo__clock" aria-hidden="true"><span data-evo-year>−7 000 000</span><small data-evo-unit>${esc(e.unit)}</small></p>
+   <p class="k-evo__clock" aria-hidden="true"><span data-evo-year>−7 000 000</span><small data-evo-unit>${esc(e.unit)}</small></p>
    <ol class="k-evo__stages">${st.map((x, i) => `<li data-stage="${i}"${i === 0 ? ' class="is-on"' : ''}${x.label ? ` data-label="${esc(x.label)}"` : ''}><p class="k-evo__when">${esc(x.when)}</p><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ol>
    <div class="k-evo__foot" aria-hidden="true">
-    <ol class="k-evo__axis"><li class="k-evo__bar"><i data-evo-bar></i></li>${ticks}</ol>
+    <ol class="k-evo__axis"><li class="k-evo__bar"><i data-evo-bar></i></li>${axisCh}${ticks}</ol>
     <p class="k-evo__fig"><span>${esc(e.fig)}</span><span class="k-evo__hint">${esc(e.scroll)}<i></i></span></p>
    </div>
   </div>
