@@ -35,8 +35,8 @@ export const PROTOCOL={
 export const TRACKS={
  longevity:{id:'longevity',label:'Longévité',duration:'≈ 90 min',
   lead:'La consultation clé en main : bilan sanguin, constantes, composition corporelle, peau, posture, équilibre, force et marche.'},
- performance:{id:'performance',label:'Performance',duration:'≈ 60 min',
-  lead:'L’option sportive : force complète au DynaMo, plateformes de force, sauts, mobilité et marche HumanTrak.'},
+ performance:{id:'performance',label:'Performance (ancien parcours)',duration:'≈ 60 min',retired:true,
+  lead:'Option sportive sur plateformes de force, retirée le 11/12/2026 : la consultation se fait sans plateformes.'},
  complete:{id:'complete',label:'Complet (ancien parcours)',duration:'≈ 80 min',retired:true,
   lead:'Parcours du protocole 3.0, retiré le 10/12/2026.'},
  locomotor_longevity:{id:'locomotor_longevity',label:'Longévité locomotrice (ancien parcours)',duration:'≈ 75–90 min',retired:true,

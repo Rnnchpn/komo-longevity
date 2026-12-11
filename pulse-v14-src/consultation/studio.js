@@ -208,7 +208,7 @@ async function homeView(){
    <div class="search">${ICON.search}<input id="q" type="search" placeholder="Nom, prénom ou code dossier" autocomplete="off"></div>
    <div class="list" id="plist"></div></section>
   <aside><div class="new-card"><div class="sim hero-sim" id="heroSim">${simLoading}</div><h2>Consultation ${esc(PROTOCOL.version.split('.')[0])}.0</h2>
-   <p>Consultation Longévité : biologie, constantes, peau VISIA, HumanTrak et DynaMo dans un seul parcours ; option Performance pour les sportifs. Le patient remplit ses questionnaires sur cet iPad, tu saisis chaque mesure en quelques secondes.</p>
+   <p>Consultation Longévité : biologie, constantes, peau VISIA, HumanTrak et DynaMo dans un seul parcours, sans plateformes de force. Le patient remplit ses questionnaires sur cet iPad, tu saisis chaque mesure en quelques secondes.</p>
    <div class="vald-state" id="valdState"><span class="dot"></span>Synchronisation VALD : vérification…</div></div>
    <div class="section-title"><h2>Derniers bilans</h2></div><div class="list" id="rlist"><div class="empty">Chargement…</div></div></aside></div></main>`;
  bindTop();
@@ -228,9 +228,9 @@ async function homeView(){
  const marcelMatches=S.patients.filter(p=>String(p.preferred_name||p.first_name||'').trim().toLocaleLowerCase('fr-FR')==='marcel');
  if(marcelMatches.length===1)$('#q').value='Marcel';
  $('#q').addEventListener('input',draw);draw();
- // Démonstration 3D en boucle : les gestes de la consultation Longévité, puis un saut de l'option Performance.
+ // Démonstration 3D en boucle : les gestes de la consultation Longévité.
  mountSim($('#heroSim'),'squat',{fallback:'walk'}).then(sim=>{if(!sim)return;
-  const reel=[['squat','ht_squat'],['grip','dynamo_grip'],['walk3d','ht_gait'],['cmj','fd_cmj']];let i=0;
+  const reel=[['squat','ht_squat'],['grip','dynamo_grip'],['walk3d','ht_gait']];let i=0;
   const show=()=>{const [a,id]=reel[i++%reel.length];sim.setAnim(a,{stepId:id,device:deviceOf(stepById(id)),values:{}});};show();
   const t=setInterval(()=>{if(!$('#heroSim'))return clearInterval(t);show();},6500);S.timers.add(t);});
  try{await loadSessions();}catch(e){toast(e.message);}

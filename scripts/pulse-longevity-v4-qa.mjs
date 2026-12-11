@@ -1,11 +1,12 @@
 // PULSE · protocole KŌMØ Longévité v4.0.0 (10/12/2026) — contrôle du parcours clé en main.
-// Un parcours standard (Longévité) et une option sportive (Performance) ; les anciens parcours restent lisibles.
+// Un seul parcours (Longévité), sans plateformes de force ; l'option Performance est retirée le 11/12/2026,
+// les anciens parcours restent lisibles.
 import {PROTOCOL,TRACKS,ACTIVE_TRACK_IDS,STEPS,STATIONS,stepsForTrack,stepsForDossier,validateInstrumented,serverSpec,CONSENT} from '../pulse-v14-src/motion-protocol.mjs';
 import {buildLongevityPlan} from '../pulse-v14-src/motion-longevity-plan.mjs';
 const fail=m=>{throw new Error('[longevity-v4] '+m)};
 if(PROTOCOL.version!=='4.0.0'||PROTOCOL.code!=='KOMO_MOTION_V4')fail('version du protocole');
-if(ACTIVE_TRACK_IDS.join()!=='longevity,performance')fail('parcours actifs : '+ACTIVE_TRACK_IDS.join());
-if(!TRACKS.complete?.retired||!TRACKS.locomotor_longevity?.retired)fail('anciens parcours à garder (retirés) pour relire les dossiers');
+if(ACTIVE_TRACK_IDS.join()!=='longevity')fail('parcours actifs : '+ACTIVE_TRACK_IDS.join());
+if(!TRACKS.complete?.retired||!TRACKS.locomotor_longevity?.retired||!TRACKS.performance?.retired)fail('anciens parcours à garder (retirés) pour relire les dossiers');
 const longevity=stepsForTrack('longevity').map(s=>s.id);
 const expected=['blood_panel','vitals','anthropometry','visia_skin','ht_posture','unipodal_left','unipodal_right','ht_tandem','ht_dorsiflexion','ht_squat','dynamo_grip','sts_5x','gait_4m','tug','ht_gait','sts'];
 if(longevity.join()!==expected.join())fail('parcours Longévité : '+longevity.join());
@@ -32,7 +33,7 @@ ok('anthropometry',{body_mass_kg:72.4,height_cm:171,waist_cm:84,body_fat_pct:22.
 if(validateInstrumented('vitals',{bp_sys_mmhg:128}).ok)fail('tension incomplète acceptée');
 // Serveur : seuls les parcours actifs sont proposés.
 const spec=serverSpec();
-if(spec.tracks.join()!=='longevity,performance'||spec.default_track!=='longevity')fail('spécification serveur');
+if(spec.tracks.join()!=='longevity'||spec.default_track!=='longevity')fail('spécification serveur');
 if(spec.steps.length!==STEPS.length)fail('étapes serveur');
 if(!CONSENT.items.some(i=>i.key==='skin')||CONSENT.version!=='KOMO_CONSENT_V3')fail('consentement VISIA');
 // Plan : les nouvelles capacités apparaissent et ne cassent pas le programme d'exercices.
@@ -42,4 +43,4 @@ const plan=buildLongevityPlan({vitals:{status:'done',fields:{bp_sys_mmhg:150,bp_
 for(const id of ['cardiometabolic','skin','legs'])if(!plan.capacities.some(c=>c.id===id))fail('capacité '+id+' absente');
 if(!plan.priorities.some(p=>p.id==='cardiometabolic'))fail('tension élevée non priorisée');
 if(!plan.exercises.length)fail('programme vide');
-console.log('[longevity-v4] PASS · '+longevity.length+' tests Longévité · '+perf.length+' tests Performance · anciens parcours lisibles');
+console.log('[longevity-v4] PASS · '+longevity.length+' tests Longévité · '+perf.length+' tests Performance (retiré, relisible) · anciens parcours lisibles');
