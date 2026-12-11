@@ -15,6 +15,7 @@ const STALE=[
  [/\b14(?:&nbsp;|\s| )(?:mesures|measurements|mediciones)\b/i,'14 mesures'],
  [/(?:plateformes de force et (?:au )?dynamomètre|force (?:plates|platforms) and a dynamometer|plataformas de fuerza y (?:un )?dinamómetro)/i,'plateformes de force + dynamomètre'],
  [/VALD ForceDecks/,'ForceDecks présenté comme instrument du bilan'],
+ [/plateformes de force et sauts|force plates and jumps|plataformas de fuerza y saltos|option Performance|Performance option|opción Performance/i,'option Performance sur plateformes de force (absente de la consultation v4)'],
  [/présentiel de 60 minutes|60 minutes (?:avec un opérateur|with an operator)|60 minutos con un operador/i,'ancien bilan de 60 minutes'],
  [/data-motion-cannes-booking-200/,'encart Cannes 60 min · 200 €']
 ];

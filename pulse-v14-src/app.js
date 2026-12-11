@@ -145,7 +145,7 @@ function installPulseBookingEntry(){
   const form=document.querySelector('#login');
   if(!story||!panel||!form)return;
   const offers=[
-    {n:'01',kind:'BEAUSOLEIL · MONACO',title:'Clinique HIRO',detail:'Bilan KŌMØ Motion supervisé : marche, équilibre, force, plateformes VALD.',meta:'Sur rendez-vous · nous contacter',href:hiroUrl,tone:'online'},
+    {n:'01',kind:'BEAUSOLEIL · MONACO',title:'Clinique HIRO',detail:'Consultation KŌMØ Longévité : du bilan sanguin à la marche, en 90 minutes.',meta:'Sur rendez-vous · nous contacter',href:hiroUrl,tone:'online'},
     {n:'02',kind:'CANNES',title:'Maison Epigenetic',detail:'Le même protocole et les mêmes appareils, avec un contrôle à 6 et 12 semaines.',meta:'Demander un créneau',href:cannesOfferUrl,tone:'motion'}
   ];
   story.innerHTML=`
@@ -383,7 +383,7 @@ function patientLobby(){
   $('#view').innerHTML=`<div class="pulse-patient-lobby">
     <div class="pulse-lobby-intro"><span>KŌMØ PULSE · BILAN MOTION</span><h1>Bienvenue ${first}.</h1><p>Le bilan KŌMØ Motion se réalise en cabinet. Votre espace personnel reste sécurisé.</p></div>
     <div class="pulse-lobby-options">
-      <article class="pulse-lobby-option"><div class="pulse-lobby-type"><small>01 · BEAUSOLEIL</small><strong>HIRO</strong></div><h2>Clinique HIRO</h2><p>Marche, équilibre, force et plateformes VALD. Votre praticien crée votre dossier lors de la consultation.</p><a href="https://komolongevity.com/fr/contact/" class="pulse-lobby-action" target="_blank" rel="noopener noreferrer">Nous contacter <span>→</span></a></article>
+      <article class="pulse-lobby-option"><div class="pulse-lobby-type"><small>01 · BEAUSOLEIL</small><strong>HIRO</strong></div><h2>Clinique HIRO</h2><p>Du bilan sanguin à la marche : cœur, peau, posture, équilibre, force. Votre praticien crée votre dossier lors de la consultation.</p><a href="https://komolongevity.com/fr/contact/" class="pulse-lobby-action" target="_blank" rel="noopener noreferrer">Nous contacter <span>→</span></a></article>
       <article class="pulse-lobby-option"><div class="pulse-lobby-type"><small>02 · CANNES</small><strong>Maison Epigenetic</strong></div><h2>Maison Epigenetic</h2><p>Le même protocole et les mêmes appareils, avec un contrôle à 6 et 12 semaines.</p><a href="https://komolongevity.com/fr/reserver-motion-cannes/" class="pulse-lobby-action" target="_blank" rel="noopener noreferrer">Demander un créneau <span>→</span></a></article>
     </div>
     <p class="pulse-lobby-footnote">Vos résultats vous sont remis par votre praticien à la fin du bilan.</p>

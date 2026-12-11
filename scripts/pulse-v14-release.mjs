@@ -8,7 +8,7 @@ import { join, relative, dirname, posix } from 'node:path';
 const root=join(process.cwd(),'pulse-v14-src');
 const ENTRIES=['index.html','commencer/index.html','mon-bilan/index.html','flash/index.html','hiro-motion-first/index.html','consultation/index.html','manifest.webmanifest','consultation/manifest.webmanifest'];
 const TEXT=/\.(html|js|mjs|css|webmanifest)$/;
-const REF=/(["'`(])((?:\.\.?\/)[A-Za-z0-9_./-]+\.(?:m?js|css|svg|webmanifest|png|webp|jpg))(?:\?v=[A-Za-z0-9_.-]+)?(?=["'`)])/g;
+const REF=/(["'`(])((?:\.\.?\/)[A-Za-z0-9_./-]+\.(?:m?js|css|svg|webmanifest|png|webp|jpg|woff2))(?:\?v=[A-Za-z0-9_.-]+)?(?=["'`)])/g;
 
 async function walk(dir){
  const out=[];
@@ -29,7 +29,7 @@ if(arg&&arg!=='--check'){
  for(const f of textFiles){
   if(f.endsWith('.webmanifest')||f.endsWith('.css'))continue;
   const p=join(root,f),src=await readFile(p,'utf8');
-  const next=src.replace(REF,(m,q,ref)=>/\.(png|webp|jpg|svg|webmanifest)$/.test(ref)?m:q+ref+'?v='+arg);
+  const next=src.replace(REF,(m,q,ref)=>/\.(png|webp|jpg|svg|webmanifest|woff2)$/.test(ref)?m:q+ref+'?v='+arg);
   if(next!==src){await writeFile(p,next);changed++;}
  }
  console.log('[pulse-v14-release] étiquette '+arg+' appliquée à '+changed+' fichier(s)');
