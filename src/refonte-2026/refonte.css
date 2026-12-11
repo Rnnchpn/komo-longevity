@@ -998,6 +998,22 @@ button,input,select{font:inherit;color:inherit}
   .js .k-evo__ax:not(.k-evo__ax--2){max-width:50%;overflow:hidden;text-overflow:ellipsis}
 }
 
+/* Prologue réduit à la frise finale (11/12/2026) : un écran, les cinq états côte à côte, le texte de conclusion. */
+.k-evo__stages li:not([data-stage="7"]){display:none}
+.k-evo__clock,.k-evo__axis,.k-evo__ch,.k-evo__skip,.k-evo__hint{display:none!important}
+@media (prefers-reduced-motion:no-preference){
+  .js .k-evo{height:auto}
+  .js .k-evo__pin{position:relative;height:92vh;height:92svh;min-height:600px;max-height:980px}
+  .js .k-evo__head .k-h2{display:block;max-width:12em}
+  .js .k-evo__t1,.js .k-evo__t2,.js .k-evo[data-chapter="2"] .k-evo__t1{display:inline;opacity:1;transform:none;filter:none}
+  .js .k-evo__t2{color:var(--gold,#D9B47A)}
+  .js .k-evo__stages{margin-top:clamp(22px,4vh,40px)}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:760px){
+  .js .k-evo{height:auto}
+  .js .k-evo__head .k-h2{font-size:26px}
+}
+
 /* Manifeste : la dernière phrase en couleurs. */
 .k-statement .w.is-hl{color:var(--c)}
 

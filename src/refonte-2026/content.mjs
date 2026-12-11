@@ -83,14 +83,14 @@ const fr = {
     cone: 'Cône d’économie', states: ['Centré', 'En limite', 'Hors du cône'], effort: 'Effort pour tenir debout',
     lineup: ['−7 Ma', '−3,2 Ma', '−300 000', '75 ans · sans suivi', '75 ans · mesuré, entraîné'],
     stages: [
-      { label: '−7 Ma', when: 'Il y a 7 millions d’années', title: 'Sur quatre appuis', text: 'Nos lointains ancêtres avancent sur les jambes et sur les mains, comme les chimpanzés aujourd’hui.' },
-      { label: '−3,2 Ma', when: 'Il y a 3,2 millions d’années', title: 'Debout', text: 'Lucy se redresse : un bassin de marcheuse, des bras encore longs. Les mains sont libres, tout change.' },
-      { label: '−300 000', when: 'Il y a 300 000 ans', title: 'La marche humaine', text: 'Homo sapiens marche droit, loin et sans effort. Une mécanique affinée pendant des millions d’années, que chaque enfant réapprend vers un an.' },
-      { label: '30 ans', when: 'Une vie · 30 ans', title: 'Au centre du cône', text: 'Debout, la tête oscille sans cesse au-dessus des pieds, dans un cône invisible : le cône d’économie, décrit par le chirurgien Jean Dubousset. Tant qu’elle reste au centre, tenir debout et marcher ne coûtent presque rien.' },
-      { label: '50 ans', when: 'Une vie · 50 ans', title: 'Le recul silencieux', text: 'La masse musculaire baisse d’environ 1 % par an. Le pas raccourcit, la tête avance, les oscillations s’élargissent. On ne sent encore rien.' },
-      { label: '75 ans', when: 'Une vie · 75 ans, sans suivi', title: 'Hors du cône', text: 'Le dos se voûte et la tête passe devant les pieds. Hors du cône, les muscles travaillent en permanence pour ne pas tomber : la marche ralentit, fatigue, et chaque pas devient un risque de chute.' },
-      { label: 'Aujourd’hui', when: 'Aujourd’hui', title: 'Mesurer pour rester dans le cône', text: 'Force, équilibre, posture et vitesse de marche : nous mesurons ce qui vous tient debout, comme Marey décomposait la marche en 1882. Ce qui se mesure se travaille, à tout âge.' },
-      { label: '', when: 'Deux trajectoires', title: 'On a appris à marcher. Apprenons à ne pas perdre notre mobilité.', text: 'Le déclin n’est pas une fatalité : la force et l’équilibre se travaillent à tout âge. Encore faut-il le voir à temps.' }
+      { label: '−7 Ma', when: 'Il y a 7 millions d’années', title: 'Sur quatre appuis', text: 'Nos ancêtres avancent sur les mains et les jambes.' },
+      { label: '−3,2 Ma', when: 'Il y a 3,2 millions d’années', title: 'Debout', text: 'Lucy se redresse. Les mains sont libres.' },
+      { label: '−300 000', when: 'Il y a 300 000 ans', title: 'La marche humaine', text: 'Homo sapiens marche droit, loin, sans effort.' },
+      { label: '30 ans', when: 'Une vie · 30 ans', title: 'Au centre du cône', text: 'La tête oscille au centre du cône d’économie (J. Dubousset) : tenir debout ne coûte presque rien.' },
+      { label: '50 ans', when: 'Une vie · 50 ans', title: 'Le recul silencieux', text: 'Le muscle fond d’environ 1 % par an. Le pas raccourcit, la tête avance.' },
+      { label: '75 ans', when: 'Une vie · 75 ans, sans suivi', title: 'Hors du cône', text: 'Le dos se voûte, la tête sort du cône : la marche ralentit, le risque de chute monte.' },
+      { label: 'Aujourd’hui', when: 'Aujourd’hui', title: 'Mesurer pour rester dans le cône', text: 'Force, équilibre, posture, vitesse de marche : ce qui se mesure se travaille, à tout âge.' },
+      { label: '', when: 'Sept millions d’années, une vie', title: 'À 75 ans, deux trajectoires possibles.', text: 'Le déclin n’est pas une fatalité : la force et l’équilibre se travaillent à tout âge. Encore faut-il le voir à temps.' }
     ]
   },
   photo: { alt: 'Une femme marche sur une terrasse face à la Méditerranée.', caption: 'Mesurer aujourd’hui, pour continuer à avancer.', hud: 'Vitesse de marche', hudNote: 'Exemple' },
@@ -421,14 +421,14 @@ const en = {
     cone: 'Cone of economy', states: ['Centred', 'At the edge', 'Outside the cone'], effort: 'Effort to stay upright',
     lineup: ['−7 Ma', '−3.2 Ma', '−300,000', '75 · no follow-up', '75 · measured, trained'],
     stages: [
-      { label: '−7 Ma', when: '7 million years ago', title: 'On four limbs', text: 'Our distant ancestors move on their legs and hands, like chimpanzees today.' },
-      { label: '−3.2 Ma', when: '3.2 million years ago', title: 'Upright', text: 'Lucy stands up: a walker’s pelvis, arms still long. The hands are free, and everything changes.' },
-      { label: '−300,000', when: '300,000 years ago', title: 'Human walking', text: 'Homo sapiens walks upright, far and with little effort. A mechanism refined over millions of years, which every child learns again at around one.' },
-      { label: 'Age 30', when: 'A lifetime · age 30', title: 'At the centre of the cone', text: 'Standing, the head constantly sways above the feet within an invisible cone: the cone of economy, described by the surgeon Jean Dubousset. As long as it stays at the centre, standing and walking cost almost nothing.' },
-      { label: 'Age 50', when: 'A lifetime · age 50', title: 'The silent decline', text: 'Muscle mass falls by about 1% a year. The step shortens, the head moves forward, the sway widens. You don’t feel anything yet.' },
-      { label: 'Age 75', when: 'A lifetime · age 75, no follow-up', title: 'Outside the cone', text: 'The back rounds and the head moves in front of the feet. Outside the cone, the muscles work all the time to avoid falling: walking slows, tires, and every step becomes a fall risk.' },
-      { label: 'Today', when: 'Today', title: 'Measure to stay in the cone', text: 'Strength, balance, posture and walking speed: we measure what keeps you upright, just as Marey broke down walking in 1882. What can be measured can be trained, at any age.' },
-      { label: '', when: 'Two trajectories', title: 'We learned to walk. Now let’s learn not to lose our mobility.', text: 'Decline is not inevitable: strength and balance can be trained at any age. You just need to see it in time.' }
+      { label: '−7 Ma', when: '7 million years ago', title: 'On four limbs', text: 'Our ancestors move on hands and legs.' },
+      { label: '−3.2 Ma', when: '3.2 million years ago', title: 'Upright', text: 'Lucy stands up. The hands are free.' },
+      { label: '−300,000', when: '300,000 years ago', title: 'Human walking', text: 'Homo sapiens walks upright, far, with little effort.' },
+      { label: 'Age 30', when: 'A lifetime · age 30', title: 'At the centre of the cone', text: 'The head sways at the centre of the cone of economy (J. Dubousset): standing costs almost nothing.' },
+      { label: 'Age 50', when: 'A lifetime · age 50', title: 'The silent decline', text: 'Muscle shrinks by about 1% a year. The step shortens, the head moves forward.' },
+      { label: 'Age 75', when: 'A lifetime · age 75, no follow-up', title: 'Outside the cone', text: 'The back rounds, the head leaves the cone: walking slows, fall risk rises.' },
+      { label: 'Today', when: 'Today', title: 'Measure to stay in the cone', text: 'Strength, balance, posture, walking speed: what can be measured can be trained, at any age.' },
+      { label: '', when: 'Seven million years, one lifetime', title: 'At 75, two possible trajectories.', text: 'Decline is not inevitable: strength and balance can be trained at any age. You just need to see it in time.' }
     ]
   },
   photo: { alt: 'A woman walks along a terrace overlooking the Mediterranean.', caption: 'Measure today, to keep moving forward.', hud: 'Walking speed', hudNote: 'Example' },
@@ -759,14 +759,14 @@ const es = {
     cone: 'Cono de economía', states: ['Centrado', 'En el límite', 'Fuera del cono'], effort: 'Esfuerzo para mantenerse de pie',
     lineup: ['−7 Ma', '−3,2 Ma', '−300 000', '75 años · sin seguimiento', '75 años · medido, entrenado'],
     stages: [
-      { label: '−7 Ma', when: 'Hace 7 millones de años', title: 'Sobre cuatro apoyos', text: 'Nuestros lejanos antepasados avanzan sobre las piernas y las manos, como los chimpancés hoy.' },
-      { label: '−3,2 Ma', when: 'Hace 3,2 millones de años', title: 'De pie', text: 'Lucy se endereza: una pelvis de caminante, los brazos todavía largos. Las manos quedan libres y todo cambia.' },
-      { label: '−300 000', when: 'Hace 300 000 años', title: 'La marcha humana', text: 'Homo sapiens camina erguido, lejos y sin esfuerzo. Una mecánica afinada durante millones de años, que cada niño vuelve a aprender hacia el año.' },
-      { label: '30 años', when: 'Una vida · 30 años', title: 'En el centro del cono', text: 'De pie, la cabeza oscila sin cesar sobre los pies, dentro de un cono invisible: el cono de economía, descrito por el cirujano Jean Dubousset. Mientras se mantiene en el centro, estar de pie y caminar no cuestan casi nada.' },
-      { label: '50 años', when: 'Una vida · 50 años', title: 'El declive silencioso', text: 'La masa muscular baja alrededor de un 1 % al año. El paso se acorta, la cabeza avanza, las oscilaciones se amplían. Todavía no se nota nada.' },
-      { label: '75 años', when: 'Una vida · 75 años, sin seguimiento', title: 'Fuera del cono', text: 'La espalda se curva y la cabeza pasa por delante de los pies. Fuera del cono, los músculos trabajan sin descanso para no caer: la marcha se ralentiza, cansa, y cada paso se convierte en un riesgo de caída.' },
-      { label: 'Hoy', when: 'Hoy', title: 'Medir para seguir en el cono', text: 'Fuerza, equilibrio, postura y velocidad de marcha: medimos lo que te mantiene de pie, como Marey descomponía la marcha en 1882. Lo que se mide se entrena, a cualquier edad.' },
-      { label: '', when: 'Dos trayectorias', title: 'Aprendimos a caminar. Aprendamos a no perder la movilidad.', text: 'El declive no es una fatalidad: la fuerza y el equilibrio se entrenan a cualquier edad. Hace falta verlo a tiempo.' }
+      { label: '−7 Ma', when: 'Hace 7 millones de años', title: 'Sobre cuatro apoyos', text: 'Nuestros antepasados avanzan sobre manos y piernas.' },
+      { label: '−3,2 Ma', when: 'Hace 3,2 millones de años', title: 'De pie', text: 'Lucy se endereza. Las manos quedan libres.' },
+      { label: '−300 000', when: 'Hace 300 000 años', title: 'La marcha humana', text: 'Homo sapiens camina erguido, lejos, sin esfuerzo.' },
+      { label: '30 años', when: 'Una vida · 30 años', title: 'En el centro del cono', text: 'La cabeza oscila en el centro del cono de economía (J. Dubousset): estar de pie no cuesta casi nada.' },
+      { label: '50 años', when: 'Una vida · 50 años', title: 'El declive silencioso', text: 'El músculo pierde alrededor de un 1 % al año. El paso se acorta, la cabeza avanza.' },
+      { label: '75 años', when: 'Una vida · 75 años, sin seguimiento', title: 'Fuera del cono', text: 'La espalda se curva, la cabeza sale del cono: la marcha se ralentiza, sube el riesgo de caída.' },
+      { label: 'Hoy', when: 'Hoy', title: 'Medir para seguir en el cono', text: 'Fuerza, equilibrio, postura, velocidad de marcha: lo que se mide se entrena, a cualquier edad.' },
+      { label: '', when: 'Siete millones de años, una vida', title: 'A los 75 años, dos trayectorias posibles.', text: 'El declive no es una fatalidad: la fuerza y el equilibrio se entrenan a cualquier edad. Hace falta verlo a tiempo.' }
     ]
   },
   photo: { alt: 'Una mujer camina por una terraza frente al Mediterráneo.', caption: 'Medir hoy, para seguir avanzando.', hud: 'Velocidad de marcha', hudNote: 'Ejemplo' },
