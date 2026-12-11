@@ -74,7 +74,7 @@ class Sim{
   this.setAnim('idle',{instant:true});
  }
  // ── Matériaux ──
- glass({base='#1E2E29',rim='#E9DCC0',glow=COLORS.study,rimK=0.95}={}){
+ glass({base='#1A1B1F',rim='#E9DCC0',glow=COLORS.study,rimK=0.95}={}){
   const THREE=T;
   const m=new THREE.ShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,uniforms:{uBase:{value:new THREE.Color(base)},uRim:{value:new THREE.Color(rim)},
    uGlow:{value:new THREE.Color(glow)},uActive:{value:0},uPulse:{value:1},uTime:{value:0},uScan:{value:-5},uScanOn:{value:0},uRimK:{value:rimK}}});
@@ -135,7 +135,7 @@ class Sim{
    const sides=M.central?[['C',1]]:SIDES;
    for(const [S,s] of sides){
     const bone=M.central?this.J[M.bone]:(this.J[M.bone+(M.bone==='pelvis'?'':S)]);
-    const mat=this.glass({base:'#253832',rim:'#F0E4C8',rimK:0.8});
+    const mat=this.glass({base:'#202227',rim:'#F0E4C8',rimK:0.8});
     const m=new THREE.Mesh(geo,mat);m.position.set(M.central?M.off[0]:s*M.off[0],M.off[1],M.off[2]);m.scale.set(...M.scl);bone.add(m);
     const halo=new THREE.Mesh(geo,this.basic(COLORS.study,{opacity:0,add:true,side:THREE.BackSide}));halo.scale.setScalar(1.45);m.add(halo);
     this.muscles[id+S]={id,S,mesh:m,mat,halo,label:M.label,level:0,target:0,color:COLORS.study};
@@ -148,7 +148,7 @@ class Sim{
  }
  // ── Décor : table, tabouret, chaise, box, plateformes, couloir, HumanTrak, toise ──
  buildProps(){
-  const THREE=T;const P=this.props={};const mat=this.glass({base:'#1A2723',rim:'#9DB4AA',rimK:0.55});
+  const THREE=T;const P=this.props={};const mat=this.glass({base:'#15161A',rim:'#A3A7AD',rimK:0.55});
   const box=(g,w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);g.add(m);return m;};
   const edge=(m,color,op=0.55)=>{const l=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color,transparent:true,opacity:op}));m.add(l);return l;};
   const mk=name=>{const g=new THREE.Group();g.visible=false;this.scene.add(g);P[name]=g;return g;};
@@ -159,16 +159,16 @@ class Sim{
   g=mk('chair');box(g,0.46,0.04,0.42,0,0.41,-0.42);box(g,0.46,0.46,0.03,0,0.66,-0.64);for(const [x,z] of [[0.2,-0.24],[-0.2,-0.24],[0.2,-0.6],[-0.2,-0.6]])box(g,0.03,0.4,0.03,x,0.2,z);
   g=mk('box');edge(box(g,0.46,0.3,0.42,0,0.15,-0.62),'#C9A96E',0.5);
   // plateformes ForceDecks Mini : 2 (bipodal) ou 1 sous le pied d'appui
-  const plate=(g,x)=>{const m=box(g,0.27,0.026,0.36,x,0.0,0.03);m.material=this.glass({base:'#1B2A25',rim:'#C9A96E',rimK:0.6});edge(m,'#E2C995',0.85);
+  const plate=(g,x)=>{const m=box(g,0.27,0.026,0.36,x,0.0,0.03);m.material=this.glass({base:'#17181C',rim:'#C9A96E',rimK:0.6});edge(m,'#E2C995',0.85);
    const glow=new THREE.Mesh(new THREE.PlaneGeometry(0.25,0.34),this.basic('#E2C995',{opacity:0.10,add:true}));glow.rotation.x=-Math.PI/2;glow.position.set(x,0.0135,0.03);g.add(glow);return m;};
   g=mk('plates2');plate(g,0.13);plate(g,-0.13);
   g=mk('plate1L');plate(g,0.1);g=mk('plate1R');plate(g,-0.1);
   // couloir de marche : bandes qui défilent
-  g=mk('walkway');this.stripes=[];for(let i=0;i<14;i++){const s=new THREE.Mesh(new THREE.PlaneGeometry(0.22,0.035),this.basic('#9DB4AA',{opacity:0.35}));s.rotation.x=-Math.PI/2;s.position.set(-2.1+i*0.32,0.002,0.36);g.add(s);this.stripes.push(s);}
+  g=mk('walkway');this.stripes=[];for(let i=0;i<14;i++){const s=new THREE.Mesh(new THREE.PlaneGeometry(0.22,0.035),this.basic('#A3A7AD',{opacity:0.35}));s.rotation.x=-Math.PI/2;s.position.set(-2.1+i*0.32,0.002,0.36);g.add(s);this.stripes.push(s);}
   for(const x of [-1.8,1.8]){const c=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.16,16),this.glass({base:'#2A2016',rim:'#E2C995'}));c.position.set(x,0.08,0.36);g.add(c);}
   // HumanTrak : capteur sur trépied, champ de vision, plan de balayage
   const ht=(name,pos,yaw)=>{const g=mk(name);const s=new THREE.Group();s.position.set(...pos);s.rotation.y=yaw;g.add(s);
-   const head=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.07,0.06),this.glass({base:'#121a17',rim:'#7FF0DA'}));head.position.y=1.0;s.add(head);
+   const head=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.07,0.06),this.glass({base:'#0E0F11',rim:'#7FF0DA'}));head.position.y=1.0;s.add(head);
    const lens=new THREE.Mesh(new THREE.CircleGeometry(0.018,20),this.basic('#7FF0DA',{opacity:0.95,add:true}));lens.position.set(0.08,1.0,-0.031);lens.rotation.y=Math.PI;s.add(lens);this.htLens=lens;
    for(let i=0;i<3;i++){const a=i*Math.PI*2/3+Math.PI/2,l=new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008,1.04,6),mat);l.position.set(Math.cos(a)*0.12,0.48,Math.sin(a)*0.12);l.rotation.z=Math.cos(a)*0.22;l.rotation.x=-Math.sin(a)*0.22;s.add(l);}
    const v=[],o=[0,1.0,-0.03],d=Math.hypot(pos[0],pos[2]);
@@ -535,7 +535,7 @@ class Sim{
    g.strokeStyle=col;g.beginPath();const n=Math.floor(120*prog);for(let i=0;i<=n;i++){const x=i/120*W,y=H-6-(H-14)*fn(i/120)/ymax;i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
    const cx=prog*W,cy=H-6-(H-14)*fn(prog)/ymax;g.fillStyle=col;g.beginPath();g.arc(cx,cy,4,0,7);g.fill();g.strokeStyle='rgba(236,226,204,.25)';g.beginPath();g.moveTo(cx+.5,0);g.lineTo(cx+.5,H);g.stroke();return fn(prog);};
   const dash=(y,col,label)=>{g.save();g.setLineDash([4,4]);g.strokeStyle=col;g.lineWidth=1.2;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();g.restore();
-   if(label){g.fillStyle='rgba(238,230,212,.85)';g.font='600 11px Inter,system-ui,sans-serif';g.fillText(label,W-g.measureText(label).width-4,y-4);}};
+   if(label){g.fillStyle='rgba(238,230,212,.85)';g.font='600 11px Manrope,system-ui,sans-serif';g.fillText(label,W-g.measureText(label).width-4,y-4);}};
   if(kind==='iso'){
    const act=activeSide(this.A,p)||'R';const S=this.A.sides.find(s=>s[0]===act);const t=(p-S[1])/(S[2]-S[1]);const col=COLORS[act==='L'?'left':'right'];
    const cols=D.columns||{};const peak=cols[act];
@@ -556,7 +556,7 @@ class Sim{
    g.setLineDash([3,4]);g.strokeStyle='rgba(127,240,218,.45)';g.strokeRect(cx-ml*sc/2,cy-ap*sc/2,ml*sc,ap*sc);g.setLineDash([]);
    g.strokeStyle='#7FF0DA';g.lineWidth=1.6;g.beginPath();for(let i=0;i<150;i++){const [x,y]=copPoint(this.time*1.2-i*0.02,ml,ap);const X=cx+x*sc,Y=cy-y*sc;i?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();
    const [x0,y0]=copPoint(this.time*1.2,ml,ap);g.fillStyle='#7FF0DA';g.beginPath();g.arc(cx+x0*sc,cy-y0*sc,3.5,0,7);g.fill();
-   g.fillStyle='rgba(238,230,212,.6)';g.font='500 10px Inter,system-ui,sans-serif';g.fillText('ML',W-22,cy-4);g.fillText('AP',cx+4,12);
+   g.fillStyle='rgba(238,230,212,.6)';g.font='500 10px Manrope,system-ui,sans-serif';g.fillText('ML',W-22,cy-4);g.fillText('AP',cx+4,12);
    tEl.textContent='Centre de pression · stabilogramme';
    rEl.textContent=finite(cop.ml)||finite(cop.ap)?'Étendues '+fr(cop.ml,1)+' × '+fr(cop.ap,1)+' mm'+(finite(cop.vel)?' · '+fr(cop.vel,1)+' mm/s':''):'Tracé illustratif : les étendues viennent de ForceDecks';
   }else if(kind==='angle'){
@@ -570,11 +570,11 @@ class Sim{
    rEl.textContent=finite(live)?'Simulation '+fr(live,0)+'°'+(refs.length?' · pics saisis en pointillés':''):'';
   }else if(kind==='gait'){
    grid([H*0.5]);const sp=D.speed;const k=finite(sp)?clamp(sp/2,0,1):0;g.fillStyle='rgba(236,226,204,.10)';g.fillRect(0,H/2-6,W,12);
-   g.fillStyle='#E2C995';g.fillRect(0,H/2-6,W*k,12);g.fillStyle='rgba(238,230,212,.6)';g.font='500 10px Inter,system-ui,sans-serif';g.fillText('0',0,H/2+22);g.fillText('2 m/s',W-30,H/2+22);
+   g.fillStyle='#E2C995';g.fillRect(0,H/2-6,W*k,12);g.fillStyle='rgba(238,230,212,.6)';g.font='500 10px Manrope,system-ui,sans-serif';g.fillText('0',0,H/2+22);g.fillText('2 m/s',W-30,H/2+22);
    tEl.textContent='Vitesse de marche';rEl.textContent=finite(sp)?fr(sp,2)+' m/s · meilleur passage '+fr(D.best,2)+' s':'Lance le chrono : la vitesse s’affiche ici';
   }else if(kind==='count'){
-   const n=finite(D.reps)?D.reps:0;g.fillStyle='#E2C995';g.font='500 52px "Cormorant Garamond",Georgia,serif';g.fillText(String(n),8,H-20);
-   g.fillStyle='rgba(238,230,212,.6)';g.font='500 12px Inter,system-ui,sans-serif';g.fillText(n>1?'levers complets':'lever complet',10+g.measureText(String(n)).width*4.4,H-28);
+   const n=finite(D.reps)?D.reps:0;g.fillStyle='#E2C995';g.font='600 50px Manrope,system-ui,sans-serif';g.fillText(String(n),8,H-20);
+   g.fillStyle='rgba(238,230,212,.6)';g.font='500 12px Manrope,system-ui,sans-serif';g.fillText(n>1?'levers complets':'lever complet',10+g.measureText(String(n)).width*4.4,H-28);
    tEl.textContent='Lever de chaise · 30 s';rEl.textContent='HumanTrak compte les levers ; sinon « +1 lever ».';
   }
  }

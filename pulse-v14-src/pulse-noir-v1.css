@@ -1,0 +1,44 @@
+/* KŌMØ PULSE · NOIR (11/12/2026) — finitions communes à l'application.
+   Les couleurs des couches précédentes ont été converties à la source (fonds noirs, textes clairs, accent champagne) ;
+   ce fichier ne garde que ce qui fait le caractère du système : actions en pilule blanche, titres pleins et serrés,
+   étiquettes d'instrument en mono, focus champagne, mouvements doux. */
+/* Jetons des couches précédentes alignés sur le noir du site (mêmes valeurs que ../noir-base.css). */
+:root{--bg:var(--n0);--paper:var(--n1);--line:var(--nl2);--pw-canvas:var(--n0);--pw-panel:var(--n1);--pw-sunken:#030304;--pw-line:var(--nl);--pw-line-strong:var(--nl3);
+  --pw-ink-2:var(--tx2);--pw-muted:var(--tx3);--muted:var(--tx2);--lux-muted:var(--tx2);--p-muted:var(--tx2);--gold:#D9B47A;--pw-bronze:var(--gold)}
+html,body{background:var(--n0);color:var(--tx);font-family:var(--n-sans)}
+::selection{background:rgba(217,180,122,.38);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{letter-spacing:-.035em}
+.overline,.brand small,.status-label,.maison-small-label,.maison-panel-label,.maison-step,.maison-story-top,.maison-story-bottom,
+.maison-choice-top small,.pulse-lobby-type small{font-family:var(--n-mono)!important;font-weight:500!important;letter-spacing:.16em!important}
+.brand,.maison-panel-logo{font-family:var(--n-sans)!important;font-weight:700!important;letter-spacing:.14em!important}
+
+/* Actions : une seule hiérarchie. Principale = pilule blanche, texte noir. Secondaire = contour. */
+.button,.maison-choice-action,.op-actions button{transition:transform .3s var(--n-ease),box-shadow .3s var(--n-ease),background-color .25s,border-color .25s}
+.button{border-radius:999px;background:transparent;border-color:var(--nl2);color:var(--tx)}
+.button:hover{border-color:var(--nl3);background:rgba(255,255,255,.04)}
+.button.primary,.button.light,.maison-entry .maison-login .button.primary,body .login-page.maison-entry .maison-login .button.primary{background:var(--tx)!important;border-color:var(--tx)!important;color:var(--n0)!important}
+.button.primary:hover,.button.light:hover{background:#fff!important;box-shadow:0 0 0 5px rgba(255,255,255,.08),0 18px 44px -18px rgba(255,255,255,.35)}
+.button:active{transform:scale(.98)}
+.nav-item.active{background:var(--tx);color:var(--n0)}
+.nav-item.active .nav-dot{background:rgba(0,0,0,.1)}
+
+/* Champs */
+input,select,textarea{color:var(--tx)}
+input::placeholder,textarea::placeholder{color:var(--tx3)}
+.login-card input:focus,input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--gold)!important;box-shadow:0 0 0 4px var(--gold-soft)!important;outline:none}
+input[type="checkbox"],input[type="radio"],input[type="range"]{accent-color:var(--gold)}
+
+/* Surfaces : élévation par la lumière, pas par la teinte. */
+.login-card,.soft-card,.priority-card,.domain-card,.info-note,.checkpoint-card,.journey-card,.progress-card,.locked-state,.appointment-card,
+body .login-page.maison-entry .maison-choice-panel,body .login-page.maison-entry .maison-login{box-shadow:0 0 0 1px var(--nl),0 40px 100px -60px #000}
+.welcome-card,.result-hero,.plan-head,.operator-head{background:radial-gradient(70% 120% at 100% 0%,rgba(217,180,122,.10),transparent 60%),var(--n2);box-shadow:0 0 0 1px var(--nl)}
+body .login-page.maison-entry .maison-story{background:radial-gradient(70% 60% at 85% 20%,rgba(217,180,122,.10),transparent 70%),linear-gradient(180deg,#070708,#000000)}
+body .login-page.maison-entry .maison-story-center h1 em,body .login-page.maison-entry .maison-choice-panel h2 em{font-style:normal;color:var(--gold)}
+body .login-page.maison-entry .maison-choice:hover{border-color:rgba(217,180,122,.45)}
+.toast{background:var(--tx);color:var(--n0)}
+.pulse-lobby-action{border-radius:999px!important;background:var(--tx)!important;border-color:var(--tx)!important;color:var(--n0)!important}
+.pulse-lobby-action:hover{background:#fff!important;box-shadow:0 0 0 5px rgba(255,255,255,.08)}
+.pulse-lobby-option{transition:border-color .4s var(--n-ease),transform .5s var(--n-ease)}
+.pulse-lobby-option:hover{border-color:rgba(217,180,122,.4)!important;transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.button,.maison-choice-action{transition:none}}

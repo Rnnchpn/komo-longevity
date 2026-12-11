@@ -9,6 +9,8 @@ const css=await readFile(join(root,'site','pulse-v14','styles.css'),'utf8');
 const luxuryCss=await readFile(join(root,'site','pulse-v14','pulse-quiet-luxury-v2.css'),'utf8');
 const mobileCss=await readFile(join(root,'site','pulse-v14','pulse-mobile-first-v3.css'),'utf8');
 const editorialCss=await readFile(join(root,'site','pulse-v14','pulse-patient-editorial-v1.css'),'utf8');
+const noirBase=await readFile(join(root,'site','pulse-v14','noir-base.css'),'utf8');
+const noirCss=await readFile(join(root,'site','pulse-v14','pulse-noir-v1.css'),'utf8');
 const maisonCss=await readFile(join(root,'site','pulse-v14','maison-entry-v1.css'),'utf8');
 const maisonJs=await readFile(join(root,'site','pulse-v14','maison-entry-v1.js'),'utf8');
 const maisonSyntax=spawnSync(process.execPath,['--check',join(root,'site','pulse-v14','maison-entry-v1.js')],{encoding:'utf8'});
@@ -27,7 +29,9 @@ const checks=[
  ['mobile signed-in account controls and ARIA nav',app.includes("pulse-mobile-logout")&&app.includes("$('#pulse-mobile-logout').onclick=$('#logout').onclick")&&app.includes('aria-current=')],
 
  ['quiet luxury stylesheet loaded after canonical CSS',html.indexOf('pulse-quiet-luxury-v2.css')>html.indexOf('styles.css')],
- ['quiet luxury palette and font family',luxuryCss.includes('#171718')&&luxuryCss.includes('#B89B6A')&&html.includes('Cormorant+Garamond')&&html.includes('Inter:wght@')],
+ // 11/12/2026 : système NOIR (même matière que le site public), polices auto-hébergées, plus aucun appel à Google Fonts.
+ ['noir palette and self-hosted fonts',noirBase.includes('--n0:#000000')&&noirBase.includes('--gold:#D9B47A')&&noirBase.includes('./fonts/manrope-latin-wght-normal.woff2')&&html.includes('noir-base.css')&&!html.includes('fonts.googleapis.com')&&html.indexOf('noir-base.css')<html.indexOf('styles.css')],
+ ['noir finish layer loaded last',[...html.matchAll(/href="\.\/([^"?]+\.css)/g)].map(m=>m[1]).at(-1)==='pulse-noir-v1.css'&&noirCss.includes('.button.primary')],
  ['two consultation places, no remote offer',['Clinique HIRO','Maison Epigenetic'].every(x=>app.includes(x)&&maisonJs.includes(x))&&!/Motion Online|39 €|bilan-en-ligne/.test(app+maisonJs)&&!app.includes('Bilan Gratuit')],
  ['luxury motion art',app.includes('pulse-entry-kinetic')&&app.includes('pulse-offer-art-ring')],
  ['premium onboarding',app.includes('pulse-entry-monogram')&&app.includes('pulse-entry-steps')],
@@ -51,7 +55,7 @@ const checks=[
  ['existing profile photo restored from private user storage',app.includes("avatar_config?.mode==='photo'")&&app.includes("storage.from('profile-avatars').createSignedUrl(path,3600)")&&app.includes('p-account-avatar')&&app.includes('p-overview-photo')],
  ['authenticated photo is visible on desktop and mobile',editorialCss.includes('.p-overview-photo img')&&editorialCss.includes('.p-greeting-photo img')&&editorialCss.includes('@media(max-width:800px)')],
  ['no generic marketing welcome slogans',!app.includes('Vos rendez-vous et votre bilan, au même endroit. Rien de plus.')&&!app.includes('Une étape<br>à la fois.')&&!app.includes('La bonne information, au moment où elle est utile.')],
- ['approved one-page patient design',app.includes("const PATIENT_NAV=[['home','Mon espace']]")&&app.includes('function patientHome(){')&&app.includes('p-overview')&&app.includes('p-two-cards')&&app.includes('p-topbar')&&editorialCss.includes('#F5F6F6')],
+ ['approved one-page patient design',app.includes("const PATIENT_NAV=[['home','Mon espace']]")&&app.includes('function patientHome(){')&&app.includes('p-overview')&&app.includes('p-two-cards')&&app.includes('p-topbar')&&editorialCss.includes('--p-bg:')],
  ['appointment is actually future, not stale demo',app.includes('const upcoming=chronological.find')&&app.includes('const appointment=inProgress||upcoming')&&app.includes('Aucun rendez-vous à venir')&&!app.includes('appt=next||ordered.at(-1)')],
  ['optional one-page actions and content',app.includes('id="p-preparation"')&&app.includes('id="p-result"')&&app.includes('id="p-history"')&&app.includes('data-p-open="preparation"')],
  ['released scores shown only after actual publication',app.includes("overall_score!==null")&&app.includes('const published=releasedScore()')&&app.includes('const resultTitle=published?')],
