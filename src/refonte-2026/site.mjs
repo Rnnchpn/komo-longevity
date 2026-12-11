@@ -269,7 +269,6 @@ function evoSection(t) {
    </div>
   </div>
   <a class="k-evo__skip" href="#k-apres-prologue">${esc(e.skip)}<i aria-hidden="true"></i></a>
-  <button class="k-evo__replay" type="button" data-evo-replay>${esc(e.replay)}</button>
  </div>
 </section>`;
 }

@@ -998,25 +998,20 @@ button,input,select{font:inherit;color:inherit}
   .js .k-evo__ax:not(.k-evo__ax--2){max-width:50%;overflow:hidden;text-overflow:ellipsis}
 }
 
-/* Prologue joué tout seul en moins de 10 s (11/12/2026) : plus de défilement long, un écran et un bouton Revoir. */
-.k-evo__replay{display:none}
+/* Prologue réduit à la frise finale (11/12/2026) : un écran, les cinq états côte à côte, le texte de conclusion. */
+.k-evo__stages li:not([data-stage="7"]){display:none}
+.k-evo__clock,.k-evo__axis,.k-evo__ch,.k-evo__skip,.k-evo__hint{display:none!important}
 @media (prefers-reduced-motion:no-preference){
   .js .k-evo{height:auto}
-  .js .k-evo__pin{position:relative;height:100vh;height:100svh;min-height:600px}
-  .js .k-evo__hint{display:none}
-  .js .k-evo__replay{display:inline-flex;align-items:center;gap:10px;position:absolute;z-index:3;bottom:clamp(70px,11vh,110px);right:max(var(--gutter),calc((100% - var(--wrap)) / 2 + var(--gutter)));
-    padding:10px 18px;border-radius:999px;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--abyss,#06121F);cursor:pointer;
-    background:var(--signal,#3DDBC8);border:0;box-shadow:0 0 0 0 rgba(61,219,200,.5),0 8px 30px rgba(61,219,200,.35);
-    opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease-out),box-shadow .3s}
-  .js .k-evo__replay::before{content:"↻";font-size:15px;line-height:1}
-  .js .k-evo__replay:hover{box-shadow:0 0 0 6px rgba(61,219,200,.18),0 8px 30px rgba(61,219,200,.45)}
-  .js .k-evo[data-active="7"] .k-evo__replay{opacity:1;pointer-events:auto;transform:none}
-  .js .k-evo[data-active="7"] .k-evo__skip{opacity:1;pointer-events:auto}
+  .js .k-evo__pin{position:relative;height:92vh;height:92svh;min-height:600px;max-height:980px}
+  .js .k-evo__head .k-h2{display:block;max-width:12em}
+  .js .k-evo__t1,.js .k-evo__t2,.js .k-evo[data-chapter="2"] .k-evo__t1{display:inline;opacity:1;transform:none;filter:none}
+  .js .k-evo__t2{color:var(--signal,#3DDBC8)}
+  .js .k-evo__stages{margin-top:clamp(22px,4vh,40px)}
 }
 @media (prefers-reduced-motion:no-preference) and (max-width:760px){
   .js .k-evo{height:auto}
-  .js .k-evo__replay{bottom:clamp(13px,2.6vh,27px);right:var(--gutter);padding:6px 12px;font-size:10px}
-  .js .k-evo[data-active="7"] .k-evo__skip{opacity:0;pointer-events:none}
+  .js .k-evo__head .k-h2{font-size:26px}
 }
 
 /* Manifeste : la dernière phrase en couleurs. */

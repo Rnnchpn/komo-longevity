@@ -1,5 +1,6 @@
-/* KŌMØ Motion — Prologue en deux chapitres (refonte du 11/12/2026), joué tout seul en moins de 10 secondes
-   dès que la section apparaît à l'écran ; un bouton permet de le revoir.
+/* KŌMØ Motion — Prologue (11/12/2026) : seule la frise finale est montrée. Les cinq états (−7 Ma, Lucy,
+   Homo sapiens, 75 ans sans suivi, 75 ans mesuré et entraîné) apparaissent en cascade et marchent sur place.
+   Le moteur garde les étapes intermédiaires, qui servent à composer la frise.
    Chapitre 1 · L'espèce : sept millions d'années pour apprendre à marcher (quadrupède, Lucy, Homo sapiens).
    Chapitre 2 · Une vie : à 30, 50 puis 75 ans, la même silhouette vieillit et sort peu à peu de son cône d'économie
    (J. Dubousset) ; puis, mesurée et entraînée, elle se redresse et y revient.
@@ -424,7 +425,9 @@
     }
   }
   /* Lecture automatique : durée de chaque étape (s), puis la frise finale. Total ≈ 9,6 s. */
-  var DUR = [1.1, 1.05, 1.15, 1.15, 1.15, 1.45, 1.25, 1.3], elapsed = 0;
+  var DUR = [1.1, 1.05, 1.15, 1.15, 1.15, 1.45, 1.25, 1.3], elapsed = 99, intro = 0;
+  // Apparition en cascade des cinq silhouettes, de gauche à droite.
+  function appear(m) { var t = clamp((intro - .15 - m * .28) / .6, 0, 1); return t * t * (3 - 2 * t); }
   function target() {
     var t = elapsed;
     for (var i = 0; i < DUR.length; i++) { if (t < DUR[i]) return Math.min(N + 1, i + t / DUR[i]); t -= DUR[i]; }
@@ -466,10 +469,12 @@
       ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       for (var m = 0; m < 4; m++) {
         var Q = STAGES[LINE[m]], Jm = pose(Q, ph, true), xm = lerp(ox, W * lay.slots[m], L), aged = LINE[m] === 5;
+        ctx.globalAlpha = appear(m);
         if (aged) cone(Jm, xm, gy, sc, L * .8, headAngle(Jm), true);
         drawFigure(Jm, Q.head, Q.jaw, xm, gy, sc, L * (aged ? .6 : .72 + .07 * m), lw, true, HUE[LINE[m]], !aged);
         ctx.fillStyle = rgb(aged ? BAD : HUE[LINE[m]], .9 * la); caption(LINEUP[m] || '', xm, gy + 18);
       }
+      ctx.globalAlpha = appear(4);
       cone(J, ox, gy, sc, L * .8, th, true);
       ctx.fillStyle = rgb(HUE[N], la); caption(LINEUP[4] || '', ox, gy + 18);
       // Fourche : à partir d'Homo sapiens, deux trajectoires.
@@ -482,15 +487,17 @@
       }
     }
     reflect(J, P, ox, gy, sc, lw, COL, 1 - L);
+    ctx.globalAlpha = appear(4);
     drawFigure(J, P.head, P.jaw, ox, gy, sc, 1, lw, true, COL, true);
     if (P.marker > .01) sensors(J, ox, gy, sc, P.marker);
+    ctx.globalAlpha = 1;
     drawBursts(ox + J.hip[0] * sc, gy - J.hip[1] * sc, sc);
     if (P.cone > .01) panel(ox, gy, sc, P.cone * (1 - L), th, spd);
   }
   function frame(now) {
     if (!running) return;
     var dt = lastT ? Math.min(.05, (now - lastT) / 1000) : 1 / 60; lastT = now;
-    elapsed += dt;
+    intro += dt;
     s = target();
     var P = paramsAt(s), L = s > N ? ease(s - N) : 0, ph0 = ph;
     nowT = now; COL = hueAt(s); swayT += dt;
@@ -566,7 +573,7 @@
     sec.classList.add('k-evo--static');
     sec.setAttribute('data-chapter', '0');
     var foot = sec.querySelector('.k-evo__foot'); if (foot) foot.parentNode.insertBefore(cv, foot);
-    items.forEach(function (li) { li.classList.add('is-on'); });
+    items.forEach(function (li, k) { li.classList.toggle('is-on', k === N + 1); });
     var still = function () {
       size(); ctx.clearRect(0, 0, W, H);
       var lw = Math.max(1.15, lay.lsc * .0068);
@@ -587,12 +594,6 @@
 
   size();
   s = 0;
-  // Revoir : relance la lecture depuis le début.
-  var replay = sec.querySelector('[data-evo-replay]');
-  if (replay) replay.addEventListener('click', function () {
-    elapsed = 0; s = 0; ghosts = []; trail = []; headTrace = []; ripples = []; prevJ = null;
-    bursts.push({ t: nowT, c: HUE[0], big: true });
-  });
   window.addEventListener('resize', function () { size(); });
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(size);
   d.addEventListener('visibilitychange', function () { if (d.hidden) stop(); else start(); });

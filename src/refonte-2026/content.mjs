@@ -79,7 +79,7 @@ const fr = {
     title: 'Sept millions d’années pour apprendre à marcher.',
     title2: 'Maintenant, il faut apprendre à ne pas perdre sa mobilité.',
     fig: 'Fig. 00 — Locomotion et cône d’économie (J. Dubousset), vue sagittale. Cinématique simulée, valeurs illustratives.',
-    unit: 'ans', age: 'ans', now: 'aujourd’hui', speed: 'Vitesse de marche', cadence: 'Cadence', cadenceUnit: 'pas/min', scroll: 'Faites défiler', replay: 'Revoir', skip: 'Passer l’introduction',
+    unit: 'ans', age: 'ans', now: 'aujourd’hui', speed: 'Vitesse de marche', cadence: 'Cadence', cadenceUnit: 'pas/min', scroll: 'Faites défiler', skip: 'Passer l’introduction',
     cone: 'Cône d’économie', states: ['Centré', 'En limite', 'Hors du cône'], effort: 'Effort pour tenir debout',
     lineup: ['−7 Ma', '−3,2 Ma', '−300 000', '75 ans · sans suivi', '75 ans · mesuré, entraîné'],
     stages: [
@@ -90,7 +90,7 @@ const fr = {
       { label: '50 ans', when: 'Une vie · 50 ans', title: 'Le recul silencieux', text: 'Le muscle fond d’environ 1 % par an. Le pas raccourcit, la tête avance.' },
       { label: '75 ans', when: 'Une vie · 75 ans, sans suivi', title: 'Hors du cône', text: 'Le dos se voûte, la tête sort du cône : la marche ralentit, le risque de chute monte.' },
       { label: 'Aujourd’hui', when: 'Aujourd’hui', title: 'Mesurer pour rester dans le cône', text: 'Force, équilibre, posture, vitesse de marche : ce qui se mesure se travaille, à tout âge.' },
-      { label: '', when: 'Deux trajectoires', title: 'On a appris à marcher. Apprenons à ne pas perdre notre mobilité.', text: 'Le déclin n’est pas une fatalité : la force et l’équilibre se travaillent à tout âge. Encore faut-il le voir à temps.' }
+      { label: '', when: 'Sept millions d’années, une vie', title: 'À 75 ans, deux trajectoires possibles.', text: 'Le déclin n’est pas une fatalité : la force et l’équilibre se travaillent à tout âge. Encore faut-il le voir à temps.' }
     ]
   },
   photo: { alt: 'Une femme marche sur une terrasse face à la Méditerranée.', caption: 'Mesurer aujourd’hui, pour continuer à avancer.', hud: 'Vitesse de marche', hudNote: 'Exemple' },
@@ -417,7 +417,7 @@ const en = {
     title: 'Seven million years to learn to walk.',
     title2: 'Now we have to learn not to lose our mobility.',
     fig: 'Fig. 00 — Locomotion and cone of economy (J. Dubousset), sagittal view. Simulated kinematics, illustrative values.',
-    unit: 'years ago', age: 'years old', now: 'today', speed: 'Walking speed', cadence: 'Cadence', cadenceUnit: 'steps/min', scroll: 'Scroll', replay: 'Replay', skip: 'Skip the intro',
+    unit: 'years ago', age: 'years old', now: 'today', speed: 'Walking speed', cadence: 'Cadence', cadenceUnit: 'steps/min', scroll: 'Scroll', skip: 'Skip the intro',
     cone: 'Cone of economy', states: ['Centred', 'At the edge', 'Outside the cone'], effort: 'Effort to stay upright',
     lineup: ['−7 Ma', '−3.2 Ma', '−300,000', '75 · no follow-up', '75 · measured, trained'],
     stages: [
@@ -428,7 +428,7 @@ const en = {
       { label: 'Age 50', when: 'A lifetime · age 50', title: 'The silent decline', text: 'Muscle shrinks by about 1% a year. The step shortens, the head moves forward.' },
       { label: 'Age 75', when: 'A lifetime · age 75, no follow-up', title: 'Outside the cone', text: 'The back rounds, the head leaves the cone: walking slows, fall risk rises.' },
       { label: 'Today', when: 'Today', title: 'Measure to stay in the cone', text: 'Strength, balance, posture, walking speed: what can be measured can be trained, at any age.' },
-      { label: '', when: 'Two trajectories', title: 'We learned to walk. Now let’s learn not to lose our mobility.', text: 'Decline is not inevitable: strength and balance can be trained at any age. You just need to see it in time.' }
+      { label: '', when: 'Seven million years, one lifetime', title: 'At 75, two possible trajectories.', text: 'Decline is not inevitable: strength and balance can be trained at any age. You just need to see it in time.' }
     ]
   },
   photo: { alt: 'A woman walks along a terrace overlooking the Mediterranean.', caption: 'Measure today, to keep moving forward.', hud: 'Walking speed', hudNote: 'Example' },
@@ -755,7 +755,7 @@ const es = {
     title: 'Siete millones de años para aprender a caminar.',
     title2: 'Ahora hay que aprender a no perder la movilidad.',
     fig: 'Fig. 00 — Locomoción y cono de economía (J. Dubousset), vista sagital. Cinemática simulada, valores ilustrativos.',
-    unit: 'años', age: 'años', now: 'hoy', speed: 'Velocidad de marcha', cadence: 'Cadencia', cadenceUnit: 'pasos/min', scroll: 'Desliza', replay: 'Volver a ver', skip: 'Saltar la introducción',
+    unit: 'años', age: 'años', now: 'hoy', speed: 'Velocidad de marcha', cadence: 'Cadencia', cadenceUnit: 'pasos/min', scroll: 'Desliza', skip: 'Saltar la introducción',
     cone: 'Cono de economía', states: ['Centrado', 'En el límite', 'Fuera del cono'], effort: 'Esfuerzo para mantenerse de pie',
     lineup: ['−7 Ma', '−3,2 Ma', '−300 000', '75 años · sin seguimiento', '75 años · medido, entrenado'],
     stages: [
@@ -766,7 +766,7 @@ const es = {
       { label: '50 años', when: 'Una vida · 50 años', title: 'El declive silencioso', text: 'El músculo pierde alrededor de un 1 % al año. El paso se acorta, la cabeza avanza.' },
       { label: '75 años', when: 'Una vida · 75 años, sin seguimiento', title: 'Fuera del cono', text: 'La espalda se curva, la cabeza sale del cono: la marcha se ralentiza, sube el riesgo de caída.' },
       { label: 'Hoy', when: 'Hoy', title: 'Medir para seguir en el cono', text: 'Fuerza, equilibrio, postura, velocidad de marcha: lo que se mide se entrena, a cualquier edad.' },
-      { label: '', when: 'Dos trayectorias', title: 'Aprendimos a caminar. Aprendamos a no perder la movilidad.', text: 'El declive no es una fatalidad: la fuerza y el equilibrio se entrenan a cualquier edad. Hace falta verlo a tiempo.' }
+      { label: '', when: 'Siete millones de años, una vida', title: 'A los 75 años, dos trayectorias posibles.', text: 'El declive no es una fatalidad: la fuerza y el equilibrio se entrenan a cualquier edad. Hace falta verlo a tiempo.' }
     ]
   },
   photo: { alt: 'Una mujer camina por una terraza frente al Mediterráneo.', caption: 'Medir hoy, para seguir avanzando.', hud: 'Velocidad de marcha', hudNote: 'Ejemplo' },
