@@ -1,6 +1,6 @@
 // KŌMØ Motion — contenus de la refonte (FR, EN, ES).
 // Sources : protocole PULSE KOMO_MOTION_V4 (consultation Longévité clé en main, parcours par défaut), offres :
-// consultation 90 min, contrôle 60 min, option Performance 60 min sur demande ; aucun tarif affiché sur le site, lieux : Clinique HIRO (Beausoleil, Monaco) et Maison Epigenetic (Palm Beach, Cannes).
+// consultation 90 min, contrôle 60 min ; aucun tarif affiché sur le site, lieux : Clinique HIRO (Beausoleil, Monaco) et Maison Epigenetic (Palm Beach, Cannes).
 // Règles éditoriales : pas de diagnostic, pas de promesse, pas de score composite ni d'« âge » du mouvement.
 
 import { stepsForTrack, DEFAULT_TRACK } from '../../pulse-v14-src/motion-protocol.mjs';
@@ -269,7 +269,7 @@ const fr = {
       },
       { key: 'controle', name: 'Contrôle', what: 'Les mêmes mesures à 6 ou 12 semaines, votre évolution comparée et le programme ajusté.' }
     ],
-    note: 'La même consultation à Monaco et à Cannes. Sportif ? L’option Performance (60 min, force complète, plateformes de force et sauts) se demande à la réservation. Le tarif vous est communiqué avec la confirmation ; le règlement se fait sur place.',
+    note: 'La même consultation à Monaco et à Cannes. Le tarif vous est communiqué avec la confirmation ; le règlement se fait sur place.',
     cta: 'Réserver une consultation'
   },
   founder: {
@@ -607,7 +607,7 @@ const en = {
       },
       { key: 'controle', name: 'Follow-up', what: 'The same measurements at 6 or 12 weeks, your progress compared and your programme adjusted.' }
     ],
-    note: 'The same consultation in Monaco and Cannes. Into sport? The Performance option (60 min, full strength testing, force plates and jumps) can be requested when booking. The price is given with your confirmation; payment is made on site.',
+    note: 'The same consultation in Monaco and Cannes. The price is given with your confirmation; payment is made on site.',
     cta: 'Book a consultation'
   },
   founder: {
@@ -945,7 +945,7 @@ const es = {
       },
       { key: 'controle', name: 'Control', what: 'Las mismas mediciones a las 6 o 12 semanas, tu evolución comparada y el programa ajustado.' }
     ],
-    note: 'La misma consulta en Mónaco y en Cannes. ¿Deportista? La opción Performance (60 min, fuerza completa, plataformas de fuerza y saltos) se solicita al reservar. El precio se te indica con la confirmación; el pago se realiza en el lugar.',
+    note: 'La misma consulta en Mónaco y en Cannes. El precio se te indica con la confirmación; el pago se realiza en el lugar.',
     cta: 'Reservar una consulta'
   },
   founder: {

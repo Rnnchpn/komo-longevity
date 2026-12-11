@@ -8,7 +8,7 @@ const finite=x=>typeof x==='number'&&Number.isFinite(x);
 const fr=(x,d=0)=>finite(x)?(Math.round(x*10**d)/10**d).toFixed(d).replace('.',','):'—';
 const dateFr=d=>new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d));
 const ZL={priority:'Priorité',consolidate:'À consolider',solid:'Solide',follow:'Suivi personnel',missing:'Non mesuré'};
-const ZC={priority:'#B4434D',consolidate:'#A8741C',solid:'#2F6B4E',follow:'#4D6A86',missing:'#9AA39E'};
+const ZC={priority:'#B4434D',consolidate:'#A8741C',solid:'#2F6B4E',follow:'#4D6A86',missing:'#9A9EA4'};
 
 const SOURCES=[
  'Cruz-Jentoft AJ et al. Sarcopenia: revised European consensus (EWGSOP2). Age Ageing 2019 — force basse de préhension, vitesse de marche.',
@@ -45,14 +45,14 @@ function gauge(g,zone){
 function bodyMap(sym){
  const rank={priority:3,consolidate:2,solid:1};const zone={};
  for(const s of sym){if(s.weaker==='balanced')continue;const k=s.region+'_'+s.weaker;if(!zone[k]||rank[s.zone]>rank[zone[k]])zone[k]=s.zone;}
- const col=(r,side)=>zone[r+'_'+side]?ZC[zone[r+'_'+side]]:'#E6DDCD';
+ const col=(r,side)=>zone[r+'_'+side]?ZC[zone[r+'_'+side]]:'#E6E3DD';
  const seg=(x,y,w,h,r,side)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w,h)/2}" fill="${col(r,side)}"/>`;
- return `<svg viewBox="0 0 160 330" class="rp-body"><circle cx="80" cy="26" r="17" fill="#E6DDCD"/><rect x="56" y="48" width="48" height="92" rx="16" fill="#E6DDCD"/>
+ return `<svg viewBox="0 0 160 330" class="rp-body"><circle cx="80" cy="26" r="17" fill="#E6E3DD"/><rect x="56" y="48" width="48" height="92" rx="16" fill="#E6E3DD"/>
   ${seg(34,52,16,62,'arm','right')}${seg(110,52,16,62,'arm','left')}${seg(30,116,18,34,'hand','right')}${seg(112,116,18,34,'hand','left')}
   ${seg(56,134,22,26,'hip','right')}${seg(82,134,22,26,'hip','left')}${seg(56,160,22,30,'thigh_front','right')}${seg(82,160,22,30,'thigh_front','left')}
   ${seg(56,190,22,30,'thigh_back','right')}${seg(82,190,22,30,'thigh_back','left')}${seg(57,222,20,20,'knee','right')}${seg(83,222,20,20,'knee','left')}
   ${seg(58,244,18,50,'leg','right')}${seg(84,244,18,50,'leg','left')}${seg(56,296,22,18,'ankle','right')}${seg(82,296,22,18,'ankle','left')}
-  <text x="20" y="326" font-size="11" fill="#6B756F">Droite</text><text x="112" y="326" font-size="11" fill="#6B756F">Gauche</text></svg>`;
+  <text x="20" y="326" font-size="11" fill="#6A6D73">Droite</text><text x="112" y="326" font-size="11" fill="#6A6D73">Gauche</text></svg>`;
 }
 const measureRows=ms=>ms.filter(m=>m.value!==null&&m.value!==undefined).map(m=>`<tr><td>${esc(m.label)}</td><td class="rp-n"><strong>${esc(m.value)}</strong> ${esc(m.unit||'')}</td>
  <td class="rp-ref">${esc(m.reference||'')}</td><td><span class="rp-z" style="color:${ZC[m.zone]||ZC.follow}">${esc(ZL[m.zone]||'')}</span></td></tr>`).join('');
@@ -118,71 +118,71 @@ export function renderReport(A){
 }
 
 const CSS=`
-body.report-mode{background:#3A403D}
-.rp-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 10px;background:#1B2924;color:#EEE6D4;font:15px Inter,system-ui,sans-serif}
-.rp-bar span{flex:1;color:#A9B7AF}
-.rp-bar button{min-height:46px;padding:0 18px;border-radius:999px;background:#26382F;color:#EEE6D4;font-weight:600}
-.rp-bar .rp-pr{background:#C9A96E;color:#1E170B}
+body.report-mode{background:#3A3C40}
+.rp-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 10px;background:#0B0C0E;color:#EEE6D4;font:15px "Manrope",system-ui,sans-serif}
+.rp-bar span{flex:1;color:#A9ADB3}
+.rp-bar button{min-height:46px;padding:0 18px;border-radius:999px;background:#1D1F23;color:#EEE6D4;font-weight:600}
+.rp-bar .rp-pr{background:#B8955C;color:#1E170B}
 .rp{display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 10px 60px}
-.rp-page{position:relative;width:210mm;min-height:297mm;background:#FBF8F1;color:#1B2924;padding:15mm 16mm 18mm;box-shadow:0 20px 60px rgba(0,0,0,.35);font:10pt/1.45 Inter,system-ui,sans-serif;overflow:hidden}
-.rp-run{display:flex;justify-content:space-between;color:#7A857F;font-size:8.5pt;border-bottom:.6pt solid #DCD2C0;padding-bottom:3mm;margin-bottom:6mm}
-.rp-mark{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.16em;color:#1B2924}
+.rp-page{position:relative;width:210mm;min-height:297mm;background:#FFFFFF;color:#0B0C0E;padding:15mm 16mm 18mm;box-shadow:0 20px 60px rgba(0,0,0,.35);font:10pt/1.45 "Manrope",system-ui,sans-serif;overflow:hidden}
+.rp-run{display:flex;justify-content:space-between;color:#7C7F86;font-size:8.5pt;border-bottom:.6pt solid #DEDBD4;padding-bottom:3mm;margin-bottom:6mm}
+.rp-mark{font-weight:700;font-family:"Manrope",-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.16em;color:#0B0C0E}
 .rp-big{font-size:22pt}
-.rp-foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;color:#8C958F;font-size:7.5pt}
-.rp-h{font:500 24pt/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 5mm}
-.rp-h3{font:500 16pt "Cormorant Garamond",Georgia,serif;margin:7mm 0 2mm}
-.rp-cover{background:radial-gradient(120% 70% at 100% 0%,#EFE3C8 0,#FBF8F1 55%)}
-.rp-cover-top{display:flex;justify-content:space-between;align-items:baseline;color:#6B756F;font-size:9pt}
-.rp-title{font:500 46pt/1 "Cormorant Garamond",Georgia,serif;margin:22mm 0 4mm;color:#1B2924}
-.rp-who{font-size:11pt;color:#4F5D57;margin:0 0 10mm}
-.rp-who strong{color:#1B2924;font-size:13pt}
-.rp-headline{font:500 19pt/1.25 "Cormorant Garamond",Georgia,serif;max-width:150mm;margin:0 0 8mm;color:#1B2924}
+.rp-foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;color:#8B8F95;font-size:7.5pt}
+.rp-h{font:620 24pt/1.1 "Manrope",-apple-system,"Segoe UI",Arial,sans-serif;margin:0 0 5mm}
+.rp-h3{font:620 16pt "Manrope",-apple-system,"Segoe UI",Arial,sans-serif;margin:7mm 0 2mm}
+.rp-cover{background:radial-gradient(120% 70% at 100% 0%,#EFE3C8 0,#FFFFFF 55%)}
+.rp-cover-top{display:flex;justify-content:space-between;align-items:baseline;color:#6A6D73;font-size:9pt}
+.rp-title{font:620 46pt/1 "Manrope",-apple-system,"Segoe UI",Arial,sans-serif;margin:22mm 0 4mm;color:#0B0C0E}
+.rp-who{font-size:11pt;color:#4D5056;margin:0 0 10mm}
+.rp-who strong{color:#0B0C0E;font-size:13pt}
+.rp-headline{font:620 19pt/1.25 "Manrope",-apple-system,"Segoe UI",Arial,sans-serif;max-width:150mm;margin:0 0 8mm;color:#0B0C0E}
 .rp-caps{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm}
-.rp-cap{position:relative;border:.6pt solid #DCD2C0;border-radius:4mm;padding:4mm 4mm 3.5mm;background:#fff;display:flex;flex-direction:column;gap:1mm;min-height:33mm}
+.rp-cap{position:relative;border:.6pt solid #DEDBD4;border-radius:4mm;padding:4mm 4mm 3.5mm;background:#fff;display:flex;flex-direction:column;gap:1mm;min-height:33mm}
 .rp-zdot{position:absolute;top:4mm;right:4mm;width:3mm;height:3mm;border-radius:50%}
 .rp-cap b{font-size:10pt}
-.rp-kv strong{font:500 21pt/1 "Cormorant Garamond",Georgia,serif}
-.rp-kl{color:#6B756F;font-size:8pt}
+.rp-kv strong{font:620 21pt/1 "Manrope",-apple-system,"Segoe UI",Arial,sans-serif}
+.rp-kl{color:#6A6D73;font-size:8pt}
 .rp-z{font-size:8.5pt;font-weight:600}
 .rp-qrow{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:6mm}
-.rp-qrow div{border-top:.6pt solid #DCD2C0;padding-top:2.5mm}
-.rp-qrow span{display:block;color:#6B756F;font-size:8pt}
-.rp-qrow strong{font:500 15pt "Cormorant Garamond",Georgia,serif}
-.rp-qrow em{display:block;font-style:normal;font-size:8pt;color:#4F5D57}
-.rp-note{color:#6B756F;font-size:8.3pt;margin:5mm 0 0;max-width:170mm}
-.rp-block{border-top:.6pt solid #DCD2C0;padding:3.5mm 0 2mm;break-inside:avoid}
+.rp-qrow div{border-top:.6pt solid #DEDBD4;padding-top:2.5mm}
+.rp-qrow span{display:block;color:#6A6D73;font-size:8pt}
+.rp-qrow strong{font:620 15pt "Manrope",-apple-system,"Segoe UI",Arial,sans-serif}
+.rp-qrow em{display:block;font-style:normal;font-size:8pt;color:#4D5056}
+.rp-note{color:#6A6D73;font-size:8.3pt;margin:5mm 0 0;max-width:170mm}
+.rp-block{border-top:.6pt solid #DEDBD4;padding:3.5mm 0 2mm;break-inside:avoid}
 .rp-bh{display:flex;justify-content:space-between;align-items:baseline}
-.rp-block h3{font:500 15pt "Cormorant Garamond",Georgia,serif;margin:0}
-.rp-why{color:#4F5D57;margin:1mm 0 2.5mm;font-size:9pt}
+.rp-block h3{font:620 15pt "Manrope",-apple-system,"Segoe UI",Arial,sans-serif;margin:0}
+.rp-why{color:#4D5056;margin:1mm 0 2.5mm;font-size:9pt}
 .rp-t{width:100%;border-collapse:collapse;font-size:8.8pt}
-.rp-t td,.rp-t th{padding:1.6mm 1.5mm;border-bottom:.4pt solid #E8E0D2;vertical-align:top;text-align:left}
-.rp-t th{color:#7A857F;font-weight:500;font-size:8pt}
+.rp-t td,.rp-t th{padding:1.6mm 1.5mm;border-bottom:.4pt solid #E9E7E2;vertical-align:top;text-align:left}
+.rp-t th{color:#7C7F86;font-weight:500;font-size:8pt}
 .rp-n{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rp-ref{color:#7A857F;font-size:8pt}
+.rp-ref{color:#7C7F86;font-size:8pt}
 .rp-gauge{margin:1mm 0 3mm}
 .rp-track{position:relative;height:3mm;border-radius:2mm;background:#EEE7DA}
 .rp-track i{position:absolute;top:0;bottom:0}
 .rp-track i:first-child{border-radius:2mm 0 0 2mm}.rp-track i:nth-child(3){border-radius:0 2mm 2mm 0}
-.rp-track b{position:absolute;top:-1.2mm;width:1.4mm;height:5.4mm;margin-left:-.7mm;border-radius:1mm;background:#1B2924}
-.rp-track s{position:absolute;top:-1.2mm;width:0;height:5.4mm;border-left:.8pt dashed #1B2924}
-.rp-gl{display:flex;justify-content:space-between;color:#7A857F;font-size:7.5pt;margin-top:1mm}
-.rp-gl strong{color:#1B2924}
+.rp-track b{position:absolute;top:-1.2mm;width:1.4mm;height:5.4mm;margin-left:-.7mm;border-radius:1mm;background:#0B0C0E}
+.rp-track s{position:absolute;top:-1.2mm;width:0;height:5.4mm;border-left:.8pt dashed #0B0C0E}
+.rp-gl{display:flex;justify-content:space-between;color:#7C7F86;font-size:7.5pt;margin-top:1mm}
+.rp-gl strong{color:#0B0C0E}
 .rp-sym{display:grid;grid-template-columns:45mm 1fr;gap:8mm;align-items:start}
 .rp-body{width:45mm;height:auto}
-.rp-cap2{font-size:7.5pt;color:#7A857F}
-.rp-reco{display:grid;gap:.6mm;padding:2mm 0;border-bottom:.4pt solid #E8E0D2}
-.rp-reco span{color:#4F5D57;font-size:8.8pt}.rp-reco em{font-style:normal;color:#94733A;font-size:8.5pt}
+.rp-cap2{font-size:7.5pt;color:#7C7F86}
+.rp-reco{display:grid;gap:.6mm;padding:2mm 0;border-bottom:.4pt solid #E9E7E2}
+.rp-reco span{color:#4D5056;font-size:8.8pt}.rp-reco em{font-style:normal;color:#8A6A35;font-size:8.5pt}
 .rp-prios{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-bottom:5mm}
-.rp-prios div{border:.6pt solid #DCD2C0;border-radius:4mm;padding:3.5mm;background:#fff;display:flex;flex-direction:column;gap:1mm}
-.rp-pn{width:6mm;height:6mm;border-radius:50%;background:#1B2924;color:#FBF8F1;display:grid;place-items:center;font-size:8pt}
-.rp-prios em{font-style:normal;color:#94733A;font-size:9pt}.rp-prios span{color:#7A857F;font-size:7.8pt}
+.rp-prios div{border:.6pt solid #DEDBD4;border-radius:4mm;padding:3.5mm;background:#fff;display:flex;flex-direction:column;gap:1mm}
+.rp-pn{width:6mm;height:6mm;border-radius:50%;background:#0B0C0E;color:#FFFFFF;display:grid;place-items:center;font-size:8pt}
+.rp-prios em{font-style:normal;color:#8A6A35;font-size:9pt}.rp-prios span{color:#7C7F86;font-size:7.8pt}
 .rp-ex td{font-size:8.4pt}
 .rp-raw{columns:2;column-gap:8mm}
-.rp-rr{break-inside:avoid;display:flex;flex-direction:column;gap:.5mm;padding:2mm 0;border-bottom:.4pt solid #E8E0D2;font-size:8.4pt}
-.rp-src{font-size:8pt;color:#4F5D57;padding-left:5mm}
+.rp-rr{break-inside:avoid;display:flex;flex-direction:column;gap:.5mm;padding:2mm 0;border-bottom:.4pt solid #E9E7E2;font-size:8.4pt}
+.rp-src{font-size:8pt;color:#4D5056;padding-left:5mm}
 .rp-src li{margin-bottom:1.4mm}
-.rp-sign{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:8mm;border-top:.6pt solid #DCD2C0;padding-top:4mm}
-.rp-sign span{display:block;color:#7A857F;font-size:8pt}
+.rp-sign{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:8mm;border-top:.6pt solid #DEDBD4;padding-top:4mm}
+.rp-sign span{display:block;color:#7C7F86;font-size:8pt}
 @media print{
  @page{size:A4;margin:0}
  body.report-mode{background:#fff}

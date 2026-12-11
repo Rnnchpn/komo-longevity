@@ -226,8 +226,8 @@
   function sensors(J, ox, gy, sc, a) {
     var X = function (p) { return ox + p[0] * sc; }, Y = function (p) { return gy - p[1] * sc; };
     ctx.save();
-    ctx.shadowColor = 'rgba(61,219,200,.9)'; ctx.shadowBlur = 12;
-    ctx.fillStyle = 'rgba(61,219,200,' + clamp(a, 0, 1).toFixed(3) + ')';
+    ctx.shadowColor = 'rgba(217,180,122,.9)'; ctx.shadowBlur = 12;
+    ctx.fillStyle = 'rgba(217,180,122,' + clamp(a, 0, 1).toFixed(3) + ')';
     [J.head, J.sh, J.ne, J.nw, J.hip, J.nk, J.na, J.nt].forEach(function (p) { ctx.beginPath(); ctx.arc(X(p), Y(p), 3.2, 0, TAU); ctx.fill(); });
     ctx.restore();
   }
