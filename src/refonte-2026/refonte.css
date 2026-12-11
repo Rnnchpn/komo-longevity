@@ -1006,7 +1006,7 @@ button,input,select{font:inherit;color:inherit}
   .js .k-evo__pin{position:relative;height:92vh;height:92svh;min-height:600px;max-height:980px}
   .js .k-evo__head .k-h2{display:block;max-width:12em}
   .js .k-evo__t1,.js .k-evo__t2,.js .k-evo[data-chapter="2"] .k-evo__t1{display:inline;opacity:1;transform:none;filter:none}
-  .js .k-evo__t2{color:var(--signal,#3DDBC8)}
+  .js .k-evo__t2{color:var(--gold,#D9B47A)}
   .js .k-evo__stages{margin-top:clamp(22px,4vh,40px)}
 }
 @media (prefers-reduced-motion:no-preference) and (max-width:760px){
