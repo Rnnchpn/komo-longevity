@@ -1331,8 +1331,7 @@ export const SPEC:any={
   "not_in_track"
  ],
  "tracks": [
-  "longevity",
-  "performance"
+  "longevity"
  ],
  "default_track": "longevity"
 };

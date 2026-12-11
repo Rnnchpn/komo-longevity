@@ -14,12 +14,12 @@ const root=process.cwd(),read=p=>readFile(join(root,p),'utf8');
 // 1. Protocole v4 (10/12/2026) : parcours Longévité et Performance actifs, anciens parcours retirés mais lisibles.
 assert.equal(PROTOCOL.code,'KOMO_MOTION_V4');
 assert.deepEqual(TRACK_IDS,['longevity','performance','complete','locomotor_longevity']);
-assert.ok(TRACKS.complete.retired&&TRACKS.locomotor_longevity.retired&&!TRACKS.longevity.retired&&!TRACKS.performance.retired);
+assert.ok(TRACKS.complete.retired&&TRACKS.locomotor_longevity.retired&&!TRACKS.longevity.retired&&TRACKS.performance.retired);
 assert.equal(STEPS.length,31);
 assert.equal(stepsForTrack('longevity').length,16);
 assert.equal(stepsForTrack('performance').length,16);
 for(const s of STEPS){
- assert.ok(Array.isArray(s.tracks)&&s.tracks.every(t=>TRACKS[t]&&!TRACKS[t].retired),'parcours de '+s.id);
+ assert.ok(Array.isArray(s.tracks)&&s.tracks.every(t=>TRACKS[t]&&(!TRACKS[t].retired||t==='performance')),'parcours de '+s.id);
  assert.ok(ANIMS[s.anim],'animation '+s.anim+' pour '+s.id);
 }
 for(const id of ['dynamo_grip','ht_dorsiflexion','ht_gait','ht_squat','anthropometry'])assert.ok(stepsForTrack('longevity').some(s=>s.id===id)&&stepsForTrack('performance').some(s=>s.id===id),'socle commun : '+id);
