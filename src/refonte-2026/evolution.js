@@ -1,4 +1,5 @@
-/* KŌMØ Motion — Prologue en deux chapitres (refonte du 11/12/2026).
+/* KŌMØ Motion — Prologue en deux chapitres (refonte du 11/12/2026), joué tout seul en moins de 10 secondes
+   dès que la section apparaît à l'écran ; un bouton permet de le revoir.
    Chapitre 1 · L'espèce : sept millions d'années pour apprendre à marcher (quadrupède, Lucy, Homo sapiens).
    Chapitre 2 · Une vie : à 30, 50 puis 75 ans, la même silhouette vieillit et sort peu à peu de son cône d'économie
    (J. Dubousset) ; puis, mesurée et entraînée, elle se redresse et y revient.
@@ -160,8 +161,15 @@
 
   /* Dessin */
   function ink(a) { return rgb(WHITE, a); }
-  function drawFigure(J, headR, jaw, ox, gy, sc, a, lw, dots, col) {
+  function drawFigure(J, headR, jaw, ox, gy, sc, a, lw, dots, col, glow) {
     var C = col || WHITE, ink = function (al) { return rgb(C, al); };
+    if (glow && a > .2) {
+      // Halo lumineux et volume : un trait large et doux sous le squelette.
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      drawFigure(J, headR, jaw, ox, gy, sc, a * .09, lw * 7, false, C);
+      drawFigure(J, headR, jaw, ox, gy, sc, a * .16, lw * 3.2, false, C);
+      ctx.restore();
+    }
     var X = function (p) { return ox + p[0] * sc; }, Y = function (p) { return gy - p[1] * sc; };
     var line = function (pts) { ctx.beginPath(); ctx.moveTo(X(pts[0]), Y(pts[0])); for (var i = 1; i < pts.length; i++) ctx.lineTo(X(pts[i]), Y(pts[i])); ctx.stroke(); };
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -250,9 +258,17 @@
     ctx.beginPath(); ctx.ellipse(ox, top, rOut, rOut * k, 0, 0, TAU); ctx.stroke();
     ctx.setLineDash([]);
     // Cône intérieur : arêtes et rebord.
-    ctx.lineWidth = 1.3; ctx.strokeStyle = rgb(col, .75 * a);
+    ctx.save(); ctx.shadowColor = rgb(col, .9); ctx.shadowBlur = small ? 6 : 14;
+    ctx.lineWidth = 1.4; ctx.strokeStyle = rgb(col, .8 * a);
     ctx.beginPath(); ctx.moveTo(ox - rIn, top); ctx.lineTo(ox, gy); ctx.lineTo(ox + rIn, top); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(ox, top, rIn, rIn * k, 0, 0, TAU); ctx.stroke();
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(ox, top, rIn, rIn * k, 0, 0, TAU); ctx.stroke();
+    ctx.restore();
+    // Anneaux qui montent le long du cône, comme un balayage.
+    for (var q = 0; q < 3; q++) {
+      var u = wrap(nowT / 2200 + q / 3), yy = gy - u * hgt, rr = rIn * u;
+      ctx.strokeStyle = rgb(col, .35 * a * Math.sin(Math.PI * u)); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(ox, yy, rr, rr * k, 0, 0, TAU); ctx.stroke();
+    }
     // Sommet : point d'appui.
     ctx.fillStyle = rgb(col, a); ctx.beginPath(); ctx.arc(ox, gy, 2.6, 0, TAU); ctx.fill();
     if (small) return;
@@ -407,9 +423,12 @@
       }
     }
   }
+  /* Lecture automatique : durée de chaque étape (s), puis la frise finale. Total ≈ 9,6 s. */
+  var DUR = [1.1, 1.05, 1.15, 1.15, 1.15, 1.45, 1.25, 1.3], elapsed = 0;
   function target() {
-    var r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
-    return Math.min(N + 1, clamp(span > 0 ? -r.top / span : 0, 0, 1) * (N + 1.4));
+    var t = elapsed;
+    for (var i = 0; i < DUR.length; i++) { if (t < DUR[i]) return Math.min(N + 1, i + t / DUR[i]); t -= DUR[i]; }
+    return N + 1;
   }
   function render(P, J, L, th, spd) {
     ctx.clearRect(0, 0, W, H);
@@ -426,6 +445,11 @@
       vg.addColorStop(0, rgb(BAD, 0)); vg.addColorStop(1, rgb(BAD, .26 * alarm * pulse * (1 - L)));
       ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
     }
+    // Flaque de lumière au sol sous la figure.
+    var pg = ctx.createRadialGradient(ox, gy, 0, ox, gy, .9 * sc);
+    pg.addColorStop(0, rgb(COL, .28 * (1 - L))); pg.addColorStop(1, rgb(COL, 0));
+    ctx.save(); ctx.translate(ox, gy); ctx.scale(1, .16); ctx.translate(-ox, -gy);
+    ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(ox, gy, .9 * sc, 0, TAU); ctx.fill(); ctx.restore();
     ground(ox, gy, sc, g, 1 - L);
     if (L < 1) drawRipples(ox, gy, sc, 1 - L);
     if (P.cone > .01) cone(J, ox, gy, sc, P.cone * (1 - L), th, false);
@@ -443,7 +467,7 @@
       for (var m = 0; m < 4; m++) {
         var Q = STAGES[LINE[m]], Jm = pose(Q, ph, true), xm = lerp(ox, W * lay.slots[m], L), aged = LINE[m] === 5;
         if (aged) cone(Jm, xm, gy, sc, L * .8, headAngle(Jm), true);
-        drawFigure(Jm, Q.head, Q.jaw, xm, gy, sc, L * (aged ? .6 : .72 + .07 * m), lw, true, HUE[LINE[m]]);
+        drawFigure(Jm, Q.head, Q.jaw, xm, gy, sc, L * (aged ? .6 : .72 + .07 * m), lw, true, HUE[LINE[m]], !aged);
         ctx.fillStyle = rgb(aged ? BAD : HUE[LINE[m]], .9 * la); caption(LINEUP[m] || '', xm, gy + 18);
       }
       cone(J, ox, gy, sc, L * .8, th, true);
@@ -458,7 +482,7 @@
       }
     }
     reflect(J, P, ox, gy, sc, lw, COL, 1 - L);
-    drawFigure(J, P.head, P.jaw, ox, gy, sc, 1, lw, true, COL);
+    drawFigure(J, P.head, P.jaw, ox, gy, sc, 1, lw, true, COL, true);
     if (P.marker > .01) sensors(J, ox, gy, sc, P.marker);
     drawBursts(ox + J.hip[0] * sc, gy - J.hip[1] * sc, sc);
     if (P.cone > .01) panel(ox, gy, sc, P.cone * (1 - L), th, spd);
@@ -466,9 +490,8 @@
   function frame(now) {
     if (!running) return;
     var dt = lastT ? Math.min(.05, (now - lastT) / 1000) : 1 / 60; lastT = now;
-    var tg = target();
-    s += (tg - s) * Math.min(1, dt * 9);
-    if (Math.abs(tg - s) < 1e-4) s = tg;
+    elapsed += dt;
+    s = target();
     var P = paramsAt(s), L = s > N ? ease(s - N) : 0, ph0 = ph;
     nowT = now; COL = hueAt(s); swayT += dt;
     ph = wrap(ph + dt * P.freq);
@@ -563,11 +586,17 @@
   }
 
   size();
-  s = target();
+  s = 0;
+  // Revoir : relance la lecture depuis le début.
+  var replay = sec.querySelector('[data-evo-replay]');
+  if (replay) replay.addEventListener('click', function () {
+    elapsed = 0; s = 0; ghosts = []; trail = []; headTrace = []; ripples = []; prevJ = null;
+    bursts.push({ t: nowT, c: HUE[0], big: true });
+  });
   window.addEventListener('resize', function () { size(); });
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(size);
   d.addEventListener('visibilitychange', function () { if (d.hidden) stop(); else start(); });
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) start(); else stop(); }, { rootMargin: '120px 0px' }).observe(sec);
+    new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) start(); else stop(); }, { threshold: .4 }).observe(sec);
   } else { inView = true; start(); }
 })();
