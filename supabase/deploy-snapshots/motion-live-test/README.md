@@ -1,6 +1,7 @@
 # motion-live-test · source exacte déployée en production
 
-Copie exacte de ce que la fonction Supabase `motion-live-test` exécute en production depuis le 13/12/2026.
+Copie exacte de ce que la fonction Supabase `motion-live-test` exécute en production depuis le 13/12/2026
+(version 34, déployée à 11:16 UTC, commit `bceb27e`).
 La fonction déployée ne contient qu'une ligne : elle importe `index.ts` de ce dossier, depuis GitHub, au commit
 indiqué dans le déploiement. `./protocol.ts` se résout dans le même dossier, au même commit.
 

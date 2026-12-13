@@ -108,16 +108,20 @@ analyse insuffisante ne s'enregistre qu'après confirmation.
 
 ## À faire avant l'usage patient
 
-1. **Redéployer la fonction `motion-live-test`.** Le code serveur connaît déjà le complément `video_gait`, mais la
-   version en production ne le connaît pas encore. D'ici là, l'enregistrement affiche un message clair et
-   l'export JSON reste disponible.
-2. **Essai sur iPad réel**, via la préversion Vercel de la branche :
+1. **Fonction `motion-live-test` : fait le 13/12/2026 (version 34).** La production connaît le complément
+   `video_gait`. On a déployé la version de production (protocole 4.0.0) plus ce seul complément ; la source exacte
+   et le retour en arrière sont dans `supabase/deploy-snapshots/motion-live-test/`. Premier appel réel à surveiller
+   dans les journaux de la fonction.
+2. **Porter cette branche sur `main` (protocole 4.0.0).** La page `marche/` et le lien depuis la consultation
+   sont écrits sur le protocole 3.0.0 de cette branche. Pour l'enregistrement de bout en bout, il faut les porter
+   sur `main` avant la mise en production de la page.
+3. **Essai sur iPad réel**, via la préversion Vercel de la branche :
    - caméra arrière ;
    - 60 images/s ;
    - chargement du détecteur (≈ 10 Mo, une fois) ;
    - durée d'analyse ;
    - revue de la vidéo.
-3. **Étude de validation** (VALIDATION.md) avant de communiquer des valeurs absolues de phases ou d'angles.
+4. **Étude de validation** (VALIDATION.md) avant de communiquer des valeurs absolues de phases ou d'angles.
 
 ## Fichiers
 
