@@ -26,7 +26,7 @@ create table public.care_networks (
   id                         uuid primary key default gen_random_uuid(),
   slug                       text not null unique check (slug ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$'),
   name                       text not null check (char_length(name) between 2 and 120),
-  standard_track             text not null default 'locomotor_longevity',
+  standard_track             text not null default 'komo20',
   protocol_code              text not null default 'KOMO_MOTION_V3',
   protocol_version           text not null default '3.0.0',
   supervised_bilans_required integer not null default 5 check (supervised_bilans_required between 1 and 50),
@@ -254,7 +254,7 @@ returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   kit record;
   required text[] := array['forcedecks_zero', 'forcedecks_mass_check', 'dynamo_ready', 'vald_apps', 'walkway_4m',
-                           'chair_table', 'photo_setup', 'ipad_visio', 'safety_zone'];
+                           'chair_table', 'ipad_visio', 'safety_zone'];
   k text;
   ok boolean := true;
   saved uuid;
@@ -272,7 +272,7 @@ begin
     ok := ok and coalesce((p_items ->> k)::boolean, false);
   end loop;
   insert into public.network_kit_checks (organization_id, kit_id, checked_by, checklist_version, items, passed, notes)
-  values (kit.organization_id, kit.id, auth.uid(), 'VALISE_V1', p_items, ok, left(coalesce(p_notes, ''), 500))
+  values (kit.organization_id, kit.id, auth.uid(), 'VALISE_V2', p_items, ok, left(coalesce(p_notes, ''), 500))
   returning id into saved;
   return jsonb_build_object('id', saved, 'passed', ok);
 end $$;

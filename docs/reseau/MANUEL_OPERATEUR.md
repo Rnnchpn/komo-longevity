@@ -1,23 +1,23 @@
 # Manuel de l’opérateur · bilan standard du réseau
 
-> Document généré par `scripts/network-franchise-docs.mjs` depuis le protocole KOMO_MOTION_V3 v3.0.0 (parcours « Longévité locomotrice »). Ne pas le modifier à la main : modifier le protocole puis régénérer.
+> Document généré par `scripts/network-franchise-docs.mjs` depuis le protocole KOMO_MOTION_V3 v3.0.0 (parcours « KŌMØ 20 »). Ne pas le modifier à la main : modifier le protocole puis régénérer.
 
 
 ## Le bilan en une page
 
-- Parcours : **Longévité locomotrice** · ≈ 75–90 min · 13 étapes en 4 stations.
-- ForceDecks, DynaMo, marche chronométrée sur 4 m et photographie posturale standardisée. Sans HumanTrak.
+- Parcours : **KŌMØ 20** · ≈ 20 min · 7 étapes en 3 stations.
+- Force, puissance, équilibre et marche en 7 étapes avec la valise (DynaMo, ForceDecks, couloir de 4 m). Questionnaire rempli avant la visite.
 - L’opérateur réalise les mesures et les saisit dans la consultation iPad PULSE. Il n’interprète pas les résultats : le référent KŌMØ revoit chaque bilan à distance, échange avec le patient en visio et décide.
 - Aucune mesure ne se fait hors protocole. Une étape impossible est déclarée « non réalisée » avec son motif, jamais inventée ni estimée.
 
 ## Déroulé de la journée
 
 1. **Avant le premier bilan** : contrôle de la valise dans PULSE Réseau (`/reseau/`, carte « Valise du jour »). Sans contrôle conforme, les bilans du jour ne peuvent pas être transmis.
-2. **Accueil** : dans la consultation iPad (`/consultation/`), nouveau patient, parcours « Longévité locomotrice ».
-3. **Consentement et questionnaire** : l’iPad est remis au patient (consentement KOMO_CONSENT_V2, puis questionnaires).
+2. **Accueil** : dans la consultation iPad (`/consultation/`), nouveau patient, parcours « KŌMØ 20 ».
+3. **Consentement et questionnaire** : le patient les remplit sur son téléphone avec le QR code PULSE (consentement KOMO_CONSENT_V2, puis questionnaires), en salle d’attente, avant les tests. Ce temps ne compte pas dans la durée du bilan.
 4. **Questions de sécurité** (ci-dessous), puis les stations dans l’ordre.
 5. **Transmission** : dans PULSE Réseau, le bilan terminé apparaît « À transmettre ». Cocher l’attestation, transmettre.
-6. **Visio** : gardez PULSE Réseau ouvert. Quand le référent appelle, « Rejoindre la visio » apparaît sur le bilan. iPad face au patient.
+6. **Visio, si le client l’a choisie** : gardez PULSE Réseau ouvert. Quand le référent appelle, « Rejoindre la visio » apparaît sur le bilan. iPad face au patient.
 7. **Décision du référent** : validé (le rapport peut être remis), reprise demandée (refaire les étapes indiquées puis retransmettre) ou orientation vers un médecin (le rapport n’est pas remis).
 
 ### Attestation à la transmission
@@ -56,19 +56,19 @@ Poser chaque question. Une réponse positive : ne pas réaliser les tests concer
 
 ## Station A · Force · DynaMo assis
 
-**Installation.** Patient assis au bord de la table d’examen, du début à la fin de la station : préhension, extension puis flexion de genou, abduction puis flexion de hanche. App DynaMo ouverte, profil au code PULSE.
+**Installation.** Patient assis au bord de la table d’examen : préhension puis extension de genou, en alternant les côtés. App DynaMo ouverte, profil au code PULSE.
 
 ### Préhension · DynaMo
 
 - **Matériel** : DynaMo Plus · poignée de préhension
-- **Essais** : 1 essai à 50 % + 3 maximaux par côté, en alternant
-- **App VALD** : DynaMo · Grip (préhension) · poignée · Assis, coude à 90° · 3 essais par côté
+- **Essais** : 1 essai à 50 % + 2 maximaux par côté, en alternant
+- **App VALD** : DynaMo · Grip (préhension) · poignée · Assis, coude à 90° · 2 essais par côté
 
 **Installation du patient.** Assis au bord de la table, dos droit, pieds à plat au sol. Bras le long du corps, épaule relâchée, coude fléchi à 90°, avant-bras et poignet en position neutre (pouce vers le haut). DynaMo Plus équipé de la poignée de préhension dans la main testée ; ta main soutient l’appareil sans le serrer.
 
 **À dire.** « 3, 2, 1 — serrez, serrez, serrez… et relâchez. »
 
-**Réalisation.** Un essai à 50 % pour apprendre le geste, puis 3 essais maximaux de 3 à 5 s par côté en alternant droite et gauche, 30 s de repos. Le coude reste à 90° contre le corps et le poignet ne plie pas. Saisir le meilleur essai de chaque côté. Arrêt immédiat si douleur de la main ou du poignet.
+**Réalisation.** Un essai à 50 % pour apprendre le geste, puis 2 essais maximaux de 3 à 5 s par côté en alternant droite et gauche : chaque main se repose pendant l’essai de l’autre. Le coude reste à 90° contre le corps et le poignet ne plie pas. Saisir le meilleur essai de chaque côté. Arrêt immédiat si douleur de la main ou du poignet.
 
 **Astuce VALD.** Si l’écran DynaMo affiche des kg, utilise la bascule N / kg : PULSE enregistre toujours en newtons.
 
@@ -80,74 +80,23 @@ Poser chaque question. Une réponse positive : ne pas réaliser les tests concer
 ### Extension de genou · DynaMo
 
 - **Matériel** : DynaMo Plus · pad
-- **Essais** : 1 essai à 50 % + 3 maximaux par côté
-- **App VALD** : DynaMo · Knee Extension (extension de genou) · Assis 90° · 3 essais par côté
+- **Essais** : 1 essai à 50 % + 2 maximaux par côté, en alternant
+- **App VALD** : DynaMo · Knee Extension (extension de genou) · Assis 90° · 2 essais par côté
 
 **Installation du patient.** Assis au bord de la table, hanches et genoux à 90°, pieds sans contact avec le sol, bras croisés. Pad sur la face antérieure du tibia.
 
 **À dire.** « 3, 2, 1 — poussez, poussez, poussez… et relâchez. »
 
-**Réalisation.** Un essai à 50 % pour apprendre le geste, puis 3 essais de 3 à 5 s par côté, 30 s de repos. Saisir le meilleur. Arrêt immédiat si douleur. Même distance pad–malléole à chaque séance.
+**Réalisation.** Un essai à 50 % pour apprendre le geste, puis 2 essais de 3 à 5 s par côté en alternant droite et gauche : chaque jambe se repose pendant l’essai de l’autre. Saisir le meilleur. Arrêt immédiat si douleur. Même distance pad–malléole à chaque séance.
 
 **À saisir dans PULSE.**
 
 - Gauche · meilleur essai · N (0 à 2500 N) — VALD : « Force max · gauche »
 - Droite · meilleur essai · N (0 à 2500 N) — VALD : « Force max · droite »
 
-### Flexion de genou assise · DynaMo
-
-- **Matériel** : DynaMo Plus · pad
-- **Essais** : 1 essai à 50 % + 3 maximaux par côté
-- **App VALD** : DynaMo · Knee Flexion (flexion de genou) · Assis 90° · 3 essais par côté
-
-**Installation du patient.** Même position que l’extension : assis au bord de la table, hanches et genoux à 90°, pieds sans contact avec le sol, mains à plat sur la table. Pad derrière la jambe, juste au-dessus du talon, à la même hauteur que pour l’extension ; le praticien tient le DynaMo et résiste vers l’avant.
-
-**À dire.** « 3, 2, 1 — ramenez le talon vers la table, tirez, tirez… et relâchez. »
-
-**Réalisation.** Un essai à 50 % pour apprendre le geste, puis 3 essais de 3 à 5 s par côté, 30 s de repos. Saisir le meilleur. Le buste reste droit, les fesses posées ; arrêt immédiat en cas de crampe ou de douleur.
-
-**À saisir dans PULSE.**
-
-- Gauche · meilleur essai · N (0 à 2000 N) — VALD : « Force max · gauche »
-- Droite · meilleur essai · N (0 à 2000 N) — VALD : « Force max · droite »
-
-### Abduction de hanche assise · DynaMo
-
-- **Matériel** : DynaMo Plus · pad
-- **Essais** : 1 essai à 50 % + 3 maximaux par côté
-- **App VALD** : DynaMo · Hip Abduction (abduction de hanche) · Assis 90° · 3 essais par côté
-
-**Installation du patient.** Assis au bord de la table, hanches et genoux à 90°, pieds sans contact avec le sol, mains posées à plat sur la table sans tirer. Pad sur la face externe de la cuisse, juste au-dessus du genou, même point à chaque séance ; le praticien bloque le DynaMo vers l’intérieur.
-
-**À dire.** « 3, 2, 1 — écartez le genou vers l’extérieur, poussez, poussez… et relâchez. »
-
-**Réalisation.** Un essai à 50 % pour apprendre le geste, puis 3 essais de 3 à 5 s par côté, 30 s de repos. Saisir le meilleur. Les deux fesses restent posées, le buste droit : refaire l’essai si le patient se penche sur le côté ; arrêt immédiat si douleur.
-
-**À saisir dans PULSE.**
-
-- Gauche · meilleur essai · N (0 à 2000 N) — VALD : « Force max · gauche »
-- Droite · meilleur essai · N (0 à 2000 N) — VALD : « Force max · droite »
-
-### Flexion de hanche · DynaMo
-
-- **Matériel** : DynaMo Plus · pad
-- **Essais** : 1 essai à 50 % + 3 maximaux par côté
-- **App VALD** : DynaMo · Hip Flexion (flexion de hanche) · Assis 90° · 3 essais par côté
-
-**Installation du patient.** Assis au bord de la table, hanches et genoux à 90°, pieds sans contact avec le sol, mains posées à plat sur la table sans tirer. Pad sur le dessus de la cuisse, juste au-dessus du genou, même point à chaque séance ; le praticien bloque le DynaMo vers le bas.
-
-**À dire.** « 3, 2, 1 — montez le genou vers le plafond, poussez, poussez… et relâchez. »
-
-**Réalisation.** Un essai à 50 % pour apprendre le geste, puis 3 essais de 3 à 5 s par côté, 30 s de repos. Saisir le meilleur. Le bassin reste posé : refaire l’essai si le patient se penche en arrière ; arrêt immédiat si douleur.
-
-**À saisir dans PULSE.**
-
-- Gauche · meilleur essai · N (0 à 2000 N) — VALD : « Force max · gauche »
-- Droite · meilleur essai · N (0 à 2000 N) — VALD : « Force max · droite »
-
 ## Station B · Plateformes · ForceDecks
 
-**Installation.** Chaise de 43 cm sans accoudoirs contre le mur, plateformes juste devant, un appui (mur ou dossier) à portée de main. Pesée et taille, équilibre debout yeux ouverts puis yeux fermés, Sit to Stand, puis appui sur un pied. App ForceDecks ouverte, profil au code PULSE.
+**Installation.** Chaise de 43 cm sans accoudoirs contre le mur, plateformes juste devant, un appui (mur ou dossier) à portée de main. Pesée et taille, Sit to Stand, puis appui sur un pied. App ForceDecks ouverte, profil au code PULSE.
 
 ### Masse et taille
 
@@ -167,46 +116,6 @@ Poser chaque question. Une réponse positive : ne pas réaliser les tests concer
 - Taille · cm (100 à 230 cm)
 - Chaussage pendant le bilan : Pieds nus / Chaussettes / Chaussures
 - Aide de marche : Aucune / Canne / Déambulateur / Autre
-
-### Quiet Stand 30 s · ForceDecks
-
-- **Matériel** : 2 ForceDecks Mini
-- **Essais** : 1 essai de 30 s
-- **App VALD** : ForceDecks · Balance › Quiet Stand · Exercise Length 30 s · aucune option cochée (yeux ouverts, sol stable)
-
-**Installation du patient.** Le patient remonte sur les plateformes après la taille : un pied sur chaque, à largeur d’épaules, mains sur les hanches, buste droit, regard devant. La chaise est derrière lui.
-
-**À dire.** « Mains sur les hanches, regardez devant vous. Gardez les pieds fixes et restez aussi immobile que possible pendant 30 secondes. »
-
-**Réalisation.** Attendre que le patient soit immobile, puis lancer l’enregistrement (compte à rebours de 3 s) et attendre les 30 s sans lui parler. Ne jamais se tester soi-même en tenant l’iPad : le moindre geste fausse la mesure. Recopier les 3 oscillations (CoP Range ML et AP, Mean Velocity) et l’asymétrie de la carte Mean Force. Côté le plus chargé = Left ou Right, celui dont la force est la plus haute sur cette carte ; les « Right » des cartes CoP ne comptent pas. La vitesse du centre de pression est la valeur la plus reproductible : c’est elle qu’on suit.
-
-**Astuce VALD.** L’écran affiche 5 cartes : Mean Force – Asymmetry, Area of CoP Ellipse, Mean Velocity, CoP Range ML et AP. L’aire de l’ellipse et les asymétries des cartes CoP ne se recopient pas. Ordre de grandeur debout immobile : 10 à 20 mm/s ; une valeur bien plus haute signale un mouvement pendant l’enregistrement.
-
-**À saisir dans PULSE.**
-
-- Oscillation latérale · mm (0 à 1000 mm) — VALD : « CoP Range, Medial-Lateral – Bilateral »
-- Oscillation avant-arrière · mm (0 à 1000 mm) — VALD : « CoP Range, Anterior-Posterior – Bilateral »
-- Vitesse moyenne du centre de pression · mm/s (0 à 1000 mm/s) — VALD : « Mean Velocity »
-- Asymétrie de charge · % (0 à 100 %) — VALD : « Mean Force – Asymmetry »
-- Côté le plus chargé (force la plus haute) : Gauche / Droite / Équilibré
-
-### Quiet Stand yeux fermés · ForceDecks
-
-- **Matériel** : 2 ForceDecks Mini
-- **Essais** : 1 essai de 30 s
-- **App VALD** : ForceDecks · Balance › Quiet Stand · Exercise Length 30 s · option Eyes Closed cochée
-
-**Installation du patient.** Même position que le Quiet Stand : un pied sur chaque plateforme, mains sur les hanches. Praticien tout près, mains prêtes, sans toucher.
-
-**À dire.** « Même position. Fermez les yeux et restez aussi immobile que possible pendant 30 secondes. Je suis juste à côté de vous. »
-
-**Réalisation.** Cocher « Eyes Closed » dans les réglages, lancer l’enregistrement une fois le patient immobile, puis recopier les 3 oscillations (CoP Range ML et AP, Mean Velocity). Si le patient ouvre les yeux, déplace un pied ou se rattrape : arrêter et marquer le test non réalisé, motif « Sécurité ». Comparé aux yeux ouverts, il montre à quel point l’équilibre dépend de la vue.
-
-**À saisir dans PULSE.**
-
-- Oscillation latérale · mm (0 à 1000 mm) — VALD : « CoP Range, Medial-Lateral – Bilateral »
-- Oscillation avant-arrière · mm (0 à 1000 mm) — VALD : « CoP Range, Anterior-Posterior – Bilateral »
-- Vitesse moyenne du centre de pression · mm/s (0 à 1000 mm/s) — VALD : « Mean Velocity »
 
 ### Sit to Stand to Sit · ForceDecks
 
@@ -281,27 +190,6 @@ Poser chaque question. Une réponse positive : ne pas réaliser les tests concer
 
 - Passage 1 · s (1 à 30 s)
 - Passage 2 · s (1 à 30 s)
-
-## Station P · Photographie posturale
-
-**Installation.** Trois vues standardisées : antérieure, profil et postérieure. Appareil à hauteur du bassin, distance fixe, fond uni, corps entier visible.
-
-### Photographie posturale · 3 vues
-
-- **Matériel** : Appareil photo iPad · capture locale
-- **Essais** : 3 vues · antérieure, profil, postérieure
-
-**Installation du patient.** Consentement photo vérifié dans la fiche de préparation. Patient debout naturellement, pieds nus si possible, pieds sur repères au sol, regard horizontal, bras relâchés. Appareil à hauteur du bassin, distance et cadrage identiques aux suivis. Fond uni, corps entier visible.
-
-**À dire.** « Tenez-vous debout naturellement, sans corriger volontairement votre posture. Nous allons prendre une vue de face, une de profil et une de dos. »
-
-**Réalisation.** Capturer les trois vues dans la séance PULSE. Les images restent uniquement dans la mémoire temporaire de cet iPad : elles ne sont ni téléversées ni conservées. Seuls le statut de chaque vue et la note descriptive de l’opérateur sont enregistrés. Décrire les observations sans inférer une mesure radiographique ni un diagnostic.
-
-**À saisir dans PULSE.**
-
-- Vue antérieure : Photo réalisée / Non réalisée / Non interprétable
-- Vue de profil : Photo réalisée / Non réalisée / Non interprétable
-- Vue postérieure : Photo réalisée / Non réalisée / Non interprétable
 
 ## Après la décision
 

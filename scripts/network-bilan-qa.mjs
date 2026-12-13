@@ -31,7 +31,9 @@ function completeProgress(){
   protocol:{code:PROTOCOL.code,version:PROTOCOL.version,track:NETWORK_STANDARD.track},results};
 }
 
-test('the network standard is the HumanTrak-free track of the current protocol',()=>{
+test('the network standard is the 20-minute KŌMØ 20 track of the current protocol',()=>{
+ assert.equal(NETWORK_STANDARD.track,'komo20');
+ assert.equal(stepsForTrack(NETWORK_STANDARD.track).length,7);
  assert.ok(TRACKS[NETWORK_STANDARD.track]);
  assert.equal(NETWORK_STANDARD.protocol_version,PROTOCOL.version);
  const inv=valiseInventory();
@@ -40,7 +42,7 @@ test('the network standard is the HumanTrak-free track of the current protocol',
  assert.ok(!ids.includes('box'),'the jump box is not needed');
  assert.equal(inv.devices.find(d=>d.id==='forcedecks_mini').count,2);
  assert.ok(ids.includes('dynamo_plus'));
- assert.deepEqual(inv.stations.map(s=>s.id),['A','B','C','P']);
+ assert.deepEqual(inv.stations.map(s=>s.id),['A','B','C']);
  assert.equal(inv.stations.flatMap(s=>s.steps).length,stepsForTrack(NETWORK_STANDARD.track).length);
 });
 
@@ -93,19 +95,19 @@ test('missing step, wrong track, older protocol or no safety check block the tra
 
 test('skips, implausible values and asymmetries guide the referent without blocking',()=>{
  const p=completeProgress();
- p.results.dynamo_hip_flex={status:'skipped',reason:'technical_error',note:''};
+ p.results.fd_sts={status:'skipped',reason:'technical_error',note:''};
  p.results.unipodal_left={status:'skipped',reason:'pain',note:'genou'};
  p.results.gait_4m.fields={gait_4m_s_1:3.0,gait_4m_s_2:4.2};
  p.results.dynamo_grip.fields={grip_left_n:300,grip_right_n:200};
  const s=reviewSummary(p,NET);
  assert.equal(s.ready,true);
  assert.equal(s.counts.skipped,2);
- assert.ok(s.flags.some(f=>f.code==='retest_possible'&&f.step==='dynamo_hip_flex'));
+ assert.ok(s.flags.some(f=>f.code==='retest_possible'&&f.step==='fd_sts'));
  assert.ok(s.flags.some(f=>f.code==='attention_skip'&&f.step==='unipodal_left'));
  assert.ok(s.flags.some(f=>f.code==='plausibility'&&f.step==='gait_4m'));
  const asym=s.flags.find(f=>f.code==='asymmetry'&&f.step==='dynamo_grip');
  assert.ok(asym&&/33 %/.test(asym.message)&&/droit/.test(asym.message));
- assert.deepEqual(s.retest_candidates.sort(),['dynamo_hip_flex','gait_4m']);
+ assert.deepEqual(s.retest_candidates.sort(),['fd_sts','gait_4m']);
 });
 
 test('the summary sent with the bilan carries counts and codes, never a measured value',()=>{

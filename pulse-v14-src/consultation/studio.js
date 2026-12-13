@@ -7,7 +7,7 @@
 // Serveur : motion-live-test (mêmes règles et mêmes bornes que la console historique), professional-patient,
 // vald-sync. Les valeurs sont toujours validées par le praticien ; aucune interprétation diagnostique.
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.4';
-import {PROTOCOL,TRACKS,TRACK_IDS,STEPS,STATIONS,SKIP_REASONS,CONSENT,SAFETY_QUESTIONS,stepById,stepsForTrack,outOfTrack,
+import {PROTOCOL,TRACKS,TRACK_IDS,STEPS,STATIONS,SKIP_REASONS,CONSENT,SAFETY_QUESTIONS,stepById,stepsForTrack,outOfTrack,trackStep,
  validateInstrumented,plausibilityWarnings,symmetry,toNewton,fromNewton,optionLabel,skipReasonLabel} from '../motion-protocol.mjs?v=20261203-consultation-3d';
 import {INTAKE_GROUPS,groupsForTrack,questionnaireScores,scoreIntake,validAnswer} from '../motion-engine/intake-model.mjs?v=20261203-consultation-3d';
 import {buildLongevityPlan,profileFrom} from '../motion-longevity-plan.mjs?v=20261203-consultation-3d';
@@ -77,7 +77,7 @@ const POSTURE_PHOTO_VIEWS=[{"id":"front","label":"Vue antérieure","status":"pp_
 const posturePhotoUrls=new Map();
 function stationIntro(step){
  return new Promise(res=>{
-  const st=STATIONS[step.block]||{label:''};const [dev,sub]=step.block==='C'&&trackOf(C().room)==='locomotor_longevity'?['Marche','Chronomètre 4 m']:STATION_DEV[step.block]||['',''];
+  const st=STATIONS[step.block]||{label:''};const [dev,sub]=step.block==='C'&&['locomotor_longevity','komo20'].includes(trackOf(C().room))?['Marche','Chronomètre 4 m']:STATION_DEV[step.block]||['',''];
   const list=trackSteps().filter(s=>s.block===step.block);
   const d=document.createElement('div');d.className='station-intro';d.setAttribute('role','status');
   d.innerHTML=`<div class="si-in"><span class="si-k">Station suivante</span><h2>${esc(dev)}</h2><p>${esc(sub)} · ${list.length} test${list.length>1?'s':''}</p>
@@ -521,7 +521,7 @@ function numericFields(step,e){
  return out;
 }
 function testsView(stepId){
- const c=C(),steps=trackSteps(),step=steps.find(s=>s.id===stepId)||stepById(stepId);
+ const c=C(),steps=trackSteps(),step=trackStep(steps.find(s=>s.id===stepId)||stepById(stepId),trackOf(c.room));
  if(!step){go('#/c/'+c.room.id);return;}
  if(!c.safety.confirmed){toast('Confirme d’abord le feu vert de sécurité.');go('#/c/'+c.room.id);return;}
  const r=resultsOf(c.room),pr=progressOf(c.room),idx=steps.findIndex(s=>s.id===step.id);

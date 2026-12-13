@@ -5,16 +5,16 @@
 
 // ── Le bilan de 20 minutes ───────────────────────────────────────────────────────────────────────────────
 // Sous-ensemble du protocole KŌMØ Motion v3 (pulse-v14-src/motion-protocol.mjs) : seules des étapes existantes.
-// Le questionnaire et le consentement sont remplis AVANT la visite, sur le téléphone du client (lien patient PULSE).
+// Parcours PULSE « komo20 ». Consentement et questionnaire remplis sur le téléphone du client (QR code PULSE), en salle d'attente.
 export const BILAN_20={
  name:'KŌMØ 20',
  minutes:20,
  segments:[
-  {id:'accueil',label:'Accueil',minutes:2,detail:'Identité, questions de sécurité. Questionnaire et consentement déjà remplis en ligne.',steps:[]},
-  {id:'plateformes',label:'Plateformes ForceDecks',minutes:5,detail:'Masse et taille, lever de chaise ×3, appui sur un pied à gauche puis à droite.',
-   steps:['anthropometry','fd_sts','unipodal_left','unipodal_right']},
+  {id:'accueil',label:'Accueil',minutes:2,detail:'Identité, questions de sécurité. Consentement et questionnaire déjà remplis sur le téléphone du client (QR code PULSE), en salle d’attente.',steps:[]},
   {id:'dynamo',label:'DynaMo, assis',minutes:6,detail:'Préhension des deux mains, extension des deux genoux : 1 essai à 50 % puis 2 maximaux par côté, en alternant.',
    steps:['dynamo_grip','dynamo_knee_ext']},
+  {id:'plateformes',label:'Plateformes ForceDecks',minutes:5,detail:'Masse et taille, lever de chaise ×3, appui sur un pied à gauche puis à droite.',
+   steps:['anthropometry','fd_sts','unipodal_left','unipodal_right']},
   {id:'marche',label:'Marche 4 m',minutes:1.5,detail:'Deux passages chronométrés, le plus rapide retenu.',steps:['gait_4m']},
   {id:'controle',label:'Contrôle',minutes:2,detail:'Valeurs VALD récupérées et vérifiées, transitions entre stations.',steps:[]},
   {id:'cloture',label:'Clôture',minutes:1.5,detail:'Résultats à l’écran, prochaine étape : visio, rebilan à 6 mois.',steps:[]},

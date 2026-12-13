@@ -6,13 +6,13 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {PROTOCOL,TRACKS,SKIP_REASONS,SAFETY_QUESTIONS,CONSENT,stepsForTrack} from '../pulse-v14-src/motion-protocol.mjs?v=20261203-consultation-3d';
+import {PROTOCOL,TRACKS,SKIP_REASONS,SAFETY_QUESTIONS,CONSENT,stepsForTrack,trackStep} from '../pulse-v14-src/motion-protocol.mjs?v=20261203-consultation-3d';
 import {NETWORK_STANDARD,VALISE_CHECKLIST,valiseInventory,REMOTE_REVIEW_ATTESTATION,REVIEW_DECISIONS}
  from '../pulse-v14-src/reseau/network-model.mjs?v=20261203-consultation-3d';
 
 const ROOT=join(dirname(fileURLToPath(import.meta.url)),'..');
 const OUT=join(ROOT,'docs','reseau');
-const track=NETWORK_STANDARD.track,T=TRACKS[track],steps=stepsForTrack(track),inv=valiseInventory(track);
+const track=NETWORK_STANDARD.track,T=TRACKS[track],steps=stepsForTrack(track).map(s=>trackStep(s,track)),inv=valiseInventory(track);
 const head=title=>`# ${title}\n\n> Document généré par \`scripts/network-franchise-docs.mjs\` depuis le protocole ${PROTOCOL.code} `+
  `v${PROTOCOL.version} (parcours « ${T.label} »). Ne pas le modifier à la main : modifier le protocole puis régénérer.\n`;
 const num=v=>String(v).replace('.',',');
@@ -28,10 +28,10 @@ function manual(){
  L.push('## Déroulé de la journée','',
   '1. **Avant le premier bilan** : contrôle de la valise dans PULSE Réseau (`/reseau/`, carte « Valise du jour »). Sans contrôle conforme, les bilans du jour ne peuvent pas être transmis.',
   '2. **Accueil** : dans la consultation iPad (`/consultation/`), nouveau patient, parcours « '+T.label+' ».',
-  '3. **Consentement et questionnaire** : l’iPad est remis au patient (consentement '+CONSENT.version+', puis questionnaires).',
+  '3. **Consentement et questionnaire** : le patient les remplit sur son téléphone avec le QR code PULSE (consentement '+CONSENT.version+', puis questionnaires), en salle d’attente, avant les tests. Ce temps ne compte pas dans la durée du bilan.',
   '4. **Questions de sécurité** (ci-dessous), puis les stations dans l’ordre.',
   '5. **Transmission** : dans PULSE Réseau, le bilan terminé apparaît « À transmettre ». Cocher l’attestation, transmettre.',
-  '6. **Visio** : gardez PULSE Réseau ouvert. Quand le référent appelle, « Rejoindre la visio » apparaît sur le bilan. iPad face au patient.',
+  '6. **Visio, si le client l’a choisie** : gardez PULSE Réseau ouvert. Quand le référent appelle, « Rejoindre la visio » apparaît sur le bilan. iPad face au patient.',
   '7. **Décision du référent** : validé (le rapport peut être remis), reprise demandée (refaire les étapes indiquées puis retransmettre) ou orientation vers un médecin (le rapport n’est pas remis).','');
  L.push('### Attestation à la transmission','',`> ${REMOTE_REVIEW_ATTESTATION}`,'');
  L.push('### Décisions possibles du référent','',...REVIEW_DECISIONS.map(([,l,h])=>`- **${l}** : ${h}`),'');

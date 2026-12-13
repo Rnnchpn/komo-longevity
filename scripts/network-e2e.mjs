@@ -16,6 +16,8 @@ import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {PROTOCOL,stepsForTrack} from '../pulse-v14-src/motion-protocol.mjs?v=20261203-consultation-3d';
 import {INTAKE_GROUPS} from '../pulse-v14-src/motion-engine/intake-model.mjs?v=20261203-consultation-3d';
+import {NETWORK_STANDARD,VALISE_KEYS} from '../pulse-v14-src/reseau/network-model.mjs?v=20261203-consultation-3d';
+const NSTEPS=stepsForTrack(NETWORK_STANDARD.track).length;
 
 const DB=process.env.NETWORK_E2E_DATABASE_URL;
 if(!DB){console.error('NETWORK_E2E_DATABASE_URL requis (base PostgreSQL jetable et vide).');process.exit(2);}
@@ -48,7 +50,7 @@ const PATIENT='00000000-0000-4000-8000-00000000e001',SESSION='00000000-0000-4000
 // incohérent (contrôle de plausibilité) et écart gauche/droite en préhension.
 function seededProgress(){
  const at=new Date().toISOString(),results={};
- for(const step of stepsForTrack('locomotor_longevity')){
+ for(const step of stepsForTrack(NETWORK_STANDARD.track)){
   const fields={};
   for(const f of step.fields||[])if(!f.optional)fields[f.key]=Math.round((f.min+(f.max-f.min)*0.3)*10)/10;
   if(step.id==='anthropometry')Object.assign(fields,{body_mass_kg:68,height_cm:166});
@@ -64,7 +66,7 @@ function seededProgress(){
  const answers={};
  for(const g of INTAKE_GROUPS)for(const q of g.questions||[])if(q.options?.length)answers[q.id]=q.options[Math.min(1,q.options.length-1)][0];
  return {kind:'physical_consultation',safety_confirmed:true,
-  protocol:{code:PROTOCOL.code,version:PROTOCOL.version,track:'locomotor_longevity'},results,questionnaire:{answers}};
+  protocol:{code:PROTOCOL.code,version:PROTOCOL.version,track:NETWORK_STANDARD.track},results,questionnaire:{answers}};
 }
 
 async function setupDatabase(){
@@ -226,13 +228,13 @@ try{
   await login(op,'operateur@cercle.test');
   assert(op.url().endsWith('#/centre'),'route '+op.url());
   const t=await text(op);
-  for(const s of ['Cercle Paris — Saint-Germain','En formation','0 / 5','À contrôler','Longévité locomotrice'])assert(t.includes(s),'absent : '+s);
+  for(const s of ['Cercle Paris — Saint-Germain','En formation','0 / 5','À contrôler','KŌMØ 20'])assert(t.includes(s),'absent : '+s);
   assert(!(await op.locator('a[href="#/revue"]').count()),'pas d’accès revue pour l’opérateur');
  });
  await step('contrôle de la valise : non conforme puis conforme',async()=>{
   await op.getByRole('button',{name:'Contrôler'}).click();
   const boxes=op.locator('[data-item]');
-  assert(await boxes.count()===9,'9 points de contrôle');
+  assert(await boxes.count()===VALISE_KEYS.length,VALISE_KEYS.length+' points de contrôle');
   for(let i=0;i<8;i++)await boxes.nth(i).check();
   await op.getByRole('button',{name:'Enregistrer le contrôle'}).click();
   await op.locator('#kitCard >> text=Non conforme').waitFor();
@@ -246,7 +248,7 @@ try{
   await finishBilan();
   await op.locator('[data-session] >> text=À transmettre').waitFor({timeout:15000});
   const t=await text(op);
-  assert(t.includes('13 / 13 étapes réalisées'),'complétude');
+  assert(t.includes(`${NSTEPS} / ${NSTEPS} étapes réalisées`),'complétude');
   assert(t.includes('Le référent verra'),'points à revoir annoncés');
   assert(await op.locator('[data-submit]').isDisabled(),'transmission bloquée sans attestation');
  });
@@ -260,14 +262,14 @@ try{
   await ref.click('a[href="#/revue"]');
   await ref.locator('a.item',{hasText:'Saint-Germain'}).waitFor({timeout:15000});
   const t=await text(ref);
-  assert(t.includes('Supervisé')&&t.includes('13 / 13'),'mode et complétude');
+  assert(t.includes('Supervisé')&&t.includes(`${NSTEPS} / ${NSTEPS}`),'mode et complétude');
   assert(!t.includes('Camille'),'pas de nom de patient dans la file');
  });
  await step('dossier complet : identité, mesures, points à vérifier, questionnaire',async()=>{
   await ref.locator('a.item',{hasText:'Saint-Germain'}).click();
   await ref.waitForSelector('#decisionCard');
   const t=await text(ref);
-  for(const s of ['Camille Fictive','65 ans','Femme','Dossier fictif','13 / 13 étapes réalisées','VALD confirmé','écart gauche/droite','SARC-F','Marche 4 m'])
+  for(const s of ['Camille Fictive','65 ans','Femme','Dossier fictif',`${NSTEPS} / ${NSTEPS} étapes réalisées`,'VALD confirmé','écart gauche/droite','SARC-F','Marche 4 m'])
    assert(t.includes(s),'absent : '+s);
   assert(await ref.locator('.step.flagged').count()>0,'mesure signalée');
  });

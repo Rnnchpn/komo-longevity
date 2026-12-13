@@ -1,6 +1,6 @@
 # Certification des opérateurs du réseau
 
-07/12/2026 · S’applique à tout opérateur qui réalise le bilan standard (« Longévité locomotrice ») dans un centre du réseau. Les nombres sont réglés par réseau dans PULSE : bilans supervisés (`supervised_bilans_required`, 5 par défaut) et durée de validité (`certification_months`, 12 par défaut).
+07/12/2026 · S’applique à tout opérateur qui réalise le bilan standard (« KŌMØ 20 ») dans un centre du réseau. Les nombres sont réglés par réseau dans PULSE : bilans supervisés (`supervised_bilans_required`, 5 par défaut) et durée de validité (`certification_months`, 12 par défaut).
 
 ## Les étapes
 

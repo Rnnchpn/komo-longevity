@@ -24,7 +24,7 @@ const PROTOCOL_STAMP={id:SPEC.protocol.id,version:SPEC.protocol.version,code:SPE
  mode:SPEC.protocol.mode,device_set:SPEC.protocol.device_set,test_order:STEPS};
 function protocolStampForTrack(track:string){
  const included=(SPEC.steps as any[]).filter(x=>!Array.isArray(x.tracks)||x.tracks.includes(track)).map(x=>x.id);
- const deviceSet=track==='locomotor_longevity'?['dynamo_plus','forcedecks_mini','stopwatch','tape']:PROTOCOL_STAMP.device_set;
+ const deviceSet=track==='locomotor_longevity'||track==='komo20'?['dynamo_plus','forcedecks_mini','stopwatch','tape']:PROTOCOL_STAMP.device_set;
  return {...PROTOCOL_STAMP,device_set:deviceSet,test_order:included};
 }
 type FieldSpec={key:string;min:number;max:number;decimals:number;optional?:boolean};

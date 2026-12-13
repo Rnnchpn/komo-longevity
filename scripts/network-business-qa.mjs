@@ -16,6 +16,7 @@ test('the 20-minute bilan lasts 20 minutes and uses only existing steps of the v
  assert.equal(total,M.BILAN_20.minutes);
  assert.equal(M.BILAN_20.minutes,20);
  const valise=new Set(stepsForTrack('locomotor_longevity').map(s=>s.id));
+ assert.deepEqual(M.BILAN_20.segments.flatMap(s=>s.steps),stepsForTrack('komo20').map(s=>s.id),'same steps, same order as the PULSE track');
  const used=M.BILAN_20.segments.flatMap(s=>s.steps);
  assert.equal(used.length,7);
  for(const id of used){assert.ok(stepById(id),id+' exists');assert.ok(valise.has(id),id+' is done with the valise');}

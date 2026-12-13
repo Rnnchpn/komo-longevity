@@ -53,10 +53,10 @@ create function nt.progress(track text, version text, safety boolean) returns js
     'questionnaire', jsonb_build_object('answers', jsonb_build_object('goal', 'walk')))
 $$;
 insert into public.pulse_motion_live_sessions (id, organization_id, patient_id, operator_user_id, display_code, status, progress) values
-  ('00000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-00000000aa03', '100001', 'active', nt.progress('locomotor_longevity', '3.0.0', true)),
+  ('00000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-00000000aa03', '100001', 'active', nt.progress('komo20', '3.0.0', true)),
   ('00000000-0000-0000-0000-0000000000f2', '00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-00000000aa03', '100002', 'active', nt.progress('longevity', '3.0.0', true)),
-  ('00000000-0000-0000-0000-0000000000f3', '00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-00000000aa03', '100003', 'active', nt.progress('locomotor_longevity', '3.0.0', true)),
-  ('00000000-0000-0000-0000-0000000000f5', '00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-00000000aa03', '100005', 'active', nt.progress('locomotor_longevity', '3.0.0', false));
+  ('00000000-0000-0000-0000-0000000000f3', '00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-00000000aa03', '100003', 'active', nt.progress('komo20', '3.0.0', true)),
+  ('00000000-0000-0000-0000-0000000000f5', '00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-00000000aa03', '100005', 'active', nt.progress('komo20', '3.0.0', false));
 
 insert into public.care_networks (id, slug, name) values ('00000000-0000-0000-0000-0000000000c1', 'reseau-test', 'Réseau Test');
 insert into public.care_network_centers (network_id, organization_id) values
@@ -117,7 +117,7 @@ select nt.expect_fail('valise check with a non-boolean answer refused',
 select nt.check('incomplete valise check is recorded as failed',
   (select public.network_kit_check_save('00000000-0000-0000-0000-0000000000d1',
      '{"forcedecks_zero": true, "forcedecks_mass_check": true, "dynamo_ready": true, "vald_apps": true, "walkway_4m": false,
-       "chair_table": true, "photo_setup": true, "ipad_visio": true, "safety_zone": true}') ->> 'passed') = 'false');
+       "chair_table": true, "ipad_visio": true, "safety_zone": true}') ->> 'passed') = 'false');
 
 select nt.as_user('00000000-0000-0000-0000-00000000aa05');
 select nt.expect_fail('member of a centre outside the network cannot check this valise',
@@ -127,7 +127,7 @@ select nt.as_user('00000000-0000-0000-0000-00000000aa03');
 select nt.check('complete valise check passes',
   (select public.network_kit_check_save('00000000-0000-0000-0000-0000000000d1',
      '{"forcedecks_zero": true, "forcedecks_mass_check": true, "dynamo_ready": true, "vald_apps": true, "walkway_4m": true,
-       "chair_table": true, "photo_setup": true, "ipad_visio": true, "safety_zone": true}') ->> 'passed') = 'true');
+       "chair_table": true, "ipad_visio": true, "safety_zone": true}') ->> 'passed') = 'true');
 select nt.expect_fail('a valise check made after the bilan does not cover it',
   $q$select public.network_review_submit('00000000-0000-0000-0000-0000000000f1', '{}', true)$q$, 'kit_check_missing');
 
@@ -271,8 +271,8 @@ select nt.check('certification expires in about 12 months',
   (select expires_at between now() + interval '11 months' and now() + interval '13 months'
    from public.network_operator_certifications where user_id = '00000000-0000-0000-0000-00000000aa03'));
 insert into public.pulse_motion_live_sessions (id, organization_id, patient_id, operator_user_id, display_code, status, progress, completed_at) values
-  ('00000000-0000-0000-0000-0000000000f6', '00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-00000000aa03', '100006', 'completed', nt.progress('locomotor_longevity', '3.0.0', true), now()),
-  ('00000000-0000-0000-0000-0000000000f7', '00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-00000000aa03', '100007', 'completed', nt.progress('locomotor_longevity', '3.0.0', true), now());
+  ('00000000-0000-0000-0000-0000000000f6', '00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-00000000aa03', '100006', 'completed', nt.progress('komo20', '3.0.0', true), now()),
+  ('00000000-0000-0000-0000-0000000000f7', '00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-00000000aa03', '100007', 'completed', nt.progress('komo20', '3.0.0', true), now());
 set role authenticated;
 select nt.as_user('00000000-0000-0000-0000-00000000aa03');
 select nt.check('certified operator transmits in certified mode',

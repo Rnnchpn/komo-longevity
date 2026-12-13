@@ -13,12 +13,15 @@ const root=process.cwd(),read=p=>readFile(join(root,p),'utf8');
 
 // 1. Protocole v3 : parcours, étapes, animations.
 assert.equal(PROTOCOL.code,'KOMO_MOTION_V3');
-assert.deepEqual(TRACK_IDS,['longevity','locomotor_longevity','performance','complete']);
+assert.deepEqual(TRACK_IDS,['longevity','locomotor_longevity','komo20','performance','complete']);
 assert.equal(STEPS.length,24);
 assert.equal(stepsForTrack('complete').length,23);
 assert.equal(stepsForTrack('longevity').length,15);
 assert.equal(stepsForTrack('performance').length,13);
 assert.equal(stepsForTrack('locomotor_longevity').length,13);
+// KŌMØ 20 (07/12/2026) : 7 étapes de la longévité locomotrice, sans nouvelle mesure.
+assert.deepEqual(stepsForTrack('komo20').map(s=>s.id),['dynamo_grip','dynamo_knee_ext','anthropometry','fd_sts','unipodal_left','unipodal_right','gait_4m']);
+assert.ok(stepsForTrack('komo20').every(s=>s.tracks.includes('locomotor_longevity')),'KŌMØ 20 est un sous-ensemble de la valise');
 for(const s of STEPS){
  assert.ok(Array.isArray(s.tracks)&&s.tracks.length&&s.tracks.every(t=>TRACKS[t]),'parcours de '+s.id);
  if(s.id==='posture_photography')assert.deepEqual(s.tracks,['locomotor_longevity']);

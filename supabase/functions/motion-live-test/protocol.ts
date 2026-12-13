@@ -24,7 +24,8 @@ export const SPEC:any={
     "longevity",
     "performance",
     "complete",
-    "locomotor_longevity"
+    "locomotor_longevity",
+    "komo20"
    ],
    "fields": [
     {
@@ -54,7 +55,8 @@ export const SPEC:any={
     "longevity",
     "performance",
     "complete",
-    "locomotor_longevity"
+    "locomotor_longevity",
+    "komo20"
    ],
    "fields": [
     {
@@ -432,7 +434,8 @@ export const SPEC:any={
     "longevity",
     "performance",
     "complete",
-    "locomotor_longevity"
+    "locomotor_longevity",
+    "komo20"
    ],
    "fields": [
     {
@@ -552,7 +555,8 @@ export const SPEC:any={
    "tracks": [
     "longevity",
     "complete",
-    "locomotor_longevity"
+    "locomotor_longevity",
+    "komo20"
    ],
    "fields": [
     {
@@ -586,7 +590,8 @@ export const SPEC:any={
    "tracks": [
     "longevity",
     "complete",
-    "locomotor_longevity"
+    "locomotor_longevity",
+    "komo20"
    ],
    "fields": [
     {
@@ -628,7 +633,8 @@ export const SPEC:any={
    "tracks": [
     "longevity",
     "complete",
-    "locomotor_longevity"
+    "locomotor_longevity",
+    "komo20"
    ],
    "fields": [
     {
@@ -776,7 +782,8 @@ export const SPEC:any={
    "tracks": [
     "longevity",
     "complete",
-    "locomotor_longevity"
+    "locomotor_longevity",
+    "komo20"
    ],
    "fields": [
     {
@@ -963,6 +970,7 @@ export const SPEC:any={
  "tracks": [
   "longevity",
   "locomotor_longevity",
+  "komo20",
   "performance",
   "complete"
  ]

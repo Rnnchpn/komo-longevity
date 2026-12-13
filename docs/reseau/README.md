@@ -12,7 +12,7 @@ La valise KŌMØ se franchise. Dans chaque centre, **un opérateur formé et cer
 
 Le propriétaire du réseau (Xavier) suit chaque centre avec des indicateurs agrégés, sans jamais voir un dossier patient.
 
-Le bilan standard est le parcours **« Longévité locomotrice »** du protocole KŌMØ Motion v3.0.0 : 13 étapes, ≈ 75–90 min. Il n’utilise ni HumanTrak ni sauts, ce qui le fait tenir dans une valise. Les autres documents :
+Le bilan standard est le parcours **« KŌMØ 20 »** du protocole KŌMØ Motion v3.0.0 : 7 étapes, ≈ 20 min, sans HumanTrak ni sauts, ce qui le fait tenir dans une valise. Le parcours « Longévité locomotrice » (13 étapes, 75 à 90 min) reste la consultation complète de Renan. Les autres documents :
 
 | Document | Contenu | Source |
 |---|---|---|
@@ -25,7 +25,7 @@ Pour régénérer après un changement de protocole : `node scripts/network-fran
 
 ## Le bilan de 20 minutes (KŌMØ 20)
 
-Le plan d’affaires du 07/12/2026 vise un bilan plus court, vendu au plus grand nombre : 7 étapes du parcours ci-dessus (masse et taille, lever de chaise, appui sur un pied, préhension, extension du genou, marche 4 m), environ 20 minutes, questionnaire rempli avant la visite. La visio avec le référent devient une option payante ; la revue à distance reste un contrôle qualité de chaque bilan. Le parcours « KŌMØ 20 » n’existe pas encore dans PULSE : il faut l’ajouter au protocole, à la fonction serveur de la consultation et au standard du réseau.
+Le plan d’affaires du 07/12/2026 vise un bilan plus court, vendu au plus grand nombre : 7 étapes du parcours ci-dessus (masse et taille, lever de chaise, appui sur un pied, préhension, extension du genou, marche 4 m), environ 20 minutes, questionnaire rempli avant la visite. La visio avec le référent devient une option payante ; la revue à distance reste un contrôle qualité de chaque bilan. Le parcours `komo20` est dans le protocole, sa copie serveur, la consultation iPad (essais DynaMo raccourcis, textes d’installation propres au parcours), le rapport et le standard du réseau (migration, contrôle de valise V2 sans la photographie posturale). La fonction serveur `motion-live-test` doit être redéployée pour qu’une consultation puisse le choisir : changement de production, à décider.
 
 ## Qui fait quoi
 
@@ -39,8 +39,8 @@ Un réseau peut avoir **plusieurs référents**. Ce sera nécessaire à 15 centr
 
 ## Le circuit d’un bilan
 
-1. **Contrôle de la valise** (9 points), dans PULSE Réseau, avant le premier bilan du jour.
-2. **Bilan** dans la consultation iPad existante, parcours « Longévité locomotrice » : consentement, questionnaire, questions de sécurité, 4 stations.
+1. **Contrôle de la valise** (8 points), dans PULSE Réseau, avant le premier bilan du jour.
+2. **Bilan** dans la consultation iPad existante, parcours « KŌMØ 20 » : consentement et questionnaire sur le téléphone du client (QR code), questions de sécurité, 3 stations.
 3. **Transmission** au référent par l’opérateur qui a fait le bilan. La base de données refuse la transmission si l’une de ces conditions manque :
    - bilan terminé ;
    - parcours standard du réseau et version actuelle du protocole ;
