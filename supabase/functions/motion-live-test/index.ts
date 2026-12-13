@@ -887,13 +887,16 @@ Deno.serve(async(req:Request)=>{
     const checked=validateInstrumented(step,e.fields);
     if(!checked)return bad(step,"invalid_fields");
     const vf=STEP_SPEC[step]?.value_field,main=vf?checked.fields[vf]:undefined;
-    const photo=COMPLEMENTS.includes(step);
+    // Compléments : photo de profil (posture_photo) ou vidéo de marche analysée sur l'iPad (video_gait, 13/12/2026) ;
+    // ni la photo ni la vidéo ne sont conservées, seules les mesures le sont.
+    const video=step==="video_gait",photo=COMPLEMENTS.includes(step)&&!video;
     results[step]={status:"done",fields:checked.fields,derived:checked.derived,
       ...(STEP_SPEC[step]?.method?{method:STEP_SPEC[step].method}:{}),
       ...(typeof main==="number"?{value:main,unit:"seconds"}:{}),
       // origin "vald_api" : valeur reçue de la synchronisation VALD puis validée par le praticien.
-      source:photo?"photo_measurement":e.origin==="vald_api"?"vald_api_confirmed":"operator_manual_entry",entry_mode:photo?"photo_measurement":mode,
-      ...(photo?{photo_retained:false}:{}),...stamp,note,recorded_at:at};
+      source:video?"video_measurement":photo?"photo_measurement":e.origin==="vald_api"?"vald_api_confirmed":"operator_manual_entry",
+      entry_mode:video?"video_measurement":photo?"photo_measurement":mode,
+      ...(photo?{photo_retained:false}:{}),...(video?{video_retained:false}:{}),...stamp,note,recorded_at:at};
    }else if(LIMITS[step]){
     const def=LIMITS[step],value=e.value;
     if(typeof value!=="number"||!Number.isFinite(value)||value<0||value>def.max||

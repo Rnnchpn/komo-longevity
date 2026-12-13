@@ -235,14 +235,15 @@ try{
   await op.getByRole('button',{name:'Contrôler'}).click();
   const boxes=op.locator('[data-item]');
   assert(await boxes.count()===VALISE_KEYS.length,VALISE_KEYS.length+' points de contrôle');
-  for(let i=0;i<8;i++)await boxes.nth(i).check();
+  // Un point manquant : non conforme (la liste suit la valise KŌMØ 20, 8 points au 13/12/2026).
+  for(let i=0;i<VALISE_KEYS.length-1;i++)await boxes.nth(i).check();
   await op.getByRole('button',{name:'Enregistrer le contrôle'}).click();
-  await op.locator('#kitCard >> text=Non conforme').waitFor();
+  await op.locator('#kitCard .chip.bad',{hasText:'Non conforme'}).waitFor();
   await op.getByRole('button',{name:'Contrôler'}).click();
-  for(let i=0;i<9;i++)await boxes.nth(i).check();
+  for(let i=0;i<VALISE_KEYS.length;i++)await boxes.nth(i).check();
   await snap(op,'centre-controle-valise');
   await op.getByRole('button',{name:'Enregistrer le contrôle'}).click();
-  await op.locator('#kitCard >> text=Conforme').waitFor();
+  await op.locator('#kitCard .chip.ok',{hasText:'Conforme'}).waitFor();
  });
  await step('le bilan terminé dans la consultation apparaît « à transmettre », avec ses points à revoir',async()=>{
   await finishBilan();

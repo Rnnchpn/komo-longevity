@@ -1,0 +1,82 @@
+name: KŌMØ Marche vidéo CI
+
+# Analyse vidéo de la marche sur iPad à 3,2 m (13/12/2026). Tests seulement : aucun déploiement, aucun secret,
+# aucun appel à Supabase (le serveur est simulé dans le navigateur de test).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pulse-v14-src/marche/**'
+      - 'pulse-v14-src/motion-engine/gait-*.mjs'
+      - 'pulse-v14-src/motion-engine/pose-engine.js'
+      - 'pulse-v14-src/motion-protocol.mjs'
+      - 'pulse-v14-src/consultation/studio.js'
+      - 'supabase/functions/motion-live-test/**'
+      - 'scripts/gait-video-*.mjs'
+      - 'scripts/motion-protocol-sync.mjs'
+      - 'docs/marche-video/**'
+      - '.github/workflows/gait-video-ci.yml'
+  pull_request:
+    paths:
+      - 'pulse-v14-src/marche/**'
+      - 'pulse-v14-src/motion-engine/gait-*.mjs'
+      - 'pulse-v14-src/motion-engine/pose-engine.js'
+      - 'pulse-v14-src/motion-protocol.mjs'
+      - 'pulse-v14-src/consultation/studio.js'
+      - 'supabase/functions/motion-live-test/**'
+      - 'scripts/gait-video-*.mjs'
+      - 'scripts/motion-protocol-sync.mjs'
+      - 'docs/marche-video/**'
+      - '.github/workflows/gait-video-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gait-video-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  engine:
+    name: Moteur, protocole, version unique
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Moteur de marche — 14 tests sur marches simulées
+        run: node --test scripts/gait-video-qa.mjs
+      - name: Protocole — copie serveur synchronisée
+        run: node scripts/motion-protocol-sync.mjs --check
+      - name: Consultation iPad — protocole et serveur
+        run: node scripts/pulse-consultation-ipad-qa-20261202.mjs
+      - name: PULSE v14 — étiquette unique, aucun orphelin
+        run: node scripts/pulse-v14-release.mjs --check
+
+  page:
+    name: Page iPad dans Chromium (vraie vidéo, repères, analyse, export)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright et Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Parcours complet
+        env:
+          GAIT_PAGE_QA_OUT: ${{ runner.temp }}/gait-video-page
+        run: node scripts/gait-video-page-qa.mjs
+      - name: Captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gait-video-page-captures
+          path: ${{ runner.temp }}/gait-video-page
+          if-no-files-found: ignore
+          retention-days: 7

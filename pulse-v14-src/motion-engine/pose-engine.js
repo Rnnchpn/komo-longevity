@@ -85,3 +85,5 @@ export async function createPoseEngine(video,canvas,onFrame,onFailure,options={}
   stop(){running=false;cancelAnimationFrame(raf);const c=canvas.getContext('2d');c?.clearRect(0,0,canvas.width,canvas.height);}
  };
 }
+// Analyse vidéo de la marche (marche/, 13/12/2026) : même détecteur, appelé image par image sur une vidéo enregistrée.
+export {model as loadPoseLandmarker};

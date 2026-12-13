@@ -599,6 +599,17 @@ function bindPosturePhotoInputs(step,e,box){
 }
 window.addEventListener('pagehide',()=>clearPosturePhotos());
 
+// Analyse vidéo de la marche (page marche/, 13/12/2026) : le contexte passe dans le fragment (#), jamais au serveur.
+// La taille vient du poids-taille saisi (enregistré ou en cours) ; elle sert d'échelle de contrôle.
+function marcheHref(){
+ const c=C(),p=c.patient,age=ageOf(p),code=codeOf(p);
+ const saved=resultsOf(c.room).anthropometry?.fields?.height_cm,draft=parseNum(c.draft?.anthropometry?.fields?.height_cm);
+ const h=finite(saved)?saved:finite(draft)?draft:null;
+ const q=new URLSearchParams({session:c.room.id,org:S.org?.id||''});
+ if(code)q.set('code',code);if(age!==null)q.set('age',String(age));
+ if(['male','female'].includes(p?.sex_at_birth))q.set('sex',p.sex_at_birth);if(h!==null&&h>=100&&h<=230)q.set('h',String(h));
+ return '../marche/#'+q.toString();
+}
 function entryPanel(step,e){
  const box=$('#entry');clearTimers();
  const fields=step.fields||[];
@@ -607,7 +618,7 @@ function entryPanel(step,e){
  const unitMarkup=step.dynamo?`<div class="unit-toggle">Écran DynaMo en <button data-unit="N" aria-pressed="${dynUnit==='N'}">N</button><button data-unit="kg" aria-pressed="${dynUnit==='kg'}">kg</button></div>`:'';
  let tool='';
  if(step.posturePhoto)tool=posturePhotoMarkup();
- if(step.walkway)tool=`<div class="chrono"><div class="t num" id="chT">0,00<small> s</small></div><div class="row2"><button class="btn go" id="chGo">Départ</button><button class="btn quiet go" id="chStop" disabled>Arrivée</button></div><div style="color:var(--muted);font-size:13px;text-align:center">Remplit le passage 1 puis le passage 2</div></div>`;
+ if(step.walkway)tool=`<div class="chrono"><div class="t num" id="chT">0,00<small> s</small></div><div class="row2"><button class="btn go" id="chGo">Départ</button><button class="btn quiet go" id="chStop" disabled>Arrivée</button></div><div style="color:var(--muted);font-size:13px;text-align:center">Remplit le passage 1 puis le passage 2</div><a class="btn quiet" id="chVideo" href="${esc(marcheHref())}">Analyse vidéo de la marche · iPad à 3,2 m</a></div>`;
  if(step.holdTimer)tool=`<div class="chrono"><div class="t num" id="hT">0,0<small> / 30 s</small></div><div class="meter"><i id="hM" style="width:0"></i></div><div class="row2"><button class="btn go" id="hGo">Départ · pied levé</button><button class="btn quiet go" id="hStop" disabled>Pied posé</button></div><div style="color:var(--muted);font-size:13px;text-align:center" id="hInfo">Meilleur de 2 essais retenu</div></div>`;
  if(step.kind==='count')tool=`<div class="chrono"><div class="t num" id="cT">30<small> s</small></div><button class="btn tap" id="cTap" disabled>+1 lever</button><div class="row2"><button class="btn quiet" id="cGo">Chrono 30 s</button><button class="btn quiet" id="cReset">Remettre à 0</button></div><div style="color:var(--muted);font-size:13px;text-align:center">Avec HumanTrak : saisis le nombre affiché. Sinon, chrono et +1 à chaque lever complet.</div></div>`;
  const valTile=(key,label,unit,opt,vald)=>{const v=key==='__count'?e.value:e.fields[key];const on=e.focus===key;

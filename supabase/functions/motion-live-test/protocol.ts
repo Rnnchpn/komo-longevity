@@ -956,6 +956,149 @@ export const SPEC:any={
      ]
     }
    ]
+  },
+  {
+   "id": "video_gait",
+   "kind": "fields",
+   "duration": 0,
+   "fields": [
+    {
+     "key": "vg_speed_ms",
+     "min": 0.1,
+     "max": 3,
+     "decimals": 2
+    },
+    {
+     "key": "vg_cadence_spm",
+     "min": 30,
+     "max": 200,
+     "decimals": 1
+    },
+    {
+     "key": "vg_step_left_cm",
+     "min": 10,
+     "max": 150,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_step_right_cm",
+     "min": 10,
+     "max": 150,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_stride_time_s",
+     "min": 0.5,
+     "max": 3,
+     "decimals": 2,
+     "optional": true
+    },
+    {
+     "key": "vg_stance_left_pct",
+     "min": 40,
+     "max": 90,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_stance_right_pct",
+     "min": 40,
+     "max": 90,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_double_support_pct",
+     "min": 0,
+     "max": 70,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_stride_cv_pct",
+     "min": 0,
+     "max": 40,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_knee_swing_left_deg",
+     "min": 0,
+     "max": 100,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_knee_swing_right_deg",
+     "min": 0,
+     "max": 100,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_hip_ext_left_deg",
+     "min": -30,
+     "max": 45,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_hip_ext_right_deg",
+     "min": -30,
+     "max": 45,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_trunk_lean_deg",
+     "min": -30,
+     "max": 45,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_arm_swing_left_deg",
+     "min": 0,
+     "max": 120,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_arm_swing_right_deg",
+     "min": 0,
+     "max": 120,
+     "decimals": 1,
+     "optional": true
+    },
+    {
+     "key": "vg_cycles",
+     "min": 0,
+     "max": 200,
+     "decimals": 0,
+     "optional": true
+    }
+   ],
+   "choices": [
+    {
+     "key": "vg_quality",
+     "options": [
+      "good",
+      "acceptable",
+      "insufficient"
+     ]
+    },
+    {
+     "key": "vg_calibration",
+     "options": [
+      "markers",
+      "height",
+      "fov"
+     ]
+    }
+   ],
+   "method": "VIDEO_GAIT_SAGITTAL_3M2_V1"
   }
  ],
  "skip_reasons": [

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111A17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KŌMØ Marche">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>KŌMØ Pulse — Analyse vidéo de la marche</title>
+  <link rel="icon" href="../icon-motion.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icon-motion.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./marche.css?v=20261203-consultation-3d">
+</head>
+<body>
+  <header class="top">
+    <div class="mark">KŌMØ<small>PULSE · MARCHE</small></div>
+    <div class="grow"></div>
+    <div class="who" id="who" hidden></div>
+    <a class="back" id="backLink" href="../consultation/" hidden>Retour à la consultation</a>
+  </header>
+
+  <main id="app">
+    <!-- 1. Installation et patient -->
+    <section id="s-setup" class="screen">
+      <div class="intro">
+        <p class="kicker">Analyse vidéo de la marche et de la posture</p>
+        <h1>Filmer de profil, à 3,2 m</h1>
+        <p class="lede">L’iPad filme le patient qui marche de profil. PULSE repère les points du corps image par image, sur l’iPad, puis calcule la vitesse, la cadence, les pas, les temps d’appui, les angles du genou, de la hanche et de la cheville, et la posture en marchant. <strong>La vidéo ne quitte pas l’iPad et n’est pas conservée.</strong></p>
+      </div>
+
+      <div class="setup-grid">
+        <figure class="plan" aria-labelledby="planCap">
+          <svg viewBox="0 0 640 330" role="img" aria-label="Plan de l’installation vu de dessus">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+            </defs>
+            <g class="fov"><path d="M320 290 L70 60 L570 60 Z"/></g>
+            <line class="walk" x1="20" y1="60" x2="620" y2="60"/>
+            <text class="t-s" x="24" y="44">2 m d’élan</text>
+            <text class="t-s" x="616" y="44" text-anchor="end">2 m d’élan</text>
+            <line class="mk" x1="170" y1="50" x2="170" y2="70"/><line class="mk" x1="470" y1="50" x2="470" y2="70"/>
+            <text class="t-m" x="170" y="92" text-anchor="middle">Repère A</text><text class="t-m" x="470" y="92" text-anchor="middle">Repère B</text>
+            <line class="dim" x1="170" y1="112" x2="470" y2="112" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <text class="t-v" x="320" y="106" text-anchor="middle">3,00 m</text>
+            <line class="dim" x1="320" y1="70" x2="320" y2="268" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <text class="t-v" x="332" y="190">3,20 m</text>
+            <text class="t-s" x="332" y="208">objectif → ligne de marche</text>
+            <rect class="ipad" x="290" y="272" width="60" height="22" rx="4"/>
+            <text class="t-m" x="320" y="318" text-anchor="middle">iPad à l’horizontale · objectif à ≈ 95 cm</text>
+            <path class="walker" d="M120 34 h60" marker-end="url(#arr)"/><path class="walker" d="M520 34 h-60" marker-end="url(#arr)"/>
+            <text class="t-s" x="320" y="30" text-anchor="middle">champ filmé ≈ 4 m</text>
+          </svg>
+          <figcaption id="planCap">Vue de dessus. Le patient marche sur la ligne de scotch, dans les deux sens, en démarrant et en s’arrêtant hors du champ.</figcaption>
+        </figure>
+
+        <div class="checklist">
+          <h2>Installation · 3 minutes</h2>
+          <ol>
+            <li><b>Ligne de marche</b> : une bande de scotch au sol, 8 m de long, droite.</li>
+            <li><b>Deux repères</b> sur la ligne, à <b>3,00 m</b> l’un de l’autre, centrés face à l’iPad.</li>
+            <li><b>iPad à 3,2 m</b> de la ligne, perpendiculaire, sur pied, <b>à l’horizontale</b>, objectif à hauteur de hanche (≈ 95 cm), bien droit. Zoom 1× (jamais 0,5×).</li>
+            <li><b>Patient</b> : short ou vêtements près du corps, chevilles visibles, chaussage habituel (le même à chaque bilan).</li>
+            <li><b>Lumière</b> franche, fond uni, personne d’autre dans le champ.</li>
+            <li><b>Séquence</b> : 3 s debout de profil au milieu (posture), puis <b>6 passages</b> (3 aller, 3 retour) à allure habituelle, demi-tour hors du champ.</li>
+          </ol>
+        </div>
+      </div>
+
+      <form class="patient" id="patientForm" autocomplete="off">
+        <h2>Patient</h2>
+        <div class="row">
+          <label>Code patient<input id="pCode" name="code" placeholder="ABC-123456-01" maxlength="20" autocapitalize="characters"></label>
+          <label>Âge<input id="pAge" name="age" inputmode="numeric" maxlength="3" placeholder="ans"></label>
+          <label>Sexe<select id="pSex" name="sex"><option value="">—</option><option value="female">Femme</option><option value="male">Homme</option></select></label>
+          <label>Taille<input id="pHeight" name="height" inputmode="decimal" maxlength="5" placeholder="cm"></label>
+        </div>
+        <p class="hint">La taille sert à contrôler l’échelle ; l’âge et le sexe, à situer la vitesse par rapport aux repères publiés. Rien n’est envoyé tant que tu n’enregistres pas dans la consultation.</p>
+      </form>
+
+      <div class="actions">
+        <button class="btn go" id="goCamera" type="button">Filmer avec l’iPad</button>
+        <label class="btn quiet" id="goImport">Importer une vidéo<input type="file" id="fileInput" accept="video/*" hidden></label>
+        <button class="btn quiet" id="goDemo" type="button">Démonstration (marche simulée)</button>
+      </div>
+      <p class="hint">Conseil : l’app Appareil photo de l’iPad réglée en 1080p à 60 i/s donne la vidéo la plus nette ; importe-la ensuite ici.</p>
+    </section>
+
+    <!-- 2. Caméra -->
+    <section id="s-camera" class="screen" hidden>
+      <div class="stage">
+        <video id="live" playsinline muted autoplay></video>
+        <canvas id="liveOverlay"></canvas>
+        <div class="chips">
+          <span class="chip" id="chipRes">Caméra…</span>
+          <span class="chip" id="chipBody">Corps entier : —</span>
+          <span class="chip rec" id="chipRec" hidden>● 00:00</span>
+        </div>
+      </div>
+      <div class="cam-bar">
+        <button class="btn quiet" id="camBack" type="button">Annuler</button>
+        <p class="hint grow" id="camHint">Vérifie que le patient est entier dans l’image, des oreilles aux pieds, au milieu du champ.</p>
+        <button class="btn go" id="recBtn" type="button" disabled>Démarrer l’enregistrement</button>
+      </div>
+    </section>
+
+    <!-- 3. Repères au sol -->
+    <section id="s-calib" class="screen" hidden>
+      <div class="calib-head">
+        <h2>Pointe les deux repères au sol</h2>
+        <p class="hint" id="calibHint">Touche le repère A, puis le repère B, là où le scotch touche le sol. Fais glisser le curseur pour choisir une image où ils sont visibles.</p>
+      </div>
+      <div class="stage calib">
+        <canvas id="calibCanvas"></canvas>
+        <div class="loupe" id="loupe" hidden><canvas id="loupeCanvas" width="160" height="160"></canvas></div>
+      </div>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Choisir l’image">
+      <div class="cam-bar">
+        <label class="inline">Écart entre les repères <input id="markerM" inputmode="decimal" value="3,00" maxlength="5"> m</label>
+        <label class="inline">Distance iPad → ligne <input id="distM" inputmode="decimal" value="3,20" maxlength="5"> m</label>
+        <label class="inline check"><input type="checkbox" id="mirrored"> Vidéo en miroir</label>
+        <div class="grow"></div>
+        <button class="btn quiet" id="calibReset" type="button">Recommencer</button>
+        <button class="btn quiet" id="calibSkip" type="button">Sans repères (taille)</button>
+        <button class="btn go" id="calibGo" type="button" disabled>Analyser</button>
+      </div>
+    </section>
+
+    <!-- 4. Analyse -->
+    <section id="s-analyse" class="screen" hidden>
+      <div class="progress-card">
+        <h2 id="anTitle">Analyse de la vidéo</h2>
+        <div class="bar"><i id="anBar"></i></div>
+        <p class="num" id="anText">Chargement du détecteur…</p>
+        <p class="hint">Tout se fait sur cet iPad. Garde la page ouverte.</p>
+        <button class="btn quiet" id="anCancel" type="button">Arrêter</button>
+      </div>
+    </section>
+
+    <!-- 5. Résultats -->
+    <section id="s-results" class="screen" hidden></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript>Cette page a besoin de JavaScript.</noscript>
+  <script type="module" src="./marche.js?v=20261203-consultation-3d"></script>
+</body>
+</html>

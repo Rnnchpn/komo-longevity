@@ -445,7 +445,38 @@ export const COMPLEMENTS=[
    {key:'pp_global_lean_deg',label:'Inclinaison globale (oreille / cheville)',unit:'°',min:-30,max:30,decimals:1}
   ],
   choices:[{key:'pp_observation',label:'Observation',options:POSTURE_OPTIONS},
-   {key:'pp_side',label:'Côté photographié',options:[['right','Droit'],['left','Gauche']]}]}
+   {key:'pp_side',label:'Côté photographié',options:[['right','Droit'],['left','Gauche']]}]},
+ // video_gait (13/12/2026) : analyse vidéo de la marche et de la posture dynamique, iPad de profil à 3,2 m de la
+ // ligne de marche (page PULSE « marche/ », moteur motion-engine/gait-video.mjs). Les points du corps sont détectés
+ // sur l'iPad ; la vidéo ne quitte pas l'iPad et n'est pas conservée. Paramètres spatio-temporels quantifiés,
+ // angles sagittaux 2D indicatifs : ce n'est pas une analyse quantifiée de laboratoire (pas de 3D, ni de forces).
+ {id:'video_gait',block:'C',kind:'fields',title:'Analyse vidéo de la marche · iPad à 3,2 m',short:'Marche vidéo',
+  device:'iPad · vidéo de profil, points du corps détectés sur l’iPad',trials:'6 passages (3 aller, 3 retour), marche lancée',duration:0,
+  method:'VIDEO_GAIT_SAGITTAL_3M2_V1',
+  setup:'iPad à l’horizontale sur pied, objectif à hauteur de hanche (≈ 95 cm), bien droit, à 3,2 m de la ligne de marche et parallèle à elle. Ligne de scotch au sol, deux repères à 3 m l’un de l’autre centrés face à l’iPad, 2 m d’élan avant et après le champ. Lumière franche, fond uni, short ou vêtements près du corps, chaussage habituel.',
+  script:'« Marchez à votre allure habituelle sur la ligne, comme dans la rue, jusqu’au bout du couloir. Faites demi-tour hors du champ et revenez. On fait trois allers et trois retours. »',
+  instruction:'Commencer par 3 secondes debout, de profil, immobile au milieu du champ (posture). Le patient démarre et s’arrête hors du champ. PULSE analyse la vidéo sur l’iPad après l’enregistrement : pointer les deux repères au sol, vérifier le contrôle de qualité, puis enregistrer. La vidéo n’est ni envoyée ni conservée.',
+  fields:[
+   {key:'vg_speed_ms',label:'Vitesse de marche (vidéo)',unit:'m/s',min:0.1,max:3,decimals:2},
+   {key:'vg_cadence_spm',label:'Cadence',unit:'pas/min',min:30,max:200,decimals:1},
+   {key:'vg_step_left_cm',label:'Longueur du pas · gauche',unit:'cm',min:10,max:150,decimals:1,optional:true},
+   {key:'vg_step_right_cm',label:'Longueur du pas · droit',unit:'cm',min:10,max:150,decimals:1,optional:true},
+   {key:'vg_stride_time_s',label:'Durée du cycle',unit:'s',min:0.5,max:3,decimals:2,optional:true},
+   {key:'vg_stance_left_pct',label:'Appui · gauche',unit:'% du cycle',min:40,max:90,decimals:1,optional:true},
+   {key:'vg_stance_right_pct',label:'Appui · droit',unit:'% du cycle',min:40,max:90,decimals:1,optional:true},
+   {key:'vg_double_support_pct',label:'Double appui',unit:'% du cycle',min:0,max:70,decimals:1,optional:true},
+   {key:'vg_stride_cv_pct',label:'Variabilité de la durée du cycle',unit:'%',min:0,max:40,decimals:1,optional:true},
+   {key:'vg_knee_swing_left_deg',label:'Flexion du genou en oscillation · gauche',unit:'°',min:0,max:100,decimals:1,optional:true},
+   {key:'vg_knee_swing_right_deg',label:'Flexion du genou en oscillation · droit',unit:'°',min:0,max:100,decimals:1,optional:true},
+   {key:'vg_hip_ext_left_deg',label:'Extension de hanche en fin d’appui · gauche',unit:'°',min:-30,max:45,decimals:1,optional:true},
+   {key:'vg_hip_ext_right_deg',label:'Extension de hanche en fin d’appui · droite',unit:'°',min:-30,max:45,decimals:1,optional:true},
+   {key:'vg_trunk_lean_deg',label:'Inclinaison du tronc en marchant',unit:'°',min:-30,max:45,decimals:1,optional:true},
+   {key:'vg_arm_swing_left_deg',label:'Balancement du bras · gauche',unit:'°',min:0,max:120,decimals:1,optional:true},
+   {key:'vg_arm_swing_right_deg',label:'Balancement du bras · droit',unit:'°',min:0,max:120,decimals:1,optional:true},
+   {key:'vg_cycles',label:'Cycles complets analysés (côté le moins vu)',unit:'cycles',min:0,max:200,decimals:0,optional:true}
+  ],
+  choices:[{key:'vg_quality',label:'Qualité de l’enregistrement',options:[['good','Bonne'],['acceptable','Acceptable'],['insufficient','Insuffisante']]},
+   {key:'vg_calibration',label:'Étalonnage',options:[['markers','Repères au sol'],['height','Taille du patient'],['fov','Angle de champ (approximatif)']]}]}
 ];
 export const COMPLEMENT_IDS=COMPLEMENTS.map(s=>s.id);
 export const complementById=id=>COMPLEMENTS.find(s=>s.id===id)||null;
@@ -523,7 +554,8 @@ export function deriveInstrumented(stepId,fields={}){
 }
 // Même règle que le serveur : valeurs absentes = absentes (jamais 0), précision et bornes strictes.
 export function validateInstrumented(stepId,raw={}){
- const spec=INSTRUMENTED_STEPS[stepId];if(!spec)return {ok:false,error:'unknown_step'};
+ // Compléments de type « fields » (posture_photo, video_gait) : mêmes règles, comme côté serveur.
+ const spec=INSTRUMENTED_STEPS[stepId]||COMPLEMENTS.find(c=>c.id===stepId&&c.kind==='fields');if(!spec)return {ok:false,error:'unknown_step'};
  const fields={};
  for(const f of spec.fields){
   const v=raw[f.key];
