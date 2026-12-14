@@ -16,6 +16,7 @@ import {buildTrajectory} from '../motion-v2-trajectory.mjs?v=20261203-consultati
 import {mountFigure} from './figures.mjs?v=20261203-consultation-3d';
 import {renderReport} from './report.mjs?v=20261203-consultation-3d';
 import {createSim,webglOK} from './sim3d.mjs?v=20261203-consultation-3d';
+import {mountSkinIntelligence,clearSkinIntelligence} from './skin-intelligence.mjs?v=20261214-skin-v1';
 
 const SUPABASE_URL='https://uqlolefsiktbznnymriy.supabase.co';
 const SUPABASE_KEY='sb_publishable_3sUsinfJ_nMFI44OXozkKQ_jmGG8w7n';
@@ -607,6 +608,7 @@ function entryPanel(step,e){
  if(!e.focus||!fields.some(f=>f.key===e.focus))e.focus=fields.find(f=>!e.fields[f.key])?.key||fields[0]?.key||null;
  const syncMarkup=S.vald.configured&&step.kind==='fields'?`<div class="sync">${ICON.sync.replace('<svg','<svg width="18" height="18"')}<span id="syncMsg">Résultats VALD de ce test</span><button class="btn quiet small" id="syncBtn">Récupérer</button></div>`:'';
  const unitMarkup=step.dynamo?`<div class="unit-toggle">Écran DynaMo en <button data-unit="N" aria-pressed="${dynUnit==='N'}">N</button><button data-unit="kg" aria-pressed="${dynUnit==='kg'}">kg</button></div>`:'';
+ const skinTool=step.id==='visia_skin'?'<div id="skin-intelligence-mount"></div>':'';
  let tool='';
  if(step.posturePhoto)tool=posturePhotoMarkup();
  if(step.walkway||step.chrono)tool=`<div class="chrono"><div class="t num" id="chT">0,00<small> s</small></div><div class="row2"><button class="btn go" id="chGo">Départ</button><button class="btn quiet go" id="chStop" disabled>Arrivée</button></div><div style="color:var(--muted);font-size:13px;text-align:center">${chronoKeys(step).length>1?'Remplit '+chronoKeys(step).map(k=>esc(fields.find(f=>f.key===k)?.label||k).toLowerCase()).join(', puis '):'Remplit la durée'}</div></div>`;
@@ -618,9 +620,24 @@ function entryPanel(step,e){
   fields.map(f=>valTile(f.key,f.label,step.dynamo&&f.unit==='N'?dynUnit:f.unit,f.optional,f.vald)).join('');
  const choices=(step.choices||[]).map(ch=>`<div class="choice"><h6>${esc(ch.label)}</h6><div class="seg">${ch.options.map(([k,l])=>`<button data-ch="${ch.key}" data-v="${esc(k)}" aria-pressed="${e.choices[ch.key]===k}">${esc(l)}</button>`).join('')}</div></div>`).join('');
  const neg=fields.some(f=>f.key===e.focus&&f.min<0);
- box.innerHTML=`${syncMarkup}${unitMarkup}${tool}${tiles}<div id="symBox"></div>${choices}<div id="warnBox"></div>
+ box.innerHTML=`${skinTool}${syncMarkup}${unitMarkup}${tool}${tiles}<div id="symBox"></div>${choices}<div id="warnBox"></div>
   <div class="note"><input id="note" placeholder="Note pour ce test (facultatif)" value="${esc(e.note||'')}" maxlength="300"></div>`;
  bindPosturePhotoInputs(step,e,box);
+ if(step.id==='visia_skin')mountSkinIntelligence($('#skin-intelligence-mount',box),{
+  sessionId:C().room.id,
+  consentAt:e.skinConsentAt||null,
+  existingSummary:e.skinSummary||'',
+  onConsent:at=>{e.skinConsentAt=at;saveDraft();},
+  onSummary:summary=>{
+   e.skinSummary=summary;
+   const marker='[KOMO_SKIN_V1 '+summary+']';
+   const base=(e.note||'').replace(/\\s*\\[KOMO_SKIN_V1[^\\]]*\\]/,'').trim();
+   const prefix=base?base+' · ':'';
+   e.note=(prefix.slice(0,Math.max(0,299-marker.length))+marker).slice(0,300);
+   const noteInput=$('#note',box);if(noteInput)noteInput.value=e.note;
+   saveDraft();
+  }
+ });
  const keys=$('#keys');keys.hidden=!!step.posturePhoto;
  keys.innerHTML=`<div class="keypad" role="group" aria-label="Pavé numérique">${['7','8','9','⌫','4','5','6','NEXT','1','2','3',neg?'±':'·','0',step.kind==='count'?'·':','].map(k=>
    k==='NEXT'?'<button class="k-next" data-k="next">Suivant</button>':k==='·'?'<span></span>':`<button data-k="${k}">${k}</button>`).join('')}</div>`;
@@ -728,7 +745,7 @@ async function saveStep(step){
  btn.disabled=true;
  try{
   const r=await api('operator_results_bulk',{session_id:c.room.id,entries:{[step.id]:entry},entry_mode:'studio',safety_confirmed:true,transcribed_by:'practitioner'});
-  updateRoom(r.session);if(step.posturePhoto)clearPosturePhotos(c.room.id);delete c.draft[step.id];saveDraft();
+  updateRoom(r.session);if(step.posturePhoto)clearPosturePhotos(c.room.id);if(step.id==='visia_skin')clearSkinIntelligence(c.room.id);delete c.draft[step.id];saveDraft();
   const next=nextPending(step.id),ns=next?stepById(next):null;
   flashSaved(ns?'Suivant : '+(ns.short||ns.title):'Tous les tests sont faits');
   await new Promise(res=>setTimeout(res,760));
@@ -743,7 +760,7 @@ function skipDialog(step){
   <button class="btn ghost small" data-r="">Annuler</button></div>`;
  d.addEventListener('click',async ev=>{const b=ev.target.closest('[data-r]');if(!b&&ev.target!==d)return;d.remove();if(!b||!b.dataset.r)return;
   try{const r=await api('operator_results_bulk',{session_id:C().room.id,entries:{[step.id]:{skip_reason:b.dataset.r,note:C().draft[step.id]?.note||''}},entry_mode:'studio',safety_confirmed:true});
-   updateRoom(r.session);if(step.posturePhoto)clearPosturePhotos(C().room.id);delete C().draft[step.id];saveDraft();const n=nextPending(step.id);go(n?'#/c/'+C().room.id+'/t/'+n:'#/c/'+C().room.id+'/synthese');}
+   updateRoom(r.session);if(step.posturePhoto)clearPosturePhotos(C().room.id);if(step.id==='visia_skin')clearSkinIntelligence(C().room.id);delete C().draft[step.id];saveDraft();const n=nextPending(step.id);go(n?'#/c/'+C().room.id+'/t/'+n:'#/c/'+C().room.id+'/synthese');}
   catch(e){toast(e.message);}});
  document.body.append(d);
 }
