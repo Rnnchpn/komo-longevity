@@ -67,15 +67,17 @@ function qualityMetrics(image) {
   const gray = new Float32Array(w * h);
   let brightness = 0, red = 0, green = 0, blue = 0, clipped = 0, count = 0;
 
-  for (let y = 0; y < h; y += 2) {
-    for (let x = 0; x < w; x += 2) {
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4;
       const r = data[i], g = data[i + 1], b = data[i + 2];
       const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
       gray[y * w + x] = l;
-      brightness += l; red += r; green += g; blue += b;
-      if (l < 12 || l > 245) clipped++;
-      count++;
+      if (y % 2 === 0 && x % 2 === 0) {
+        brightness += l; red += r; green += g; blue += b;
+        if (l < 12 || l > 245) clipped++;
+        count++;
+      }
     }
   }
 
@@ -169,14 +171,16 @@ function roiPixels(ctx, width, height, box) {
   const pixels = ctx.getImageData(x, y, w, h).data;
   let n = 0, sumA = 0, sumB = 0, sumA2 = 0, sumB2 = 0, sumL = 0;
   const gray = new Float32Array(w * h);
-  for (let yy = 0; yy < h; yy += 3) {
-    for (let xx = 0; xx < w; xx += 3) {
+  for (let yy = 0; yy < h; yy++) {
+    for (let xx = 0; xx < w; xx++) {
       const i = (yy * w + xx) * 4;
-      const lab = rgbToLab(pixels[i], pixels[i + 1], pixels[i + 2]);
       const luma = 0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2];
       gray[yy * w + xx] = luma;
-      sumL += lab[0]; sumA += lab[1]; sumB += lab[2];
-      sumA2 += lab[1] * lab[1]; sumB2 += lab[2] * lab[2]; n++;
+      if (yy % 3 === 0 && xx % 3 === 0) {
+        const lab = rgbToLab(pixels[i], pixels[i + 1], pixels[i + 2]);
+        sumL += lab[0]; sumA += lab[1]; sumB += lab[2];
+        sumA2 += lab[1] * lab[1]; sumB2 += lab[2] * lab[2]; n++;
+      }
     }
   }
   let lap = 0, lapN = 0;
