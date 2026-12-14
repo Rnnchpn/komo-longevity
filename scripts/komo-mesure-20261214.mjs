@@ -23,7 +23,7 @@ for (const required of ['./app.js', './styles.css', 'noindex']) {
   if (!html.includes(required)) throw new Error(`[komo-mesure] ${required} manquant dans index.html`);
 }
 const modules = await readdir(join(out, 'modules'));
-for (const m of ['index.js', 'sit-to-stand.js', 'gait-speed.js', 'tapping.js', 'reaction.js']) {
+for (const m of ['index.js', 'skin.js', 'vision-acuity.js', 'vision-contrast.js', 'vision-ui.js', 'heart-rate.js', 'sit-to-stand.js', 'gait-speed.js', 'tapping.js', 'reaction.js']) {
   if (!modules.includes(m)) throw new Error(`[komo-mesure] module manquant : ${m}`);
 }
 const pulseApp = await readFile(join(root, 'site', 'pulse-v14', 'app.js'), 'utf8');

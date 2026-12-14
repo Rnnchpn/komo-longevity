@@ -106,10 +106,12 @@ export default {
     why: 'Le tapping sur smartphone a été étudié surtout dans la maladie de Parkinson. Il n’existe pas encore de repères publiés pour la population générale avec ce protocole : comparez-vous à vous-même.',
   },
   safety: null,
-  setup: [
-    'Posez le téléphone à plat sur une table, écran vers le haut.',
-    'Utilisez uniquement l’index ; le poignet reste posé.',
-    'Main droite d’abord, puis main gauche.',
+  measures: ['Nombre de touches', 'Asymétrie droite / gauche', 'Régularité du rythme', 'Précision'],
+  why: 'La vitesse et la régularité d’un geste fin et répétitif reflètent la commande motrice. Suivie dans le temps, elle montre si vos gestes gardent leur rapidité.',
+  guide: [
+    { art: 'table', title: 'Téléphone à plat', text: 'Posez le téléphone sur une table, écran vers le haut. Asseyez-vous bien en face.' },
+    { art: 'table', title: 'Un seul doigt', text: 'Index seulement, poignet posé sur la table. Touchez A puis B, le plus vite et le plus juste possible.' },
+    { art: 'table', title: 'Deux fois 10 secondes', text: 'Main droite d’abord, puis main gauche. Le chronomètre démarre à votre première touche.' },
   ],
   limits: [
     'La taille de l’écran change l’écart entre les cibles : ne comparez que des mesures faites sur le même appareil.',

@@ -86,10 +86,12 @@ export default {
     why: 'Le temps de réaction simple est un test de laboratoire reconnu. Sur téléphone, la latence de l’écran et du toucher varie selon l’appareil : comparez-vous d’abord à vous-même, sur le même appareil.',
   },
   safety: null,
-  setup: [
-    'Asseyez-vous au calme, téléphone posé sur une table.',
-    'Utilisez toujours le même doigt de la main dominante.',
-    'Coupez les notifications pendant 2 minutes.',
+  measures: ['Temps de réaction médian', 'Variabilité', 'Réponses trop tôt', 'Réponses manquées'],
+  why: 'Le temps de réaction simple mesure la vitesse de traitement : percevoir un signal et y répondre. Sa régularité d’un essai à l’autre compte autant que sa moyenne.',
+  guide: [
+    { art: 'quiet', title: 'Au calme, 2 minutes', text: 'Asseyez-vous, téléphone posé sur une table. Coupez les notifications.' },
+    { art: 'table', title: 'Toujours le même doigt', text: 'Index de la main dominante, posé près de l’écran.' },
+    { art: 'welcome', title: 'Touchez dès que c’est orange', text: '3 essais pour s’entraîner, puis 20 essais mesurés. Si vous touchez trop tôt, l’essai ne compte pas.' },
   ],
   limits: [
     'La latence d’affichage et de toucher (souvent plusieurs dizaines de millisecondes) s’ajoute au résultat et dépend de l’appareil.',

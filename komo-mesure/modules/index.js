@@ -5,8 +5,12 @@ import sitToStand from './sit-to-stand.js';
 import gaitSpeed from './gait-speed.js';
 import tapping from './tapping.js';
 import reaction from './reaction.js';
+import skin from './skin.js';
+import nearAcuity from './vision-acuity.js';
+import contrast from './vision-contrast.js';
+import heartRate from './heart-rate.js';
 
-export const MODULES = [sitToStand, gaitSpeed, tapping, reaction];
+export const MODULES = [skin, nearAcuity, contrast, heartRate, sitToStand, gaitSpeed, tapping, reaction];
 
 export function moduleById(id) {
   return MODULES.find((m) => m.id === id) || null;
@@ -26,8 +30,8 @@ export const DOMAINS = [
   {
     id: 'cardiovascular', number: 2, name: 'Cœur', tagline: 'Fréquence cardiaque et récupération.',
     items: [
-      { title: 'Fréquence cardiaque au doigt (caméra + flash)', status: 'native', note: 'Le navigateur ne peut pas allumer le flash sur iPhone : application native requise.' },
-      { title: 'Récupération après un effort standardisé', status: 'native', note: 'Dépend de la mesure précédente.' },
+      { module: 'cardio.hr-rest', status: 'available' },
+      { title: 'Récupération après un effort standardisé', status: 'planned', note: 'Fréquence cardiaque avant et après le test assis-debout.' },
       { title: 'Électrocardiogramme, pression artérielle', status: 'excluded', note: 'Niveau E : impossible sans appareil dédié.' },
     ],
   },
@@ -71,13 +75,16 @@ export const DOMAINS = [
   {
     id: 'skin', number: 8, name: 'Peau', tagline: 'Suivi photographique standardisé.',
     items: [
-      { title: 'Photo guidée en 3 vues', status: 'planned', note: 'Prototype existant (Skin Intelligence) à intégrer au moteur commun.' },
+      { module: 'skin.photo', status: 'available' },
+      { title: 'Profils droit et gauche', status: 'planned', note: 'Même moteur de cadrage, deux vues de trois quarts.' },
     ],
   },
   {
-    id: 'vision', number: 9, name: 'Vision', tagline: 'Acuité de près, contraste, couleurs.',
+    id: 'vision', number: 9, name: 'Vision', tagline: 'Acuité de près œil par œil, sensibilité aux contrastes.',
     items: [
-      { title: 'Acuité visuelle de près', status: 'planned', note: 'Nécessite la calibration de la taille de l’écran et de la distance.' },
+      { module: 'vision.near-acuity', status: 'available' },
+      { module: 'vision.contrast', status: 'available' },
+      { title: 'Vision des couleurs', status: 'planned', note: 'Planches pseudo-isochromatiques libres de droits à concevoir ; dépend de l’écran.' },
       { title: 'Rétine, pression intraoculaire, réfraction', status: 'excluded', note: 'Niveau E.' },
     ],
   },

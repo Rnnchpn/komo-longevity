@@ -9,6 +9,13 @@ import { analyzeTapping, analyzeHand } from '../modules/tapping.js';
 import { analyzeSitToStand, analyzeHelperTiming } from '../modules/sit-to-stand.js';
 import { analyzeGait } from '../modules/gait-speed.js';
 import { DOMAINS, MODULES, moduleById } from '../modules/index.js';
+import { rgbToLab, ita, itaCategory, isSkin } from '../engine/image.js';
+import { checkFrame, analyzeSkin, FACE } from '../modules/skin.js';
+import { createAcuityTest, createContrastTest, contrastLevels, heightMm, floorLevel, grayFor } from '../engine/optotype.js';
+import { analyzeAcuity } from '../modules/vision-acuity.js';
+import { analyzeContrast } from '../modules/vision-contrast.js';
+import { analyzeHeartRate } from '../engine/ppg.js';
+import { fingerCovered } from '../modules/heart-rate.js';
 
 // Signal synthétique : téléphone immobile (gravité sur z), avec des salves de mouvement vertical.
 function synth({ rateHz = 60, totalMs, bursts = [], freqHz = 2, amp = 3 }) {
@@ -138,4 +145,186 @@ test('catalogue : 15 domaines, modules disponibles complets', () => {
     assert.ok(['A', 'B', 'C', 'D', 'E'].includes(m.evidence.grade));
     assert.ok(m.references.length > 0 && m.limits.length > 0);
   }
+});
+
+// --- Peau : images synthétiques -------------------------------------------------
+
+// Générateur pseudo-aléatoire reproductible.
+function rng(seed = 7) {
+  let x = seed;
+  return () => { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; };
+}
+
+// Visage synthétique : fond gris, ovale couleur peau, bruit de luminance (grain), taches et rougeurs optionnelles.
+function face({ w = 300, h = 400, skin = [224, 172, 150], gain = 1, leftGain = null, grain = 12, spots = [], cheekRed = 0, empty = false, seed = 7 } = {}) {
+  const data = new Uint8ClampedArray(w * h * 4);
+  const o = FACE.oval;
+  const rand = rng(seed);
+  for (let y = 0; y < h; y += 1) {
+    for (let x = 0; x < w; x += 1) {
+      const i = (y * w + x) * 4;
+      const inside = !empty && ((x / w - o.cx) / o.rx) ** 2 + ((y / h - o.cy) / o.ry) ** 2 <= 1;
+      let [r, g, b] = inside ? skin : [60, 60, 60];
+      if (inside) {
+        const n = (rand() - 0.5) * 2 * grain;
+        const inCheek = y / h > 0.5 && y / h < 0.61 && (x / w < 0.41 || x / w > 0.59);
+        r += n + (inCheek ? cheekRed : 0);
+        g += n;
+        b += n;
+        for (const s of spots) if ((x - s.x * w) ** 2 + (y - s.y * h) ** 2 <= s.r ** 2) { r -= 30; g -= 30; b -= 30; }
+      }
+      const k = leftGain !== null && x < w / 2 ? leftGain : gain;
+      data[i] = r * k; data[i + 1] = g * k; data[i + 2] = b * k; data[i + 3] = 255;
+    }
+  }
+  return { width: w, height: h, data };
+}
+
+test('couleur : CIELAB, ITA° et détection de la peau', () => {
+  const [L, a, b] = rgbToLab(255, 255, 255);
+  assert.ok(Math.abs(L - 100) < 0.01 && Math.abs(a) < 0.01 && Math.abs(b) < 0.01);
+  assert.ok(Math.abs(ita(60, 15) - 33.69) < 0.01);
+  assert.equal(itaCategory(33.7), 'intermédiaire');
+  assert.equal(isSkin(224, 172, 150), true);
+  assert.equal(isSkin(60, 60, 60), false);
+});
+
+test('peau : contrôles de cadrage, de lumière et d’uniformité', () => {
+  const ok = checkFrame(face({ w: 150, h: 200 }));
+  assert.deepEqual(ok.checks, { framed: true, light: true, even: true, still: true });
+  assert.equal(checkFrame(face({ w: 150, h: 200, empty: true })).checks.framed, false);
+  assert.equal(checkFrame(face({ w: 150, h: 200, gain: 0.35 })).checks.light, false);
+  assert.equal(checkFrame(face({ w: 150, h: 200, leftGain: 0.6 })).checks.even, false);
+  assert.equal(checkFrame(face({ w: 150, h: 200 }), ok.luma + 20).checks.still, false);
+});
+
+test('peau : indices sur un visage synthétique', () => {
+  const base = analyzeSkin(face());
+  assert.equal(base.quality.valid, true, base.quality.flags.join(' '));
+  assert.equal(base.result.primary.key, 'redness');
+  const red = analyzeSkin(face({ cheekRed: 25 }));
+  assert.ok(red.result.primary.value > base.result.primary.value + 3, 'joues plus rouges → a* plus élevé');
+  const cheek = FACE.zones.cheekA;
+  const spotted = analyzeSkin(face({ spots: [
+    { x: cheek.x + cheek.w * 0.3, y: cheek.y + cheek.h * 0.4, r: 5 },
+    { x: cheek.x + cheek.w * 0.7, y: cheek.y + cheek.h * 0.6, r: 4 },
+    { x: FACE.zones.cheekB.x + 0.06, y: cheek.y + cheek.h * 0.5, r: 5 },
+  ] }));
+  const get = (r, k) => r.result.secondary.find((s) => s.key === k).value;
+  assert.ok(get(spotted, 'spots') > get(base, 'spots'), 'taches → surface sombre plus grande');
+  assert.ok(get(spotted, 'unevenness') > get(base, 'unevenness'), 'taches → teint plus irrégulier');
+  const smooth = analyzeSkin(face({ grain: 3 }));
+  assert.ok(get(smooth, 'texture') < get(base, 'texture'), 'moins de grain → texture plus faible');
+  const blurred = analyzeSkin(face({ grain: 0 }));
+  assert.equal(blurred.quality.valid, false, 'image sans détail → refusée pour netteté');
+});
+
+// --- Vision : observateurs simulés -----------------------------------------------
+
+// Probabilité de réponse juste pour un choix forcé à 4 orientations : 25 % au hasard, 100 % bien au-dessus du seuil.
+const pCorrect = (margin, slope = 0.04) => 0.25 + 0.75 / (1 + Math.exp(-margin / slope));
+
+function simulateAcuity(threshold, seed, floor = -3) {
+  const rand = rng(seed);
+  const t = createAcuityTest({ floor, random: rand });
+  let n = 0;
+  while (!t.done && n < 200) {
+    const q = t.next();
+    t.answer(rand() < pCorrect(q.logMAR - threshold));
+    n += 1;
+  }
+  return { ...t.result(), n };
+}
+
+test('vision : taille des E et plus petite taille affichable', () => {
+  assert.ok(Math.abs(heightMm(0, 400) - 0.5818) < 0.001, '5 minutes d’arc à 40 cm ≈ 0,58 mm');
+  assert.ok(Math.abs(heightMm(1, 400) / heightMm(0, 400) - 10) < 0.01);
+  assert.equal(floorLevel(6.04, 3), -3);
+  assert.equal(floorLevel(6.0, 1), 2, 'écran peu dense : plus petite ligne à 0,2 logMAR');
+});
+
+test('vision : l’acuité simulée retrouve le seuil de l’observateur', () => {
+  for (const threshold of [0.5, 0.2, 0.0]) {
+    const scores = Array.from({ length: 40 }, (_, k) => simulateAcuity(threshold, 11 + k).logMAR);
+    const avg = mean(scores);
+    assert.ok(Math.abs(avg - threshold) < 0.08, `seuil ${threshold} → moyenne ${avg.toFixed(3)}`);
+    assert.ok(sd(scores) < 0.1, `seuil ${threshold} → écart-type ${sd(scores).toFixed(3)}`);
+  }
+  const one = simulateAcuity(0.2, 5);
+  assert.ok(one.n < 60, 'test court : moins de 60 E par œil');
+});
+
+test('vision : plafond de l’écran et grands E non reconnus', () => {
+  const sharp = simulateAcuity(-0.3, 3, -1);
+  assert.equal(sharp.floorReached, true);
+  const blind = simulateAcuity(1.6, 4);
+  assert.equal(blind.ceilingFailed, true);
+  const a = analyzeAcuity({ right: simulateAcuity(0.1, 8), left: blind });
+  assert.equal(a.quality.valid, false);
+  const b = analyzeAcuity({ right: { logMAR: 0.0, letters: 30 }, left: { logMAR: 0.3, letters: 20 } });
+  assert.equal(b.result.primary.value, 10);
+  assert.equal(b.result.secondary.find((x) => x.key === 'interocular').value, 3);
+});
+
+test('vision : contraste, niveaux de gris et règle des triplets', () => {
+  const g = grayFor(0.5);
+  assert.ok(g.v > 128 && g.v < 200 && Math.abs(g.actual - 0.5) < 0.01);
+  const levels = contrastLevels();
+  assert.equal(levels[0].logCS, 0);
+  assert.ok(levels.at(-1).logCS >= 1.8 && levels.at(-1).logCS <= 2.1, `plafond ${levels.at(-1).logCS}`);
+  for (const threshold of [1.2, 1.65]) {
+    const scores = Array.from({ length: 40 }, (_, k) => {
+      const rand = rng(100 + k);
+      const t = createContrastTest({ levels, random: rand });
+      while (!t.done) { const q = t.next(); t.answer(rand() < pCorrect(threshold - q.logCS, 0.06)); }
+      return t.result().logCS;
+    });
+    assert.ok(Math.abs(mean(scores) - threshold) < 0.15, `seuil ${threshold} → ${mean(scores).toFixed(2)}`);
+  }
+  const r = analyzeContrast({ logCS: 1.65, triplets: [{ correct: 3 }, { correct: 1 }], floorReached: false, screenMax: 2.1, firstFailed: false });
+  assert.equal(r.result.primary.value, 1.65);
+  assert.equal(r.quality.valid, true);
+});
+
+// --- Cœur : signaux de caméra synthétiques -----------------------------------------
+
+// Pouls synthétique : onde à bpm donné (fondamentale + harmonique), bruit, légère dérive, cadence irrégulière.
+function ppgFrames({ bpm = 72, seconds = 30, fps = 30, base = [200, 40, 30], depth = [0.6, 1.2, 0.8], noise = 0.25, seed = 9, pulse = true } = {}) {
+  const rand = rng(seed);
+  const out = [];
+  let t = 0;
+  const f = bpm / 60;
+  while (t <= seconds * 1000) {
+    const s = t / 1000;
+    const wave = pulse ? Math.sin(2 * Math.PI * f * s) + 0.4 * Math.sin(4 * Math.PI * f * s + 0.8) : 0;
+    const drift = 2 * Math.sin(2 * Math.PI * 0.05 * s);
+    const ch = (k) => base[k] - depth[k] * wave + drift + (rand() - 0.5) * 2 * noise * 4;
+    out.push({ t, r: ch(0), g: ch(1), b: ch(2) });
+    t += 1000 / fps + (rand() - 0.5) * 6;
+  }
+  return out;
+}
+
+test('cœur : pouls au doigt retrouvé et contrôles de qualité', () => {
+  assert.equal(fingerCovered({ r: 200, g: 40, b: 30 }), true);
+  assert.equal(fingerCovered({ r: 120, g: 110, b: 100 }), false);
+  for (const bpm of [52, 72, 110]) {
+    const a = analyzeHeartRate(ppgFrames({ bpm, seed: bpm }), 'finger');
+    assert.ok(Math.abs(a.result.primary.value - bpm) <= 2, `${bpm} → ${a.result.primary.value}`);
+    assert.equal(a.quality.valid, true, a.quality.flags.join(' '));
+  }
+  const flat = analyzeHeartRate(ppgFrames({ pulse: false, noise: 2 }), 'finger');
+  assert.equal(flat.quality.valid, false, 'sans pouls : mesure refusée');
+  const short = analyzeHeartRate(ppgFrames({ seconds: 10 }), 'finger');
+  assert.ok(short.quality.flags.some((x) => x.includes('trop court')));
+  const slow = analyzeHeartRate(ppgFrames({ fps: 8 }), 'finger');
+  assert.ok(slow.quality.flags.some((x) => x.includes('trop lente')));
+});
+
+test('cœur : pouls par le visage (POS) sur un teint synthétique', () => {
+  // Au visage, l'onde est minuscule (≈ 0,5 % de la couleur) et domine dans le vert.
+  const frames = ppgFrames({ bpm: 66, base: [170, 120, 100], depth: [0.25, 0.6, 0.3], noise: 0.08, seed: 3 });
+  const a = analyzeHeartRate(frames, 'face');
+  assert.ok(Math.abs(a.result.primary.value - 66) <= 2, `visage → ${a.result.primary.value}`);
+  assert.equal(a.quality.valid, true, a.quality.flags.join(' '));
 });

@@ -143,10 +143,12 @@ export default {
     'Arrêtez immédiatement en cas de douleur, de vertige ou d’essoufflement inhabituel.',
     'Si vous avez déjà chuté ou si votre équilibre est fragile, faites le test avec un proche à côté de vous.',
   ],
-  setup: [
-    'Asseyez-vous au milieu de la chaise, dos droit.',
-    'Croisez les bras en tenant le téléphone à plat contre la poitrine.',
-    'Au signal, levez-vous complètement puis asseyez-vous, 5 fois.',
+  measures: ['Temps total', 'Durée de chaque lever', 'Régularité'],
+  why: 'Se lever d’une chaise sans les mains demande de la force dans les jambes et de la coordination. C’est l’un des tests fonctionnels les plus utilisés en clinique.',
+  guide: [
+    { art: 'chair', title: 'Une chaise stable', text: 'Sans roulettes, calée contre un mur. Asseyez-vous au milieu, dos droit, pieds à plat.' },
+    { art: 'chest', title: 'Téléphone contre la poitrine', text: 'Croisez les bras en tenant le téléphone à plat contre le sternum. Il détecte chaque lever.' },
+    { art: 'chair', title: '5 fois, le plus vite possible', text: 'Au signal sonore, levez-vous complètement puis rasseyez-vous, 5 fois sans vous arrêter.' },
   ],
   methods: [
     { value: 'sensor', label: 'Seul, le téléphone chronomètre', primary: true },

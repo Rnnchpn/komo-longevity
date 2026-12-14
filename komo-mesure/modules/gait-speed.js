@@ -131,10 +131,12 @@ export default {
     'Sol plat, sec et dégagé, avec un appui à portée de main.',
     'Gardez vos chaussures habituelles et votre aide à la marche si vous en utilisez une.',
   ],
-  setup: [
-    'Mesurez 4 mètres au mètre ruban et marquez le départ et l’arrivée (ruban adhésif).',
-    'Tenez le téléphone à plat contre la poitrine.',
-    'Marchez à votre allure habituelle, pas le plus vite possible, et arrêtez-vous juste après la ligne.',
+  measures: ['Vitesse de marche', 'Temps sur 4 mètres', 'Nombre de pas', 'Cadence'],
+  why: 'La vitesse à laquelle on marche naturellement résume la force, l’équilibre et l’endurance. C’est l’un des indicateurs fonctionnels les plus étudiés.',
+  guide: [
+    { art: 'tape', title: 'Tracez 4 mètres', text: 'Mesurez 4 mètres au mètre ruban sur un sol plat. Marquez le départ et l’arrivée avec du ruban adhésif.' },
+    { art: 'chest', title: 'Téléphone contre la poitrine', text: 'Tenez-le à plat contre le sternum, bras croisés ou une main posée dessus.' },
+    { art: 'walk', title: 'Votre allure habituelle', text: 'Au signal, marchez comme d’habitude, pas le plus vite possible. Arrêtez-vous juste après la ligne.' },
   ],
   methods: [
     { value: 'sensor', label: 'Seul, le téléphone chronomètre', primary: true },
