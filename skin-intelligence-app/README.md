@@ -14,6 +14,8 @@ Application web indépendante de Pulse, conçue pour iPad et navigateur desktop.
 ## Déploiement
 Projet Vercel séparé, avec le répertoire racine `skin-intelligence-app`. Aucun lien applicatif avec Pulse et aucune dépendance à son authentification ou à sa base de données.
 
+Le déploiement Vercel est déclenché par un commit sur la branche `skin-intelligence-standalone-v1`.
+
 ## Limites scientifiques
 Le module ne mesure pas l'hydratation, le sébum, la profondeur des rides, les pores ou les lésions. Il ne génère pas de score dermatologique et ne constitue pas un dispositif médical. Les descripteurs sont exploratoires et sensibles à l'éclairage, à la caméra, à la distance et au phototype. MediaPipe fournit des repères géométriques, pas une classification dermatologique.
 
