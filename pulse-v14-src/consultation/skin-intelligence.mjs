@@ -330,7 +330,7 @@ function modalMarkup(state, sessionId) {
       '<h2>Une analyse photographique, directement sur cet iPad.</h2>' +
       '<p>Les images restent dans la mémoire de cette page. Elles ne sont ni téléversées ni conservées dans Pulse. Seule la synthèse que vous validez sera ajoutée au compte rendu.</p>' +
       '<label class="skin-consent-check"><input id="skinLocalConsent" type="checkbox"><span>J’autorise la capture et l’analyse locale de ces photographies pour cette consultation. Je comprends que les images seront effacées à la fermeture ou à la validation du module.</span></label>' +
-      '<button class="skin-action" id="skinConsentStart" disabled>Autoriser et commencer</button></section>';
+      '<div class="skin-consent-actions"><button class="skin-secondary" id="skinConsentCancel">Annuler</button><button class="skin-action" id="skinConsentStart" disabled>Autoriser et commencer</button></div></section>';
   }
   return '<section class="skin-modal-head"><div><span class="skin-kicker">KŌMØ SKIN INTELLIGENCE · PROTOTYPE V0.1</span>' +
     '<h2>Capture cutanée</h2><p>Trois vues standardisées · traitement local · aucune image transmise.</p></div>' +
@@ -368,6 +368,7 @@ function renderModal(state, sessionId, callbacks) {
     const button = modal.querySelector('#skinConsentStart');
     if (button) button.disabled = !event.target.checked;
   });
+  modal.querySelector('#skinConsentCancel')?.addEventListener('click', close);
   modal.querySelector('#skinConsentStart')?.addEventListener('click', () => {
     state.consentAt = new Date().toISOString();
     callbacks.onConsent?.(state.consentAt);
