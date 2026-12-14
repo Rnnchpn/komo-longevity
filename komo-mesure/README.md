@@ -16,7 +16,15 @@ Statut : **prototype**. Aucune mesure n’a encore été validée contre une mé
 
 Chaque enregistrement sépare les données brutes, le résultat calculé, la qualité, la méthode, l’appareil et la version du protocole.
 Deux mesures ne sont comparées que si la version majeure du protocole, la méthode et le type d’appareil sont identiques.
-Les données restent sur l’appareil (`localStorage`, et IndexedDB pour les vignettes de peau) : rien n’est envoyé à un serveur, aucune API ni bibliothèque externe n’est appelée.
+Les données restent sur l’appareil (`localStorage`, et IndexedDB pour les vignettes de peau) : aucun résultat n’est envoyé à un serveur, aucune API tierce ni bibliothèque externe n’est appelée.
+
+## Compte KŌMØ
+
+- Le même compte que PULSE (Supabase Auth du projet KŌMØ Pulse, région Paris), sans bibliothèque : `engine/account.js` appelle directement le service d’authentification.
+- Mesure est servie sur le même domaine que PULSE : la session est lue et écrite sous la même clé et au même format que la bibliothèque Supabase de PULSE. Quelqu’un de connecté à PULSE l’est aussi dans Mesure. Le renouvellement du jeton passe par le même verrou de navigateur (`lock:sb-…-auth-token`), pour ne jamais renouveler deux fois le même jeton.
+- Connexion, création de compte (confirmation par e-mail), mot de passe oublié (le lien ouvre PULSE), déconnexion de ce téléphone seulement.
+- Chaque mesure porte le compte connecté au moment de la mesure (`owner`), ou aucun en mode sans compte. Sur un téléphone partagé, chacun ne voit, n’exporte et n’efface que ses propres mesures. Les mesures faites sans compte peuvent être rattachées au compte après connexion.
+- Aucun résultat de santé n’est envoyé au serveur : la base Supabase n’est pas certifiée HDS. La sauvegarde en ligne attend le choix d’un hébergeur certifié.
 
 ## Interface
 

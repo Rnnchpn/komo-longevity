@@ -24,7 +24,7 @@ for (const required of ['./app.js', './styles.css', './manifest.webmanifest', 'n
 }
 const modules = await readdir(join(out, 'modules'));
 const engine = await readdir(join(out, 'engine'));
-for (const e of ['contract.js', 'ui.js', 'audio.js', 'motion.js', 'ppg.js', 'image.js', 'optotype.js']) {
+for (const e of ['contract.js', 'ui.js', 'audio.js', 'account.js', 'motion.js', 'ppg.js', 'image.js', 'optotype.js']) {
   if (!engine.includes(e)) throw new Error(`[komo-mesure] moteur manquant : ${e}`);
 }
 for (const m of [

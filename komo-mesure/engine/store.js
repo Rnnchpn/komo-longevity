@@ -1,5 +1,7 @@
 // Historique local. Les données restent sur l'appareil (localStorage) : aucun envoi serveur.
 // Chaque enregistrement distingue données brutes, résultat calculé, conditions et version du protocole.
+// Chaque mesure appartient au compte KŌMØ connecté au moment de la mesure (owner), ou à personne (mode sans compte) :
+// sur un téléphone partagé, chacun ne voit que ses propres mesures.
 
 export const STORE_KEY = 'komo.mesure.v1';
 export const CONSENT_VERSION = '1.0.0';
@@ -13,7 +15,7 @@ function memoryStorage() {
   };
 }
 
-export function createStore(storage = globalThis.localStorage ?? memoryStorage()) {
+export function createStore(storage = globalThis.localStorage ?? memoryStorage(), { owner = () => null } = {}) {
   const empty = () => ({ schema: 1, consent: null, records: [] });
 
   function read() {
@@ -27,6 +29,8 @@ export function createStore(storage = globalThis.localStorage ?? memoryStorage()
   function write(state) {
     storage.setItem(STORE_KEY, JSON.stringify(state));
   }
+
+  const mine = (r) => (r.owner || null) === (owner() || null);
 
   return {
     consent() { return read().consent; },
@@ -42,22 +46,44 @@ export function createStore(storage = globalThis.localStorage ?? memoryStorage()
     add(record) {
       if (!record || !record.moduleId || !record.protocolVersion) throw new Error('Enregistrement incomplet');
       const state = read();
-      const saved = { id: record.id || `${record.moduleId}-${Date.now()}`, ...record };
+      const saved = { id: record.id || `${record.moduleId}-${Date.now()}`, ...record, owner: owner() };
       state.records.push(saved);
       write(state);
       return saved;
     },
-    all() { return read().records.slice(); },
+    all() { return read().records.filter(mine); },
     forModule(moduleId) {
-      return read().records.filter((r) => r.moduleId === moduleId).sort((a, b) => a.at.localeCompare(b.at));
+      return read().records.filter((r) => mine(r) && r.moduleId === moduleId).sort((a, b) => a.at.localeCompare(b.at));
     },
     remove(id) {
       const state = read();
-      state.records = state.records.filter((r) => r.id !== id);
+      state.records = state.records.filter((r) => !(mine(r) && r.id === id));
       write(state);
     },
-    exportJSON() { return JSON.stringify(read(), null, 2); },
-    clear() { storage.removeItem(STORE_KEY); },
+    // Mesures faites sans compte sur ce téléphone.
+    guestCount() { return read().records.filter((r) => !r.owner).length; },
+    // Rattache les mesures faites sans compte au compte connecté.
+    adopt() {
+      const id = owner();
+      if (!id) return 0;
+      const state = read();
+      let n = 0;
+      state.records.forEach((r) => { if (!r.owner) { r.owner = id; n += 1; } });
+      write(state);
+      return n;
+    },
+    exportJSON() {
+      const state = read();
+      return JSON.stringify({ ...state, records: state.records.filter(mine) }, null, 2);
+    },
+    // Efface les mesures de la personne courante ; renvoie leurs identifiants (pour effacer les photos liées).
+    clear() {
+      const state = read();
+      const gone = state.records.filter(mine).map((r) => r.id);
+      state.records = state.records.filter((r) => !mine(r));
+      if (state.records.length) write(state); else storage.removeItem(STORE_KEY);
+      return gone;
+    },
   };
 }
 

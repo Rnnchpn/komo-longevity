@@ -26,3 +26,4 @@ async function tx(mode, fn) {
 export const savePhoto = (id, dataUrl) => tx('readwrite', (s) => s.put(dataUrl, id)).catch(() => null);
 export const loadPhoto = (id) => tx('readonly', (s) => s.get(id)).catch(() => null);
 export const clearPhotos = () => tx('readwrite', (s) => s.clear()).catch(() => null);
+export const deletePhoto = (id) => tx('readwrite', (s) => s.delete(id)).catch(() => null);

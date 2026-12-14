@@ -1,18 +1,21 @@
 // KŌMØ Mesure — application autonome ouverte depuis PULSE.
-// Routage par ancre : #/ · #/consent · #/d/<domaine> · #/m/<module> · #/r/<mesure> · #/history
+// Routage par ancre : #/ · #/consent · #/d/<domaine> · #/m/<module> · #/r/<mesure> · #/history · #/account
 
 import { h, formatNumber } from './engine/dom.js';
 import { createStore, previousComparable, comparable } from './engine/store.js';
 import { evidenceOf } from './engine/evidence.js';
 import * as sensors from './engine/sensors.js';
 import { openCamera } from './engine/camera.js';
-import { savePhoto, loadPhoto, clearPhotos } from './engine/photos.js';
+import { savePhoto, loadPhoto, deletePhoto } from './engine/photos.js';
+import { createAccount } from './engine/account.js';
 import { ICONS, ART } from './engine/art.js';
 import { checkOutput } from './engine/contract.js';
 import { DOMAINS, MODULES, STATUS_LABEL, moduleById } from './modules/index.js';
 
 const root = document.getElementById('app');
-const store = createStore();
+const account = createAccount();
+// Chaque mesure appartient au compte connecté (ou à personne, sans compte) : sur un téléphone partagé, chacun voit les siennes.
+const store = createStore(undefined, { owner: () => account.user()?.id || null });
 const device = sensors.deviceInfo();
 const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -53,7 +56,9 @@ function countUp(el, value, digits = 0, ms = 900) {
 const topBar = (back, title = '') => h('header', { class: 'top' },
   back ? h('a', { class: 'icon-btn', href: back, 'aria-label': 'Retour' }, '‹') : h('span', { class: 'icon-btn ghost' }),
   title ? h('span', { class: 'top-title' }, title) : h('a', { class: 'wordmark', href: '#/' }, 'KŌMØ'),
-  h('a', { class: 'icon-btn', href: '#/history', 'aria-label': 'Historique' }, html('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg>', 'ic')));
+  h('div', { class: 'top-actions' },
+    h('a', { class: 'icon-btn', href: '#/history', 'aria-label': 'Historique' }, html('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg>', 'ic')),
+    h('a', { class: `icon-btn ${account.user() ? 'signed' : ''}`, href: '#/account', 'aria-label': account.user() ? 'Mon compte' : 'Se connecter' }, html('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>', 'ic'))));
 
 function evidenceBadge(grade, long = false) {
   const e = evidenceOf(grade);
@@ -106,7 +111,10 @@ function renderHome() {
       h('section', { class: 'hero' },
         h('p', { class: 'eyebrow' }, today),
         h('h1', {}, records.length ? 'Votre trajectoire continue.' : 'Mesurez ce que votre corps sait faire.'),
-        h('p', { class: 'lead muted' }, 'Des tests guidés, faits seul avec votre téléphone. Refaites-les dans quelques semaines pour voir ce qui change.')),
+        h('p', { class: 'lead muted' }, 'Des tests guidés, faits seul avec votre téléphone. Refaites-les dans quelques semaines pour voir ce qui change.'),
+        account.user()
+          ? h('a', { class: 'account-chip on', href: '#/account' }, h('span', { class: 'dot' }), `Connecté · ${account.user().email}`)
+          : h('a', { class: 'account-chip', href: '#/account' }, 'Se connecter à mon compte KŌMØ →')),
       h('a', { class: 'next-card', href: `#/m/${next.id}` },
         h('div', { class: 'next-text' },
           h('span', { class: 'eyebrow light' }, todo.length ? 'Prochain test conseillé' : 'Tous vos tests sont à jour'),
@@ -426,7 +434,7 @@ function renderHistory() {
   });
   const clearBtn = h('button', { class: 'btn btn-danger', type: 'button' }, 'Tout effacer');
   clearBtn.addEventListener('click', async () => {
-    if (clearBtn.dataset.armed) { store.clear(); await clearPhotos(); renderHistory(); return; }
+    if (clearBtn.dataset.armed) { await Promise.all(store.clear().map(deletePhoto)); renderHistory(); return; }
     clearBtn.dataset.armed = '1';
     clearBtn.textContent = 'Confirmer : tout effacer';
   });
@@ -446,6 +454,77 @@ function renderHistory() {
     h('div', { class: 'cta two' }, exportBtn, clearBtn)));
 }
 
+// --- Compte KŌMØ -----------------------------------------------------------------
+// Le même compte que PULSE. Les mesures restent sur le téléphone ; le compte sert à les séparer
+// entre personnes sur un même appareil et, plus tard, à l'abonnement et à la sauvegarde.
+function renderAccount(mode = 'signin', notice = '') {
+  const user = account.user();
+  if (user) {
+    const guests = store.guestCount();
+    const adopt = h('button', { class: 'btn btn-primary btn-block', type: 'button' }, `Rattacher ${guests} mesure${guests > 1 ? 's' : ''} à mon compte`);
+    adopt.addEventListener('click', () => { const n = store.adopt(); renderAccount('signin', `${n} mesure${n > 1 ? 's' : ''} rattachée${n > 1 ? 's' : ''} à votre compte.`); });
+    const out = h('button', { class: 'btn', type: 'button' }, 'Se déconnecter');
+    out.addEventListener('click', async () => { out.disabled = true; await account.signOut(); location.hash = '#/'; });
+    show(topBar('#/', 'Compte'), h('main', { class: 'wrap narrow flow' },
+      h('p', { class: 'eyebrow' }, 'Compte KŌMØ'),
+      h('h1', { class: 'step-title' }, 'Vous êtes connecté'),
+      h('p', { class: 'lead muted' }, user.email),
+      notice ? h('p', { class: 'notice ok', role: 'status' }, notice) : null,
+      h('ul', { class: 'points' },
+        h('li', {}, h('strong', {}, 'Le même compte que PULSE'), h('span', { class: 'muted small' }, 'Vos rendez-vous et bilans en centre restent dans PULSE. Les deux se retrouvent avec le même e-mail.')),
+        h('li', {}, h('strong', {}, 'Vos mesures restent sur ce téléphone'), h('span', { class: 'muted small' }, 'Pour l’instant, aucun résultat n’est envoyé à KŌMØ. Elles sont rangées sous votre compte : une autre personne qui se connecte sur ce téléphone ne les voit pas.'))),
+      guests ? h('section', { class: 'card-note' }, h('p', {}, `${guests} mesure${guests > 1 ? 's ont été faites' : ' a été faite'} sans compte sur ce téléphone.`), adopt) : null,
+      h('p', { class: 'muted small center' }, 'La déconnexion ne concerne que ce téléphone. Vos mesures y restent, rangées sous votre compte.'),
+      h('div', { class: 'cta two' }, out, h('a', { class: 'btn btn-primary', href: '../' }, 'Ouvrir PULSE'))));
+    return;
+  }
+
+  const signup = mode === 'signup';
+  const email = h('input', { type: 'email', name: 'email', autocomplete: 'email', inputmode: 'email', required: true, placeholder: 'vous@exemple.fr' });
+  const password = h('input', { type: 'password', name: 'password', autocomplete: signup ? 'new-password' : 'current-password', required: true, minlength: signup ? 8 : null, placeholder: signup ? 'Au moins 8 caractères' : '' });
+  const first = signup ? h('input', { type: 'text', name: 'first', autocomplete: 'given-name', placeholder: 'Prénom' }) : null;
+  const err = h('p', { class: 'form-error', role: 'alert' });
+  const submit = h('button', { class: 'btn btn-primary btn-block', type: 'submit' }, signup ? 'Créer mon compte' : 'Se connecter');
+  const form = h('form', { class: 'form', novalidate: true },
+    first ? h('label', { class: 'field' }, h('span', {}, 'Prénom'), first) : null,
+    h('label', { class: 'field' }, h('span', {}, 'E-mail'), email),
+    h('label', { class: 'field' }, h('span', {}, 'Mot de passe'), password),
+    err, submit);
+  const forgot = h('button', { class: 'text-btn', type: 'button' }, 'Mot de passe oublié ?');
+  forgot.addEventListener('click', async () => {
+    if (!email.value.includes('@')) { err.textContent = 'Entrez d’abord votre e-mail ci-dessus.'; email.focus(); return; }
+    forgot.disabled = true;
+    const r = await account.resetPassword(email.value.trim());
+    forgot.disabled = false;
+    if (r.ok) renderAccount('signin', 'Si un compte existe avec cet e-mail, un lien pour choisir un nouveau mot de passe vient d’être envoyé. Il ouvre PULSE.');
+    else err.textContent = r.error;
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const em = email.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(em)) { err.textContent = 'Entrez une adresse e-mail valide.'; email.focus(); return; }
+    if (password.value.length < (signup ? 8 : 1)) { err.textContent = signup ? 'Choisissez un mot de passe d’au moins 8 caractères.' : 'Entrez votre mot de passe.'; password.focus(); return; }
+    submit.disabled = true;
+    submit.textContent = signup ? 'Création…' : 'Connexion…';
+    const r = signup ? await account.signUp(em, password.value, { firstName: first.value.trim() }) : await account.signIn(em, password.value);
+    submit.disabled = false;
+    submit.textContent = signup ? 'Créer mon compte' : 'Se connecter';
+    if (!r.ok) { err.textContent = r.error; return; }
+    if (r.confirm) { renderAccount('signin', `Dernière étape : ouvrez le lien envoyé à ${em} pour confirmer votre adresse, puis connectez-vous ici.`); return; }
+    renderAccount('signin', 'Bienvenue. Vous êtes connecté à votre compte KŌMØ.');
+  });
+  const switchLink = h('button', { class: 'text-btn', type: 'button', onclick: () => renderAccount(signup ? 'signin' : 'signup') }, signup ? 'J’ai déjà un compte : me connecter' : 'Pas encore de compte ? En créer un');
+  show(topBar('#/', 'Compte'), h('main', { class: 'wrap narrow flow' },
+    h('p', { class: 'eyebrow' }, 'Compte KŌMØ'),
+    h('h1', { class: 'step-title' }, signup ? 'Créer votre compte' : 'Se connecter'),
+    h('p', { class: 'lead muted' }, signup ? 'Un seul compte pour KŌMØ Mesure et PULSE.' : 'Avec le même e-mail et le même mot de passe que PULSE.'),
+    notice ? h('p', { class: 'notice', role: 'status' }, notice) : null,
+    form,
+    h('div', { class: 'form-links' }, signup ? null : forgot, switchLink),
+    h('p', { class: 'muted small center' }, 'Sans compte, l’app fonctionne aussi : vos mesures restent sur ce téléphone.')));
+}
+
 // --- Routage ---------------------------------------------------------------------
 function route() {
   document.body.classList.remove('immersive');
@@ -463,6 +542,7 @@ function route() {
   } else if (hash.startsWith('#/d/')) renderDomain(decodeURIComponent(hash.slice(4)));
   else if (hash === '#/consent') renderConsent();
   else if (hash === '#/history') renderHistory();
+  else if (hash === '#/account') renderAccount();
   else renderHome();
 }
 

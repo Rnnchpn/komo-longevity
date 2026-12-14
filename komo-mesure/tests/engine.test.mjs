@@ -26,6 +26,7 @@ import { resampleMotion, swayRms } from '../engine/motion.js';
 import { levelDb, periodicity } from '../engine/audio.js';
 import { phonation, noiseFloor, analyzeMpt } from '../modules/voice-mpt.js';
 import { analyzeWaist, band } from '../modules/waist-height.js';
+import { createAccount, AUTH, errorMessage } from '../engine/account.js';
 
 // Signal synthétique : téléphone immobile (gravité sur z), avec des salves de mouvement vertical.
 function synth({ rateHz = 60, totalMs, bursts = [], freqHz = 2, amp = 3 }) {
@@ -517,6 +518,112 @@ test('silhouette : rapport tour de taille / taille et repères NICE', () => {
   assert.equal(band(0.39), null);
   assert.equal(analyzeWaist({ heightCm: 170, waist1Cm: 80, waist2Cm: 84 }).quality.valid, false);
   assert.equal(analyzeWaist({ heightCm: 17, waist1Cm: 80, waist2Cm: 80 }).quality.valid, false);
+});
+
+// --- Compte KŌMØ ------------------------------------------------------------------
+
+function memStorage() {
+  const m = new Map();
+  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), _m: m };
+}
+
+// Faux serveur Supabase Auth : enregistre les appels et répond selon le chemin.
+function fakeAuth(routes) {
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    const path = url.replace(`${AUTH.url}/auth/v1/`, '');
+    calls.push({ path, init, body: init.body ? JSON.parse(init.body) : null });
+    const key = Object.keys(routes).find((k) => path.startsWith(k));
+    const [status, body] = key ? routes[key](calls[calls.length - 1]) : [404, {}];
+    return { ok: status >= 200 && status < 300, status, json: async () => body };
+  };
+  return { calls, fetchImpl };
+}
+
+const sessionBody = (id = 'u1', exp = 3600) => ({ access_token: `a-${id}`, refresh_token: `r-${id}`, token_type: 'bearer', expires_in: exp, user: { id, email: `${id}@ex.fr` } });
+
+test('compte : connexion, session partagée avec PULSE et déconnexion', async () => {
+  const storage = memStorage();
+  const { calls, fetchImpl } = fakeAuth({
+    'token?grant_type=password': ({ body }) => (body.password === 'bon' ? [200, sessionBody()] : [400, { error_code: 'invalid_credentials' }]),
+    'logout': () => [204, null],
+  });
+  const acc = createAccount({ storage, fetchImpl, now: () => 1_000_000 });
+  assert.equal(acc.user(), null);
+  const bad = await acc.signIn('u1@ex.fr', 'mauvais');
+  assert.equal(bad.ok, false);
+  assert.equal(bad.error, 'E-mail ou mot de passe incorrect.');
+  const ok = await acc.signIn('u1@ex.fr', 'bon');
+  assert.equal(ok.ok, true);
+  // Même clé et même format que la bibliothèque Supabase de PULSE.
+  const stored = JSON.parse(storage.getItem(AUTH.storageKey));
+  assert.equal(stored.refresh_token, 'r-u1');
+  assert.equal(stored.expires_at, 1000 + 3600);
+  assert.deepEqual(acc.user(), { id: 'u1', email: 'u1@ex.fr' });
+  assert.equal(calls[1].init.headers.apikey, AUTH.key);
+  await acc.signOut();
+  assert.equal(acc.user(), null);
+  assert.ok(calls.some((c) => c.path === 'logout?scope=local' && c.init.headers.Authorization === 'Bearer a-u1'));
+});
+
+test('compte : renouvellement du jeton sous le verrou partagé, une seule fois', async () => {
+  const storage = memStorage();
+  let t = 1_000_000;
+  const { calls, fetchImpl } = fakeAuth({ 'token?grant_type=refresh_token': () => [200, sessionBody('u1', 3600)] });
+  const held = [];
+  const locks = { request: async (name, fn) => { held.push(name); return fn(); } };
+  const acc = createAccount({ storage, fetchImpl, locks, now: () => t });
+  storage.setItem(AUTH.storageKey, JSON.stringify({ ...sessionBody(), expires_at: 1000 + 30 }));
+  assert.equal(await acc.accessToken(), 'a-u1');
+  assert.equal(calls.length, 1);
+  assert.deepEqual(held, [`lock:${AUTH.storageKey}`]);
+  // Jeton encore frais : aucun appel.
+  assert.equal(await acc.accessToken(), 'a-u1');
+  assert.equal(calls.length, 1);
+  // Jeton de renouvellement refusé : la session locale est retirée.
+  t += 4000 * 1000;
+  const refused = createAccount({ storage, fetchImpl: fakeAuth({ 'token?grant_type=refresh_token': () => [400, { error_code: 'refresh_token_not_found' }] }).fetchImpl, locks, now: () => t });
+  assert.equal(await refused.accessToken(), null);
+  assert.equal(refused.user(), null);
+});
+
+test('compte : création avec confirmation par e-mail et messages clairs', async () => {
+  const { calls, fetchImpl } = fakeAuth({ signup: () => [200, { id: 'u2', email: 'u2@ex.fr' }], recover: () => [200, {}] });
+  const acc = createAccount({ storage: memStorage(), fetchImpl });
+  const r = await acc.signUp('u2@ex.fr', 'motdepasse1', { firstName: 'Léa' });
+  assert.deepEqual(r, { ok: true, confirm: true });
+  assert.ok(calls[0].path.startsWith(`signup?redirect_to=${encodeURIComponent(AUTH.redirect)}`));
+  assert.equal(calls[0].body.data.first_name, 'Léa');
+  assert.equal((await acc.resetPassword('u2@ex.fr')).ok, true);
+  assert.equal(errorMessage({ error_code: 'weak_password' }, 422), 'Mot de passe trop faible : au moins 8 caractères, avec lettres et chiffres.');
+  assert.equal(errorMessage(null, 0), 'Pas de connexion internet. Réessayez.');
+  const offline = createAccount({ storage: memStorage(), fetchImpl: async () => { throw new Error('offline'); } });
+  assert.equal((await offline.signIn('a@b.fr', 'x')).error, 'Pas de connexion internet. Réessayez.');
+});
+
+test('historique : chaque compte ne voit que ses mesures, rattachement des mesures sans compte', () => {
+  let who = null;
+  const s = createStore(memStorage(), { owner: () => who });
+  const rec = (id) => ({ id, moduleId: 'motion.sts5', protocolVersion: '1.0.0', at: `2026-12-1${id.length}T10:00:00Z` });
+  s.add(rec('g'));
+  who = 'u1';
+  s.add(rec('a1'));
+  assert.deepEqual(s.all().map((r) => r.id), ['a1']);
+  assert.equal(s.guestCount(), 1);
+  who = 'u2';
+  s.add(rec('b22'));
+  assert.deepEqual(s.all().map((r) => r.id), ['b22']);
+  s.remove('a1'); // ne peut pas effacer la mesure d'un autre compte
+  who = 'u1';
+  assert.deepEqual(s.all().map((r) => r.id), ['a1']);
+  assert.equal(s.adopt(), 1);
+  assert.deepEqual(s.all().map((r) => r.id).sort(), ['a1', 'g']);
+  assert.equal(JSON.parse(s.exportJSON()).records.length, 2);
+  assert.deepEqual(s.clear().sort(), ['a1', 'g']);
+  who = 'u2';
+  assert.deepEqual(s.all().map((r) => r.id), ['b22']);
+  who = null;
+  assert.equal(s.all().length, 0);
 });
 
 test('norme : toutes les fiches de tests sont conformes', () => {
