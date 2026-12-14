@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KŌMØ Longevity</title>
+<meta name="description" content="KŌMØ 360 : un bilan longévité complet en 65 minutes à Paris. Huit domaines de santé mesurés, un rapport clair dans PULSE et un contrôle à 6 mois.">
+<link rel="canonical" href="https://komolongevity.com/360/">
+<style>
+@font-face{font-family:"Manrope";font-weight:200 800;font-display:swap;src:url(/360/manrope-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"Manrope";font-weight:200 800;font-display:swap;src:url(/360/manrope-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02FF,U+1E00-1EFF,U+2113}
+@font-face{font-family:"Plex";font-weight:400;font-display:swap;src:url(/360/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex";font-weight:400;font-display:swap;src:url(/360/ibm-plex-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02FF,U+1E00-1EFF}
+@font-face{font-family:"Cormorant";font-weight:500;font-display:swap;src:url(/360/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant";font-weight:500;font-display:swap;src:url(/360/cormorant-garamond-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02FF,U+1E00-1EFF}
+
+:root{color-scheme:dark;--abyss:#07141f;--deep:#0b1e33;--ink:#0f2438;--line:rgba(246,242,236,.12);--on:#f6f2ec;--mute:#a9b4bf;--porc:#fff7ee;--mist:#efe4d8;--slate:#4a5c6e;--sig:#3ddbc8;--brass:#f2a33a;
+--c-cardio:#ff6b52;--c-compo:#f2a33a;--c-skin:#f07aa0;--c-cog:#9d8cff;--c-walk:#3ddbc8;--c-force:#5ea2ff;--c-mob:#7fe0a0;--c-bio:#e8d27a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--abyss);color:var(--on);font:16px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:500}
+h1,h2{font-family:"Cormorant",Georgia,serif;letter-spacing:-.01em;line-height:1.02}
+h1{font-size:clamp(44px,5.4vw,82px)}
+h2{font-size:clamp(36px,5vw,68px)}
+h3{font-size:19px;font-weight:650}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(72px,10vw,150px) 0}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:36em}
+.num{font-family:"Plex",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--on);color:var(--abyss);font-weight:650;text-decoration:none;border:0;font:inherit;font-weight:650;cursor:pointer;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px);background:#fff}
+.btn.ghost{background:transparent;color:var(--on);box-shadow:inset 0 0 0 1px rgba(246,242,236,.35)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--on)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.arrow{transition:transform .3s}.btn:hover .arrow{transform:translateX(4px)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,backdrop-filter .4s}
+nav.solid{background:rgba(7,20,31,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{font-weight:800;letter-spacing:.18em;text-decoration:none;font-size:17px;white-space:nowrap}
+.logo span{font-weight:400;color:var(--mute);letter-spacing:.12em;margin-left:8px;font-size:12px}
+nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14.5px}
+nav ul a{text-decoration:none;color:var(--mute);transition:color .2s}nav ul a:hover{color:var(--on)}
+nav .btn{min-height:42px;padding:0 18px;font-size:14.5px}
+@media(max-width:900px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;min-height:max(720px,100svh);display:grid;align-items:center;overflow:hidden;background:radial-gradient(120% 80% at 70% 40%,#123050 0%,var(--deep) 38%,var(--abyss) 75%)}
+#scan{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;padding-top:110px;padding-bottom:60px}
+.hero-txt{display:grid;gap:28px;align-content:center}
+.pill{justify-self:start;display:inline-flex;gap:10px;align-items:center;padding:7px 14px;border-radius:999px;background:rgba(61,219,200,.1);color:var(--sig);font-size:14px;box-shadow:inset 0 0 0 1px rgba(61,219,200,.25)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 0 rgba(61,219,200,.6);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(61,219,200,0)}100%{box-shadow:0 0 0 0 rgba(61,219,200,0)}}
+.hero h1 em{font-style:normal;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px;padding-top:24px;border-top:1px solid var(--line)}
+.facts b{display:block;font:500 clamp(28px,3vw,40px)/1 "Cormorant",serif}
+.facts span{font-size:13.5px;color:var(--mute)}
+.hud{position:absolute;right:max(5vw,16px);top:96px;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.hud .num{color:var(--sig)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:96px}.hero{align-items:end}.hero-txt{padding-top:calc(42vw*1.95)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.hud{display:none}}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--abyss)}
+.marq div{display:flex;gap:56px;width:max-content;padding:22px 0;animation:marq 48s linear infinite;font:500 clamp(24px,3vw,38px)/1 "Cormorant",serif;color:var(--mute)}
+.marq div span{display:flex;gap:56px;align-items:center}
+.marq div span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--sig);opacity:.7}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* manifesto */
+.manif{background:var(--abyss)}
+.manif p{font:500 clamp(30px,4.3vw,60px)/1.14 "Cormorant",serif;max-width:20em}
+.manif p span{color:rgba(246,242,236,.22);transition:color .5s}
+.manif p span.on{color:var(--on)}
+.manif small{display:block;margin-top:36px;color:var(--mute);font-size:16px;max-width:38em}
+
+/* domains */
+.dom{background:var(--deep)}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+@media(max-width:800px){.head{grid-template-columns:1fr;gap:20px}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{--c:var(--sig);position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:12px;padding:22px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--c) 16%,transparent),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+.card:hover::before{opacity:1}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--mute)}
+.card .top b{color:var(--c);font-weight:600;display:flex;gap:8px;align-items:center}
+.card .top b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.card svg{width:100%;height:auto;aspect-ratio:2/1;display:block;border-radius:14px;background:rgba(0,0,0,.18)}
+.card h3{font:500 30px/1.05 "Cormorant",serif}
+.card .tag{font-size:15px;color:var(--on);margin-top:4px}
+.card p{font-size:14.5px;color:var(--mute);line-height:1.55}
+.card .eq{font-size:13.5px;color:var(--mute);padding-top:12px;border-top:1px solid var(--line)}
+.card .eq b{color:var(--on);font-weight:550}
+.opt{font-size:12.5px;padding:3px 9px;border-radius:999px;background:rgba(232,210,122,.12);color:var(--c-bio)}
+
+/* svg anims */
+.draw{stroke-dasharray:520;stroke-dashoffset:520;animation:draw 3.2s linear infinite}
+@keyframes draw{60%,100%{stroke-dashoffset:0}}
+.spin{transform-origin:120px 60px;animation:spin var(--d,9s) linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blink{animation:blink 3s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.18}50%{opacity:1}}
+.step{animation:step 2.4s ease-in-out infinite;opacity:0}
+@keyframes step{10%,45%{opacity:1}70%,100%{opacity:0}}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow 3.6s cubic-bezier(.3,.8,.3,1) infinite}
+@keyframes grow{0%{transform:scaleX(.05)}45%,75%{transform:scaleX(1)}100%{transform:scaleX(.05)}}
+.sweep{transform-origin:70px 96px;animation:sweep 4s ease-in-out infinite}
+@keyframes sweep{0%,100%{transform:rotate(0)}50%{transform:rotate(-115deg)}}
+.slide{animation:slide 4s cubic-bezier(.3,.8,.3,1) infinite}
+@keyframes slide{0%{transform:translateX(-60px);opacity:0}30%,80%{transform:none;opacity:1}100%{opacity:0}}
+
+/* day */
+.day{background:var(--porc);color:var(--ink)}
+.day .lead{color:var(--slate)}
+.tl{margin-top:56px;position:relative}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:18px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(15,36,56,.1);transition:color .3s}
+.row .lab{font-weight:600;font-size:15.5px}
+.row .tr{position:relative;height:14px;border-radius:7px;background:rgba(15,36,56,.06)}
+.row .bar{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--c);opacity:.35;transition:opacity .3s,transform .3s}
+.row.on .bar{opacity:1;transform:scaleY(1.5)}
+.row .t{font-size:13.5px;color:var(--slate);text-align:right}
+.row.on .lab{color:var(--c2,var(--ink))}
+.cur{position:absolute;top:-28px;bottom:0;left:0;pointer-events:none}
+.cur::before{content:"";position:absolute;top:22px;bottom:0;width:1.5px;background:var(--ink);left:0}
+.cur span{position:absolute;top:0;transform:translateX(-50%);font-size:13px;background:var(--ink);color:var(--porc);padding:1px 8px;border-radius:6px;white-space:nowrap}
+.scale{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:18px;font-size:13px;color:var(--slate);margin-top:10px}
+.scale div{display:flex;justify-content:space-between}
+@media(max-width:640px){.row,.scale{grid-template-columns:96px minmax(0,1fr) 54px;gap:10px}.row .lab{font-size:14px}}
+
+/* journey */
+.jr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:72px;counter-reset:j}
+@media(max-width:900px){.jr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.jr{grid-template-columns:1fr}}
+.jr div{padding:24px;border-radius:20px;background:#fff;box-shadow:0 1px 0 rgba(15,36,56,.08),0 18px 40px -28px rgba(15,36,56,.35)}
+.jr small{display:block;color:var(--slate);font-size:13.5px;margin-bottom:10px}
+.jr h3{font:500 26px/1.1 "Cormorant",serif;margin-bottom:8px}
+.jr p{font-size:15px;color:var(--slate)}
+
+/* pulse */
+.pulse{background:radial-gradient(90% 70% at 25% 50%,#11304d,var(--abyss) 70%)}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+@media(max-width:900px){.pg{grid-template-columns:1fr}}
+.phone{justify-self:center;width:min(360px,100%);aspect-ratio:9/16.6;border-radius:46px;padding:12px;background:linear-gradient(160deg,#2a3a4b,#0c1622);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 60px 120px -40px rgba(0,0,0,.8),0 0 120px -30px rgba(61,219,200,.35);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.scr{height:100%;border-radius:36px;background:#081521;overflow:hidden;padding:44px 18px 18px;display:grid;grid-template-rows:auto auto 1fr;gap:14px;position:relative}
+.scr::before{content:"";position:absolute;top:12px;left:50%;width:90px;height:24px;border-radius:14px;background:#000;transform:translateX(-50%)}
+.scr .hd{display:flex;justify-content:space-between;align-items:baseline}
+.scr .hd b{font-size:15px}.scr .hd span{font-size:12px;color:var(--mute)}
+.ring{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.04)}
+.ring svg{width:96px;height:96px}
+.ring p{font-size:13px;color:var(--mute)}
+.ring p b{display:block;color:var(--on);font-size:15px;margin-bottom:2px}
+.lst{display:grid;gap:7px;align-content:start}
+.li{display:grid;grid-template-columns:10px 1fr 82px;gap:10px;align-items:center;font-size:13px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.03)}
+.li i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.li .rg{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(255,107,82,.35),rgba(242,163,58,.35) 35%,rgba(61,219,200,.4) 60%)}
+.li .rg u{position:absolute;top:-3px;width:3px;height:12px;border-radius:2px;background:var(--on);left:var(--v);animation:mark 1.6s cubic-bezier(.3,.8,.3,1) both}
+@keyframes mark{from{left:0}}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:16px}
+.feat{display:grid;gap:22px;margin-top:40px}
+.feat div{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.feat svg{width:44px;height:44px}
+.feat b{display:block;font-weight:650;margin-bottom:2px}
+.feat p{color:var(--mute);font-size:15.5px}
+
+/* action */
+.act{background:var(--deep)}
+.ac{margin-top:48px;display:grid;gap:0;border-top:1px solid var(--line)}
+.ac div{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr) 200px;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:background .3s,padding .3s}
+.ac div:hover{background:rgba(255,255,255,.025);padding-inline:12px}
+.ac b{font:500 24px/1.1 "Cormorant",serif;color:var(--c)}
+.ac span{color:var(--mute);font-size:15px}
+.ac em{font-style:normal;font-size:14px;color:var(--on)}
+.ac .h{color:var(--mute);font-size:13px;padding:12px 0}.ac .h:hover{background:none;padding-inline:0}
+@media(max-width:800px){.ac div{grid-template-columns:1fr;gap:4px}.ac .h{display:none}}
+.disc{margin-top:28px;color:var(--mute);font-size:14.5px;max-width:52em}
+
+/* price */
+.price{background:var(--porc);color:var(--ink)}
+.price .lead{color:var(--slate)}
+.pc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:56px}
+@media(max-width:860px){.pc{grid-template-columns:1fr}}
+.pc>div{border-radius:26px;padding:clamp(26px,3.5vw,44px);display:grid;gap:18px;align-content:start}
+.main{background:var(--ink);color:var(--on);position:relative;overflow:hidden}
+.main::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(61,219,200,.28),transparent 65%)}
+.big{font:500 clamp(72px,9vw,120px)/.9 "Cormorant",serif}
+.big small{font:500 20px "Manrope";color:var(--mute);margin-left:8px}
+.main ul,.side ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.main li,.side li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15.5px}
+.main li::before{content:"";width:14px;height:14px;margin-top:5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--sig);background:radial-gradient(circle,var(--sig) 30%,transparent 34%)}
+.side{background:#fff;box-shadow:0 18px 40px -30px rgba(15,36,56,.4)}
+.side .big{font-size:clamp(56px,6vw,84px)}
+.side .big small{color:var(--slate)}
+.side li::before{content:"";width:14px;height:14px;margin-top:5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--slate)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:760px){.opts{grid-template-columns:1fr}}
+.opts div{padding:22px;border-radius:20px;background:rgba(15,36,56,.05)}
+.opts b{display:block;font-size:16px;margin-bottom:4px}
+.opts p{font-size:14.5px;color:var(--slate)}
+.year{margin-top:14px;padding:20px 24px;border-radius:20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;box-shadow:inset 0 0 0 1px rgba(15,36,56,.15);font-size:15px}
+.year b{font:500 34px/1 "Cormorant",serif}
+
+/* trust */
+.trust{background:var(--abyss)}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:48px}
+@media(max-width:900px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tg{grid-template-columns:1fr}}
+.tg div{padding:24px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.tg b{display:block;margin-bottom:6px}
+.tg p{color:var(--mute);font-size:15px}
+
+/* faq */
+.faq{background:var(--deep)}
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+@media(max-width:860px){.fq{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:18px;font-weight:600;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:300;font-size:26px;line-height:1;color:var(--sig);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--mute);max-width:40em}
+
+/* end */
+.end{position:relative;overflow:hidden;text-align:center;background:radial-gradient(70% 90% at 50% 110%,#145052 0%,#0b2a3a 40%,var(--abyss) 75%)}
+.end h2{font-size:clamp(44px,7vw,96px);max-width:12em;margin:0 auto 24px}
+.end .lead{margin:0 auto 36px}
+.end .cta{justify-content:center}
+#msg{margin-top:18px;min-height:24px;color:var(--sig);font-size:15px}
+footer{background:var(--abyss);border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer p{max-width:44em}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.step{opacity:1}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top">KŌMØ<span>LONGEVITY</span></a>
+  <ul>
+    <li><a href="#domaines">Les 8 domaines</a></li>
+    <li><a href="#jour-j">Le jour J</a></li>
+    <li><a href="#pulse">PULSE</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ul>
+  <a class="btn" href="#reserver">Réserver</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="scan" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="pill"><i></i>KŌMØ 360 · à Paris</span>
+      <h1>Votre santé, mesurée sous huit angles. <em>En une heure.</em></h1>
+      <p class="lead">Un bilan longévité complet en 65 minutes : cœur, corps, force, mouvement, peau et esprit. Vous repartez avec un rapport clair, vos priorités et un suivi sur six mois.</p>
+      <div class="cta">
+        <a class="btn" href="#reserver">Réserver mon bilan · 399 € <span class="arrow">→</span></a>
+        <a class="btn ghost" href="#domaines">Découvrir les 8 domaines</a>
+      </div>
+      <div class="facts">
+        <div><b>65 min</b><span>de mesures</span></div>
+        <div><b>8</b><span>domaines de santé</span></div>
+        <div><b>6 mois</b><span>de suivi dans PULSE</span></div>
+        <div><b>1</b><span>contrôle à 6 mois</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hud" aria-hidden="true">Scan <span class="num" id="hudv">000°</span></div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section class="band manif">
+  <div class="wrap">
+    <p id="manif">Vieillir en bonne santé ne se devine pas. Cela se mesure, se compare et se travaille, une visite après l'autre.</p>
+    <small>KŌMØ 360 réunit en un même lieu les examens qui comptent pour vieillir en bonne santé. Les protocoles sont standardisés, pour que vos résultats restent comparables d'une visite à l'autre.</small>
+  </div>
+</section>
+
+<section class="band dom" id="domaines">
+  <div class="wrap">
+    <div class="head">
+      <h2>Huit domaines, une seule visite.</h2>
+      <p class="lead">Chaque domaine a son protocole, ses appareils et ses repères par âge et par sexe. Sept sont mesurés sur place ; la biologie se fait en option, au laboratoire, avant votre venue.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band day" id="jour-j">
+  <div class="wrap">
+    <div class="head">
+      <h2>Le jour J, minute par minute.</h2>
+      <p class="lead">Le cœur est mesuré au repos, avant tout effort. La composition corporelle passe avant le mouvement. La force vient en dernier, quand plus rien ne peut fausser les autres mesures.</p>
+    </div>
+    <div class="tl" id="tl"><div class="cur" id="cur"><span id="curt">0 min</span></div></div>
+    <div class="scale"><span></span><div class="num"><span>0</span><span>15</span><span>30</span><span>45</span><span>65 min</span></div><span></span></div>
+
+    <div class="jr">
+      <div><small>Avant la visite</small><h3>Réservation</h3><p>Questionnaire de santé en ligne. En option, prise de sang à jeun au laboratoire partenaire.</p></div>
+      <div><small>Jour J · 65 min</small><h3>Les mesures</h3><p>Tous les examens en une visite, avec un opérateur formé et certifié par KŌMØ.</p></div>
+      <div><small>Une semaine après</small><h3>Vos résultats</h3><p>Rapport dans PULSE, puis un point résultats de 20 minutes : trois priorités au plus et un plan d'action sur 6 mois.</p></div>
+      <div><small>À 6 mois</small><h3>Le contrôle</h3><p>Nouvelles mesures avec les mêmes protocoles, comparaison avant et après, plan ajusté.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pulse" id="pulse">
+  <div class="wrap pg">
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="hd"><b>Mon bilan KŌMØ 360</b><span>Visite 1</span></div>
+        <div class="ring">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/>
+            <g id="ringsegs"></g>
+          </svg>
+          <p><b>3 priorités</b>Force des membres inférieurs, équilibre, hydratation de la peau</p>
+        </div>
+        <div class="lst" id="lst"></div>
+      </div></div>
+      <p class="note">Exemple d'affichage, valeurs fictives</p>
+    </div>
+    <div>
+      <h2>Vos résultats vivent dans PULSE.</h2>
+      <p class="lead" style="margin-top:22px">Le rapport arrive dans l'application PULSE dès la lecture de votre ECG, avec la biologie si vous l'avez choisie. Six mois d'accès sont inclus dans le bilan.</p>
+      <div class="feat">
+        <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="rgba(61,219,200,.35)"/><path d="M12 26h6l3-9 4 14 3-7h4" fill="none" stroke="#3ddbc8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Un profil par domaine</b>Valeurs mesurées et repères par âge et par sexe, quand ils existent.</p></div>
+        <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="rgba(61,219,200,.35)"/><path d="M14 16v14M30 16v14M14 23h6M24 23h6" stroke="#3ddbc8" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>Droite et gauche</b>Comparaison des deux côtés pour la force et la mobilité, pour repérer les asymétries.</p></div>
+        <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="rgba(61,219,200,.35)"/><path d="M12 30l7-7 5 4 8-11" fill="none" stroke="#3ddbc8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Vos progrès, chiffres à l'appui</b>Chaque visite se compare à la précédente, domaine par domaine.</p></div>
+        <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="rgba(61,219,200,.35)"/><path d="M22 13v10l6 4" fill="none" stroke="#3ddbc8" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>Les points à revoir</b>Ce qui mérite l'avis d'un professionnel de santé est signalé clairement.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band act">
+  <div class="wrap">
+    <div class="head">
+      <h2>Chaque résultat mène à une action.</h2>
+      <p class="lead">Mesurer n'a de sens que si l'on sait quoi faire ensuite. Pour chaque domaine, un programme et le bon professionnel.</p>
+    </div>
+    <div class="ac" id="ac"><div class="h"><span>Domaine</span><span>Ce qui peut ressortir</span><span>Ce que l'on propose</span><span>Avec qui</span></div></div>
+    <p class="disc">Tout résultat anormal est revu par le médecin référent, qui vous oriente vers votre médecin traitant. KŌMØ 360 est un bilan de dépistage et de suivi : il ne pose pas de diagnostic et ne remplace pas une consultation médicale.</p>
+  </div>
+</section>
+
+<section class="band price" id="tarifs">
+  <div class="wrap">
+    <div class="head">
+      <h2>Un prix clair, un suivi inclus.</h2>
+      <p class="lead">Le bilan complet comprend six mois d'accès à PULSE. Le contrôle à six mois mesure le chemin parcouru, avec les mêmes protocoles.</p>
+    </div>
+    <div class="pc">
+      <div class="main">
+        <span>Bilan complet KŌMØ 360</span>
+        <div class="big">399 €<small>TTC</small></div>
+        <ul>
+          <li>65 minutes de mesures, 7 domaines sur place</li>
+          <li>ECG 12 dérivations lu par un médecin</li>
+          <li>Rapport complet et plan d'action dans PULSE</li>
+          <li>Point résultats de 20 minutes</li>
+          <li>6 mois d'accès à PULSE</li>
+        </ul>
+        <a class="btn" href="#reserver" style="justify-self:start;position:relative;z-index:1">Réserver <span class="arrow">→</span></a>
+      </div>
+      <div class="side">
+        <span>Contrôle à 6 mois</span>
+        <div class="big">250 €<small>TTC</small></div>
+        <ul>
+          <li>30 minutes, mêmes protocoles</li>
+          <li>Nouvelles mesures sur vos priorités : force, composition, tension, peau</li>
+          <li>Comparaison avant et après, domaine par domaine</li>
+          <li>Plan ajusté et accès à PULSE prolongé jusqu'au bilan suivant</li>
+        </ul>
+      </div>
+    </div>
+    <div class="opts">
+      <div><b>Biologie, en option</b><p>Prise de sang à jeun au laboratoire partenaire, environ 110 €, réglée directement au laboratoire.</p></div>
+      <div><b>Restitution en visio</b><p>En option, une restitution de votre rapport en visio avec Renan.</p></div>
+      <div><b>Le bilan suivant</b><p>Un nouveau bilan complet a lieu à 12 mois, pour suivre votre trajectoire d'année en année.</p></div>
+    </div>
+    <div class="year"><span>Sur un an : bilan complet et contrôle à 6 mois</span><b>649 € TTC</b><span style="color:var(--slate)">hors biologie et programmes de suivi</span></div>
+  </div>
+</section>
+
+<section class="band trust">
+  <div class="wrap">
+    <h2>Un cadre médical, des données protégées.</h2>
+    <div class="tg">
+      <div><b>Médecin référent KŌMØ</b><p>Il lit votre questionnaire, signe l'ordonnance de biologie et revoit tout résultat anormal.</p></div>
+      <div><b>ECG lu par un médecin</b><p>L'électrocardiogramme de repos 12 dérivations est interprété par un médecin, pas par l'opérateur.</p></div>
+      <div><b>Hébergement certifié</b><p>PULSE est hébergé chez un hébergeur certifié pour les données de santé.</p></div>
+      <div><b>Votre accord, toujours</b><p>Consentement explicite, et vos données ne sont partagées qu'avec votre accord.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap fq">
+    <h2>Questions fréquentes.</h2>
+    <div>
+      <details open><summary>Combien de temps dure le bilan ?</summary><p>65 minutes de mesures sur place. Si vous choisissez la biologie, la prise de sang se fait à jeun au laboratoire partenaire, avant votre visite.</p></details>
+      <details><summary>Faut-il être malade pour venir ?</summary><p>Non. KŌMØ 360 est un bilan de prévention et de suivi, pensé pour les personnes qui veulent savoir où elles en sont et quoi travailler en premier.</p></details>
+      <details><summary>Le bilan est-il remboursé ?</summary><p>Non. C'est un bilan de prévention, à votre charge. La biologie en option est réglée directement au laboratoire, environ 110 €.</p></details>
+      <details><summary>Que se passe-t-il si un résultat sort des repères ?</summary><p>Le médecin référent revoit tout résultat anormal et vous oriente vers votre médecin traitant ou le bon professionnel. KŌMØ 360 ne pose pas de diagnostic.</p></details>
+      <details><summary>Quand vais-je recevoir mes résultats ?</summary><p>Votre rapport arrive dans PULSE dès la lecture de l'ECG, avec la biologie si vous l'avez choisie. Le point résultats de 20 minutes a lieu dans la semaine qui suit.</p></details>
+      <details><summary>Pourquoi revenir à 6 mois ?</summary><p>Pour mesurer vos progrès avec exactement les mêmes protocoles, ajuster le plan et garder le cap jusqu'au bilan complet suivant, à 12 mois.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band end" id="reserver">
+  <div class="wrap">
+    <h2>Savoir où vous en êtes. Savoir quoi faire.</h2>
+    <p class="lead">Un bilan complet de 65 minutes, un rapport clair et six mois de suivi, pour 399 €.</p>
+    <div class="cta">
+      <button class="btn" id="book" type="button">Réserver mon bilan <span class="arrow">→</span></button>
+      <a class="btn ghost" href="#domaines">Revoir les 8 domaines</a>
+    </div>
+    <p id="msg" role="status"></p>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <a class="logo" href="#top">KŌMØ<span>LONGEVITY</span></a>
+  <p>KŌMØ 360 est un bilan de dépistage et de suivi. Il ne remplace pas une consultation médicale et ne pose pas de diagnostic.</p>
+</div></footer>
+
+<script>
+{
+const D=[
+ {k:'Cardiovasculaire',s:'cardio',c:'--c-cardio',v:'ecg',tag:'Le cœur, au repos, avant tout effort.',ex:"Pression artérielle, fréquence cardiaque, SpO₂ et ECG de repos 12 dérivations, lu par un médecin.",eq:'Omron HBP-1320, oxymètre, Kardia 12L',m:'5 à 15 min',out:'Tension élevée, ECG à revoir',pr:'Orientation vers le médecin traitant',who:'Médecin référent'},
+ {k:'Composition',s:'compo',c:'--c-compo',v:'rings',tag:'Ce que pèse vraiment votre corps.',ex:"Taille, poids, tour de taille, bio-impédance segmentaire et angle de phase : masse grasse et masse musculaire, segment par segment.",eq:'seca mBCA Go',m:'15 à 20 min',out:'Masse musculaire basse, graisse viscérale élevée',pr:'Plan nutrition et renforcement',who:'Pharmacien nutrition, kinésithérapeute'},
+ {k:'Peau',s:'skin',c:'--c-skin',v:'skin',tag:'Le temps, lu à la surface.',ex:"Imagerie faciale, hydratation, sébum, élasticité et perte insensible en eau, la mesure de votre barrière cutanée.",eq:'VISIA, sondes Courage + Khazaka',m:'20 à 30 min',out:"Hydratation basse, perte d'élasticité, taches",pr:'Protocole de soins de peau',who:'Médecin esthétique'},
+ {k:'Cognition',s:'cog',c:'--c-cog',v:'net',tag:"La vivacité de l'esprit, chiffrée.",ex:"Mémoire à court terme, raisonnement, concentration et aptitude verbale, en tests courts sur tablette.",eq:'Creyos sur tablette',m:'30 à 40 min',out:'Scores sous les repères de son âge',pr:'Conseils, orientation si besoin',who:'Médecin référent'},
+ {k:'Marche',s:'walk',c:'--c-walk',v:'steps',tag:'Votre pas en dit long.',ex:"Vitesse de marche habituelle et rapide, paramètres de pas, équilibre unipodal et Timed Up and Go.",eq:'HumanTrak',m:'40 à 50 min',out:'Marche lente, équilibre fragile',pr:'Programme mobilité et équilibre',who:'Kinésithérapeute'},
+ {k:'Mobilité',s:'mob',c:'--c-mob',v:'arc',tag:'Se lever, tenir, tourner.',ex:"Cinq levers de chaise, équilibre statique et amplitudes articulaires, comparées à droite et à gauche.",eq:'HumanTrak',m:'40 à 50 min',out:'Raideurs, amplitudes réduites',pr:'Programme mobilité et équilibre',who:'Kinésithérapeute'},
+ {k:'Force',s:'force',c:'--c-force',v:'bars',tag:'La force qui vous garde autonome.',ex:"Force de préhension, force isométrique des membres inférieurs et supérieurs, asymétries entre les deux côtés.",eq:'VALD DynaMo Plus',m:'50 à 60 min',out:'Préhension faible, asymétrie droite et gauche',pr:'Programme de renforcement',who:'Kinésithérapeute'},
+ {k:'Biologie',s:'bio',c:'--c-bio',v:'bio',opt:1,tag:'Ce que dit votre sang.',ex:"Glycémie, HbA1c, bilan lipidique, ApoB, Lp(a), CRP ultrasensible, fonctions rénale et hépatique, ferritine, TSH, B12 et vitamine D.",eq:'Laboratoire partenaire, à jeun, avant la visite',m:'Avant la visite',out:'Lipides, HbA1c, vitamine D, ferritine',pr:'Plan nutrition, compléments',who:'Pharmacien nutrition'}
+];
+const col=c=>`var(${c})`;
+const V={
+ ecg:c=>`<path d="M0 66h70" stroke="rgba(255,255,255,.08)"/><path class="draw" d="M0 66h28l6-8 6 8h10l5 10 9-58 9 66 6-18h18l8-10 8 10h26l6-8 6 8h10l5 10 9-58 9 66 6-18h18l8-10 8 10h14" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`,
+ rings:c=>[40,30,20].map((r,i)=>`<circle cx="120" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="7"/><circle class="spin" style="--d:${7+i*4}s${i%2?';animation-direction:reverse':''}" cx="120" cy="60" r="${r}" fill="none" stroke="${c}" stroke-opacity="${1-i*.28}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(2*Math.PI*r*(.62-i*.12)).toFixed(1)} 400"/>`).join(''),
+ skin:c=>{let s='';for(let y=0;y<6;y++)for(let x=0;x<16;x++){const d=((x*7+y*13)%17)/17*3;s+=`<circle class="blink" style="animation-delay:${d.toFixed(2)}s" cx="${12+x*14.4+(y%2)*7}" cy="${16+y*17.6}" r="${2+((x+y)%3)}" fill="${c}"/>`}return s},
+ net:c=>{const P=[[40,30],[78,78],[110,36],[150,82],[184,40],[206,88],[130,62],[62,92]],E=[[0,1],[0,2],[1,6],[2,6],[6,3],[2,4],[3,5],[4,5],[1,7],[3,4]];return E.map(([a,b])=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="${c}" stroke-opacity=".3"/>`).join('')+P.map((p,i)=>`<circle class="blink" style="animation-delay:${(i*.37).toFixed(2)}s" cx="${p[0]}" cy="${p[1]}" r="6" fill="${c}"/>`).join('')},
+ steps:c=>Array.from({length:7},(_,i)=>`<ellipse class="step" style="animation-delay:${(i*.3).toFixed(1)}s" cx="${24+i*32}" cy="${i%2?78:44}" rx="11" ry="6" fill="${c}"/>`).join('')+`<path d="M10 100h220" stroke="rgba(255,255,255,.1)" stroke-dasharray="3 5"/>`,
+ arc:c=>`<g transform="translate(50 0)"><path d="M70 96h80" stroke="rgba(255,255,255,.15)" stroke-width="2"/><path d="M130 96A60 60 0 0 0 44.6 41.6" fill="none" stroke="${c}" stroke-opacity=".25" stroke-width="2" stroke-dasharray="3 4"/><g class="sweep"><path d="M70 96h62" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="132" cy="96" r="5" fill="${c}"/></g><circle cx="70" cy="96" r="7" fill="#081521" stroke="${c}" stroke-width="2"/></g>`,
+ bars:c=>`<text x="18" y="46" fill="rgba(255,255,255,.5)" font-size="12" font-family="Manrope">G</text><text x="18" y="84" fill="rgba(255,255,255,.5)" font-size="12" font-family="Manrope">D</text><rect x="36" y="34" width="180" height="14" rx="7" fill="rgba(255,255,255,.06)"/><rect x="36" y="72" width="180" height="14" rx="7" fill="rgba(255,255,255,.06)"/><rect class="grow" x="36" y="34" width="150" height="14" rx="7" fill="${c}"/><rect class="grow" style="animation-delay:.25s" x="36" y="72" width="172" height="14" rx="7" fill="${c}" fill-opacity=".7"/>`,
+ bio:c=>[0,1,2,3,4].map(i=>`<rect x="20" y="${14+i*19}" width="200" height="4" rx="2" fill="rgba(255,255,255,.07)"/><circle class="slide" style="animation-delay:${(i*.2).toFixed(1)}s" cx="${[150,96,176,128,110][i]}" cy="${16+i*19}" r="5" fill="${c}"/>`).join('')
+};
+document.getElementById('grid').innerHTML=D.map(d=>`<article class="card" style="--c:${col(d.c)}">
+ <div class="top"><b>${d.k}</b>${d.opt?'<span class="opt">En option</span>':`<span class="num">${d.m}</span>`}</div>
+ <svg viewBox="0 0 240 120" aria-hidden="true">${V[d.v](col(d.c))}</svg>
+ <div><h3>${d.k}</h3><div class="tag">${d.tag}</div></div>
+ <p>${d.ex}</p>
+ <div class="eq">Avec <b>${d.eq}</b></div>
+</article>`).join('');
+for(const el of document.querySelectorAll('.card'))el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')});
+
+document.getElementById('marq').innerHTML=[0,1].map(()=>D.map(d=>`<span>${d.k}</span>`).join('')).join('');
+
+const ac=document.getElementById('ac');
+ac.insertAdjacentHTML('beforeend',D.map(d=>`<div style="--c:${col(d.c)}"><b>${d.k}</b><span>${d.out}</span><em>${d.pr}</em><span>${d.who}</span></div>`).join(''));
+
+/* timeline */
+const T=[['Accueil',0,5,'#4a5c6e'],['Cardio',5,15,'#c23a22'],['Composition',15,20,'#9a5200'],['Peau',20,30,'#b0456a'],['Cognition',30,40,'#5b4ba8'],['Marche, mobilité',40,50,'#0a7a70'],['Force',50,60,'#1f5fa8'],['Clôture',60,65,'#4a5c6e']];
+const tl=document.getElementById('tl');
+tl.insertAdjacentHTML('beforeend',T.map(([n,a,b,c])=>`<div class="row" style="--c:${c};--c2:${c}"><span class="lab">${n}</span><div class="tr"><div class="bar" style="left:${a/65*100}%;width:${(b-a)/65*100}%"></div></div><span class="t num">${a}–${b}</span></div>`).join(''));
+const rows=[...tl.querySelectorAll('.row')],cur=document.getElementById('cur'),curt=document.getElementById('curt');
+const place=m=>{const tr=rows[0].querySelector('.tr'),o=tr.offsetLeft,w=tr.offsetWidth;cur.style.left=(o+w*m/65)+'px';curt.textContent=Math.floor(m)+' min';rows.forEach((r,i)=>r.classList.toggle('on',m>=T[i][1]&&m<T[i][2]))};
+
+/* pulse mock */
+const sample=[62,70,48,74,55,52,41,66];
+document.getElementById('lst').innerHTML=D.map((d,i)=>`<div class="li" style="--c:${col(d.c)}"><i></i><span>${d.k}</span><div class="rg"><u style="--v:${sample[i]}%;animation-delay:${i*.08}s"></u></div></div>`).join('');
+let a0=-90;document.getElementById('ringsegs').innerHTML=D.map((d,i)=>{const s=40,r=42,sa=(a0+i*45+3)*Math.PI/180,ea=(a0+i*45+3+s*(sample[i]/100))*Math.PI/180;return `<path d="M${50+r*Math.cos(sa)} ${50+r*Math.sin(sa)}A${r} ${r} 0 0 1 ${50+r*Math.cos(ea)} ${50+r*Math.sin(ea)}" fill="none" stroke="${col(d.c)}" stroke-width="8" stroke-linecap="round"/>`}).join('');
+
+/* manifesto words */
+const mf=document.getElementById('manif');
+mf.innerHTML=mf.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const words=[...mf.querySelectorAll('span')];
+
+/* nav */
+const nav=document.getElementById('nav');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function onScroll(){
+  nav.classList.toggle('solid',scrollY>40);
+  const r=mf.getBoundingClientRect(),vh=innerHeight;
+  const p=reduce?1:Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));
+  const n=Math.round(p*words.length);
+  words.forEach((w,i)=>w.classList.toggle('on',i<n));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.getElementById('book').addEventListener('click',()=>{document.getElementById('msg').textContent="La réservation en ligne du bilan KŌMØ 360 ouvre très bientôt."});
+
+/* hero scan: point-cloud figure */
+const cv=document.getElementById('scan'),cx=cv.getContext('2d'),hudv=document.getElementById('hudv');
+const P=[];
+const rnd=Math.random;
+function ell(x,y,z,rx,ry,rz,n){for(let i=0;i<n;i++){const u=rnd()*2-1,t=rnd()*Math.PI*2,s=Math.sqrt(1-u*u);P.push([x+rx*s*Math.cos(t),y+ry*u,z+rz*s*Math.sin(t)])}}
+function cap(a,b,r0,r1,n){for(let i=0;i<n;i++){const t=rnd(),x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,z=a[2]+(b[2]-a[2])*t,r=r0+(r1-r0)*t,th=rnd()*Math.PI*2;P.push([x+r*Math.cos(th),y,z+r*Math.sin(th)*.85])}}
+ell(0,1.63,0,.095,.12,.105,380);
+cap([0,1.47,0],[0,1.54,0],.05,.05,60);
+ell(0,1.27,0,.2,.25,.12,900);
+ell(0,.97,0,.17,.12,.11,380);
+for(const s of[-1,1]){
+  ell(s*.2,1.44,0,.07,.05,.07,90);
+  cap([s*.24,1.42,0],[s*.29,1.14,.02],.048,.04,260);
+  cap([s*.29,1.14,.02],[s*.32,.88,.06],.04,.032,230);
+  ell(s*.325,.82,.07,.03,.06,.025,60);
+  cap([s*.095,.9,0],[s*.11,.5,.01],.078,.058,430);
+  cap([s*.11,.5,.01],[s*.12,.1,-.01],.056,.04,380);
+  ell(s*.125,.04,.05,.04,.03,.09,80);
+}
+let W,H,dpr,t0=performance.now(),ink='246,242,236';
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
+const ro=new ResizeObserver(()=>{size();if(reduce)frame(t0+4000)});ro.observe(cv);
+const labels=D.map(d=>d.k);
+function frame(now){
+  const t=(now-t0)/1000;
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+  const mob=W<900,ox=mob?W*.5:W*.74,sc=mob?W*.42:Math.min(H*.4,W*.25),oy=mob?84+sc*1.75:H*.8;
+  const ang=t*.32,ca=Math.cos(ang),sa=Math.sin(ang);
+  const scanY=.85+.85*Math.sin(t*.7);
+  /* floor rings */
+  cx.save();cx.translate(ox,oy);cx.scale(1,.28);
+  for(const[r,al]of[[.5,.22],[.72,.12],[.95,.06]]){cx.beginPath();cx.arc(0,0,r*sc,0,7);cx.strokeStyle=`rgba(61,219,200,${al})`;cx.lineWidth=1.2;cx.stroke()}
+  for(let i=0;i<72;i++){const a=i/72*Math.PI*2+ang,r1=.72*sc,r2=(i%9?.76:.82)*sc;cx.beginPath();cx.moveTo(Math.cos(a)*r1,Math.sin(a)*r1);cx.lineTo(Math.cos(a)*r2,Math.sin(a)*r2);cx.strokeStyle=`rgba(246,242,236,${i%9?.12:.4})`;cx.stroke()}
+  cx.restore();
+  /* points */
+  for(const[x,y,z]of P){
+    const rx=x*ca-z*sa,rz=x*sa+z*ca,pz=1/(1+rz*.35);
+    const px=ox+rx*sc*pz,py=oy-y*sc*pz;
+    const d=Math.abs(y-scanY),hit=d<.035,near=d<.12;
+    const depth=.35+.65*(1-(rz+.3)/.6);
+    if(hit){cx.fillStyle=`rgba(61,219,200,${.95})`;cx.fillRect(px-1.2,py-1.2,2.4,2.4)}
+    else{cx.fillStyle=near?`rgba(150,240,228,${.55*depth+.2})`:`rgba(${ink},${.42*depth})`;cx.fillRect(px-.7,py-.7,1.4,1.4)}
+  }
+  /* scan plane */
+  const sy=oy-scanY*sc;
+  const g=cx.createLinearGradient(ox-sc*.9,0,ox+sc*.9,0);g.addColorStop(0,'rgba(61,219,200,0)');g.addColorStop(.5,'rgba(61,219,200,.55)');g.addColorStop(1,'rgba(61,219,200,0)');
+  cx.fillStyle=g;cx.fillRect(ox-sc*.9,sy,sc*1.8,1.2);
+  /* orbit labels */
+  if(!mob||W>500){cx.font=`500 ${mob?12:13}px Manrope, sans-serif`;cx.textAlign='center';
+  labels.forEach((l,i)=>{const a=i/8*Math.PI*2+ang,r=.86*sc,x=ox+Math.cos(a)*r,y=oy+Math.sin(a)*r*.28,fr=Math.sin(a);const al=.25+.6*((fr+1)/2);
+    cx.fillStyle=`rgba(246,242,236,${al})`;cx.beginPath();cx.arc(x,y,2.5,0,7);cx.fill();cx.fillText(l,x,y+(fr>0?20:-10))})}
+  hudv.textContent=String(Math.floor((ang*180/Math.PI)%360)).padStart(3,'0')+'°';
+  /* timeline cursor shares the loop */
+  place((t*4)%65);
+  if(!reduce)requestAnimationFrame(frame);
+}
+size();
+if(reduce){frame(t0+4000);place(25)}else requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
