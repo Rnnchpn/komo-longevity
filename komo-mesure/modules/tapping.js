@@ -3,6 +3,7 @@
 // 10 secondes par main : main droite puis main gauche.
 
 import { cv, mean, round } from '../engine/stats.js';
+import { liveStep } from '../engine/ui.js';
 
 export const PROTOCOL = { durationMs: 10000, hands: ['right', 'left'], minTaps: 10 };
 
@@ -34,14 +35,14 @@ export function analyzeTapping(byHand, p = PROTOCOL) {
   const valid = right.taps >= p.minTaps && left.taps >= p.minTaps;
   return {
     result: {
-      primary: { key: 'taps_total', label: 'Touches en 2 × 10 s', value: total, unit: 'touches', digits: 0 },
+      primary: { key: 'taps_total', label: 'Touches en 2 × 10 s', value: total, unit: 'touches', digits: 0, explain: 'Nombre total de touches, main droite et main gauche. Plus il est élevé, plus vos gestes fins sont rapides. Ne comparez que des mesures faites sur le même téléphone.' },
       secondary: [
-        { key: 'taps_right', label: 'Main droite', value: right.taps, unit: 'touches', digits: 0 },
-        { key: 'taps_left', label: 'Main gauche', value: left.taps, unit: 'touches', digits: 0 },
-        { key: 'asymmetry', label: 'Écart entre les mains', value: round(asym, 0), unit: '%', digits: 0 },
-        { key: 'regularity_right', label: 'Irrégularité du rythme, droite (CV)', value: round(right.intervalCv, 1), unit: '%', digits: 1 },
-        { key: 'regularity_left', label: 'Irrégularité du rythme, gauche (CV)', value: round(left.intervalCv, 1), unit: '%', digits: 1 },
-        { key: 'accuracy', label: 'Touches sur les cibles', value: round(mean([right.accuracy, left.accuracy]), 0), unit: '%', digits: 0 },
+        { key: 'taps_right', label: 'Main droite', value: right.taps, unit: 'touches', digits: 0, direction: 'higher-better', explain: 'Touches en 10 secondes.' },
+        { key: 'taps_left', label: 'Main gauche', value: left.taps, unit: 'touches', digits: 0, direction: 'higher-better', explain: 'Touches en 10 secondes.' },
+        { key: 'asymmetry', label: 'Écart entre les mains', value: round(asym, 0), unit: '%', digits: 0, direction: 'lower-better', explain: 'Un petit écart en faveur de la main dominante est habituel.' },
+        { key: 'regularity_right', label: 'Irrégularité du rythme, droite', value: round(right.intervalCv, 1), unit: '%', digits: 1, direction: 'lower-better', explain: 'Variation de l’intervalle entre deux touches (coefficient de variation). Plus c’est bas, plus le rythme est régulier.' },
+        { key: 'regularity_left', label: 'Irrégularité du rythme, gauche', value: round(left.intervalCv, 1), unit: '%', digits: 1, direction: 'lower-better', explain: 'Même calcul pour la main gauche.' },
+        { key: 'accuracy', label: 'Touches sur les cibles', value: round(mean([right.accuracy, left.accuracy]), 0), unit: '%', digits: 0, direction: 'higher-better', explain: 'Part des touches tombées dans les cibles A et B.' },
       ],
       direction: 'higher-better',
     },
@@ -121,10 +122,12 @@ export default {
     { label: 'Lee C.Y. et al. (2016). A Validation Study of a Smartphone-Based Finger Tapping Application for Quantitative Assessment of Bradykinesia in Parkinson’s Disease. PLoS One, 11(7), e0158852.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4965104' },
   ],
   async run(ctx) {
+    await liveStep(ctx, { art: 'table', title: 'Main droite', text: 'Index seulement, poignet posé. Touchez A, puis B, puis A… le plus vite et le plus juste possible. Le chrono part à la première touche.', ok: 'C’est parti', say: 'Main droite. Touchez A puis B, le plus vite possible.' });
     const right = await recordHand(ctx, 'Main droite');
-    ctx.stage.replaceChildren(ctx.h('p', { class: 'lead' }, 'Changez de main.'));
-    await ctx.wait(1500);
+    ctx.beep(660, 150);
+    await liveStep(ctx, { art: 'table', title: 'Main gauche', text: 'Même geste avec l’index gauche.', ok: 'C’est parti', say: 'Changez de main.' });
     const left = await recordHand(ctx, 'Main gauche');
+    ctx.beep(660, 150);
     return { method: 'touch', raw: { right, left }, ...analyzeTapping({ right, left }) };
   },
 };

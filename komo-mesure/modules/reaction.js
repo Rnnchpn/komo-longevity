@@ -2,6 +2,7 @@
 // Toucher l'écran dès que le disque change de couleur. 3 essais d'entraînement puis 20 essais mesurés.
 
 import { median, sd, round } from '../engine/stats.js';
+import { liveStep } from '../engine/ui.js';
 
 export const PROTOCOL = {
   practiceTrials: 3,
@@ -23,12 +24,12 @@ export function analyzeReaction(trials, p = PROTOCOL) {
   const ok = valid.length >= p.minValidTrials;
   return {
     result: {
-      primary: { key: 'median_rt', label: 'Temps de réaction médian', value: round(median(valid)), unit: 'ms', digits: 0 },
+      primary: { key: 'median_rt', label: 'Temps de réaction médian', value: round(median(valid)), unit: 'ms', digits: 0, explain: 'Temps qui sépare l’apparition du signal et votre toucher, en millièmes de seconde. La valeur du milieu de vos essais est retenue. Plus c’est court, plus vous êtes rapide. L’écran du téléphone ajoute son propre délai : comparez-vous sur le même appareil.' },
       secondary: [
-        { key: 'sd_rt', label: 'Variabilité (écart type)', value: round(sd(valid)), unit: 'ms', digits: 0 },
-        { key: 'valid', label: 'Essais valides', value: valid.length, unit: `/ ${trials.length}`, digits: 0 },
-        { key: 'anticipations', label: 'Réponses trop tôt', value: anticipations, unit: '', digits: 0 },
-        { key: 'misses', label: 'Réponses manquées', value: misses, unit: '', digits: 0 },
+        { key: 'sd_rt', label: 'Variabilité', value: round(sd(valid)), unit: 'ms', digits: 0, direction: 'lower-better', explain: 'Écart type des temps de réaction. Une réponse régulière d’un essai à l’autre reflète une attention stable.' },
+        { key: 'valid', label: 'Essais valides', value: valid.length, unit: `/ ${trials.length}`, digits: 0, direction: 'higher-better', explain: 'Essais ni trop tôt, ni manqués.' },
+        { key: 'anticipations', label: 'Réponses trop tôt', value: anticipations, unit: '', digits: 0, direction: 'lower-better', explain: 'Touché avant le signal, ou moins de 0,1 s après.' },
+        { key: 'misses', label: 'Réponses manquées', value: misses, unit: '', digits: 0, direction: 'lower-better', explain: 'Pas de réponse dans les 1,5 s.' },
       ],
       direction: 'lower-better',
     },
@@ -102,6 +103,7 @@ export default {
   ],
   async run(ctx, { random = Math.random } = {}) {
     const { h, stage } = ctx;
+    await liveStep(ctx, { art: 'welcome', title: 'Touchez dès que le disque devient orange', text: 'Gardez le doigt près de l’écran. D’abord 3 essais pour vous entraîner.', ok: 'Commencer', say: 'Touchez l’écran dès que le disque devient orange.' });
     const label = h('div', { class: 'rt-label' }, 'Prêt');
     const counter = h('div', { class: 'rt-counter' });
     const zone = h('div', { class: 'rt-zone', role: 'button', 'aria-label': 'Zone de réponse' }, h('div', { class: 'rt-disc' }), label);
@@ -112,6 +114,8 @@ export default {
       counter.textContent = `Entraînement ${i + 1} / ${PROTOCOL.practiceTrials}`;
       await oneTrial(ctx, zone, label, foreperiod());
     }
+    await liveStep(ctx, { art: 'welcome', title: 'Entraînement terminé', text: `Maintenant ${PROTOCOL.trials} essais mesurés, environ une minute.`, ok: 'Continuer' });
+    stage.replaceChildren(counter, zone);
     const trials = [];
     for (let i = 0; i < PROTOCOL.trials; i += 1) {
       counter.textContent = `Essai ${i + 1} / ${PROTOCOL.trials}`;

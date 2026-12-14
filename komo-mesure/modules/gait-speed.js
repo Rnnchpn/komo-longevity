@@ -5,6 +5,7 @@
 
 import { countPeaks, detectBursts, movementEnvelope, sampleRate } from '../engine/motion.js';
 import { round } from '../engine/stats.js';
+import { liveStep, prepare, countdown, liveStatus } from '../engine/ui.js';
 
 export const PROTOCOL = { distanceM: 4, timeoutMs: 30000, minSampleRateHz: 20, minDurationS: 1.5, maxDurationS: 20 };
 
@@ -28,11 +29,11 @@ export function analyzeGait(samples, startT, distanceM = PROTOCOL.distanceM, p =
   const valid = flags.length === 0;
   return {
     result: {
-      primary: { key: 'gait_speed', label: 'Vitesse de marche', value: round(speed, 2), unit: 'm/s', digits: 2 },
+      primary: { key: 'gait_speed', label: 'Vitesse de marche', value: round(speed, 2), unit: 'm/s', digits: 2, explain: 'Distance de 4 mètres divisée par le temps de marche, départ et arrêt compris. Plus c’est rapide, mieux c’est. Comparez-vous surtout à vous-même.' },
       secondary: [
-        { key: 'gait_time', label: 'Temps sur 4 m', value: round(durationS, 2), unit: 's', digits: 2 },
-        { key: 'steps', label: 'Pas détectés', value: steps, unit: 'pas', digits: 0 },
-        { key: 'cadence', label: 'Cadence estimée', value: round(cadence, 0), unit: 'pas/min', digits: 0 },
+        { key: 'gait_time', label: 'Temps sur 4 m', value: round(durationS, 2), unit: 's', digits: 2, direction: 'lower-better', explain: 'Du premier mouvement à l’arrêt complet.' },
+        { key: 'steps', label: 'Pas détectés', value: steps, unit: 'pas', digits: 0, direction: 'neutral', explain: 'Comptés sur les secousses verticales du téléphone.' },
+        { key: 'cadence', label: 'Cadence estimée', value: round(cadence, 0), unit: 'pas/min', digits: 0, direction: 'neutral', explain: 'Nombre de pas par minute pendant la marche.' },
       ],
       direction: 'higher-better',
     },
@@ -46,8 +47,8 @@ export function analyzeGaitHelper(startT, stopT, distanceM = PROTOCOL.distanceM)
   const valid = durationS >= PROTOCOL.minDurationS && durationS <= PROTOCOL.maxDurationS;
   return {
     result: {
-      primary: { key: 'gait_speed', label: 'Vitesse de marche', value: round(distanceM / durationS, 2), unit: 'm/s', digits: 2 },
-      secondary: [{ key: 'gait_time', label: 'Temps sur 4 m', value: round(durationS, 2), unit: 's', digits: 2 }],
+      primary: { key: 'gait_speed', label: 'Vitesse de marche', value: round(distanceM / durationS, 2), unit: 'm/s', digits: 2, explain: 'Distance de 4 mètres divisée par le temps de marche, départ et arrêt compris. Plus c’est rapide, mieux c’est. Comparez-vous surtout à vous-même.' },
+      secondary: [{ key: 'gait_time', label: 'Temps sur 4 m', value: round(durationS, 2), unit: 's', digits: 2, direction: 'lower-better', explain: 'Chronométré par votre proche.' }],
       direction: 'higher-better',
     },
     quality: { valid, flags: valid ? [] : ['Durée hors des limites plausibles pour 4 mètres.'] },
@@ -55,29 +56,35 @@ export function analyzeGaitHelper(startT, stopT, distanceM = PROTOCOL.distanceM)
 }
 
 async function runSensor(ctx) {
-  const { h, stage } = ctx;
   const permission = await ctx.requestMotionPermission();
   if (permission !== 'granted') {
     return { aborted: true, reason: 'Accès aux capteurs de mouvement refusé. Utilisez le mode avec un proche.' };
   }
-  const status = h('div', { class: 'big-status mono' }, 'Prêt');
-  stage.replaceChildren(status, h('p', { class: 'muted center' }, 'Pieds derrière la ligne de départ, téléphone contre la poitrine.'));
-  const release = await ctx.keepAwake();
+  await liveStep(ctx, {
+    art: 'tape',
+    title: 'Pieds derrière la ligne de départ',
+    text: 'Au signal, marchez à votre allure habituelle jusqu’après la ligne d’arrivée, puis arrêtez-vous et ne bougez plus.',
+    ok: 'Je suis prêt',
+  });
   const rec = ctx.recordMotion();
-  ctx.say('Restez immobile. Au signal, marchez à votre allure habituelle jusqu’à la ligne d’arrivée, puis arrêtez-vous.');
-  await ctx.wait(6000);
-  for (const n of ['3', '2', '1']) { status.textContent = n; ctx.say(n); await ctx.wait(1000); }
-  status.textContent = 'Marchez';
-  ctx.beep(1040, 250);
-  const startT = performance.now();
+  await prepare(ctx, {
+    seconds: 5,
+    art: 'chest',
+    title: 'Téléphone contre la poitrine',
+    text: 'Tenez-le à plat et restez immobile.',
+    say: 'Téléphone contre la poitrine. Restez immobile.',
+  });
+  const startT = await countdown(ctx, { go: 'Marchez' });
+  const status = liveStatus(ctx, { big: 'Marchez', hint: 'Arrêtez-vous juste après la ligne et restez immobile.' });
   let analysis = null;
+  let announced = false;
   while (performance.now() - startT < PROTOCOL.timeoutMs) {
-    await ctx.wait(400);
+    await ctx.wait(300);
     analysis = analyzeGait(rec.samples, startT);
+    if (analysis.walk && !analysis.walk.open && !announced) { announced = true; status.set('Stop'); status.hint('Ne bougez plus…'); }
     if (analysis.walk && !analysis.walk.open && performance.now() - analysis.walk.end > 1500) break;
   }
   const samples = rec.stop();
-  release();
   analysis = analyzeGait(samples, startT);
   ctx.beep(660, 200);
   ctx.say('Terminé.');

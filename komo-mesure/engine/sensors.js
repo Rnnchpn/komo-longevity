@@ -1,5 +1,5 @@
-// Accès aux capteurs du navigateur. Une application web n'a pas accès à tout :
-// sur iPhone, Safari ne pilote pas le flash et n'ouvre pas Apple Santé.
+// Accès aux capteurs du navigateur, sur l'appareil uniquement.
+// Une application web n'ouvre pas Apple Santé ; le flash dépend du navigateur (voir camera.js).
 
 export function deviceInfo(nav = globalThis.navigator, scr = globalThis.screen) {
   const ua = nav?.userAgent || '';
@@ -35,7 +35,11 @@ export async function requestMotionPermission() {
   if (!DME) return 'unsupported';
   if (typeof DME.requestPermission !== 'function') return 'granted';
   try {
-    return await DME.requestPermission();
+    // iOS répond « granted » ou « denied ». Certains Chrome récents exposent aussi requestPermission
+    // et peuvent répondre « prompt » alors que les mesures arrivent : seul un refus explicite bloque le test
+    // (si aucune mesure n'arrive, la qualité du résultat le signale).
+    const state = await DME.requestPermission();
+    return state === 'denied' ? 'denied' : 'granted';
   } catch {
     return 'denied';
   }

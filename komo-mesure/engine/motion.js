@@ -93,3 +93,50 @@ export function countPeaks(envelope, { threshold = 1.0, minIntervalMs = 300, fro
   }
   return peaks;
 }
+
+// Rééchantillonne les trois axes à fréquence fixe (interpolation linéaire).
+export function resampleMotion(samples, rateHz = 50) {
+  if (samples.length < 2) return { rateHz, t0: samples[0]?.t ?? 0, x: [], y: [], z: [] };
+  const t0 = samples[0].t;
+  const n = Math.floor(((samples[samples.length - 1].t - t0) / 1000) * rateHz) + 1;
+  const out = { rateHz, t0, x: new Array(n), y: new Array(n), z: new Array(n) };
+  let j = 0;
+  for (let i = 0; i < n; i += 1) {
+    const t = t0 + (i * 1000) / rateHz;
+    while (j < samples.length - 2 && samples[j + 1].t < t) j += 1;
+    const a = samples[j];
+    const c = samples[j + 1];
+    const w = c.t === a.t ? 0 : Math.min(1, Math.max(0, (t - a.t) / (c.t - a.t)));
+    out.x[i] = a.ax + w * (c.ax - a.ax);
+    out.y[i] = a.ay + w * (c.ay - a.ay);
+    out.z[i] = a.az + w * (c.az - a.az);
+  }
+  return out;
+}
+
+// Oscillation posturale : valeur efficace (RMS) de l'accélération horizontale du tronc, en m/s²,
+// entre from et to (ms). La gravité est estimée par la moyenne de la fenêtre ; un lissage de 100 ms
+// retire le bruit du capteur. Téléphone tenu à plat contre le sternum.
+export function swayRms(samples, from = -Infinity, to = Infinity) {
+  const win = samples.filter((s) => s.t >= from && s.t <= to);
+  if (win.length < 10) return NaN;
+  const rs = resampleMotion(win, 50);
+  const k = 5;
+  const x = movingAverage(rs.x, k);
+  const y = movingAverage(rs.y, k);
+  const z = movingAverage(rs.z, k);
+  const n = x.length;
+  const g = [x.reduce((a, b) => a + b, 0) / n, y.reduce((a, b) => a + b, 0) / n, z.reduce((a, b) => a + b, 0) / n];
+  const gn = Math.hypot(...g) || 1;
+  const u = g.map((v) => v / gn);
+  let sum = 0;
+  for (let i = 0; i < n; i += 1) {
+    const d = [x[i] - g[0], y[i] - g[1], z[i] - g[2]];
+    const along = d[0] * u[0] + d[1] * u[1] + d[2] * u[2];
+    const hx = d[0] - along * u[0];
+    const hy = d[1] - along * u[1];
+    const hz = d[2] - along * u[2];
+    sum += hx * hx + hy * hy + hz * hz;
+  }
+  return Math.sqrt(sum / n);
+}

@@ -6,6 +6,7 @@
 
 import { detectBursts, movementEnvelope, sampleRate } from '../engine/motion.js';
 import { round } from '../engine/stats.js';
+import { liveStep, prepare, countdown, liveStatus } from '../engine/ui.js';
 
 export const PROTOCOL = { repetitions: 5, transitions: 9, timeoutMs: 60000, minSampleRateHz: 20 };
 
@@ -23,10 +24,10 @@ export function analyzeSitToStand(samples, startT, p = PROTOCOL) {
   const valid = flags.length === 0 && Number.isFinite(durationS);
   return {
     result: {
-      primary: { key: 'sts5_time', label: 'Temps pour 5 levers', value: round(durationS, 1), unit: 's', digits: 1 },
+      primary: { key: 'sts5_time', label: 'Temps pour 5 levers', value: round(durationS, 1), unit: 's', digits: 1, explain: 'Du signal de départ à la fin du 5e lever. Plus c’est court, plus vos jambes sont fortes et rapides. Comparez-vous surtout à vous-même, avec la même chaise.' },
       secondary: [
-        { key: 'transitions', label: 'Mouvements détectés', value: bursts.length, unit: '/ 9', digits: 0 },
-        { key: 'sample_rate', label: 'Fréquence du capteur', value: round(rate, 0), unit: 'Hz', digits: 0 },
+        { key: 'transitions', label: 'Mouvements détectés', value: bursts.length, unit: '/ 9', digits: 0, direction: 'neutral', explain: '5 levers et 4 retours en position assise sont attendus.' },
+        { key: 'sample_rate', label: 'Fréquence du capteur', value: round(rate, 0), unit: 'Hz', digits: 0, direction: 'neutral', explain: 'Nombre de mesures de l’accéléromètre par seconde sur ce téléphone.' },
       ],
       direction: 'lower-better',
     },
@@ -40,7 +41,7 @@ export function analyzeHelperTiming(startT, stopT) {
   const valid = durationS > 2 && durationS < 60;
   return {
     result: {
-      primary: { key: 'sts5_time', label: 'Temps pour 5 levers', value: round(durationS, 1), unit: 's', digits: 1 },
+      primary: { key: 'sts5_time', label: 'Temps pour 5 levers', value: round(durationS, 1), unit: 's', digits: 1, explain: 'Du signal de départ à la fin du 5e lever. Plus c’est court, plus vos jambes sont fortes et rapides. Comparez-vous surtout à vous-même, avec la même chaise.' },
       secondary: [],
       direction: 'lower-better',
     },
@@ -48,45 +49,41 @@ export function analyzeHelperTiming(startT, stopT) {
   };
 }
 
-async function countdown(ctx, status) {
-  for (const n of ['3', '2', '1']) {
-    status.textContent = n;
-    ctx.say(n);
-    await ctx.wait(1000);
-  }
-  status.textContent = 'Partez !';
-  ctx.beep(1040, 250);
-  ctx.vibrate(120);
-  return performance.now();
-}
-
 async function runSensor(ctx) {
-  const { h, stage } = ctx;
   const permission = await ctx.requestMotionPermission();
   if (permission !== 'granted') {
     return { aborted: true, reason: 'Accès aux capteurs de mouvement refusé. Utilisez le mode avec un proche.' };
   }
-  const status = h('div', { class: 'big-status mono' }, 'Prêt');
-  const hint = h('p', { class: 'muted center' }, 'Téléphone contre la poitrine, bras croisés. Le test s’arrête seul après le 5e lever.');
-  const stopBtn = h('button', { class: 'btn', type: 'button' }, 'Arrêter');
-  stage.replaceChildren(status, hint, h('div', { class: 'actions' }, stopBtn));
-  const release = await ctx.keepAwake();
+  await liveStep(ctx, {
+    art: 'chair',
+    title: 'Asseyez-vous au milieu de la chaise',
+    text: 'Dos droit, pieds à plat. Au signal, levez-vous complètement puis rasseyez-vous, 5 fois, le plus vite possible.',
+    ok: 'Je suis prêt',
+  });
   const rec = ctx.recordMotion();
-  ctx.say('Asseyez-vous, bras croisés. Au signal, levez-vous et asseyez-vous cinq fois, le plus vite possible.');
-  await ctx.wait(5500);
-  const startT = await countdown(ctx, status);
+  await prepare(ctx, {
+    seconds: 5,
+    art: 'chest',
+    title: 'Téléphone contre la poitrine',
+    text: 'Croisez les bras en le tenant à plat. Ne bougez plus.',
+    say: 'Croisez les bras, téléphone contre la poitrine. Ne bougez plus.',
+  });
+  const startT = await countdown(ctx, { go: 'Levez-vous' });
+  const stopBtn = ctx.h('button', { class: 'btn', type: 'button' }, 'Arrêter');
+  const status = liveStatus(ctx, { big: '0', unit: '/ 5 levers', hint: 'Le test s’arrête seul après le 5e lever.', actions: [stopBtn] });
   let stopped = false;
   stopBtn.onclick = () => { stopped = true; };
   let analysis = null;
+  let shown = 0;
   while (!stopped && performance.now() - startT < PROTOCOL.timeoutMs) {
-    await ctx.wait(400);
+    await ctx.wait(300);
     analysis = analyzeSitToStand(rec.samples, startT);
     const done = analysis.bursts.filter((b) => !b.open).length;
-    status.textContent = `${Math.min(done, PROTOCOL.transitions)} / 9`;
+    const stands = Math.min(PROTOCOL.repetitions, Math.ceil(done / 2));
+    if (stands !== shown) { shown = stands; status.set(String(stands)); ctx.vibrate(15); }
     if (done >= PROTOCOL.transitions && performance.now() - analysis.bursts[PROTOCOL.transitions - 1].end > 800) break;
   }
   const samples = rec.stop();
-  release();
   analysis = analyzeSitToStand(samples, startT);
   ctx.beep(660, 200);
   ctx.say('Terminé.');

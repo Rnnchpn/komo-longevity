@@ -9,8 +9,20 @@ import skin from './skin.js';
 import nearAcuity from './vision-acuity.js';
 import contrast from './vision-contrast.js';
 import heartRate from './heart-rate.js';
+import balance from './balance.js';
+import tremor from './tremor.js';
+import choiceReaction from './choice-reaction.js';
+import spatialSpan from './spatial-span.js';
+import voiceMpt from './voice-mpt.js';
+import waistHeight from './waist-height.js';
 
-export const MODULES = [skin, nearAcuity, contrast, heartRate, sitToStand, gaitSpeed, tapping, reaction];
+export const MODULES = [
+  skin, nearAcuity, contrast, heartRate,
+  sitToStand, gaitSpeed, balance,
+  tapping, tremor,
+  reaction, choiceReaction, spatialSpan,
+  voiceMpt, waistHeight,
+];
 
 export function moduleById(id) {
   return MODULES.find((m) => m.id === id) || null;
@@ -38,7 +50,7 @@ export const DOMAINS = [
   {
     id: 'metabolic', number: 3, name: 'Silhouette et métabolisme', tagline: 'Taille, tour de taille, habitudes.',
     items: [
-      { title: 'Rapport tour de taille / taille', status: 'planned', note: 'Mesure guidée au mètre ruban, saisie manuelle (niveau C).' },
+      { module: 'metabolic.whtr', status: 'available' },
       { title: 'Activité et sédentarité déclarées', status: 'planned', note: 'Questionnaire court (niveau C).' },
       { title: 'Glycémie, cholestérol, composition corporelle', status: 'excluded', note: 'Niveau E : impossible avec le seul téléphone.' },
     ],
@@ -47,21 +59,22 @@ export const DOMAINS = [
     id: 'cognitive', number: 4, name: 'Cognition', tagline: 'Vitesse, attention, mémoire.',
     items: [
       { module: 'cognition.reaction', status: 'available' },
-      { title: 'Temps de réaction à choix', status: 'planned', note: 'Même moteur, quatre cibles.' },
-      { title: 'Mémoire immédiate et différée', status: 'planned', note: 'Choix d’un test libre de droits à faire.' },
+      { module: 'cognition.choice-rt', status: 'available' },
+      { module: 'cognition.spatial-span', status: 'available' },
+      { title: 'Mémoire verbale immédiate et différée', status: 'planned', note: 'Listes de mots à construire en français, sans reprendre un test protégé.' },
     ],
   },
   {
     id: 'neuromotor', number: 5, name: 'Neuromoteur', tagline: 'Rapidité et régularité des gestes fins.',
     items: [
       { module: 'neuromotor.tapping', status: 'available' },
-      { title: 'Tremblement au repos et en posture', status: 'planned', note: 'Accéléromètre, téléphone tenu main tendue.' },
+      { module: 'neuromotor.tremor', status: 'available' },
     ],
   },
   {
     id: 'respiratory', number: 6, name: 'Respiration et voix', tagline: 'Souffle et phonation.',
     items: [
-      { title: 'Durée maximale de phonation', status: 'planned', note: 'Microphone ; calibration du niveau sonore à valider.' },
+      { module: 'respiratory.mpt', status: 'available' },
       { title: 'Spirométrie', status: 'excluded', note: 'Niveau E : nécessite un spiromètre.' },
     ],
   },
@@ -104,7 +117,8 @@ export const DOMAINS = [
   {
     id: 'balance', number: 12, name: 'Équilibre', tagline: 'Tenir debout, sur un pied, en tandem.',
     items: [
-      { title: 'Équilibre unipodal et tandem', status: 'planned', note: 'Accéléromètre ; consignes de sécurité renforcées pour un test seul.' },
+      { module: 'balance.stance', status: 'available' },
+      { title: 'Équilibre yeux fermés', status: 'planned', note: 'Même moteur ; consignes vocales seules, sécurité à renforcer.' },
     ],
   },
   {
@@ -121,9 +135,11 @@ export const DOMAINS = [
     ],
   },
   {
-    id: 'sensory', number: 15, name: 'Fonctions sensorielles', tagline: 'Vue synthétique de la vision et de l’audition.',
+    id: 'sensory', number: 15, name: 'Fonctions sensorielles', tagline: 'Vision et audition réunies, sans test en double.',
     items: [
-      { title: 'Synthèse sensorielle', status: 'planned', note: 'Pas de test propre : regroupe Vision et Audition sans doublon.' },
+      { module: 'vision.near-acuity', status: 'available', note: 'Même test que dans Vision : un seul historique.' },
+      { module: 'vision.contrast', status: 'available', note: 'Même test que dans Vision : un seul historique.' },
+      { title: 'Audiométrie et parole dans le bruit', status: 'planned', note: 'Voir Audition : dépend d’écouteurs connus.' },
     ],
   },
 ];

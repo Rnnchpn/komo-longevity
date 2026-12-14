@@ -8,7 +8,7 @@ import { analyzeHeartRate, dominantRate, resample, detrend, fingerSignal } from 
 import { onEachFrame } from '../engine/camera.js';
 import { isSkin } from '../engine/image.js';
 import { FACE, checkFrame } from './skin.js';
-import { liveStep } from './vision-ui.js';
+import { liveStep } from '../engine/ui.js';
 
 export const RECORD = { durationMs: 30000, settleMs: 1000, lostMs: 1500, liveWindowS: 10, waveS: 6, forceAfterMs: 20000 };
 
@@ -100,7 +100,6 @@ async function run(ctx, { method = 'finger' } = {}) {
   } catch (err) {
     return { aborted: true, reason: `Caméra inaccessible : ${err.message}. Autorisez la caméra dans les réglages du navigateur.` };
   }
-  ctx.keepAwake?.();
   if (finger && !cam.torchOn) {
     await liveStep(ctx, {
       art: 'light',

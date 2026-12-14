@@ -7,7 +7,9 @@ import { createStore, comparable, previousComparable, CONSENT_VERSION } from '..
 import { analyzeReaction } from '../modules/reaction.js';
 import { analyzeTapping, analyzeHand } from '../modules/tapping.js';
 import { analyzeSitToStand, analyzeHelperTiming } from '../modules/sit-to-stand.js';
-import { analyzeGait } from '../modules/gait-speed.js';
+import { analyzeGait, analyzeGaitHelper } from '../modules/gait-speed.js';
+import { checkModule, checkOutput } from '../engine/contract.js';
+import { ART } from '../engine/art.js';
 import { DOMAINS, MODULES, moduleById } from '../modules/index.js';
 import { rgbToLab, ita, itaCategory, isSkin } from '../engine/image.js';
 import { checkFrame, analyzeSkin, FACE } from '../modules/skin.js';
@@ -16,6 +18,14 @@ import { analyzeAcuity } from '../modules/vision-acuity.js';
 import { analyzeContrast } from '../modules/vision-contrast.js';
 import { analyzeHeartRate } from '../engine/ppg.js';
 import { fingerCovered } from '../modules/heart-rate.js';
+import { analyzeStage, analyzeBalance, STAGES } from '../modules/balance.js';
+import { analyzeHand as analyzeTremorHand, analyzeTremor } from '../modules/tremor.js';
+import { analyzeChoice } from '../modules/choice-reaction.js';
+import { createSpanTest, analyzeSpan, makeSequence, LAYOUT } from '../modules/spatial-span.js';
+import { resampleMotion, swayRms } from '../engine/motion.js';
+import { levelDb, periodicity } from '../engine/audio.js';
+import { phonation, noiseFloor, analyzeMpt } from '../modules/voice-mpt.js';
+import { analyzeWaist, band } from '../modules/waist-height.js';
 
 // Signal synthétique : téléphone immobile (gravité sur z), avec des salves de mouvement vertical.
 function synth({ rateHz = 60, totalMs, bursts = [], freqHz = 2, amp = 3 }) {
@@ -327,4 +337,236 @@ test('cœur : pouls par le visage (POS) sur un teint synthétique', () => {
   const a = analyzeHeartRate(frames, 'face');
   assert.ok(Math.abs(a.result.primary.value - 66) <= 2, `visage → ${a.result.primary.value}`);
   assert.equal(a.quality.valid, true, a.quality.flags.join(' '));
+});
+
+// --- Norme commune : chaque fiche et chaque résultat respectent le même contrat ----------------
+
+// --- Équilibre, tremblement, cognition ------------------------------------------
+
+// Station debout : petites oscillations horizontales (bruit) et, en option, la secousse du pied qui se repose.
+function stance({ rateHz = 60, totalMs = 12000, sway = 0.08, lossAt = null, seed = 3 }) {
+  const rand = rng(seed);
+  const out = [];
+  for (let t = 0; t <= totalMs; t += 1000 / rateHz) {
+    const jolt = lossAt !== null && t >= lossAt && t <= lossAt + 300 ? 6 * Math.sin(2 * Math.PI * 6 * ((t - lossAt) / 1000)) : 0;
+    out.push({ t, ax: (rand() - 0.5) * 2 * sway + jolt, ay: (rand() - 0.5) * 2 * sway, az: 9.81 + jolt * 0.5 });
+  }
+  return out;
+}
+
+test('mouvement : rééchantillonnage et oscillations horizontales', () => {
+  const rs = resampleMotion(stance({ rateHz: 60, totalMs: 2000 }), 50);
+  assert.equal(rs.rateHz, 50);
+  assert.ok(Math.abs(rs.x.length - 101) <= 1);
+  const calm = swayRms(stance({ sway: 0.05 }), 1000, 9000);
+  const shaky = swayRms(stance({ sway: 0.4 }), 1000, 9000);
+  assert.ok(calm > 0 && shaky > calm * 4, `${calm} ${shaky}`);
+});
+
+test('équilibre : tenue complète, perte d’équilibre et règle de progression', () => {
+  const held = analyzeStage(stance({}), 1000, 10, 'together');
+  assert.equal(held.held, true);
+  assert.equal(held.heldS, 10);
+  const lost = analyzeStage(stance({ lossAt: 7200 }), 1000, 10, 'tandem');
+  assert.equal(lost.lost, true);
+  assert.ok(Math.abs(lost.heldS - 6.2) <= 0.3, `${lost.heldS}`);
+  assert.equal(lost.held, false);
+  const single = analyzeStage(stance({ totalMs: 30000, lossAt: 21000 }), 1000, 45, 'single');
+  assert.ok(Math.abs(single.heldS - 20) <= 0.3, `${single.heldS}`);
+
+  const all = analyzeBalance([held, { ...held, key: 'semitandem' }, { ...held, key: 'tandem' }, { ...single }]);
+  assert.equal(all.quality.valid, true);
+  assert.equal(all.result.primary.value, single.heldS);
+  assert.equal(all.result.secondary.find((x) => x.key === 'stage').value, 4);
+
+  const stopped = analyzeBalance([held, { ...held, key: 'semitandem' }, lost]);
+  assert.equal(stopped.result.primary.value, 0);
+  assert.equal(stopped.result.secondary.find((x) => x.key === 'stage').value, 2);
+  assert.ok(Number.isNaN(stopped.result.secondary.find((x) => x.key === 'sway_single').value));
+  assert.deepEqual(STAGES.map((x) => x.maxS), [10, 10, 10, 45]);
+});
+
+// Main tendue : tremblement sinusoïdal sur deux axes plus une dérive lente du bras.
+function shake({ hz = 6, amp = 0.3, rateHz = 60, totalMs = 16000, drift = 0.4 }) {
+  const out = [];
+  for (let t = 0; t <= totalMs; t += 1000 / rateHz) {
+    const s = t / 1000;
+    const tr = amp * Math.sin(2 * Math.PI * hz * s);
+    out.push({ t, ax: tr + drift * Math.sin(2 * Math.PI * 0.2 * s), ay: tr * 0.5, az: 9.81 + drift * Math.cos(2 * Math.PI * 0.3 * s) });
+  }
+  return out;
+}
+
+test('tremblement : fréquence et amplitude retrouvées, dérive lente ignorée', () => {
+  const a = analyzeTremorHand(shake({ hz: 5, amp: 0.3 }));
+  const b = analyzeTremorHand(shake({ hz: 9, amp: 0.3 }));
+  assert.ok(Math.abs(a.peakHz - 5) <= 0.3, `${a.peakHz}`);
+  assert.ok(Math.abs(b.peakHz - 9) <= 0.3, `${b.peakHz}`);
+  // Amplitude efficace d'une sinusoïde : amp/√2 sur x, amp/2/√2 sur y → ≈ 23,7 cm/s² ; la dérive lente ne compte presque pas.
+  const expected = Math.sqrt(0.3 ** 2 / 2 + 0.15 ** 2 / 2) * 100;
+  assert.ok(Math.abs(a.rmsCm - expected) / expected < 0.25, `${a.rmsCm} vs ${expected}`);
+  const small = analyzeTremorHand(shake({ hz: 8, amp: 0.05 }));
+  assert.ok(small.rmsCm < a.rmsCm / 3);
+
+  const out = analyzeTremor({ right: a, left: small });
+  assert.equal(out.quality.valid, true);
+  assert.equal(out.result.primary.value, Math.round(a.rmsCm * 10) / 10);
+  const short = analyzeTremor({ right: analyzeTremorHand(shake({ totalMs: 2000 })), left: small });
+  assert.equal(short.quality.valid, false);
+});
+
+test('réaction à choix : réponses justes, erreurs, anticipations et oublis', () => {
+  const trials = [];
+  for (let i = 0; i < 20; i += 1) trials.push({ box: i % 4, answer: i % 4, rt: 400 + (i % 5) * 20 });
+  trials.push({ box: 0, answer: 2, rt: 380 });
+  trials.push({ box: 1, answer: 1, rt: 90 });
+  trials.push({ box: 2, answer: 3, rt: null, early: true });
+  trials.push({ box: 3, answer: null, rt: null });
+  const out = analyzeChoice(trials);
+  const get = (k) => out.result.secondary.find((x) => x.key === k).value;
+  assert.equal(out.quality.valid, true);
+  assert.equal(out.result.primary.value, 440);
+  assert.equal(get('errors'), 1);
+  assert.equal(get('anticipations'), 2);
+  assert.equal(get('misses'), 1);
+  assert.equal(analyzeChoice(trials.slice(0, 10)).quality.valid, false);
+});
+
+test('mémoire spatiale : procédure de Corsi et score total', () => {
+  const seq = makeSequence(5, rng(11));
+  assert.equal(new Set(seq).size, 5);
+  assert.ok(seq.every((i) => i >= 0 && i < LAYOUT.length));
+  // Observateur qui réussit jusqu'à 5 carrés, puis rate tout.
+  const t = createSpanTest();
+  while (!t.done) t.answer(t.length <= 5);
+  const { trials } = t.result();
+  assert.deepEqual([...new Set(trials.map((x) => x.length))], [2, 3, 4, 5, 6]);
+  const out = analyzeSpan(trials);
+  assert.equal(out.result.primary.value, 5);
+  assert.equal(out.result.secondary.find((x) => x.key === 'correct').value, 8);
+  assert.equal(out.result.secondary.find((x) => x.key === 'total').value, 40);
+  // Une seule réussite sur deux suffit pour passer au palier suivant.
+  const u = createSpanTest();
+  let n = 0;
+  while (!u.done) { u.answer(u.length <= 3 || (u.length === 4 && n % 2 === 0)); n += 1; }
+  assert.equal(analyzeSpan(u.result().trials).result.primary.value, 4);
+  // Toutes les cases tiennent dans le plateau.
+  for (const [x, y] of LAYOUT) assert.ok(x >= 0 && y >= 0 && x + 0.16 <= 1 && y + 0.16 <= 1);
+});
+
+// --- Voix et silhouette ---------------------------------------------------------
+
+test('micro : niveau sonore et périodicité de la voix', () => {
+  const fs = 48000;
+  const tone = Float32Array.from({ length: 2048 }, (_, i) => 0.1 * Math.sin((2 * Math.PI * 140 * i) / fs) + 0.05 * Math.sin((2 * Math.PI * 280 * i) / fs));
+  const rand = rng(5);
+  const noise = Float32Array.from({ length: 2048 }, () => (rand() - 0.5) * 0.2);
+  assert.ok(Math.abs(levelDb(Float32Array.from({ length: 1000 }, (_, i) => (i % 2 ? 0.1 : -0.1))) + 20) < 0.01);
+  assert.ok(periodicity(tone, fs) > 0.9);
+  assert.ok(periodicity(noise, fs) < 0.4);
+  assert.equal(levelDb(new Float32Array(100)), -120);
+});
+
+// Trace synthétique d'un essai : bruit de pièce, puis voix de start à end (ms après le départ), avec une cassure brève.
+function voiceTrace({ start = 600, end = 18600, floor = -62, voice = -24, breakAt = null, rate = 40 }) {
+  const out = [];
+  for (let t = -1500; t <= end + 2000; t += 1000 / rate) {
+    const inVoice = t >= start && t <= end && !(breakAt !== null && t >= breakAt && t < breakAt + 150);
+    out.push({ t, db: inVoice ? voice : floor + (t > -400 && t < -200 ? 30 : 0), ac: inVoice ? 0.9 : 0.2 });
+  }
+  return out;
+}
+
+test('voix : début, fin, cassure brève et bruit de la pièce', () => {
+  const frames = voiceTrace({ breakAt: 8000 });
+  const floorDb = noiseFloor(frames.filter((f) => f.t < 0));
+  assert.equal(floorDb, -62);
+  const ph = phonation(frames, { goT: 0, floorDb });
+  assert.equal(ph.ended, true);
+  assert.ok(Math.abs(ph.durationS - 18) <= 0.05, `${ph.durationS}`);
+  // Le bip de départ (tonalité pure, juste après le signal) n'est pas pris pour la voix.
+  const beep = voiceTrace({ start: 2000, end: 9000 }).map((f) => (f.t >= 0 && f.t < 250 ? { ...f, db: -10, ac: 0.99 } : f));
+  assert.ok(Math.abs(phonation(beep, { goT: 0, floorDb }).durationS - 7) <= 0.05);
+  // Silence : rien n'est entendu.
+  const silent = voiceTrace({ start: 99999, end: 99999 }).filter((f) => f.t < 12000);
+  assert.equal(phonation(silent, { goT: 0, floorDb }).start, null);
+  // Souffle fort mais non périodique : pas de voix.
+  const breath = voiceTrace({}).map((f) => ({ ...f, ac: 0.2 }));
+  assert.equal(phonation(breath, { goT: 0, floorDb }).start, null);
+});
+
+test('voix : moyenne des 3 essais, meilleur essai et contrôles', () => {
+  const out = analyzeMpt([{ durationS: 20.5, floorDb: -60 }, { durationS: 22, floorDb: -60 }, { durationS: 23.5, floorDb: -58 }]);
+  assert.equal(out.quality.valid, true);
+  assert.equal(out.result.primary.value, 22);
+  assert.equal(out.result.secondary.find((x) => x.key === 'mpt_best').value, 23.5);
+  assert.equal(out.result.secondary.find((x) => x.key === 'mpt_spread').value, 3);
+  assert.equal(analyzeMpt([{ durationS: 20, floorDb: -60 }, { durationS: 0.4, floorDb: -60 }, { durationS: 21, floorDb: -60 }]).quality.valid, false);
+  assert.equal(analyzeMpt([{ durationS: 20, floorDb: -30 }, { durationS: 20, floorDb: -60 }, { durationS: 21, floorDb: -60 }]).quality.valid, false);
+});
+
+test('silhouette : rapport tour de taille / taille et repères NICE', () => {
+  const out = analyzeWaist({ heightCm: 170, waist1Cm: 88, waist2Cm: 89 });
+  assert.equal(out.quality.valid, true);
+  assert.equal(out.result.primary.value, 0.52);
+  assert.match(out.result.primary.explain, /accrue/);
+  assert.equal(out.result.secondary.find((x) => x.key === 'waist').value, 88.5);
+  assert.equal(band(0.45).label, 'adiposité centrale saine');
+  assert.equal(band(0.5).label, 'adiposité centrale accrue');
+  assert.equal(band(0.6).label, 'adiposité centrale élevée');
+  assert.equal(band(0.39), null);
+  assert.equal(analyzeWaist({ heightCm: 170, waist1Cm: 80, waist2Cm: 84 }).quality.valid, false);
+  assert.equal(analyzeWaist({ heightCm: 17, waist1Cm: 80, waist2Cm: 80 }).quality.valid, false);
+});
+
+test('norme : toutes les fiches de tests sont conformes', () => {
+  const ids = MODULES.map((m) => m.id);
+  assert.equal(new Set(ids).size, ids.length, 'identifiants uniques');
+  for (const m of MODULES) assert.deepEqual(checkModule(m, { domains: DOMAINS.map((d) => d.id), arts: ART }), []);
+});
+
+test('norme : tous les résultats, valides ou refusés, sont conformes', () => {
+  const sts = [];
+  let t = 1000;
+  for (let i = 0; i < 9; i += 1) { sts.push({ start: t, end: t + 700 }); t += 1100; }
+  const walk = synth({ totalMs: 9000, bursts: [{ start: 2000, end: 6000 }], freqHz: 2, amp: 4 });
+  const taps = (n) => Array.from({ length: n }, (_, i) => ({ t: i * (9000 / n), target: i % 2 ? 'b' : 'a' }));
+  const rts = Array.from({ length: 20 }, (_, i) => ({ rt: 250 + (i % 5) * 10, early: false }));
+  const eye = (x) => ({ logMAR: x, letters: 25, floorReached: false, ceilingFailed: false });
+  const cases = [
+    ['motion.sts5', analyzeSitToStand(synth({ totalMs: t + 2000, bursts: sts, freqHz: 1.5, amp: 4 }), 1000)],
+    ['motion.sts5', analyzeSitToStand(synth({ totalMs: 4000, bursts: [] }), 1000)],
+    ['motion.sts5', analyzeHelperTiming(0, 11200)],
+    ['motion.sts5', analyzeHelperTiming(0, 300)],
+    ['motion.gait4m', analyzeGait(walk, 1500)],
+    ['motion.gait4m', analyzeGaitHelper(0, 3500)],
+    ['motion.gait4m', analyzeGaitHelper(0, 200)],
+    ['neuromotor.tapping', analyzeTapping({ right: taps(50), left: taps(45) })],
+    ['neuromotor.tapping', analyzeTapping({ right: taps(3), left: taps(2) })],
+    ['cognition.reaction', analyzeReaction(rts)],
+    ['cognition.reaction', analyzeReaction(rts.slice(0, 5))],
+    ['skin.photo', analyzeSkin(face())],
+    ['skin.photo', analyzeSkin(face({ grain: 0 }))],
+    ['vision.near-acuity', analyzeAcuity({ right: eye(0.1), left: eye(0.2) })],
+    ['vision.near-acuity', analyzeAcuity({ right: { ...eye(1.1), ceilingFailed: true }, left: eye(0.2) })],
+    ['vision.contrast', analyzeContrast({ logCS: 1.5, triplets: [{ correct: 3 }], floorReached: false, screenMax: 2.1, firstFailed: false })],
+    ['vision.contrast', analyzeContrast({ logCS: null, triplets: [{ correct: 0 }], floorReached: false, screenMax: 2.1, firstFailed: true })],
+    ['cardio.hr-rest', analyzeHeartRate(ppgFrames({}), 'finger')],
+    ['cardio.hr-rest', analyzeHeartRate(ppgFrames({ pulse: false, noise: 2 }), 'finger')],
+    ['balance.stance', analyzeBalance(['together', 'semitandem', 'tandem'].map((k) => analyzeStage(stance({}), 1000, 10, k)).concat([analyzeStage(stance({ totalMs: 30000 }), 1000, 45, 'single')]))],
+    ['balance.stance', analyzeBalance([analyzeStage(stance({ rateHz: 10, lossAt: 3000 }), 1000, 10, 'together')])],
+    ['neuromotor.tremor', analyzeTremor({ right: analyzeTremorHand(shake({})), left: analyzeTremorHand(shake({ hz: 7 })) })],
+    ['neuromotor.tremor', analyzeTremor({ right: analyzeTremorHand(shake({ amp: 4 })), left: analyzeTremorHand(shake({ rateHz: 20 })) })],
+    ['cognition.choice-rt', analyzeChoice(Array.from({ length: 24 }, (_, i) => ({ box: i % 4, answer: i % 4, rt: 420 })))],
+    ['cognition.choice-rt', analyzeChoice([{ box: 0, answer: null, rt: null }])],
+    ['cognition.spatial-span', analyzeSpan([{ length: 2, correct: true }, { length: 2, correct: true }, { length: 3, correct: false }, { length: 3, correct: false }])],
+    ['cognition.spatial-span', analyzeSpan([])],
+    ['respiratory.mpt', analyzeMpt([{ durationS: 20.5, floorDb: -60 }, { durationS: 22, floorDb: -60 }, { durationS: 23.5, floorDb: -58 }])],
+    ['respiratory.mpt', analyzeMpt([])],
+    ['metabolic.whtr', analyzeWaist({ heightCm: 170, waist1Cm: 88, waist2Cm: 89 })],
+    ['metabolic.whtr', analyzeWaist({ heightCm: 170, waist1Cm: 80, waist2Cm: 90 })],
+  ];
+  const covered = new Set(cases.map(([id]) => id));
+  for (const m of MODULES) assert.ok(covered.has(m.id), `aucun cas de conformité pour ${m.id}`);
+  for (const [id, out] of cases) assert.deepEqual(checkOutput(out, moduleById(id)), [], id);
 });

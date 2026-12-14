@@ -1,5 +1,5 @@
 // KŌMØ Mesure — application autonome ouverte depuis PULSE.
-// Routage par ancre : #/ · #/consent · #/d/<domaine> · #/m/<module> · #/history
+// Routage par ancre : #/ · #/consent · #/d/<domaine> · #/m/<module> · #/r/<mesure> · #/history
 
 import { h, formatNumber } from './engine/dom.js';
 import { createStore, previousComparable, comparable } from './engine/store.js';
@@ -8,6 +8,7 @@ import * as sensors from './engine/sensors.js';
 import { openCamera } from './engine/camera.js';
 import { savePhoto, loadPhoto, clearPhotos } from './engine/photos.js';
 import { ICONS, ART } from './engine/art.js';
+import { checkOutput } from './engine/contract.js';
 import { DOMAINS, MODULES, STATUS_LABEL, moduleById } from './modules/index.js';
 
 const root = document.getElementById('app');
@@ -143,6 +144,7 @@ function renderDomain(id) {
             h('div', { class: 'test-main' },
               h('strong', {}, m.title),
               h('span', { class: 'muted small' }, m.short),
+              it.note ? h('span', { class: 'small test-note' }, it.note) : null,
               h('div', { class: 'test-tags' }, evidenceBadge(m.evidence.grade), h('span', { class: 'tag' }, m.duration))),
             h('div', { class: 'test-side' },
               last ? h('span', { class: 'mono test-last' }, `${formatNumber(last.result.primary.value, last.result.primary.digits)}`, h('small', {}, ` ${last.result.primary.unit}`)) : h('span', { class: 'go-pill' }, 'Commencer'),
@@ -233,7 +235,12 @@ function flow(m) {
   };
 
   const methods = () => {
-    if (!m.methods) { live(); return; }
+    if (!m.methods) {
+      // Permission des capteurs demandée dans le geste même (exigence d'iOS).
+      if (m.sensors.includes('Accéléromètre')) state.permission = sensors.requestMotionPermission();
+      live();
+      return;
+    }
     const pick = (value) => {
       state.method = value;
       // Permission des capteurs demandée dans le geste même (exigence d'iOS).
@@ -253,6 +260,7 @@ function flow(m) {
     const quit = h('button', { class: 'icon-btn light', type: 'button', 'aria-label': 'Quitter', onclick: () => { location.hash = `#/d/${m.domain}`; location.reload(); } }, '×');
     root.replaceChildren(h('div', { class: 'live' }, h('div', { class: 'live-top' }, h('span', { class: 'live-title' }, m.title), quit), stage));
     const startedAt = new Date();
+    const releaseWake = await sensors.keepAwake();
     let out;
     try {
       out = await m.run({
@@ -270,7 +278,17 @@ function flow(m) {
     } catch (err) {
       out = { aborted: true, reason: `Le test s’est interrompu : ${err.message}` };
     }
+    releaseWake();
+    globalThis.speechSynthesis?.cancel();
     document.body.classList.remove('immersive');
+    if (!out.aborted) {
+      // Norme KŌMØ : un résultat incomplet n'est jamais enregistré.
+      const problems = checkOutput(out, m, { fromRun: true });
+      if (problems.length) {
+        console.error('[KŌMØ Mesure] résultat hors norme', problems);
+        out = { aborted: true, reason: 'Le résultat de ce test est incomplet et n’a pas été enregistré. Réessayez ; si cela se reproduit, signalez-le à l’équipe KŌMØ.' };
+      }
+    }
     if (out.aborted) {
       show(topBar(`#/d/${m.domain}`), h('main', { class: 'wrap narrow flow' },
         h('h1', { class: 'step-title' }, 'Le test n’a pas pu démarrer'),
@@ -292,7 +310,8 @@ function flow(m) {
       hasPhoto: Boolean(out.photo),
     });
     if (out.photo) await savePhoto(record.id, out.photo);
-    renderResult(m, record, () => intro());
+    history.replaceState(null, '', `#/r/${encodeURIComponent(record.id)}`);
+    renderResult(m, record, () => { history.replaceState(null, '', `#/m/${m.id}`); intro(); });
   };
 
   intro();
@@ -310,9 +329,9 @@ function trendClass(delta, direction) {
   return better ? 'better' : 'worse';
 }
 
-async function renderResult(m, record, retry) {
+async function renderResult(m, record, retry, { replay = false } = {}) {
   const p = record.result.primary;
-  const history = store.forModule(m.id).filter((r) => r.quality?.valid && comparable(r, record));
+  const series = store.forModule(m.id).filter((r) => r.quality?.valid && comparable(r, record) && r.at <= record.at);
   const prev = previousComparable(store.forModule(m.id), record);
   const big = h('span', { class: 'mono' }, '0');
   const ok = record.quality.valid;
@@ -362,6 +381,8 @@ async function renderResult(m, record, retry) {
     face: 'Caméra sur le visage',
     corrected: 'Avec correction de près',
     uncorrected: 'Sans correction',
+    microphone: 'Microphone',
+    manual: 'Mesure au mètre ruban, saisie manuelle',
   }[record.method] || 'Écran tactile';
   const node = h('main', { class: 'wrap narrow result-page' },
     h('p', { class: 'eyebrow center' }, m.title),
@@ -370,7 +391,7 @@ async function renderResult(m, record, retry) {
       h('p', { class: 'result-label' }, p.label),
       compare,
       p.explain ? h('p', { class: 'result-explain' }, p.explain) : null,
-      sparkline(history.map((r) => r.result.primary.value), { w: 260, h: 64, cls: 'spark big' }))
+      sparkline(series.map((r) => r.result.primary.value), { w: 260, h: 64, cls: 'spark big' }))
       : h('section', { class: 'retry-card' },
         h('h1', { class: 'step-title' }, 'On recommence ?'),
         h('p', { class: 'muted' }, 'La mesure n’a pas été retenue :'),
@@ -385,9 +406,9 @@ async function renderResult(m, record, retry) {
     h('div', { class: 'cta two' },
       h('button', { class: 'btn', type: 'button', onclick: retry }, 'Refaire'),
       h('a', { class: 'btn btn-primary', href: `#/d/${m.domain}` }, 'Terminer')));
-  show(topBar(`#/d/${m.domain}`), node);
+  show(topBar(replay ? '#/history' : `#/d/${m.domain}`), node);
   if (ok) {
-    sensors.vibrate([20, 40, 20]);
+    if (!replay) sensors.vibrate([20, 40, 20]);
     setTimeout(() => countUp(big, p.value, p.digits), reduceMotion ? 0 : 250);
   }
 }
@@ -417,8 +438,10 @@ function renderHistory() {
         h('div', { class: 'hist-head' }, icon(m.domain, 'dicon small'), h('div', {}, h('strong', {}, m.title), h('span', { class: 'muted small' }, `${valid.length} mesure${valid.length > 1 ? 's' : ''} retenue${valid.length > 1 ? 's' : ''}`)), evidenceBadge(m.evidence.grade)),
         sparkline(valid.map((r) => r.result.primary.value), { w: 300, h: 56, cls: 'spark big' }),
         h('ul', { class: 'hist-list' }, recs.slice().reverse().map((r) => h('li', { class: r.quality?.valid ? '' : 'invalid' },
-          h('span', {}, new Date(r.at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })),
-          h('span', { class: 'mono' }, r.quality?.valid ? `${formatNumber(r.result.primary.value, r.result.primary.digits)} ${r.result.primary.unit}` : 'non retenue')))));
+          h('a', { href: `#/r/${encodeURIComponent(r.id)}` },
+            h('span', {}, new Date(r.at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })),
+            h('span', { class: 'mono' }, r.quality?.valid ? `${formatNumber(r.result.primary.value, r.result.primary.digits)} ${r.result.primary.unit}` : 'non retenue'),
+            h('span', { class: 'chev', 'aria-hidden': 'true' }, '›'))))));
     }) : h('div', { class: 'empty' }, html(ART.welcome, 'hero-art'), h('p', { class: 'muted center' }, 'Aucune mesure pour l’instant.'), h('a', { class: 'btn btn-primary btn-block', href: '#/' }, 'Faire un premier test')),
     h('div', { class: 'cta two' }, exportBtn, clearBtn)));
 }
@@ -432,6 +455,11 @@ function route() {
     if (!m) { location.hash = '#/'; return; }
     if (!store.hasConsent()) { renderConsent(hash); return; }
     flow(m);
+  } else if (hash.startsWith('#/r/')) {
+    const record = store.all().find((r) => r.id === decodeURIComponent(hash.slice(4)));
+    const m = record && moduleById(record.moduleId);
+    if (!m) { location.hash = '#/history'; return; }
+    renderResult(m, record, () => { location.hash = `#/m/${m.id}`; }, { replay: true });
   } else if (hash.startsWith('#/d/')) renderDomain(decodeURIComponent(hash.slice(4)));
   else if (hash === '#/consent') renderConsent();
   else if (hash === '#/history') renderHistory();

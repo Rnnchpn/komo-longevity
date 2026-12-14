@@ -10,7 +10,7 @@ Statut : **prototype**. Aucune mesure n’a encore été validée contre une mé
 
 | Dossier | Rôle |
 | --- | --- |
-| `engine/` | Moteur commun : statistiques, accéléromètre, caméra, analyse d’image (CIELAB), photopléthysmographie, optotypes et calibrage d’écran, historique local, photos (IndexedDB), illustrations, niveaux de preuve |
+| `engine/` | Moteur commun : statistiques, accéléromètre, micro, caméra, analyse d’image (CIELAB), photopléthysmographie, optotypes et calibrage d’écran, historique local, photos (IndexedDB), illustrations, niveaux de preuve, norme des tests (`contract.js`) et composants d’écran communs (`ui.js`) |
 | `modules/` | Un fichier par test, avec son protocole versionné et sa fonction d’analyse pure ; `index.js` décrit les 15 domaines |
 | `tests/` | Tests unitaires (`node --test komo-mesure/tests/engine.test.mjs`) sur des signaux synthétiques |
 
@@ -23,6 +23,17 @@ Les données restent sur l’appareil (`localStorage`, et IndexedDB pour les vig
 - Écrans enchaînés par l’API View Transitions (repli CSS), animations coupées si « réduire les animations » est activé.
 - Chaque test : présentation, étapes illustrées et animées (`guide`), sécurité, choix de la méthode, écran de mesure sombre et immersif, résultat avec comparaison à la mesure précédente comparable.
 - Chaque résultat affiche son niveau de preuve, une explication en mots simples, les limites et les références.
+- Écran de mesure commun à tous les tests (`engine/ui.js`) : consigne illustrée, mise en position avec un anneau qui se vide, décompte 3-2-1 avec voix, son et vibration, grand chiffre en direct.
+- Historique : chaque mesure se rouvre (`#/r/<id>`) avec son résultat complet. L’application s’installe sur l’écran d’accueil (manifeste et icônes).
+
+## La norme KŌMØ
+
+Tous les tests suivent la même norme, vérifiée automatiquement (`engine/contract.js`) par les tests unitaires et par l’application, qui refuse d’enregistrer un résultat non conforme :
+
+- **Fiche** : identifiant, domaine, titre, durée, capteurs, raison d’être, niveau de preuve (A à E) et sa justification, étapes illustrées, méthodes (une seule recommandée), sécurité, limites et références (liens https).
+- **Déroulé** : présentation, étapes, sécurité, méthode, mesure guidée avec les composants communs.
+- **Résultat** : un chiffre principal et des chiffres secondaires, chacun avec son unité, sa précision et une explication en mots simples ; chaque chiffre secondaire dit s’il vaut mieux qu’il monte, qu’il baisse, ou s’il est neutre. La qualité est `{ valid, flags }` : un résultat non retenu dit toujours pourquoi.
+- **Comparaison** : seulement entre mesures de même version majeure de protocole, même méthode et même type d’appareil.
 
 ## Ajouter un module
 
@@ -30,7 +41,7 @@ Les données restent sur l’appareil (`localStorage`, et IndexedDB pour les vig
    `id`, `domain`, `title`, `short`, `protocolVersion`, `duration`, `sensors`, `evidence { grade, why }`,
    `measures`, `why`, `guide` (étapes `{ art, title, text }`), `methods`, `safety`, `limits`, `references` et `run(ctx, { method })`.
 2. L’ajouter dans `MODULES` et dans le domaine correspondant de `modules/index.js`.
-3. Écrire ses tests dans `tests/`.
+3. Écrire ses tests dans `tests/`, dont au moins un résultat valide et un résultat refusé dans le test de conformité à la norme.
 4. Remplir sa fiche ci-dessous. Toute référence citée doit être vérifiée.
 
 ## Fiches des modules disponibles
@@ -73,7 +84,45 @@ Les données restent sur l’appareil (`localStorage`, et IndexedDB pour les vig
 | Niveau de preuve | C | B | B | B |
 | Références | [Chardon 1991](https://www.scilit.net/publications/610367238d23cd96cad6a45015f902d5), [Ly 2020](https://pubmed.ncbi.nlm.nih.gov/31864431/) | [Bailey 1976](https://pubmed.ncbi.nlm.nih.gov/998716/), [Beck 2003](https://doi.org/10.1016/S0002-9394(02)01825-1) | [Pelli 1988](https://precision-vision.com/wp-content/uploads/2021/10/b2f0f8ad-pelli-robson-instructions.pdf), [Elliott 1990](https://doi.org/10.1111/j.1475-1313.1990.tb01100.x) | [Yan 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5368348), [Wang 2017](https://doi.org/10.1109/TBME.2016.2609282) |
 
-Les seuils de qualité (lumière, netteté, rapport signal/bruit, stabilité) sont des paramètres de protocole KŌMØ, à régler sur des mesures réelles ; ce ne sont pas des valeurs publiées.
+| Critère | Équilibre debout | Tremblement des mains | Réaction à choix | Mémoire spatiale |
+| --- | --- | --- | --- | --- |
+| Définition opérationnelle | Temps tenu sur un pied (jusqu’à 45 s) après 3 positions de 10 s ; oscillations du tronc | Amplitude efficace 2–15 Hz et fréquence dominante 3–12 Hz, bras tendu, 20 s par main | Médiane des réponses justes, 4 cases | Plus longue suite de carrés reproduite dans l’ordre |
+| Capteur | Accéléromètre | Accéléromètre | Écran tactile | Écran tactile |
+| Faisabilité au téléphone seul | Oui | Oui | Oui | Oui |
+| Protocole | Test en 4 étapes du CDC (STEADI) : pieds joints, semi-tandem, tandem, un pied ; arrêt si une position n’est pas tenue 10 s ; bras croisés, téléphone contre le sternum | Assis, bras tendu à hauteur d’épaule, téléphone à plat dans la paume ; 3 s de stabilisation | 4 essais d’entraînement + 24 essais (6 par case), attente 1 à 3 s | 1 essai d’entraînement ; 2 suites par longueur dès 2 carrés ; arrêt quand les 2 sont manquées |
+| Durée | ~3 min | ~2 min | ~3 min | ~4 min |
+| Variables brutes | Échantillons accéléromètre, début et tenue de chaque position | Échantillons accéléromètre par main | Case, réponse et délai de chaque essai | Suite montrée et suite touchée |
+| Algorithme | Perte d’équilibre = première secousse après le départ ; oscillation = RMS horizontal (gravité retirée) | Spectre de Hann sur 3 axes, énergie 2–15 Hz (Parseval), pic 3–12 Hz | Anticipations (< 150 ms ou avant la croix), erreurs et oublis exclus | Empan et score total (empan × suites justes, Kessels 2000) |
+| Unité | s, / 4, cm/s² | cm/s², Hz | ms | carrés |
+| Comparateur de référence | Chronomètre ; plateforme de force pour les oscillations | Accéléromètre de laboratoire | Tâche de Deary-Liewald | Blocs de Corsi en bois |
+| Validité scientifique | Positions et règle du CDC ; valeurs sur un pied (Springer 2007) ; oscillations au capteur porté (Mancini 2012) ; détection KŌMØ non validée | Accéléromètre reconnu (Elble 2016), téléphone chez des patients (Kostikis 2015) ; version KŌMØ non validée | Test reconnu (Deary 2011) ; version tactile non validée | Test reconnu (Kessels 2000) ; disposition et version tactile propres à KŌMØ |
+| Reproductibilité | Non mesurée | Non mesurée | Non mesurée | Non mesurée |
+| Facteurs confondants | Prise du téléphone, chaussures, sol, pied choisi | Fatigue du bras, café, stress, heure | Latence de l’écran, fatigue | Fatigue, apprentissage du test |
+| Limites | Un geste brusque peut imiter une perte d’équilibre | Ne distingue pas les types de tremblement | Comparer sur le même appareil | Normes publiées non transposables |
+| iOS / iPadOS | Permission de mouvement demandée au toucher | Idem | Oui | Oui |
+| Niveau de preuve | B | B | B | B |
+| Références | [CDC STEADI](https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-4Stage-508.pdf), [Springer 2007](https://geriatrictoolkit.missouri.edu/balance/Normative_Values_for_the_Unipedal_Stance_Test_Springer-JGPT.pdf), [Mancini 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3481400) | [Elble 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4872171), [Kostikis 2015](https://doi.org/10.1109/JBHI.2015.2471093) | [Deary 2011](https://pubmed.ncbi.nlm.nih.gov/21287123/) | [Kessels 2000](https://researchinformation.umcutrecht.nl/en/publications/the-corsi-block-tapping-task-standardization-and-normative-data/) |
+
+| Critère | Durée de phonation | Tour de taille / taille |
+| --- | --- | --- |
+| Définition opérationnelle | Durée du son « a » tenu sur une inspiration, moyenne de 3 essais | Tour de taille (moyenne de 2 mesures) divisé par la taille |
+| Capteur | Microphone | Mètre ruban et saisie manuelle |
+| Faisabilité au téléphone seul | Oui | Oui, avec un mètre ruban |
+| Protocole | Maslan 2011 : assis, inspiration maximale, volume de conversation, 3 essais, 1 min de repos | NICE NG246 : à mi-distance entre le bas des côtes et le haut des hanches, après une expiration normale ; 2 mesures, écart ≤ 2 cm (choix KŌMØ) |
+| Durée | ~4 min | ~3 min |
+| Variables brutes | Niveau (dB) et périodicité de chaque trame, bruit de la pièce | Taille, deux tours de taille |
+| Algorithme | Voix = niveau ≥ bruit + 12 dB et autocorrélation ≥ 0,5 (70–400 Hz) ; cassures < 300 ms tolérées ; bip de départ ignoré | Rapport arrondi à 0,01 et zones NICE (0,4–0,49 ; 0,5–0,59 ; ≥ 0,6) |
+| Unité | s | sans unité, cm |
+| Comparateur de référence | Chronomètre (méthode publiée) | Mesure par un soignant |
+| Validité scientifique | Valeurs publiées chez les 65–90 ans (Maslan 2011) ; détection par le micro non validée | Repères NICE (2025) ; mesure par soi-même |
+| Reproductibilité | Non mesurée | Non mesurée |
+| Facteurs confondants | Bruit de la pièce, effort, distance au micro | Placement et serrage du mètre, respiration |
+| Limites | Fin d’un son très faible coupée un peu tôt | Repères valables si IMC < 35 |
+| iOS / iPadOS | Micro autorisé dans Safari | Oui |
+| Niveau de preuve | B | C |
+| Références | [Maslan 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3128209) | [NICE NG246](https://www.nice.org.uk/guidance/NG246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) |
+
+Les seuils de qualité (lumière, netteté, rapport signal/bruit, stabilité, secousse de perte d’équilibre, détection de la voix) sont des paramètres de protocole KŌMØ, à régler sur des mesures réelles ; ce ne sont pas des valeurs publiées.
 
 Aucun ICC, SEM ou MDC n’est affiché : ils seront calculés lors de l’étude de répétabilité KŌMØ.
 
@@ -81,4 +130,4 @@ Aucun ICC, SEM ou MDC n’est affiché : ils seront calculés lors de l’étude
 
 1. Essais sur vrais iPhone et iPad : seuils de l’accéléromètre, de la caméra (peau, pouls) et confort du calibrage.
 2. Études de comparaison : chronomètre (assis-debout, marche), oxymètre ou ECG (pouls), planches en cabinet (vision) ; répétabilité test-retest.
-3. Modules suivants : récupération cardiaque après l’assis-debout, équilibre, tremblement, temps de réaction à choix, audition, tour de taille guidé, questionnaires.
+3. Modules suivants : récupération cardiaque après l’assis-debout, Timed Up and Go, équilibre yeux fermés, mémoire verbale, photos guidées de la bouche, audition (écouteurs connus), questionnaires validés après vérification de leur licence.

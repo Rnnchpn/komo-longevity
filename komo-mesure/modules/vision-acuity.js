@@ -61,7 +61,6 @@ async function testEye(ctx, ui, { eye, pxPerMm, floor }) {
 }
 
 async function run(ctx, { method = 'corrected' } = {}) {
-  ctx.keepAwake?.();
   const cal = await calibrate(ctx);
   const dpr = globalThis.devicePixelRatio || 1;
   const floor = floorLevel(cal.pxPerMm, dpr, ACUITY.distanceMm);

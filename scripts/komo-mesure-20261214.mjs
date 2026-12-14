@@ -14,16 +14,24 @@ if (tests.status !== 0) throw new Error('[komo-mesure] tests unitaires en échec
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-for (const entry of ['index.html', 'app.js', 'styles.css', 'engine', 'modules']) {
+for (const entry of ['index.html', 'app.js', 'styles.css', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'engine', 'modules']) {
   await cp(join(src, entry), join(out, entry), { recursive: true });
 }
 
 const html = await readFile(join(out, 'index.html'), 'utf8');
-for (const required of ['./app.js', './styles.css', 'noindex']) {
+for (const required of ['./app.js', './styles.css', './manifest.webmanifest', 'noindex']) {
   if (!html.includes(required)) throw new Error(`[komo-mesure] ${required} manquant dans index.html`);
 }
 const modules = await readdir(join(out, 'modules'));
-for (const m of ['index.js', 'skin.js', 'vision-acuity.js', 'vision-contrast.js', 'vision-ui.js', 'heart-rate.js', 'sit-to-stand.js', 'gait-speed.js', 'tapping.js', 'reaction.js']) {
+const engine = await readdir(join(out, 'engine'));
+for (const e of ['contract.js', 'ui.js', 'audio.js', 'motion.js', 'ppg.js', 'image.js', 'optotype.js']) {
+  if (!engine.includes(e)) throw new Error(`[komo-mesure] moteur manquant : ${e}`);
+}
+for (const m of [
+  'index.js', 'skin.js', 'vision-acuity.js', 'vision-contrast.js', 'vision-ui.js', 'heart-rate.js',
+  'sit-to-stand.js', 'gait-speed.js', 'balance.js', 'tapping.js', 'tremor.js',
+  'reaction.js', 'choice-reaction.js', 'spatial-span.js', 'voice-mpt.js', 'waist-height.js',
+]) {
   if (!modules.includes(m)) throw new Error(`[komo-mesure] module manquant : ${m}`);
 }
 const pulseApp = await readFile(join(root, 'site', 'pulse-v14', 'app.js'), 'utf8');

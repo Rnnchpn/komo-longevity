@@ -34,7 +34,6 @@ export function analyzeContrast(res) {
 }
 
 async function run(ctx, { method = 'corrected' } = {}) {
-  ctx.keepAwake?.();
   const pxPerMm = loadCalibration()?.pxPerMm || ((globalThis.innerWidth || 400) < 600 ? 6.0 : 4.5);
   const size = heightForDegrees(CONTRAST.degrees, CONTRAST.distanceMm) * pxPerMm;
   await liveStep(ctx, {

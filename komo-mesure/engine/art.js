@@ -25,6 +25,10 @@ export const ICONS = {
 const art = (body) => `<svg class="art" viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const phone = (x, y, w = 34, h = 62, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7"${extra}/><path d="M${x + w / 2 - 5} ${y + 5}h10"/>`;
 
+
+// Empreinte de pied vue de dessus (pour les positions d'équilibre).
+const foot = (cx, cy, extra = '') => `<g${extra}><ellipse cx="${cx}" cy="${cy}" rx="12" ry="27"/><circle cx="${cx - 7}" cy="${cy - 33}" r="3"/><circle cx="${cx}" cy="${cy - 36}" r="3"/><circle cx="${cx + 7}" cy="${cy - 33}" r="3"/></g>`;
+
 export const ART = {
   welcome: art(`<circle cx="120" cy="90" r="56" class="a-pulse-ring"/><circle cx="120" cy="90" r="38" class="a-pulse-ring d2"/>${phone(103, 59)}<circle cx="120" cy="96" r="7" class="accent-fill a-breathe"/>`),
   quiet: art(`<path d="M40 140h160"/><rect x="70" y="118" width="100" height="22" rx="4"/>${phone(103, 96, 34, 22)}<path d="M150 50c8 0 14 6 14 14M150 36c16 0 28 12 28 28" class="accent a-fade"/><path d="M60 60l14 14M74 60L60 74" class="a-fade d2"/>`),
@@ -40,5 +44,16 @@ export const ART = {
   card: art(`<rect x="40" y="40" width="160" height="100" rx="8"/><rect x="58" y="62" width="104" height="66" rx="6" class="accent a-slide"/><path d="M70 80h20M70 92h40" class="a-slide"/>`),
   distance: art(`<circle cx="44" cy="80" r="16"/><path d="M60 80h12"/>${phone(160, 50, 34, 62)}<path d="M76 140h84" class="accent"/><path d="M76 134v12M160 134v12" class="accent"/><text x="118" y="164" fill="currentColor" stroke="none" font-size="15" text-anchor="middle">40 cm</text>`),
   eyecover: art(`<ellipse cx="120" cy="90" rx="40" ry="52"/><circle cx="104" cy="82" r="5" fill="currentColor"/><path d="M150 60c-10 0-20 8-22 24 4 10 12 16 22 16 10 0 16-10 16-20s-6-20-16-20z" class="accent a-cover"/>`),
+  feet: art(`${foot(104, 100)}${foot(136, 100, ' class="accent"')}<path d="M40 150h160" stroke-dasharray="3 7"/>`),
+  semitandem: art(`${foot(110, 112)}${foot(134, 76, ' class="accent a-slide"')}<path d="M40 160h160" stroke-dasharray="3 7"/>`),
+  tandem: art(`${foot(120, 128)}${foot(120, 62, ' class="accent a-slide"')}<path d="M40 166h160" stroke-dasharray="3 7"/>`),
+  oneleg: art(`<circle cx="120" cy="26" r="11"/><path d="M120 38v56M120 94l-4 60M120 94l18 22-12 14"/><path d="M100 58l20 10 20-10" class="accent"/>${phone(111, 52, 18, 26, ' class="accent"')}<path d="M70 158h100" stroke-dasharray="3 7"/><path d="M126 130l10 0" class="accent a-rise"/>`),
+  arm: art(`<circle cx="62" cy="40" r="12"/><path d="M62 53v62l-10 46M62 115l10 46M62 70h86"/>${phone(148, 58, 22, 30, ' class="accent"')}<path d="M182 62c6 6 6 16 0 22M192 56c10 10 10 26 0 36" class="accent a-fade"/>`),
+  grid: art(`<rect x="52" y="34" width="30" height="30" rx="6"/><rect x="128" y="22" width="30" height="30" rx="6" class="accent-fill a-flash"/><rect x="176" y="62" width="30" height="30" rx="6"/><rect x="90" y="84" width="30" height="30" rx="6"/><rect x="40" y="118" width="30" height="30" rx="6"/><rect x="150" y="120" width="30" height="30" rx="6" class="accent a-flash d2"/>`),
+  choice: art(`<rect x="22" y="66" width="42" height="42" rx="8"/><rect x="74" y="66" width="42" height="42" rx="8"/><rect x="126" y="66" width="42" height="42" rx="8" class="accent"/><rect x="178" y="66" width="42" height="42" rx="8"/><path d="M137 77l20 20M157 77l-20 20" class="accent a-flash"/>`),
+  voice: art(`<path d="M70 150c0-20 10-26 10-44 0-30 18-56 50-56 26 0 40 18 40 40l12 20-12 4v14c0 8-6 12-14 12h-12v10"/><path d="M178 96h6" /><path d="M196 80c8 10 8 26 0 36M208 70c14 16 14 40 0 56" class="accent a-fade"/>`),
+  waist: art(`<path d="M86 20c-6 30-14 50-14 76s8 44 14 64M154 20c6 30 14 50 14 76s-8 44-14 64"/><ellipse cx="120" cy="92" rx="50" ry="12" class="accent a-breathe"/><path d="M170 92h34" class="accent"/><path d="M60 60l-14-6M180 60l14-6"/>`),
+  measure: art(`<rect x="34" y="58" width="76" height="76" rx="18"/><circle cx="72" cy="96" r="13"/><path d="M110 112h100v20h-100"/><path d="M122 112v9M134 112v5M146 112v9M158 112v5M170 112v9M182 112v5M194 112v9" class="accent"/><path d="M110 112l-8 -6" class="a-slide"/>`),
+  height: art(`<path d="M172 16v150M172 36h10M172 60h10M172 84h10M172 108h10M172 132h10M172 156h10"/><circle cx="120" cy="46" r="12"/><path d="M120 59v50l-10 52M120 109l10 52M120 72l-16 28M120 72l16 28"/><path d="M96 32h76" class="accent a-slide"/>`),
   swipe: art(`${phone(96, 30, 48, 96)}<text x="120" y="88" fill="currentColor" stroke="none" font-size="30" font-weight="700" text-anchor="middle">E</text><path d="M60 150h120M168 140l12 10-12 10" class="accent a-swipe"/>`),
 };

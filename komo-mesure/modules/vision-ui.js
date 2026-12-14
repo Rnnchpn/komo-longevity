@@ -1,27 +1,12 @@
 // Interface commune aux tests de vision : calibrage par une carte, consignes, planche et réponses.
 
 import { CARD_MM, eSvg, loadCalibration, saveCalibration } from '../engine/optotype.js';
-import { ART } from '../engine/art.js';
+import { liveStep } from '../engine/ui.js';
+
+export { liveStep };
 
 const TOWARD = { right: 'vers la droite', left: 'vers la gauche', up: 'vers le haut', down: 'vers le bas' };
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
-
-// Écran de consigne dans l'écran de mesure : illustration, titre, texte, un ou deux boutons.
-export function liveStep(ctx, { art, title, text, ok = 'Continuer', alt = null, say = null }) {
-  const { h, stage } = ctx;
-  return new Promise((resolve) => {
-    const pic = h('div', { class: 'live-art' });
-    pic.innerHTML = ART[art] || '';
-    stage.replaceChildren(h('div', { class: 'live-step' },
-      pic,
-      h('h2', { class: 'live-h' }, title),
-      text ? h('p', { class: 'lead muted' }, text) : null,
-      h('div', { class: 'live-actions' },
-        alt ? h('button', { class: 'btn', type: 'button', onclick: () => resolve('alt') }, alt) : null,
-        h('button', { class: 'btn btn-primary', type: 'button', onclick: () => resolve('ok') }, ok))));
-    if (say) ctx.say(say);
-  });
-}
 
 // Calibrage : la carte posée debout contre l'écran, on fait coïncider sa largeur (petit côté, 53,98 mm).
 export async function calibrate(ctx, { force = false } = {}) {

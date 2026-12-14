@@ -164,7 +164,7 @@ export function analyzeHeartRate(frames, method, p = HR_PROTOCOL) {
         { key: 'snr', label: 'Netteté du pouls', value: Math.round(whole.snrDb * 10) / 10, unit: 'dB', digits: 1, direction: 'higher-better', explain: 'Rapport signal/bruit du pouls capté. Plus il est haut, plus la mesure est fiable.' },
         { key: 'stability', label: 'Stabilité pendant la mesure', value: Number.isFinite(spread) ? Math.round(spread) : NaN, unit: 'bpm', digits: 0, direction: 'lower-better', explain: 'Écart entre les trois tiers de l’enregistrement.' },
         { key: 'fps', label: 'Images par seconde', value: Math.round(fps), unit: 'img/s', digits: 0, direction: 'neutral', explain: 'Cadence de la caméra pendant la mesure.' },
-        { key: 'duration', label: 'Durée analysée', value: Math.round(durationS), unit: 's', digits: 0, direction: 'neutral' },
+        { key: 'duration', label: 'Durée analysée', value: Math.round(durationS), unit: 's', digits: 0, direction: 'neutral', explain: 'Durée de l’enregistrement retenu.' },
       ],
       direction: 'neutral',
     },
