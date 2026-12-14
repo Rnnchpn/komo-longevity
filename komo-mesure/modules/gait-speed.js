@@ -1,0 +1,153 @@
+// Mouvement · Vitesse de marche sur 4 mètres (protocole 1.0.0)
+// Départ arrêté, à allure habituelle, téléphone tenu contre la poitrine.
+// Méthode « capteur » : le temps va du début du mouvement à l'arrêt, détectés par l'accéléromètre.
+// Les pas sont comptés sur l'accélération verticale pour estimer la cadence.
+
+import { countPeaks, detectBursts, movementEnvelope, sampleRate } from '../engine/motion.js';
+import { round } from '../engine/stats.js';
+
+export const PROTOCOL = { distanceM: 4, timeoutMs: 30000, minSampleRateHz: 20, minDurationS: 1.5, maxDurationS: 20 };
+
+export function analyzeGait(samples, startT, distanceM = PROTOCOL.distanceM, p = PROTOCOL) {
+  const rate = sampleRate(samples);
+  const env = movementEnvelope(samples.filter((s) => s.t >= startT - 500), 300);
+  const bursts = detectBursts(env, { onThreshold: 0.9, offThreshold: 0.45, minDurationMs: 800, mergeGapMs: 600 })
+    .filter((b) => b.end > startT);
+  const flags = [];
+  if (!(rate >= p.minSampleRateHz)) flags.push('Fréquence du capteur trop basse sur cet appareil.');
+  const walk = bursts.reduce((best, b) => (!best || b.end - b.start > best.end - best.start ? b : best), null);
+  if (!walk) flags.push('Aucune marche détectée.');
+  else if (walk.open) flags.push('L’arrêt n’a pas été détecté : restez immobile 2 secondes après la ligne d’arrivée.');
+  const durationS = walk && !walk.open ? (walk.end - walk.start) / 1000 : NaN;
+  if (Number.isFinite(durationS) && (durationS < p.minDurationS || durationS > p.maxDurationS)) {
+    flags.push('Durée hors des limites plausibles pour 4 mètres.');
+  }
+  const steps = walk ? countPeaks(env, { threshold: 1.0, minIntervalMs: 280, from: walk.start, to: walk.end }).length : 0;
+  const speed = distanceM / durationS;
+  const cadence = Number.isFinite(durationS) ? (steps / durationS) * 60 : NaN;
+  const valid = flags.length === 0;
+  return {
+    result: {
+      primary: { key: 'gait_speed', label: 'Vitesse de marche', value: round(speed, 2), unit: 'm/s', digits: 2 },
+      secondary: [
+        { key: 'gait_time', label: 'Temps sur 4 m', value: round(durationS, 2), unit: 's', digits: 2 },
+        { key: 'steps', label: 'Pas détectés', value: steps, unit: 'pas', digits: 0 },
+        { key: 'cadence', label: 'Cadence estimée', value: round(cadence, 0), unit: 'pas/min', digits: 0 },
+      ],
+      direction: 'higher-better',
+    },
+    walk,
+    quality: { valid, flags },
+  };
+}
+
+export function analyzeGaitHelper(startT, stopT, distanceM = PROTOCOL.distanceM) {
+  const durationS = (stopT - startT) / 1000;
+  const valid = durationS >= PROTOCOL.minDurationS && durationS <= PROTOCOL.maxDurationS;
+  return {
+    result: {
+      primary: { key: 'gait_speed', label: 'Vitesse de marche', value: round(distanceM / durationS, 2), unit: 'm/s', digits: 2 },
+      secondary: [{ key: 'gait_time', label: 'Temps sur 4 m', value: round(durationS, 2), unit: 's', digits: 2 }],
+      direction: 'higher-better',
+    },
+    quality: { valid, flags: valid ? [] : ['Durée hors des limites plausibles pour 4 mètres.'] },
+  };
+}
+
+async function runSensor(ctx) {
+  const { h, stage } = ctx;
+  const permission = await ctx.requestMotionPermission();
+  if (permission !== 'granted') {
+    return { aborted: true, reason: 'Accès aux capteurs de mouvement refusé. Utilisez le mode avec un proche.' };
+  }
+  const status = h('div', { class: 'big-status mono' }, 'Prêt');
+  stage.replaceChildren(status, h('p', { class: 'muted center' }, 'Pieds derrière la ligne de départ, téléphone contre la poitrine.'));
+  const release = await ctx.keepAwake();
+  const rec = ctx.recordMotion();
+  ctx.say('Restez immobile. Au signal, marchez à votre allure habituelle jusqu’à la ligne d’arrivée, puis arrêtez-vous.');
+  await ctx.wait(6000);
+  for (const n of ['3', '2', '1']) { status.textContent = n; ctx.say(n); await ctx.wait(1000); }
+  status.textContent = 'Marchez';
+  ctx.beep(1040, 250);
+  const startT = performance.now();
+  let analysis = null;
+  while (performance.now() - startT < PROTOCOL.timeoutMs) {
+    await ctx.wait(400);
+    analysis = analyzeGait(rec.samples, startT);
+    if (analysis.walk && !analysis.walk.open && performance.now() - analysis.walk.end > 1500) break;
+  }
+  const samples = rec.stop();
+  release();
+  analysis = analyzeGait(samples, startT);
+  ctx.beep(660, 200);
+  ctx.say('Terminé.');
+  return {
+    method: 'sensor',
+    raw: { startT, distanceM: PROTOCOL.distanceM, samples: samples.map((s) => [round(s.t, 1), round(s.ax, 3), round(s.ay, 3), round(s.az, 3)]) },
+    result: analysis.result,
+    quality: analysis.quality,
+  };
+}
+
+function runHelper(ctx) {
+  const { h, stage } = ctx;
+  return new Promise((resolve) => {
+    const status = h('div', { class: 'big-status mono' }, '0,00 s');
+    const btn = h('button', { class: 'btn btn-primary btn-huge', type: 'button' }, 'Départ');
+    stage.replaceChildren(h('p', { class: 'muted center' }, 'Le proche touche « Départ » au premier pas, puis « Stop » quand le premier pied franchit la ligne d’arrivée.'), status, btn);
+    let startT = null;
+    let raf = 0;
+    const tick = () => {
+      status.textContent = `${((performance.now() - startT) / 1000).toFixed(2).replace('.', ',')} s`;
+      raf = requestAnimationFrame(tick);
+    };
+    btn.onclick = () => {
+      if (startT === null) {
+        startT = performance.now();
+        btn.textContent = 'Stop';
+        raf = requestAnimationFrame(tick);
+      } else {
+        const stopT = performance.now();
+        cancelAnimationFrame(raf);
+        resolve({ method: 'helper', raw: { startT, stopT, distanceM: PROTOCOL.distanceM }, ...analyzeGaitHelper(startT, stopT) });
+      }
+    };
+  });
+}
+
+export default {
+  id: 'motion.gait4m',
+  domain: 'motion',
+  title: 'Vitesse de marche',
+  short: 'Marchez 4 mètres à votre allure habituelle.',
+  protocolVersion: '1.0.0',
+  duration: '2 min',
+  sensors: ['Accéléromètre', 'Haut-parleur'],
+  evidence: {
+    grade: 'B',
+    why: 'La vitesse de marche est l’un des indicateurs fonctionnels les mieux étudiés. Ici le départ et l’arrivée sont arrêtés, et le temps est détecté par le téléphone : la valeur est plus lente que dans les études à départ lancé et n’a pas encore été validée par KŌMØ.',
+  },
+  safety: [
+    'Sol plat, sec et dégagé, avec un appui à portée de main.',
+    'Gardez vos chaussures habituelles et votre aide à la marche si vous en utilisez une.',
+  ],
+  setup: [
+    'Mesurez 4 mètres au mètre ruban et marquez le départ et l’arrivée (ruban adhésif).',
+    'Tenez le téléphone à plat contre la poitrine.',
+    'Marchez à votre allure habituelle, pas le plus vite possible, et arrêtez-vous juste après la ligne.',
+  ],
+  methods: [
+    { value: 'sensor', label: 'Seul, le téléphone chronomètre', primary: true },
+    { value: 'helper', label: 'Avec un proche qui chronomètre' },
+  ],
+  limits: [
+    'Départ et arrêt inclus : ne comparez pas directement aux valeurs publiées à départ lancé.',
+    'Une distance mal mesurée fausse le résultat dans la même proportion.',
+  ],
+  references: [
+    { label: 'Studenski S. et al. (2011). Gait speed and survival in older adults. JAMA, 305(1), 50–58.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3080184' },
+  ],
+  async run(ctx, { method = 'sensor' } = {}) {
+    return method === 'helper' ? runHelper(ctx) : runSensor(ctx);
+  },
+};

@@ -313,7 +313,9 @@ const scripts = [
   // Toute dernière passe : remplace les accueils générés par les couches historiques.
   'scripts/komo-refonte-riviera-20261125.mjs',
   // 09/12/2026 : contrôle final, le site public ne décrit que la consultation Longévité v4.
-  'scripts/komo-consultation-v4-site-qa.mjs'
+  'scripts/komo-consultation-v4-site-qa.mjs',
+  // 14/12/2026 : KŌMØ Mesure (auto-mesure, 15 domaines) servie sous pulse.komolongevity.com/mesure/.
+  'scripts/komo-mesure-20261214.mjs'
 ];
 
 for (const script of scripts) {

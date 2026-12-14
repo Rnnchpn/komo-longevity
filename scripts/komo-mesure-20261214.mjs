@@ -1,0 +1,31 @@
+// 14/12/2026 : KŌMØ Mesure, application autonome d'auto-mesure (15 domaines, modules un par un).
+// Copiée dans site/pulse-v14/mesure/ pour être servie sur pulse.komolongevity.com/mesure/.
+// Le code de PULSE n'est pas modifié par cette passe ; seul un lien y renvoie.
+import { rm, mkdir, cp, readFile, readdir } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+
+const root = process.cwd();
+const src = join(root, 'komo-mesure');
+const out = join(root, 'site', 'pulse-v14', 'mesure');
+
+const tests = spawnSync(process.execPath, ['--test', join(src, 'tests', 'engine.test.mjs')], { cwd: root, stdio: 'inherit' });
+if (tests.status !== 0) throw new Error('[komo-mesure] tests unitaires en échec');
+
+await rm(out, { recursive: true, force: true });
+await mkdir(out, { recursive: true });
+for (const entry of ['index.html', 'app.js', 'styles.css', 'engine', 'modules']) {
+  await cp(join(src, entry), join(out, entry), { recursive: true });
+}
+
+const html = await readFile(join(out, 'index.html'), 'utf8');
+for (const required of ['./app.js', './styles.css', 'noindex']) {
+  if (!html.includes(required)) throw new Error(`[komo-mesure] ${required} manquant dans index.html`);
+}
+const modules = await readdir(join(out, 'modules'));
+for (const m of ['index.js', 'sit-to-stand.js', 'gait-speed.js', 'tapping.js', 'reaction.js']) {
+  if (!modules.includes(m)) throw new Error(`[komo-mesure] module manquant : ${m}`);
+}
+const pulseApp = await readFile(join(root, 'site', 'pulse-v14', 'app.js'), 'utf8');
+if (!pulseApp.includes('./mesure/')) throw new Error('[komo-mesure] lien PULSE → ./mesure/ absent');
+console.log('[komo-mesure] PASS · servi sous pulse.komolongevity.com/mesure/');
