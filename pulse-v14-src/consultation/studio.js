@@ -631,7 +631,7 @@ function entryPanel(step,e){
   onSummary:summary=>{
    e.skinSummary=summary;
    const marker='[KOMO_SKIN_V1 '+summary+']';
-   const base=(e.note||'').replace(/\\s*\\[KOMO_SKIN_V1[^\\]]*\\]/,'').trim();
+   const base=(e.note||'').replace(/\s*\[KOMO_SKIN_V1[^\]]*\]/,'').trim();
    const prefix=base?base+' · ':'';
    e.note=(prefix.slice(0,Math.max(0,299-marker.length))+marker).slice(0,300);
    const noteInput=$('#note',box);if(noteInput)noteInput.value=e.note;
