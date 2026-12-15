@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KŌMØ version commerciale</title>
+<meta name="claude:search" content="Document de travail présentant la version commerciale épurée de la marque KŌMØ : une application qui mesure la forme physique avec le téléphone et suit son évolution. Il réunit l'offre, la cible, les six mesures de la première version avec leur niveau de preuve provisoire, ce qui est retiré, l'identité de marque (logo, palette, typographie), les concurrents et les décisions à valider. Mise en page éditoriale claire avec une maquette d'écran de téléphone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F1EA,#15181B);
+--ink:light-dark(#121417,#F1EEE7);
+--soft:light-dark(#4B5055,#B3B6B9);
+--stone:light-dark(#8C918E,#7E8386);
+--line:light-dark(rgba(18,20,23,.14),rgba(241,238,231,.14));
+--panel:light-dark(#FFFFFF,#1D2024);
+--acc:light-dark(#2A3BD6,#8D99FF);
+--deep:light-dark(#121417,#0B0C0E);
+--on:#F1EEE7;--on2:rgba(241,238,231,.7);--online:rgba(241,238,231,.16);
+--blue:#2A3BD6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 Manrope,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;font-weight:700}
+h1{font-size:clamp(34px,4.6vw,52px);max-width:15em}
+h2{font-size:clamp(28px,3.4vw,40px);max-width:20em;margin-bottom:14px}
+h3{font-size:19px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:38em;margin-top:18px}
+.sub{color:var(--soft);max-width:44em}
+.note{font-size:13px;color:var(--stone);margin-top:10px}
+.num{font-variant-numeric:tabular-nums}
+
+/* En-tête et navigation */
+.top{background:var(--deep);color:var(--on)}
+.mast{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid var(--online);margin-bottom:clamp(28px,4vw,52px)}
+.word{font-weight:600;letter-spacing:.16em;font-size:20px}
+.mast span{font-size:14px;color:var(--on2)}
+.hero{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.top .lead{color:var(--on2)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;margin-top:34px;padding-top:22px;border-top:1px solid var(--online)}
+.figs b{display:block;font-size:clamp(28px,3vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1}
+.figs span{font-size:14px;color:var(--on2)}
+.go{display:inline-flex;align-items:center;min-height:46px;margin-top:26px;padding:0 22px;border-radius:999px;background:var(--on);color:#121417;font-weight:600;text-decoration:none}
+.go:focus-visible,.nav a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+.scroll a{flex:none;padding:10px 12px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;color:var(--soft)}
+.scroll a:hover{color:var(--ink);background:var(--line)}
+
+/* Téléphone */
+.phone{width:min(100%,318px);margin:0 auto;padding:11px;border-radius:46px;background:linear-gradient(150deg,#2B2F35,#0B0C0E);box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.12)}
+.scr{border-radius:36px;background:#F4F1EA;color:#121417;padding:16px 16px 18px;display:grid;gap:10px}
+.sb{display:flex;justify-content:space-between;font-size:13px;font-weight:600;padding:0 6px 4px}
+.sb i{width:84px;height:24px;border-radius:999px;background:#0B0C0E}
+.scr .sm{font-size:13px;color:#5A5F64}
+.scr h3{font-size:24px;margin:-4px 0 2px}
+.card{background:#fff;border-radius:18px;padding:13px 14px;box-shadow:0 1px 0 rgba(18,20,23,.06)}
+.cr{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.chip{font-size:13px;font-weight:600;color:var(--blue);background:#E7E9FB;border-radius:999px;padding:1px 9px}
+.val{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-top:4px}
+.val small{font-size:20px;color:#5A5F64;margin-left:2px}
+.hist{display:grid;gap:5px;margin-top:10px}
+.hist div{display:grid;grid-template-columns:34px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:13px;color:#5A5F64}
+.hist i{display:block;height:7px;border-radius:9px;background:#C9CCCF}
+.hist div:last-child i{background:var(--blue)}
+.hist div:last-child{color:#121417;font-weight:600}
+.li{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.li b{font-weight:600}
+.btn{text-align:center;border-radius:999px;background:#121417;color:#F1EEE7;font-size:14px;font-weight:600;padding:12px}
+.top .note{color:var(--on2);text-align:center}
+
+/* Offre */
+.steps{display:grid;gap:16px;margin-top:28px}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{background:var(--panel);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.step .k{font-size:14px;font-weight:600;color:var(--acc)}
+.step ul{margin:4px 0 0;padding-left:18px;color:var(--soft)}
+.step li{margin:3px 0}
+.step .p{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.step.hi{background:var(--acc);color:#fff}
+.step.hi .k,.step.hi ul,.step.hi .p{color:rgba(255,255,255,.85)}
+.step.hi .p{border-color:rgba(255,255,255,.25)}
+.logic{margin-top:20px;font-weight:600;font-size:18px;max-width:40em}
+
+/* Colonnes génériques */
+.two{display:grid;gap:clamp(20px,3vw,40px);margin-top:28px}
+@media(min-width:860px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.who{border-top:2px solid var(--ink);padding-top:16px}
+.who.sec{border-top-color:var(--line)}
+.who p{color:var(--soft);margin-top:8px}
+.who .tag{font-size:14px;font-weight:600;color:var(--acc);margin-bottom:6px}
+
+/* Tableau des mesures */
+.scroll-t{overflow-x:auto;margin-top:26px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--stone);padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
+td{vertical-align:top;padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+td:first-child{font-weight:600;min-width:9em}
+td .q{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--acc)}
+.lv{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:700;background:var(--acc);color:#fff}
+.lv.c{background:var(--stone)}
+td.no{color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;color:var(--soft)}
+.legend b{color:var(--ink)}
+
+/* Retiré */
+.cut{list-style:none;margin:14px 0 0;padding:0}
+.cut li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cut li b{font-weight:600;text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+.cut li span{color:var(--soft);font-size:15px}
+.keep{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.keep span{background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.warn{margin-top:22px;padding:18px 20px;border-radius:18px;background:var(--panel);color:var(--soft)}
+.warn b{color:var(--ink)}
+
+/* Marque */
+.brand{background:var(--blue);color:#fff}
+.brand .sub,.brand .note{color:rgba(255,255,255,.78)}
+.idg{display:grid;gap:16px;margin-top:30px}
+@media(min-width:860px){.idg{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}}
+.tile{border-radius:22px;padding:24px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);display:flex;flex-direction:column;gap:14px}
+.tile .cap{font-size:14px;color:rgba(255,255,255,.78)}
+.wm{font-size:clamp(46px,7vw,84px);font-weight:600;letter-spacing:.14em;line-height:1;margin:18px 0 6px}
+.icon{width:120px;height:120px;border-radius:28px;background:#121417;display:grid;place-items:center;box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
+.sym svg{width:110px;height:110px}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.sw{border-radius:18px;padding:16px;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.sw b{font-size:16px}.sw span{font-size:13px;opacity:.82}
+.say{display:grid;gap:16px;margin-top:16px}
+@media(min-width:860px){.say{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.say .tile p{font-size:15px;color:rgba(255,255,255,.86)}
+.yes,.nop{font-size:15px;padding-left:22px;position:relative}
+.yes::before{content:"✓";position:absolute;left:0;font-weight:700}
+.nop::before{content:"✕";position:absolute;left:0;font-weight:700;opacity:.7}
+.nop{color:rgba(255,255,255,.66)}
+.facts .tile .sig{font-size:clamp(28px,3.6vw,42px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.facts{display:grid;gap:16px;margin-top:16px}
+@media(min-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts .tile p{font-size:15px;color:rgba(255,255,255,.86)}
+
+/* Concurrents */
+.comp{margin-top:24px;display:grid;gap:0}
+.comp div{display:grid;gap:6px 22px;padding:16px 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.comp div{grid-template-columns:minmax(0,.7fr) minmax(0,1.1fr) minmax(0,1.3fr)}}
+.comp b{font-weight:600}
+.comp span{color:var(--soft)}
+.comp em{font-style:normal}
+.edge{margin-top:22px;font-size:clamp(19px,2vw,23px);font-weight:600;letter-spacing:-.01em;max-width:34em}
+.edge mark{background:none;color:var(--acc)}
+
+/* Conformité */
+.rules{display:grid;gap:16px;margin-top:26px}
+@media(min-width:860px){.rules{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rules div{background:var(--panel);border-radius:22px;padding:22px}
+.rules p{color:var(--soft);margin-top:8px;font-size:15px}
+
+/* Décisions */
+.dec{background:var(--deep);color:var(--on)}
+.dec .sub{color:var(--on2)}
+.dl{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+.dl li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px 16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--online)}
+.dl .id{font-weight:700;color:#8D99FF;font-size:18px}
+.dl p{color:var(--on2);font-size:15px;margin-top:4px}
+.dl .rec{font-size:13px;font-weight:600;border-radius:999px;padding:4px 11px;background:var(--on);color:#121417;white-space:nowrap}
+.dl .rec.t{background:transparent;color:var(--on);box-shadow:inset 0 0 0 1px var(--online)}
+@media(max-width:560px){.dl li{grid-template-columns:40px minmax(0,1fr)}.dl .rec{grid-column:2;justify-self:start}}
+.next{margin-top:34px;display:grid;gap:16px}
+@media(min-width:860px){.next{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.next div{border-top:1px solid var(--online);padding-top:16px}
+.next p{color:var(--on2);margin-top:6px;font-size:15px}
+.foot{font-size:13px;color:var(--on2);margin-top:40px;max-width:60em}
+
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:13px;font-weight:600;color:var(--stone)}.stack td:empty{display:none}td:first-child{min-width:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top band">
+ <div class="in">
+  <div class="mast"><div class="word">KŌMØ</div><span>Version commerciale · document de travail, décembre 2026 · à valider</span></div>
+  <div class="hero">
+   <div>
+    <h1>Votre téléphone mesure votre forme. Vous suivez son évolution.</h1>
+    <p class="lead">Une seule app, un seul nom, six mesures défendables, un abonnement, et la consultation en clinique comme niveau supérieur. Tout le reste est retiré de l’offre ou mis en pause.</p>
+    <div class="figs num">
+     <div><b>5 min</b><span>Check gratuit, objectif à tester</span></div>
+     <div><b>15 min</b><span>Bilan complet, objectif à tester</span></div>
+     <div><b>6</b><span>mesures en première version</span></div>
+     <div><b>0</b><span>objet à acheter</span></div>
+    </div>
+    <a class="go" href="#decisions">Les 8 décisions à prendre</a>
+   </div>
+   <div>
+    <div class="phone" role="img" aria-label="Maquette de l’écran de résultats de l’app KŌMØ, avec des valeurs d’exemple">
+     <div class="scr">
+      <div class="sb"><span class="num">9:41</span><i></i><span>●●●</span></div>
+      <p class="sm">Bilan du 15 décembre</p>
+      <h3>Vos mesures</h3>
+      <div class="card">
+       <div class="cr"><span>Force des jambes</span><span class="chip">Niveau B</span></div>
+       <div class="val num">11,2<small>s</small></div>
+       <p class="sm">5 levers de chaise · −1,2 s, à confirmer</p>
+       <div class="hist num">
+        <div><span>oct.</span><i style="width:100%"></i><span>12,9 s</span></div>
+        <div><span>nov.</span><i style="width:96%"></i><span>12,4 s</span></div>
+        <div><span>déc.</span><i style="width:87%"></i><span>11,2 s</span></div>
+       </div>
+      </div>
+      <div class="card li"><span>Équilibre, pied gauche</span><b class="num">30 s</b></div>
+      <div class="card li"><span>Pouls au repos</span><b class="num">62 bpm</b></div>
+      <div class="card li"><span>Temps de réaction</span><b class="num">284 ms</b></div>
+      <div class="btn">Prochain bilan : 26 janvier</div>
+     </div>
+    </div>
+    <p class="note">Écran de principe, valeurs d’exemple. On compare à vous-même, jamais à un « âge ».</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+ <div class="scroll">
+  <a href="#offre">Offre</a><a href="#cible">Cible</a><a href="#mesures">Mesures</a><a href="#retire">Retiré</a><a href="#marque">Marque</a><a href="#concurrents">Concurrents</a><a href="#conformite">Conformité</a><a href="#decisions">Décisions</a>
+ </div>
+</nav>
+
+<main>
+<section class="band" id="offre">
+ <div class="in">
+  <h2>On vend trois choses, dans cet ordre.</h2>
+  <p class="sub">Le Check fait venir, l’abonnement fait revenir, la consultation va plus loin avec des instruments. Un seul compte, un seul historique.</p>
+  <div class="steps">
+   <div class="step">
+    <span class="k">Gratuit</span>
+    <h3>KŌMØ Check</h3>
+    <ul><li>4 tests, environ 5 minutes</li><li>Résultat immédiat, expliqué en une phrase</li><li>Un Check par mois</li></ul>
+    <p class="p">Rôle : faire essayer et créer l’habitude.</p>
+   </div>
+   <div class="step hi">
+    <span class="k">Abonnement</span>
+    <h3>KŌMØ Membre</h3>
+    <ul><li>Bilan complet : 6 mesures, environ 15 minutes</li><li>Historique et comparaison avec vos bilans précédents</li><li>Rappel toutes les 6 semaines</li><li>Export PDF pour votre médecin</li></ul>
+    <p class="p">Prix à tester : 6,99 € par mois ou 59 € par an. Hypothèse, pas un tarif.</p>
+   </div>
+   <div class="step">
+    <span class="k">Existant</span>
+    <h3>Consultation KŌMØ</h3>
+    <ul><li>Monaco (Clinique HIRO) et Cannes (Maison Epigenetic), 90 minutes</li><li>Ce que le téléphone ne sait pas faire : bilan sanguin relu, tension, composition corporelle, peau VISIA, marche 3D, dynamomètre</li><li>Résultats versés dans l’app (à construire)</li></ul>
+    <p class="p">Tarif actuel inchangé, non publié.</p>
+   </div>
+  </div>
+  <p class="logic">Hypothèse de modèle : l’app recrute et fidélise, la consultation porte la marge. À vérifier avec les premiers chiffres de conversion.</p>
+ </div>
+</section>
+
+<section class="band" id="cible" style="padding-top:0">
+ <div class="in">
+  <h2>Une cible principale : les 45–70 ans qui veulent rester mobiles.</h2>
+  <div class="two">
+   <div class="who"><p class="tag">Principale</p><h3>45–70 ans, actifs, smartphone récent</h3><p>Ils sentent les premiers reculs (escaliers, valises, équilibre) et veulent agir avant. Nos six mesures portent précisément sur la force, l’équilibre et la marche. C’est déjà la clientèle de la consultation à Monaco et Cannes.</p></div>
+   <div class="who sec"><p class="tag">Plus tard</p><h3>30–45 ans attentifs à leur santé, puis le B2B</h3><p>Déjà équipés d’Oura ou de WHOOP : on les servira quand l’app saura s’y connecter. Cliniques, hôtels et assureurs : après preuve de rétention. Exclus de la v1 : personnes fragiles seules (sécurité des tests d’équilibre), mineurs, patients en soins.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="mesures" style="padding-top:0">
+ <div class="in">
+  <h2>Six mesures en v1, rien d’autre.</h2>
+  <p class="sub">Chacune a un test de référence connu et une version téléphone faisable. Aucune n’est encore validée dans notre protocole : la v1 compare chaque personne à elle-même, sur le même appareil.</p>
+  <div class="scroll-t">
+   <table class="stack">
+    <thead><tr><th>Mesure</th><th>Comment</th><th>Durée</th><th>Niveau</th><th>Ce qu’on affiche</th><th>Jamais affiché</th></tr></thead>
+    <tbody id="mt"></tbody>
+   </table>
+  </div>
+  <div class="legend"><span><b>B</b> prometteur, à valider</span><span><b>C</b> déclaratif</span><span>Niveaux provisoires : le dossier scientifique de la phase 2 les confirmera avec des références vérifiées.</span></div>
+ </div>
+</section>
+
+<section class="band" id="retire" style="padding-top:0">
+ <div class="in">
+  <h2>Ce qu’on retire : la moitié du produit et presque toutes les sous-marques.</h2>
+  <div class="two">
+   <div>
+    <h3>Du produit, pour la v1</h3>
+    <ul class="cut" id="cutp"></ul>
+   </div>
+   <div>
+    <h3>De la marque</h3>
+    <p class="sub" style="margin-top:8px">On garde trois noms :</p>
+    <div class="keep"><span>KŌMØ, l’app</span><span>Consultation KŌMØ</span><span>PULSE, outil interne des praticiens</span></div>
+    <ul class="cut" id="cutb"></ul>
+    <div class="warn"><b>Pourquoi c’est urgent.</b> Une marque qui mesure ne peut pas vendre de compléments sans conflit d’intérêts apparent, et le luxe brouille la crédibilité scientifique. Côté visuel, quatre systèmes coexistent dans le dépôt, dont trois en une semaine (porcelaine et laiton le 7 décembre, couleurs de la Riviera le 8, noir et or le 11). On en garde un.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band brand" id="marque">
+ <div class="in">
+  <h2>La marque en une page.</h2>
+  <p class="sub">Calme, précise, honnête. Le contraire d’une appli de santé qui fait peur ou promet.</p>
+  <div class="idg">
+   <div class="tile">
+    <span class="cap">Logo : le mot, en Manrope SemiBold, espacé</span>
+    <div class="wm">KŌMØ</div>
+    <span class="cap">Dans le logo : KŌMØ. Partout où l’on tape (App Store, adresse web, recherche) : Komo, prononcé « ko-mo ».</span>
+   </div>
+   <div class="tile sym">
+    <span class="cap">Symbole : Ø, le signe du diamètre, celui de la mesure</span>
+    <svg viewBox="0 0 120 120" aria-label="Symbole Ø"><circle cx="60" cy="60" r="38" fill="none" stroke="#fff" stroke-width="9"/><line x1="22" y1="98" x2="98" y2="22" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>
+    <span class="cap">Il signe aussi l’argument : zéro objet à acheter.</span>
+   </div>
+   <div class="tile">
+    <span class="cap">Icône de l’app</span>
+    <div class="icon"><svg viewBox="0 0 120 120" width="76" height="76" aria-label="Icône KŌMØ"><circle cx="60" cy="60" r="36" fill="none" stroke="#F1EEE7" stroke-width="10"/><line x1="24" y1="96" x2="96" y2="24" stroke="#8D99FF" stroke-width="10" stroke-linecap="round"/></svg></div>
+    <span class="cap">Le trait outremer, c’est vous aujourd’hui.</span>
+   </div>
+  </div>
+
+  <div class="pal">
+   <div class="sw" style="background:#F4F1EA;color:#121417"><b>Porcelaine</b><span>#F4F1EA · le fond</span></div>
+   <div class="sw" style="background:#121417;color:#F1EEE7"><b>Encre</b><span>#121417 · le texte</span></div>
+   <div class="sw" style="background:#2A3BD6;color:#fff"><b>Outremer</b><span>#2A3BD6 · vous, aujourd’hui</span></div>
+   <div class="sw" style="background:#8C918E;color:#121417"><b>Pierre</b><span>#8C918E · le passé, les repères</span></div>
+  </div>
+  <p class="note">Ni rouge ni vert pour juger un résultat. Typographie : Manrope seule, chiffres tabulaires. Elle est déjà dans le dépôt, sous licence libre (OFL) : rien à acheter.</p>
+
+  <div class="facts">
+   <div class="tile"><span class="cap">Promesse</span><p class="sig">Mesurer votre forme chez vous, avec votre téléphone, et la suivre dans le temps.</p></div>
+   <div class="tile"><span class="cap">Signature proposée, à tester</span><p class="sig">Le voir avant de le sentir.<br>See it before you feel it.</p><p>Reprend la phrase du site actuel. Elle parle de capacités physiques, pas de maladie : à faire relire par le juriste.</p></div>
+  </div>
+
+  <div class="say">
+   <div class="tile"><span class="cap">Ton · 1. Des faits, avec leur unité</span><p class="yes">Vous avez tenu 30 s sur le pied gauche et 14 s sur le droit.</p><p class="nop">Votre équilibre est mauvais.</p></div>
+   <div class="tile"><span class="cap">Ton · 2. Ni peur, ni promesse</span><p class="yes">Ce test ne dit rien d’une maladie. Il sert à suivre votre force.</p><p class="nop">Gagnez 10 ans de jeunesse.</p></div>
+   <div class="tile"><span class="cap">Ton · 3. Dire ce qu’on ne sait pas</span><p class="yes">Cet écart peut venir du test lui-même. Refaites-le dans 6 semaines.</p><p class="nop">Vous avez progressé de 9 %.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="concurrents">
+ <div class="in">
+  <h2>Personne ne fait exactement ça, mais chacun en fait un morceau.</h2>
+  <div class="comp" id="cc"></div>
+  <p class="edge">Notre avantage n’est pas une technologie : c’est la combinaison <mark>téléphone seul, plusieurs fonctions, suivi dans le temps, clinique de recours</mark>, avec le niveau de preuve affiché sur chaque mesure.</p>
+  <p class="note">Positions résumées de mémoire, à revérifier sur les sites des concurrents avant toute diffusion externe. Marque : aucune recherche d’antériorité faite à ce jour. À lancer à l’INPI, l’EUIPO et l’USPTO (applications, services en ligne, bien-être), en examinant la proximité avec Komoot, appli de sport en plein air.</p>
+ </div>
+</section>
+
+<section class="band" id="conformite" style="padding-top:0">
+ <div class="in">
+  <h2>Trois règles non négociables.</h2>
+  <div class="rules">
+   <div><h3>Forme, pas diagnostic</h3><p>Aucune maladie nommée, aucun traitement conseillé. Sinon le logiciel devient un dispositif médical au sens du règlement européen 2017/745. Avis d’un spécialiste réglementaire avant le lancement.</p></div>
+   <div><h3>Données de santé protégées</h3><p>Consentement explicite (RGPD, article 9), calcul sur le téléphone quand c’est possible, hébergement adapté (obligation HDS en France à qualifier), export et suppression en un geste.</p></div>
+   <div><h3>Sécurité des tests seul</h3><p>Questions de sécurité avant les tests d’équilibre et de lever de chaise, test près d’un mur ou d’un dossier, arrêt possible à tout moment.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band dec" id="decisions">
+ <div class="in">
+  <h2>Huit décisions à valider.</h2>
+  <p class="sub">Répondez par numéro, par exemple « D3 oui, D7 non ». Rien ne sera construit avant votre accord.</p>
+  <ol class="dl" id="dl"></ol>
+  <div class="next">
+   <div><h3>Après votre accord : phase 2, produit</h3><p>Dossier scientifique des six mesures (références vérifiées, niveaux de preuve), parcours écran par écran du Check et du Bilan, périmètre exact du MVP.</p></div>
+   <div><h3>Ce qui ne change pas</h3><p>La consultation en clinique et PULSE continuent de tourner. Aucune page ni aucun code n’est retiré tant que les décisions D3 et D6 ne sont pas prises.</p></div>
+  </div>
+  <p class="foot">Document de travail. Aucune mesure n’est validée scientifiquement à ce stade ; les niveaux de preuve sont une classification provisoire ; les prix sont des hypothèses à tester ; les valeurs de l’écran sont des exemples.</p>
+ </div>
+</section>
+</main>
+
+<script>
+{
+const M=[
+ ['Force des jambes',1,'5 levers de chaise le plus vite possible, téléphone tenu contre la poitrine : l’accéléromètre chronomètre.','1 min','B','Le temps en secondes, comparé à vos bilans précédents','« Âge musculaire », puissance en watts'],
+ ['Équilibre',1,'Debout sur un pied, yeux ouverts, jusqu’à 30 s, de chaque côté, près d’un mur. Le téléphone enregistre les oscillations.','1 min','B','Le temps tenu, à gauche et à droite','Un risque de chute'],
+ ['Pouls au repos',1,'Doigt posé sur la caméra arrière, flash allumé, assis au calme.','1 min','B','Les battements par minute, si le signal est bon ; sinon on recommence','ECG, tension, rythme irrégulier'],
+ ['Temps de réaction',1,'Toucher l’écran dès que le signal apparaît, une trentaine d’essais.','1 min','B','Votre temps médian en millisecondes, sur le même appareil','Un « âge cognitif », une comparaison à d’autres personnes'],
+ ['Marche',0,'4 mètres mesurés avec la règle de l’iPhone, à allure habituelle, téléphone en poche.','2 min','B','La vitesse en m/s et la cadence en pas par minute','Une vitesse sans distance mesurée'],
+ ['Questionnaire',0,'Huit questions au plus : sommeil, énergie, bien-être, activité physique.','2 min','C','Vos réponses dans le temps','Toute interprétation psychologique ; licences des questionnaires à vérifier']
+];
+document.getElementById('mt').innerHTML=M.map(r=>`<tr><td>${r[0]}${r[1]?'<br><span class="q">Dans le Check</span>':''}</td><td>${r[2]}</td><td class="num">${r[3]}</td><td><span class="lv ${r[4]==='C'?'c':''}">${r[4]}</span></td><td>${r[5]}</td><td class="no">${r[6]}</td></tr>`).join('');
+
+const P=[
+ ['Score global, âge biologique','Aucun modèle validé'],
+ ['Peau et dents par photo','Lumière impossible à standardiser chez soi ; la peau reste en clinique (VISIA)'],
+ ['Voix, respiration','Exploratoire'],
+ ['Stades du sommeil','Impossible sans capteur porté'],
+ ['Calories des repas par photo','Précision non démontrée'],
+ ['Audition, vision','Demandent des écouteurs ou une distance calibrée : v2'],
+ ['Humeur lue sur le visage ou la voix','Jamais'],
+ ['Apple Health, montres','v2, en option'],
+ ['Bilan étendu de 30 minutes','Après mesure de la rétention']
+];
+document.getElementById('cutp').innerHTML=P.map(r=>`<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('');
+
+const B=[
+ ['World, ONE, ECHELON, Card, Points','Réseau et adhésion : rien à voir avec mesurer'],
+ ['ELYSIUM, Experiences (Gstaad, villas, yachting), Dolce Riviera','Hôtellerie de luxe : autre métier'],
+ ['Life (vêtements, compléments)','Conflit avec une marque qui mesure'],
+ ['Circle, White Coast','Communauté : plus tard, autour de l’app'],
+ ['Dental (OralScan)','En attente : service en clinique, Paris 2027']
+];
+document.getElementById('cutb').innerHTML=B.map(r=>`<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('');
+
+const C=[
+ ['Neko Health','Bilan corporel complet en centre, avec un équipement lourd.','KŌMØ se fait chez soi, sans matériel ; la clinique n’est qu’une option.'],
+ ['Oura, WHOOP','Un objet porté en permanence, plus un abonnement.','Rien à acheter, et des tests de capacité (force, équilibre) qu’un capteur passif ne fait pas.'],
+ ['Linus Health','Évaluation cognitive pour les cliniciens.','Grand public, plusieurs fonctions.'],
+ ['Mimi, Peek','Une seule fonction : l’audition, la vision.','Plusieurs fonctions dans un même suivi.'],
+ ['Kemtai, Exer','Exercice et rééducation guidés par la caméra.','On mesure et on suit, on n’entraîne pas.']
+];
+document.getElementById('cc').innerHTML=C.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span><em>${r[2]}</em></div>`).join('');
+
+const D=[
+ ['Une seule app grand public, sous le nom KŌMØ','Check gratuit, abonnement Membre, un seul compte.','Oui'],
+ ['La consultation en clinique reste sous KŌMØ','Elle devient le niveau supérieur de l’app.','Oui'],
+ ['Sortir de la marque ou mettre en pause les sous-marques listées','World, ONE, ECHELON, Card, Points, ELYSIUM, Experiences, Dolce Riviera, Life, Circle. Dental en attente.','Oui'],
+ ['Cible principale : les 45–70 ans','Les 30–45 ans et le B2B viennent après.','Oui'],
+ ['Six mesures en v1, rien d’autre','Force des jambes, équilibre, pouls au repos, réaction, marche, questionnaire.','Oui'],
+ ['Identité : porcelaine, encre, outremer, pierre ; Manrope ; symbole Ø','Fin du système noir et or et des couleurs de la Riviera.','Oui'],
+ ['Signature : « Le voir avant de le sentir »','En anglais : See it before you feel it.','À tester'],
+ ['Recherche d’antériorité de la marque','INPI, EUIPO, USPTO, avant toute dépense de marque.','Oui, d’abord']
+];
+document.getElementById('dl').innerHTML=D.map((r,i)=>`<li><span class="id">D${i+1}</span><div><h3>${r[0]}</h3><p>${r[1]}</p></div><span class="rec ${r[2]==='À tester'?'t':''}">Recommandé : ${r[2]}</span></li>`).join('');
+}
+</script>
+</body>
+</html>
