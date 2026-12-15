@@ -4,7 +4,7 @@
 // (6 par case, ordre aléatoire), délai d'attente de 1 à 3 s. Médiane des réponses justes.
 
 import { median, sd, round } from '../engine/stats.js';
-import { liveStep } from '../engine/ui.js';
+import { liveStep, trialDots } from '../engine/ui.js';
 
 export const PROTOCOL = {
   practice: 4,
@@ -97,12 +97,19 @@ async function run(ctx, { random = Math.random } = {}) {
     await trial(ctx, boxes, i % p.boxes, fore(), p);
   }
   await liveStep(ctx, { art: 'choice', title: 'Entraînement terminé', text: `Maintenant ${p.perBox * p.boxes} essais mesurés, environ une minute et demie.`, ok: 'Continuer' });
-  stage.replaceChildren(counter, grid);
   const order = shuffle(Array.from({ length: p.perBox * p.boxes }, (_, i) => i % p.boxes), random);
+  const dots = trialDots(h, order.length);
+  const time = h('div', { class: 'choice-time', 'aria-live': 'polite' });
+  stage.replaceChildren(counter, dots.el, grid, time);
   const trials = [];
   for (let i = 0; i < order.length; i += 1) {
     counter.textContent = `Essai ${i + 1} / ${order.length}`;
-    trials.push(await trial(ctx, boxes, order[i], fore(), p));
+    const r = await trial(ctx, boxes, order[i], fore(), p);
+    trials.push(r);
+    const wrong = r.answer !== null && r.answer !== r.box;
+    dots.mark(i, r.early ? 'early' : r.rt === null ? 'miss' : wrong ? 'err' : 'ok');
+    time.className = `choice-time ${wrong || r.early ? 'bad' : ''}`;
+    time.textContent = r.early ? 'Trop tôt' : r.rt === null ? '' : wrong ? 'Mauvaise case' : `${Math.round(r.rt)} ms`;
   }
   ctx.beep(880, 150);
   return { method: 'touch', raw: { trials: trials.map((t) => ({ ...t, rt: Number.isFinite(t.rt) ? round(t.rt, 1) : null })) }, ...analyzeChoice(trials) };
@@ -113,7 +120,8 @@ export default {
   domain: 'cognitive',
   title: 'Temps de réaction à choix',
   short: 'Une croix apparaît dans l’une des quatre cases : touchez-la au plus vite.',
-  protocolVersion: '1.0.0',
+  // 1.1.0 : le temps de chaque essai s'affiche aussitôt après (même mesure, résultats comparables).
+  protocolVersion: '1.1.0',
   duration: '3 min',
   sensors: ['Écran tactile'],
   measures: ['Temps de réaction', 'Erreurs', 'Régularité'],

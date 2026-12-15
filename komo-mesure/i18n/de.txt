@@ -991,3 +991,57 @@ fab19727 Taille-zu-Größe-Verhältnis
 35e9bfaa Ein Fehler beim Anlegen oder Ablesen des Maßbands von ein bis zwei Zentimetern verändert das Verhältnis um etwa 0,01.
 768aae53 Das Verhältnis misst Fett nicht direkt: Es unterscheidet weder Fett von Muskeln noch tiefes Bauchfett von Unterhautfett.
 ce7ca1cd Dies ist keine Diagnose. Sprechen Sie mit Ihrer Ärztin oder Ihrem Arzt über Ihr Ergebnis, wenn Sie in einem Risikobereich liegen.
+# engine/signature.js, skin.js, reaction (15/12/2026)
+5a2cd41c Was das Telefon aufgezeichnet hat
+93bbe206 Ihr persönlicher Bestwert
+4701cd59 Ein Versuch
+2aa26e2a Ihr Median
+10458a2a Falsches Feld
+2d58407c Verpasst
+34bc6494 Ihre Versuche, einer nach dem anderen
+5569f36f Von links nach rechts, in der Reihenfolge, in der Sie sie gemacht haben. Die orange Linie ist Ihr Median, {0} ms: Dieser Wert wird gewertet.
+acff1a54 Von links nach rechts, in der Reihenfolge, in der Sie sie gemacht haben. Gleichmäßige Antworten ohne Fehler zählen ebenso viel wie Schnelligkeit.
+f7d70895 Ihre Leiter der Folgen
+c131a51a Folge richtig
+a23922a3 Folge verfehlt
+5e9cd7f9 Jedes Quadrat ist eine Folge, von der kürzesten bis zur längsten. Längste richtige Folge: {0} Quadrate.
+19791da2 Jedes Quadrat ist eine Folge, von der kürzesten bis zur längsten.
+c493dbf2 {0} Tipper
+da95d6a0 Der Rhythmus Ihrer Finger
+196e4ba1 Ziel A
+166e46e8 Ziel B
+d7ef8bb9 Daneben
+6683a0c5 Jeder Strich ist ein Tippen, über die 10 Sekunden jeder Hand. Dichte, gleichmäßige Striche: eine schnelle, stabile Bewegung. Abstände, die zum Ende hin wachsen, können auf Ermüdung hinweisen.
+b5a314c9 {0} Hz
+86490b25 Das Spektrum Ihres Zitterns
+853fb281 Die Höhe des Gipfels zeigt die Stärke des Zitterns, seine Lage die Frequenz (im getönten Bereich die gewertete). Ein kleines, schnelles Zittern hat jeder.
+efcdd76c Geschlossen
+799a6d00 Ein Bein
+927ec7a6 Ihr Gleichgewicht von oben gesehen
+76582a9b Der Weg Ihres Oberkörpers in jeder Position, für alle vier im gleichen Maßstab. Je kleiner die Spur, desto stabiler stehen Sie.
+5d28e049 Ihr Puls, Schlag für Schlag
+576ec456 Erkannter Schlag
+0e21cce3 Die letzten {0} Sekunden, von der Kamera erfasst: Die Hautfarbe ändert sich bei jedem Schlag ganz leicht. {1} Schläge in diesem Abschnitt erkannt.
+1166101b Ihre drei Atemzüge
+712ca9ca Die Form jedes „Aaa“, vom Beginn bis zum Ende des Tons, wie das Mikrofon es über dem Raumgeräusch gehört hat. Eine gleichmäßig gehaltene Stimme zeichnet ein gleichmäßiges Band.
+8bbc76ce Start und Ziel
+36561c55 Ihre fünf Aufsteh-Bewegungen
+9583c082 Die Bewegungsstärke, vom Telefon an Ihrer Brust aufgezeichnet, vom Startsignal bis zum Ende des 5. Aufstehens. Jede Welle ist ein Aufstehen oder Hinsetzen.
+ced8ffda Ihre 4 Meter
+fdeb82d9 Die Bewegungsstärke, vom Telefon aufgezeichnet, vom Startsignal bis zum Überschreiten der Linie. Jede kleine Welle ist ein Schritt.
+41c92ef9 Ihr Richtwert
+ec9e6f82 0,4 bis 0,5: gesunde zentrale Fettverteilung
+536db61f 0,5 bis 0,6: erhöht
+0ae82624 0,6 und mehr: hoch
+bce6a0da Die Schwellenwerte stammen von NICE, für Erwachsene mit einem BMI unter 35. Sie zeigen ein Gesundheitsrisiko an, keine Krankheit.
+83f10837 Ihre Sehtafel, Zeile für Zeile
+375f766a E erkannt
+d24401e5 E verfehlt
+c1248709 Jede Zeile ist eine E-Größe, von der größten zur kleinsten, mit ihrem logMAR-Wert. Die dunklen E wurden erkannt.
+4d2b5021 Die verblassenden E
+0fd5ef90 Mindestens 2 von 3 E erkannt
+2de2f1d3 Weniger als 2 von 3
+da453dc3 Jedes Feld zeigt den Kontrast eines Dreiersatzes, vom dunkelsten zum blassesten, mit seinem log-CS-Wert. Gewertet wird der letzte bestandene Dreiersatz.
+84189f38 Ihr Teint, Zone für Zone
+5e553561 Die durchschnittliche Farbe, gemessen in jeder Zone des Fotos, unverändert wiedergegeben. L* steht für die Helligkeit, a* für den Rotanteil. Jeder Bildschirm zeigt Farben etwas anders an.
+5f8c71ef Ihr vorheriges Foto, durchscheinend: Richten Sie sich daran aus, um den gleichen Abstand zu halten.

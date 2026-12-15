@@ -140,6 +140,13 @@ function overlaySvg() {
   </svg>`;
 }
 
+// Boîte de la vignette enregistrée : l'ovale du visage, un peu élargi (pixels du cadre W × H).
+export function thumbBox(W, H, o = FACE.oval) {
+  const w = Math.round(o.rx * 2 * W * 1.1);
+  const h = Math.round(o.ry * 2 * H * 1.08);
+  return { x: o.cx * W - w / 2, y: o.cy * H - h / 2, w, h };
+}
+
 const CHECK_LABELS = {
   framed: ['Visage dans l’ovale', 'Placez votre visage dans l’ovale, yeux sur la ligne'],
   light: ['Lumière suffisante', 'Rapprochez-vous d’une fenêtre, face à la lumière'],
@@ -163,12 +170,22 @@ async function run(ctx) {
   const sg = small.getContext('2d', { willReadFrequently: true });
   const chips = h('div', { class: 'chips' }, Object.entries(CHECK_LABELS).map(([k, [label]]) => h('span', { class: 'chip', 'data-k': k }, label)));
   const frame = h('div', { class: 'cam-frame' }, view);
+  // Photo précédente en transparence, exactement à sa place, comme dans les applis de photos de progression :
+  // on s'y superpose pour reprendre la même distance et le même angle. Elle n'entre pas dans la nouvelle photo.
+  const ghostUrl = await ctx.previousPhoto?.();
+  if (ghostUrl) {
+    const box = thumbBox(W, H);
+    const pct = (v, total) => `${((v / total) * 100).toFixed(2)}%`;
+    frame.append(h('div', { class: 'cam-ghost', 'aria-hidden': 'true' },
+      h('img', { src: ghostUrl, alt: '', style: { left: pct(box.x, W), top: pct(box.y, H), width: pct(box.w, W), height: pct(box.h, H) } })));
+  }
   frame.insertAdjacentHTML('beforeend', overlaySvg());
   frame.append(chips);
   const ring = frame.querySelector('.ring');
   const hint = h('p', { class: 'cam-hint' }, 'Placez votre visage dans l’ovale');
   const manual = h('button', { class: 'btn btn-ghost hidden', type: 'button' }, 'Prendre la photo quand même');
-  stage.replaceChildren(h('div', { class: 'cam' }, frame, hint, manual));
+  const ghostNote = ghostUrl ? h('p', { class: 'cam-ghost-note' }, 'En transparence, votre photo précédente : superposez-vous à elle pour reprendre la même distance.') : null;
+  stage.replaceChildren(h('div', { class: 'cam' }, frame, hint, ghostNote, manual));
   ctx.say('Placez votre visage dans l’ovale, face à une fenêtre.');
 
   return new Promise((resolve) => {
@@ -193,13 +210,11 @@ async function run(ctx) {
       const best = shots[0];
       vg.putImageData(best.img, 0, 0);
       // Vignette du visage (boîte de l'ovale), sans inversion.
-      const o = FACE.oval;
+      const box = thumbBox(W, H);
       const thumb = document.createElement('canvas');
-      const cw = Math.round(o.rx * 2 * W * 1.1);
-      const chh = Math.round(o.ry * 2 * H * 1.08);
       thumb.width = 360;
-      thumb.height = Math.round((360 * chh) / cw);
-      thumb.getContext('2d').drawImage(view, o.cx * W - cw / 2, o.cy * H - chh / 2, cw, chh, 0, 0, thumb.width, thumb.height);
+      thumb.height = Math.round((360 * box.h) / box.w);
+      thumb.getContext('2d').drawImage(view, box.x, box.y, box.w, box.h, 0, 0, thumb.width, thumb.height);
       const photo = thumb.toDataURL('image/jpeg', 0.82);
       cam.stop();
       ctx.beep(1200, 90);
