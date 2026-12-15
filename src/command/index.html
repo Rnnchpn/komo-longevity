@@ -24,6 +24,12 @@
     .journal-entry{padding:16px 0;border-top:1px solid var(--line)}.journal-entry:first-child{border-top:0}.journal-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px}.journal-text{white-space:pre-wrap;color:var(--soft)}.agenda-row{display:grid;grid-template-columns:100px 70px 1fr 120px auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.agenda-row:first-child{border-top:0}.agenda-title{font-weight:700}.sync{font-size:11px;color:var(--muted);margin-top:6px}.log{max-height:220px;overflow:auto}.log-item{padding:10px 0;border-top:1px solid var(--line)}.log-item:first-child{border-top:0}.empty{color:var(--muted);padding:12px 0}.footer-note{margin-top:20px;color:#7f877f;font-size:11px}
     @media(max-width:900px){.agenda-row{grid-template-columns:82px 55px 1fr}.agenda-row .agenda-owner,.agenda-row .agenda-actions{grid-column:3}.capture{flex-wrap:wrap}.app{grid-template-columns:1fr}.side{height:auto;position:sticky;z-index:5;padding:14px;border-right:0;border-bottom:1px solid var(--line)}.brand,.sub{display:none}.nav{grid-template-columns:repeat(6,1fr);overflow:auto}.nav button{text-align:center;padding:9px 5px;font-size:11px}.side-foot{display:none}.main{padding:22px 14px 60px}.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.kpis{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr}.top{align-items:center}.h1{font-size:28px}.priority{font-size:24px}.table{font-size:12px;display:block;overflow:auto;white-space:nowrap}}
   </style>
+  <style>
+    .ms-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px}.ms-head h3{margin-bottom:6px}.ms-tools{display:flex;gap:8px}.ms-tools select{background:#111411;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+    .ms-chart{position:relative;display:flex;align-items:flex-end;gap:2px;height:240px;padding-top:18px;border-bottom:1px solid var(--line)}.ms-col{flex:1;height:100%;display:flex;align-items:flex-end;cursor:default;outline:0}.ms-col i{display:block;width:100%;background:var(--accent);border-radius:4px 4px 0 0;opacity:.85;transition:opacity .15s}.ms-col:hover i,.ms-col:focus i{opacity:1}
+    .ms-max{position:absolute;top:0;left:0;font-size:11px;color:var(--muted)}.ms-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}.ms-tip{position:absolute;top:0;width:180px;padding:8px 10px;border-radius:10px;background:#0b0d0c;border:1px solid var(--line);font-size:12px;color:var(--text);pointer-events:none}.ms-sub{margin-top:18px!important}.ms-warn{color:var(--warn);font-size:12px}
+    @media(max-width:900px){.ms-head{flex-direction:column}}
+  </style>
   <link rel="stylesheet" href="/command-v1/crm.css">
 </head>
 <body>
@@ -41,6 +47,8 @@
       <button data-view="companies">Sociétés</button>
       <button data-view="legal">Juridique</button>
       <button data-view="product">Opérations</button>
+      <div class="nav-label secondary">Produits</div>
+      <button data-view="mesure">KŌMØ Mesure</button>
     </nav>
     <div class="side-foot">Espace privé · aucune donnée patient<br>CRM national · état partagé</div>
   </aside>
@@ -307,6 +315,29 @@
       </div>
       <div class="footer-note">Règle : stabilité avant nouvelles fonctionnalités. Si cela ne bloque ni une vente ni la démo de vendredi, le sujet passe au Backlog.</div>
     </section>
+    <section id="mesure" class="section">
+      <div class="grid">
+        <article class="card span12">
+          <div class="ms-head">
+            <div><h3>KŌMØ Mesure · comptes et usage</h3><div class="muted">Chiffres agrégés. Aucun résultat de santé n’est collecté : les résultats restent sur le téléphone du patient.</div></div>
+            <div class="ms-tools"><select id="mesureDays" aria-label="Période"><option value="7">7 jours</option><option value="30" selected>30 jours</option><option value="90">90 jours</option></select><button class="btn" id="mesureRefresh">Actualiser</button></div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><b id="msAccounts">—</b><small>Comptes créés depuis Mesure</small></div>
+            <div class="kpi"><b id="msInstalls">—</b><small>Appareils actifs sur la période</small></div>
+            <div class="kpi"><b id="msActive7">—</b><small>Appareils actifs ces 7 jours</small></div>
+            <div class="kpi"><b id="msCompleted">—</b><small>Tests terminés sur la période</small></div>
+          </div>
+          <div class="meta" id="mesureStatus">Ouvrez cet onglet pour charger les chiffres.</div>
+        </article>
+        <article class="card span8" style="align-self:start"><h3>Tests terminés par jour</h3><div class="ms-chart" id="msChart" role="img" aria-label="Tests terminés par jour"></div><div class="ms-axis" id="msAxis"></div></article>
+        <article class="card span4"><h3>Comptes Mesure</h3><div id="msAccountsDetail"></div><h3 class="ms-sub">Appareils</h3><div id="msDevices"></div></article>
+        <article class="card span12"><h3>Parcours par test</h3>
+          <table class="table"><thead><tr><th>Test</th><th>Ouverts</th><th>Commencés</th><th>Terminés</th><th>Retenus</th><th>Interrompus</th><th>Appareils</th></tr></thead><tbody id="msTests"><tr><td colspan="7" class="muted">Pas encore de données.</td></tr></tbody></table>
+          <div class="meta">Ouvert : page du test affichée. Commencé : mesure lancée. Retenu : résultat conforme aux contrôles de qualité. Interrompu : arrêt avant la fin, refus d’un capteur ou erreur.</div>
+        </article>
+      </div>
+    </section>
   </main>
 </div>
 <script>
@@ -316,9 +347,9 @@ const ROLE_FROM_PATH=(()=>{
  return ['rchapon','ucalia','blebeau'].includes(candidate)?candidate:'rchapon';
 })();
 const USER_CONFIG={
- rchapon:{name:'Renan',role:'CEO · stratégie / médical / closing',tabs:['today','agenda','pipeline','finance','journal','companies','legal','product'],priority:'Finaliser le socle juridique et commercial, préparer Janet / Zayd et garder une vision globale.'},
+ rchapon:{name:'Renan',role:'CEO · stratégie / médical / closing',tabs:['today','agenda','pipeline','finance','journal','companies','legal','product','mesure'],priority:'Finaliser le socle juridique et commercial, préparer Janet / Zayd et garder une vision globale.'},
  ucalia:{name:'Hugo',role:'Commercial · réseau / partenariats',tabs:['today','agenda','pipeline','journal','companies'],priority:'Construire le réseau Clinical et activer les partenaires commerciaux nécessaires à la vente.'},
- blebeau:{name:'Benoît',role:'Opérations · delivery / coûts',tabs:['today','agenda','journal','companies','product'],priority:'Rendre KŌMØ livrable immédiatement : matériel, process, coûts et logistique.'}
+ blebeau:{name:'Benoît',role:'Opérations · delivery / coûts',tabs:['today','agenda','journal','companies','product','mesure'],priority:'Rendre KŌMØ livrable immédiatement : matériel, process, coûts et logistique.'}
 };
 const CURRENT_USER=USER_CONFIG[ROLE_FROM_PATH];
 const KEY='komo-command-v02-fr';
@@ -521,6 +552,48 @@ const now=new Date();document.querySelector('#todayDate').textContent=now.toLoca
 document.querySelector('#agendaDate').value=isoToday();
 renderAll();
 loadSharedState();
+
+// --- KŌMØ Mesure : supervision (lecture seule, chiffres agrégés, aucun résultat de santé) ---
+const MESURE_TESTS={'skin.photo':'Analyse de la peau','vision.near-acuity':'Acuité visuelle de près','vision.contrast':'Sensibilité aux contrastes','cardio.hr-rest':'Fréquence cardiaque au repos','motion.sts5':'Assis-debout','motion.gait4m':'Vitesse de marche','balance.stance':'Équilibre debout','neuromotor.tapping':'Tapping','neuromotor.tremor':'Tremblement','cognition.reaction':'Temps de réaction','cognition.choice-rt':'Réaction à choix','cognition.spatial-span':'Mémoire spatiale','respiratory.mpt':'Durée de phonation','metabolic.whtr':'Tour de taille / taille'};
+const DEVICE_LABEL={phone:'Téléphone',tablet:'Tablette',desktop:'Ordinateur',inconnu:'Inconnu'};
+const nf=new Intl.NumberFormat('fr-FR');
+const pct=(a,b)=>b?Math.round(100*a/b)+' %':'—';
+let mesureLoading=false;
+async function loadMesure(){
+ if(mesureLoading)return;mesureLoading=true;
+ const status=document.querySelector('#mesureStatus');status.textContent='Chargement…';
+ try{
+  const days=document.querySelector('#mesureDays').value;
+  const r=await fetch('/command-api/mesure?days='+days,{credentials:'same-origin',cache:'no-store'});
+  if(!r.ok)throw new Error(r.status===404?'service non déployé':'erreur '+r.status);
+  renderMesure(await r.json());
+  status.textContent='Mis à jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ }catch(e){status.textContent='Chiffres indisponibles ('+e.message+').';}
+ finally{mesureLoading=false;}
+}
+function renderMesure(d){
+ const u=d.usage,a=d.accounts;
+ const completed=u.tests.reduce((s,t)=>s+t.completed,0);
+ document.querySelector('#msAccounts').textContent=nf.format(a.created);
+ document.querySelector('#msInstalls').textContent=nf.format(u.installs.active_period);
+ document.querySelector('#msActive7').textContent=nf.format(u.installs.active_7d);
+ document.querySelector('#msCompleted').textContent=nf.format(completed);
+ document.querySelector('#msAccountsDetail').innerHTML=[['Créés sur la période',a.created],['Total depuis le lancement',a.total],['E-mail confirmé',a.confirmed],['Connectés sur la période',a.signed_in],['Connexions depuis Mesure',u.account_events.signed_in],['Installés sur l’écran d’accueil',u.installs.standalone]]
+  .map(([k,v])=>`<div class="product-row"><span>${esc(k)}</span><b>${nf.format(v)}</b></div>`).join('');
+ const devTotal=u.devices.reduce((s,x)=>s+x.installs,0);
+ document.querySelector('#msDevices').innerHTML=u.devices.length?u.devices.map(x=>`<div class="product-row"><span>${esc(DEVICE_LABEL[x.kind]||x.kind)}</span><b>${nf.format(x.installs)}</b><div class="bar" style="grid-column:1/-1"><span style="width:${devTotal?100*x.installs/devTotal:0}%"></span></div></div>`).join(''):'<div class="muted">Aucun appareil sur la période.</div>';
+ document.querySelector('#msTests').innerHTML=u.tests.length?u.tests.map(t=>`<tr><td><b>${esc(MESURE_TESTS[t.module]||t.module)}</b></td><td>${nf.format(t.viewed)}</td><td>${nf.format(t.started)} <span class="muted">${pct(t.started,t.viewed)}</span></td><td>${nf.format(t.completed)} <span class="muted">${pct(t.completed,t.started)}</span></td><td>${nf.format(t.valid)} <span class="muted">${pct(t.valid,t.completed)}</span></td><td>${nf.format(t.aborted)}${t.errors?` <span class="ms-warn">dont ${nf.format(t.errors)} erreur${t.errors>1?'s':''}</span>`:''}</td><td>${nf.format(t.installs)}</td></tr>`).join(''):'<tr><td colspan="7" class="muted">Aucun test sur la période.</td></tr>';
+ const max=Math.max(1,...u.by_day.map(x=>x.completed));
+ const dayLabel=(iso)=>new Date(iso+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+ document.querySelector('#msChart').innerHTML=`<span class="ms-max">${nf.format(max)}</span>`+u.by_day.map(x=>`<div class="ms-col" tabindex="0" data-tip="${esc(dayLabel(x.date))} · ${nf.format(x.completed)} test${x.completed>1?'s':''} terminé${x.completed>1?'s':''} · ${nf.format(x.installs)} appareil${x.installs>1?'s':''}"><i style="height:${x.completed?Math.max(3,100*x.completed/max):0}%"></i></div>`).join('')+'<div class="ms-tip" id="msTip" hidden></div>';
+ document.querySelector('#msAxis').innerHTML=u.by_day.length?`<span>${esc(dayLabel(u.by_day[0].date))}</span><span>${esc(dayLabel(u.by_day[u.by_day.length-1].date))}</span>`:'';
+ const tip=document.querySelector('#msTip');
+ document.querySelectorAll('.ms-col').forEach(c=>{const on=()=>{tip.textContent=c.dataset.tip;tip.hidden=false;const box=c.parentElement.getBoundingClientRect(),cb=c.getBoundingClientRect();tip.style.left=Math.min(box.width-180,Math.max(0,cb.left-box.left-80))+'px';};c.onmouseenter=on;c.onfocus=on;c.onmouseleave=c.onblur=()=>{tip.hidden=true;};});
+ if(d.truncated)document.querySelector('#mesureStatus').textContent+=' · période tronquée (trop d’événements)';
+}
+document.querySelector('#mesureRefresh').onclick=loadMesure;
+document.querySelector('#mesureDays').onchange=loadMesure;
+document.querySelector('.nav button[data-view="mesure"]').addEventListener('click',loadMesure);
 </script>
 <script src="/command-v1/crm.js"></script>
 </body></html>

@@ -1,0 +1,993 @@
+# KŌMØ Mesure · Deutsch (de-DE). Eine Zeile pro Text: Schlüssel Übersetzung. Die Schlüssel stammen aus dem französischen Text (i18n/build.mjs).
+7ada9bc2 Zurück
+1cd04668 Verlauf
+94d57feb Mein Konto
+ee53efe0 Anmelden
+dd32e598 Evidenz
+1193fdff Sprache
+3217a540 So funktioniert es
+473150d5 Wählen Sie einen Bereich
+faca5ffc Bewegung, Herz, Sehen, Gleichgewicht… Jeder Test dauert wenige Minuten und wird in Bildern erklärt.
+5c9b45cd Das Telefon misst
+d9157e2f Kamera, Mikrofon, Touchscreen, Beschleunigungssensor: Es stoppt die Zeit, zählt und zeichnet für Sie auf.
+6be5fcfd Vergleichen Sie sich mit sich selbst
+6f1cf3cf Wiederholen Sie den Test in einigen Wochen: KŌMØ zeigt die Veränderung seit Ihrer letzten Messung.
+b0137c45 Die 15 Bereiche
+ba3b7b2f {0} Test
+87a331d4 {0} Tests
+30700c29 Demnächst
+63b88b6f {0} erledigt
+1782fd14 {0} erledigt
+ca7f3f73 Unsere Versprechen
+c38c26b5 Das Evidenzniveau, immer angezeigt
+37f5f31b Jeder Test gibt von A bis E an, was die Wissenschaft darüber sagen kann.
+e343bc29 Ihre Ergebnisse bleiben auf diesem Telefon
+cecfa3fe Ergebnisse, Fotos und Sensorsignale verlassen das Gerät nicht.
+d3967671 Keine Gesamtnote, kein „biologisches Alter“
+654b0e69 Sie werden mit sich selbst verglichen, Test für Test.
+10e9207d Keine Diagnose
+60a8c282 KŌMØ Mesure verfolgt Körperfunktionen. Sprechen Sie im Zweifel mit einer medizinischen Fachperson.
+cf73e53f KŌMØ Mesure · mit PULSE
+e30e2a6c Ihr Verlauf geht weiter.
+3220d1e0 Ihr Körper, zu Hause gemessen.
+b017241a In Orange die Bereiche, die in den letzten 30 Tagen gemessen wurden. Tippen Sie auf ein Segment, um es zu öffnen, oder machen Sie mit dem empfohlenen Test weiter.
+8e967df2 Zwischen zwei Check-ups in einem KŌMØ-Zentrum verfolgen Sie Ihren Körper selbst: geführte Tests von wenigen Minuten, mit den Sensoren Ihres Telefons.
+f371e70f Die 15 KŌMØ-Bereiche. Tippen Sie auf ein Segment, um es zu öffnen.
+5aeb4ffc in den letzten 30 Tagen gemessen
+ef53402a offen
+43dc1f49 verfügbar
+346ad51f in Vorbereitung
+92475706 Nächster empfohlener Test · {0}
+e363f8ec Erster empfohlener Test · {0}
+438156b4 Der älteste zum Wiederholen
+09b42850 Angemeldet
+b1c0c97a Bei meinem KŌMØ-Konto anmelden →
+5a4292cd Wie funktioniert es?
+13d24210 KŌMØ Mesure · Prototyp. Dies ist kein Medizinprodukt. Ihre Ergebnisse bleiben auf diesem Gerät.
+5b12f499 Datenschutz
+9919d08a Was das Telefon misst
+faf78c3f In Vorbereitung
+8432649e Bereich {0}
+ceee54d4 Was wir messen
+984f9ffe Wie
+158c7116 Warum es sich lohnt
+8f3b0909 Die Tests · {0}
+bab177af Was vorbereitet wird
+3908f6bc Starten
+6126603a Ich stimme zu und fahre fort
+c2f712f9 Ihre Messungen gehören Ihnen.
+a3a02f50 KŌMØ misst Körperfunktionen. Dies ist kein Medizinprodukt.
+ebd7cb46 Ihre Ergebnisse bleiben hier
+821fe5bc Ergebnisse, Fotos und Sensorsignale bleiben auf diesem Telefon. Nichts davon wird gesendet.
+6522c72c Anonyme Nutzungsstatistik
+8a680c1a Um die App zu verbessern, zählt KŌMØ geöffnete, abgeschlossene oder abgebrochene Tests und den Gerätetyp. Nie ein Ergebnis, nie eine Verbindung zu Ihrem Konto. Sie können unten widersprechen.
+7356e233 Sie behalten die Kontrolle
+d15364b8 Exportieren oder löschen Sie jederzeit alles über den Verlauf.
+6d3a5459 Im Zweifel
+c8866d3e Schmerzen, Unwohlsein, Sorge: Brechen Sie den Test ab und sprechen Sie mit einer Fachperson.
+76caef5b Anonyme Nutzungsstatistik teilen (keine Ergebnisse).
+4547bc8c Ich habe verstanden und bin einverstanden, dass meine Messungen auf diesem Gerät gespeichert werden.
+6ebba484 Zustimmung erteilt am {0}.
+61a48d89 Was KŌMØ misst
+725b3dd0 Evidenzniveau {0}: warum?
+1009783d Ich bin bereit
+9ecf00bf Weiter
+b1ca04a2 Fortfahren
+74fb2bc7 Sicherheit
+8d4385cd Bevor Sie beginnen
+ce40701e Haken Sie jeden Punkt ab.
+0126b605 Beschleunigungssensor
+de4e8903 Methode
+07ad80c1 Wie möchten Sie vorgehen?
+3fad2bd0 Empfohlen
+cbc1d0b1 Beenden
+4f2afbc5 Der Test wurde unterbrochen: {0}
+9e151683 Das Ergebnis dieses Tests ist unvollständig und wurde nicht gespeichert. Versuchen Sie es erneut; falls es wieder passiert, melden Sie es dem KŌMØ-Team.
+f7b906d5 Der Test konnte nicht starten
+b6441780 Erneut versuchen
+38f7335f Mit dem vorherigen Foto vergleichen
+a60bb896 Heutiges Foto
+e0f732ce Vorheriges Foto
+eb5af338 Schieben: links heute, rechts {0}.
+4dafd8be Ihr Referenzfoto. Es bleibt auf diesem Telefon.
+26679e4a seit {0}
+75fdbaf2 Erste Messung: Ihr Ausgangspunkt
+4ff7d79c Von einer anderen Person gestoppt
+cb65c2bd Vom Telefon gestoppt
+7d805922 Frontkamera
+c9f04b30 Finger auf der Kamera
+84d012e0 Kamera auf das Gesicht
+38864b34 Mit Nahkorrektur
+dab67892 Ohne Korrektur
+c7f41969 Mikrofon
+0fccc0eb Mit dem Maßband gemessen, von Hand eingegeben
+a13344aa Touchscreen
+be1f0303 Noch einmal?
+303d2db9 Die Messung wurde nicht übernommen:
+b8644fca Protokoll {0}
+04e8a6ee Die normale Schwankung von einem Mal zum nächsten ist für diesen Test noch nicht ermittelt: Eine kleine Abweichung kann reines Messrauschen sein.
+1b120e61 Grenzen der Messung
+47231f69 Wissenschaftliche Quellen
+77564ab9 Wiederholen
+a5bc84cb Fertig
+a0a56ce4 Messungen unter Ihrem Namen speichern
+1dd01416 Erstellen Sie Ihr KŌMØ-Konto, dasselbe wie für PULSE. Ihre Ergebnisse bleiben auf diesem Telefon.
+0722ac59 Exportieren (JSON)
+cc3c1861 Alles löschen
+5a9398ba Bestätigen: alles löschen
+7d66e7e1 Ihr Verlauf
+15ade756 {0} gültige Messung
+377a1830 {0} gültige Messungen
+30cefd52 nicht übernommen
+ca23529d Noch keine Messungen.
+ff19589b Einen ersten Test machen
+74aabd59 Passwort anzeigen
+028b201f Anzeigen
+8a83b74d Verbergen
+29eecbcb Passwort verbergen
+37635aaf Mindestens {0} Zeichen
+120199a5 Noch {0} Zeichen
+6c1992c3 Zahlen und Buchstaben hinzufügen
+2d3fc191 Ausreichend
+df95ff63 Stark
+16ef335e {0} Messung meinem Konto zuordnen
+ab609715 {0} Messungen meinem Konto zuordnen
+71b9a3c7 {0} Messung Ihrem Konto zugeordnet.
+f9a1861b {0} Messungen Ihrem Konto zugeordnet.
+66da9579 Abmelden
+8002292d Konto
+8820dd65 KŌMØ-Konto
+876375c1 Sie sind angemeldet
+99df6245 Dasselbe Konto wie für PULSE
+9313adcd Ihre Termine und Check-ups im Zentrum bleiben in PULSE. Beides ist über dieselbe E-Mail-Adresse verbunden.
+d022f846 Ihre Messungen bleiben auf diesem Telefon
+3bea962e Derzeit wird kein Ergebnis an KŌMØ gesendet. Sie sind unter Ihrem Konto abgelegt: Wer sich auf diesem Telefon mit einem anderen Konto anmeldet, sieht sie nicht.
+77a57cd1 {0} Messung wurde auf diesem Telefon ohne Konto gemacht.
+aede6b03 {0} Messungen wurden auf diesem Telefon ohne Konto gemacht.
+dc94cd28 Die Abmeldung betrifft nur dieses Telefon. Ihre Messungen bleiben hier, unter Ihrem Konto abgelegt.
+3b1a25d7 PULSE öffnen
+f69cebab E-Mail erneut senden
+20661761 E-Mail erneut senden ({0} s)
+fe78a252 Ein neuer Link ist unterwegs.
+72d8febd Letzter Schritt
+ff35d8b9 Bestätigen Sie Ihre Adresse
+ec31621a Wir haben soeben einen Link gesendet an
+2df97d83 Öffnen Sie ihn auf diesem Telefon: Sie kommen angemeldet hierher zurück.
+d56ed827 Öffnen Sie Ihr Postfach
+4b3e1fc2 Tippen Sie in der KŌMØ-E-Mail auf den Bestätigungslink
+8d9cd863 Kehren Sie zu KŌMØ Mesure zurück
+e56e4ea9 Nach einer Minute nichts erhalten? Sehen Sie im Spam-Ordner nach oder senden Sie den Link erneut.
+1f17bf4a Bestätigt: jetzt anmelden
+e8818e9a Mein Konto erstellen
+01b6c31c Vorname
+953dd555 Nachname
+95709602 Passwort
+0ce7bb02 KŌMØ speichert nur Ihren Namen und Ihre E-Mail-Adresse (Server in Paris), um Ihr Konto zu verwalten.
+c4d051b2 Datenschutzerklärung
+97e6919b Passwort vergessen?
+dfec1d47 Geben Sie zuerst oben Ihre E-Mail-Adresse ein.
+8c266172 Falls ein Konto mit dieser E-Mail-Adresse existiert, wurde soeben ein Link zum Festlegen eines neuen Passworts gesendet. Er öffnet PULSE.
+61985a3e Geben Sie Ihren Vornamen ein.
+77f6f069 Geben Sie Ihren Nachnamen ein.
+1312d73c Geben Sie eine gültige E-Mail-Adresse ein.
+7a4d0e7e Wählen Sie ein Passwort mit mindestens {0} Zeichen.
+c159c56c Geben Sie Ihr Passwort ein.
+6ecf3372 Wird erstellt…
+15f34aee Anmeldung…
+3bea9e12 Mit dieser E-Mail-Adresse anmelden
+1c0d37be Neuen Link erhalten
+c6004c68 Willkommen. Ihr KŌMØ-Konto ist bereit.
+edd63624 Willkommen. Sie sind bei Ihrem KŌMØ-Konto angemeldet.
+d71182cb Ich habe schon ein Konto: anmelden
+d1d9d3f6 Noch kein Konto? Jetzt erstellen
+7d429600 Konto erstellen
+b40c519e Ein Konto für KŌMØ Mesure und PULSE.
+da447c9b Mit derselben E-Mail-Adresse und demselben Passwort wie für PULSE.
+5452d178 Ihre Messungen unter Ihrem Namen, auch auf einem geteilten Telefon
+e0de6d56 Derselbe Zugang wie für PULSE: Termine, Check-ups im Zentrum
+4265e1e2 Ihre Ergebnisse bleiben auf diesem Telefon: Nichts wird gesendet
+c3cdd2f9 Die App funktioniert auch ohne Konto: Ihre Messungen bleiben auf diesem Telefon.
+0b35318b Adresse bestätigt. Willkommen in Ihrem KŌMØ-Konto.
+7a288393 Sie sind bei Ihrem KŌMØ-Konto angemeldet.
+1431d4fb Los
+36993cf4 eine Spitze = ein Schlag
+4eabb527 Taille
+9ddba368 Größe
+d7452d23 reagieren
+ce5d3f28 wählen
+5400fdd0 merken
+8c9d0898 schnell tippen
+929d7d15 still halten
+952b6b26 3 Versuche
+845e8029 Dauer des Tons
+0ccbce3e MDMDFSS
+af215884 regelmäßige Nächte
+f1a17a95 Licht
+2eb31462 Abstand
+e8847066 Bildausschnitt
+19f0f419 kleiner
+20ec0c32 blasser
+5ad0ecc6 LR
+7a0182d3 geführtes Foto, nie eine Diagnose
+f2c5ecbd keine Kalorien
+6100d62b atmen
+5f4f6853 wie geht es Ihnen?
+31f51e58 nur Sie antworten
+24dc38f0 ein einziger Verlauf
+4df04a2a Validierte Messung
+8dad0044 Für den vorgesehenen Zweck ausreichend validierte Messung.
+93d1bda1 Vielversprechende Messung
+d19c4cd1 Der Test ist anerkannt, aber seine Durchführung mit dem Telefon durch KŌMØ wurde noch nicht gegen eine Referenzmethode validiert.
+f7731535 Indirekte oder selbstberichtete Messung
+e56725c9 Antwort auf einen Fragebogen oder indirekte Schätzung, keine instrumentelle Messung.
+16d49472 Nicht übernommen
+528870a5 Messung nicht zuverlässig genug: KŌMØ nimmt sie nicht auf.
+f9ce55a5 Ausrüstung erforderlich
+d5dc18e3 Ohne externe Ausrüstung nicht möglich.
+de1b9db3 Unbekanntes Evidenzniveau: {0}
+fb0a3fde E-Mail-Adresse oder Passwort falsch.
+bf7e5ba5 Bestätigen Sie zuerst Ihre Adresse: Öffnen Sie den Link aus der E-Mail.
+10933ec2 Mit dieser E-Mail-Adresse existiert bereits ein Konto. Melden Sie sich an.
+8dbb1893 Diese E-Mail-Adresse wird nicht akzeptiert. Bitte prüfen Sie sie.
+d4ed2ae4 An diese Adresse kann derzeit keine E-Mail gesendet werden.
+d3d3131a Prüfen Sie Ihre E-Mail-Adresse und Ihr Passwort.
+c1fc3ab6 Dieser Link ist abgelaufen oder wurde bereits verwendet. Fordern Sie einen neuen an.
+01b96cf3 Passwort zu schwach: mindestens 8 Zeichen, mit Buchstaben und Zahlen.
+5e10dcc1 Zu viele E-Mails gesendet. Versuchen Sie es in einigen Minuten erneut.
+5c4cb29b Zu viele Versuche. Versuchen Sie es in einigen Minuten erneut.
+54220c98 Die Kontoerstellung ist derzeit nicht geöffnet.
+015110cb Keine Internetverbindung. Versuchen Sie es erneut.
+5d338f75 Der Anmeldedienst antwortet nicht. Versuchen Sie es gleich noch einmal.
+32a660ac Kamera in diesem Browser nicht verfügbar.
+92f76ade Kamera zu langsam ({0} Bilder/s).
+09df9169 Aufnahme zu kurz.
+98ed2d42 Der Finger hat Objektiv und Blitz nicht vollständig bedeckt.
+8953fdd2 Gesicht nicht ausreichend beleuchtet.
+486e48bb Pulssignal zu schwach oder zu verrauscht.
+abc746c2 Instabiler Puls während der Messung: Bleiben Sie still und beginnen Sie neu.
+7793b1f3 Ruheherzfrequenz
+bff3b719 Herzschläge pro Minute, im Sitzen und in Ruhe. Richtwert der American Heart Association für Erwachsene in Ruhe: 60 bis 100; niedrigere Werte sind bei Sportlern häufig. Verfolgen Sie vor allem Ihren eigenen Trend, unter gleichen Bedingungen gemessen.
+5856256e Pulsklarheit
+706f571d Signal-Rausch-Verhältnis des erfassten Pulses. Je höher, desto zuverlässiger die Messung.
+a6074840 Stabilität während der Messung
+6f3ef1d4 Abweichung zwischen den drei Dritteln der Aufnahme.
+aaad7a8f Bilder pro Sekunde
+67dad766 Bilder/s
+f3dbf84d Bildrate der Kamera während der Messung.
+85991ba6 Ausgewertete Dauer
+d61bdc1b Dauer der übernommenen Aufnahme.
+5c025e6f sehr hell
+b2247f1e hell
+e5af9bcb mittel
+e3a2f5fd gebräunt
+4c37166a braun
+40d12864 dunkel
+0eb92f5f Mikrofon in diesem Browser nicht verfügbar
+# modules/index.js
+40a8304d Bewegung
+ee3ef37a Aufstehen, gehen, die Gelenke bewegen.
+e176331a Beinkraft und Leichtigkeit beim Gehen.
+c6a1553c Das Telefon stoppt zwei Alltagsbewegungen: fünfmal von einem Stuhl aufstehen und vier Meter gehen.
+b1e645c4 Das sind Mobilitätstests aus der klinischen Praxis. Unter gleichen Bedingungen wiederholt, zeigen sie, wie Sie sich entwickeln.
+328de77e Timed Up and Go
+d0585644 Beschleunigungssensor und Gyroskop, dieselbe Technik wie bei der Gehgeschwindigkeit.
+9774c5a6 Gelenkbeweglichkeit und Haltung
+ab44a8de Kamera und Haltungserkennung; Protokoll für den Bildausschnitt noch festzulegen.
+21f19800 Herz
+e78b819c Herzfrequenz und Erholung.
+348330cf Ihre Ruheherzfrequenz.
+354271fd Bei jedem Herzschlag verändert das Blut die Hautfarbe minimal. Die Kamera erfasst diesen Rhythmus an der Fingerkuppe, mit Blitz, oder im Gesicht.
+4a283dbd Sie schwankt mit Training, Müdigkeit oder Stress: Immer in Ruhe und zur gleichen Zeit gemessen, werden diese Schwankungen sichtbar.
+cdca8d77 Erholung nach einer standardisierten Belastung
+3418dd91 Herzfrequenz vor und nach dem Aufsteh-Test.
+bbdbec56 Elektrokardiogramm, Blutdruck
+03ab1ca7 Stufe E: ohne eigenes Gerät nicht möglich.
+0475613c Körperform und Stoffwechsel
+a0a92f95 Größe, Taillenumfang, Gewohnheiten.
+3ea0dfa3 Die Körperform um den Bauch.
+bdfe85e1 Ein Maßband, zwei Messungen des Taillenumfangs und Ihre Körpergröße: Die App berechnet das Verhältnis der beiden.
+a5c0e470 Das NICE, die britische Gesundheitsbehörde, empfiehlt dieses Verhältnis, um das Fett um den Bauch abzuschätzen.
+b30c25b5 Selbst angegebene Aktivität und Sitzzeit
+1ccf9255 Kurzer Fragebogen (Stufe C).
+cc4fd0c3 Blutzucker, Cholesterin, Körperzusammensetzung
+e872fde8 Stufe E: mit dem Telefon allein nicht möglich.
+b346a933 Kognition
+f85c48a8 Tempo, Aufmerksamkeit, Gedächtnis.
+761485c9 Ihre Reaktionsgeschwindigkeit, Ihre Aufmerksamkeit und Ihr Arbeitsgedächtnis.
+28d7e9d5 Auf ein Signal reagieren, das richtige von vier Feldern wählen, sich die Reihenfolge aufleuchtender Quadrate merken.
+d3963768 Das sind klassische Aufgaben der experimentellen Psychologie. Machen Sie sie zur gleichen Tageszeit, um sich gut zu vergleichen.
+bfba42e4 Verbales Sofort- und Langzeitgedächtnis
+35ea44d4 Wortlisten auf Französisch noch zu erstellen, ohne einen geschützten Test zu übernehmen.
+15a117d4 Neuromotorik
+e144aef7 Schnelligkeit und Gleichmäßigkeit feiner Bewegungen.
+4ee7b6b2 Die Schnelligkeit und Gleichmäßigkeit Ihrer feinen Bewegungen.
+8ca353cd Tippen Sie so schnell wie möglich auf zwei Ziele und halten Sie das Telefon dann mit ausgestrecktem Arm: Der Beschleunigungssensor erfasst die kleinen Schwingungen der Hand.
+7df3bf19 Gleichmäßigkeit zählt so viel wie Tempo. Beides zu verfolgen zeigt, wie sich Ihre Bewegungen mit der Zeit verändern.
+603bb574 Atmung und Stimme
+9d70c3c2 Atem und Stimmgebung.
+f4c6b798 Wie lange Sie einen Ton halten.
+873a9ec4 Atmen Sie tief ein und halten Sie dann ein „aaa“ so lange wie möglich. Das Mikrofon misst die Dauer des Tons, in drei Versuchen.
+a2ee19ba Ein einfacher Stimmtest aus der Logopädie. Er hängt vom Atem und von der Stimmkontrolle ab.
+a4f4c06c Spirometrie
+17d9ee4b Stufe E: erfordert ein Spirometer.
+60ac6cd7 Schlaf und Erholung
+09a3b406 Regelmäßigkeit, empfundene Qualität, Wachheit.
+6e458bdb Die Regelmäßigkeit Ihrer Nächte und die empfundene Qualität.
+2999c5a9 Ein kurzer Fragebogen, in Vorbereitung. Auf dem Bett liegend kann ein Telefon die Schlafphasen nicht messen: Das werden wir nicht anbieten.
+2fd22788 Schlaf wirkt sich auf Energie, Stimmung und Erholung aus: Ihn festzuhalten hilft, Ihre anderen Messungen zu deuten.
+be0c2d73 Schlaffragebogen
+c0bc66b4 Stufe C. Lizenz der validierten Fragebögen vor der Nutzung zu prüfen.
+3e3563a6 Schlafphasen per Telefon
+ce3f2ed6 Stufe D: ohne am Körper getragenen Sensor unzuverlässig.
+2fff4e88 Haut
+63823caf Standardisierte Fotoverlaufskontrolle.
+5ffc1be8 Das Aussehen Ihrer Haut, Foto für Foto.
+191f5bfe Die Kamera hilft Ihnen, Ihr Gesicht immer gleich auszurichten und zu beleuchten, und prüft dann Licht, Abstand und Bildausschnitt.
+88aeeb62 Nur Fotos, die unter gleichen Bedingungen aufgenommen wurden, lassen sich wirklich vergleichen. Schieben Sie zwischen zwei Daten, um zu sehen, was sich verändert hat.
+b3140f66 Rechtes und linkes Profil
+8c1e6b89 Gleiche Ausrichtungstechnik, zwei Dreiviertelansichten.
+70cc2449 Sehen
+4ab65fb6 Nahsehschärfe Auge für Auge, Kontrastempfindlichkeit.
+a462e475 Ihre Nahsehschärfe, Auge für Auge, und Ihre Kontrastempfindlichkeit.
+4a39bbe7 Zuerst wird der Bildschirm mit einer Karte kalibriert. In 40 cm Abstand immer kleinere, dann immer blassere E: Geben Sie ihre Richtung an.
+abab16a4 Das Nahsehen verändert sich mit dem Alter, oft unbemerkt. Diese Verlaufskontrolle ersetzt keine augenärztliche Untersuchung.
+7bac7ab1 Farbsehen
+deff0d1b Lizenzfreie pseudoisochromatische Tafeln noch zu gestalten; hängt vom Bildschirm ab.
+5b68e136 Netzhaut, Augeninnendruck, Refraktion
+645080ee Stufe E.
+1a41aa8e Hören
+4e44dea8 Hörschwellen, rechts und links.
+1b0612a7 Was Sie hören, Ohr für Ohr.
+1a332f4c In Vorbereitung: immer leisere Töne, rechts und dann links, mit Kopfhörern, deren tatsächliche Lautstärke KŌMØ kennt.
+558fee78 Ohne bekannte Kopfhörer ist ein Hörtest am Telefon nicht zuverlässig. Wir warten lieber, als eine falsche Messung anzubieten.
+bf0357ba Tonaudiometrie
+86e5ceb0 Nur mit bekannten kalibrierten Kopfhörern gültig; Liste der Kopfhörer noch zu erstellen.
+247edbe1 Sprachverstehen im Störgeräusch
+840f72aa Weniger abhängig von der Ausrüstung als die Tonaudiometrie.
+4a7653e4 Mund und Zähne
+3572a53f Fotoverlauf und Gewohnheiten.
+dac3b7a1 Das Aussehen Ihrer Zähne und Ihres Zahnfleischs.
+ec12d05e In Vorbereitung: geführte Fotos, immer gleich ausgerichtet.
+c9245b02 Beobachten, nie diagnostizieren: Die Fotos dienen dazu, den Verlauf zu verfolgen und mit Ihrer Zahnärztin oder Ihrem Zahnarzt darüber zu sprechen.
+6ef5bad1 Geführte Fotos von Zähnen und Zahnfleisch
+b9b65720 Beobachtung, nie eine Kariesdiagnose (Stufe C).
+c25a5e2d Gleichgewicht
+3e300cc1 Stehen, auf einem Bein, im Tandemstand.
+9b6fbea5 Wie lange Sie vier immer schwierigere Positionen halten.
+444e03e1 Füße nebeneinander, Semi-Tandem, Tandem, dann auf einem Bein. Das Telefon an der Brust stoppt die Zeit und misst Ihr Schwanken.
+7cb4643d Dieses vierstufige Protokoll stammt aus dem Programm STEADI der US-amerikanischen CDC zur Sturzprävention.
+3ee46470 Gleichgewicht mit geschlossenen Augen
+93e2fc70 Gleiche Technik; nur Sprachanweisungen, Sicherheit noch zu verstärken.
+9fabddb3 Ernährung und Lebensstil
+9f29a400 Selbst angegebene Gewohnheiten.
+af779439 Ihre Essgewohnheiten, so wie Sie sie beschreiben.
+ec46d2f7 In Vorbereitung: ein kurzer Fragebogen. Keine Kalorien gezählt, keine Tellerfotos ausgewertet.
+891690ab Ihre Gewohnheiten geben Ihren anderen Messungen Kontext.
+65ce8e22 Kurzer Ernährungsfragebogen
+38c4f8e6 Stufe C; keine Kalorien angezeigt.
+20ad8e61 Wohlbefinden
+89659a8e Stimmung, empfundener Stress, Lebensqualität.
+a596536e Ihre Stimmung, Ihr empfundener Stress, Ihre Lebensqualität.
+c2f298de In Vorbereitung: validierte Fragebögen, sobald ihre Lizenz geprüft ist.
+ee6f8d90 KŌMØ liest Ihre Gefühle nie aus Gesicht oder Stimme: Nur Sie sagen, wie es Ihnen geht.
+ae17070d Validierte Fragebögen
+8293ac03 Stufe C. Lizenz für jeden Fragebogen zu prüfen.
+c4984383 Gefühle aus Gesicht oder Stimme gelesen
+c311e295 Grundsätzlich ausgeschlossen.
+2a659678 Sinnesfunktionen
+df509859 Sehen und Hören zusammen, ohne doppelte Tests.
+0a49f6da Sehen und Hören zusammen.
+e221d80b Dieselben Tests wie bei Sehen und Hören: Nichts wird doppelt gemessen, ein einziger Verlauf.
+88cf3685 Sehen und Hören lassen sich besser zusammen verfolgen: Dieser Bereich vereint sie auf einer Seite.
+cd3ed26a Derselbe Test wie bei Sehen: ein einziger Verlauf.
+aa66f082 Audiometrie und Sprache im Störgeräusch
+e6ab6e60 Siehe Hören: hängt von bekannten Kopfhörern ab.
+4def8b60 Verfügbar
+9c1d49f1 Native App erforderlich
+599c2963 Nicht übernommen
+827e71ef 40 cm
+e3ec41a6 E nach rechts
+de511d9f E nach unten
+c3ad275c E nach links
+9d361491 E nach oben
+# modules/skin.js
+6de89878 Stirn
+7514d471 Rechte Wange
+b4500f13 Linke Wange
+f6f9bb4a Ein Bereich des Gesichts war nicht gut sichtbar (Haare, Schatten oder Bildausschnitt).
+c812d721 Foto nicht scharf genug.
+8cac6b61 Rötung der Wangen
+a3cd65da Der Rotanteil in der Farbe Ihrer Wangen, auf der a*-Skala von Farbmessgeräten. Je höher die Zahl, desto röter wirkt die Haut. Diese Zahl ist nur im Vergleich mit Ihren eigenen Fotos aussagekräftig.
+d33b5a9e Ungleichmäßiger Teint
+a1475e36 Helligkeitsunterschiede im Maßstab von Flecken, ohne Schatten im Gesicht.
+407ed075 Fläche dunklerer Bereiche
+0139f1a5 Anteil der Haut, der deutlich dunkler ist als seine Umgebung.
+f4a01118 Sichtbare Textur
+7c9e86f5 Feines sichtbares Relief: Poren, kleine Fältchen, Hautbild.
+ffaee90d Rötung der Stirn (a*)
+a3416433 Roter Anteil der Farbe, an der Stirn.
+bc6a761d Teint (ITA°) · {0}
+7056fef8 Ein Anhaltspunkt für die Hautfarbe, nützlich, um die Bräune zu verfolgen. Es ist keine Note.
+7c3405b6 Gesicht im Oval
+1a97857c Bringen Sie Ihr Gesicht ins Oval, die Augen auf die Linie
+a8e34477 Genug Licht
+63de134a Gehen Sie näher an ein Fenster, mit dem Gesicht zum Licht
+4af73534 Gleichmäßiges Licht
+b38fb242 Das Licht sollte von vorne kommen, nicht von der Seite
+1c2e6ddd Ruhig
+4d458d88 Nicht bewegen
+b4ed7328 Kein Zugriff auf die Kamera: {0}. Erlauben Sie die Kamera in den Browsereinstellungen.
+584504eb Bringen Sie Ihr Gesicht ins Oval
+eeaed2cc Trotzdem fotografieren
+5b8ac55c Bringen Sie Ihr Gesicht ins Oval, mit Blick zu einem Fenster.
+a09fba35 Foto aufgenommen, ohne dass alle Prüfungen bestanden waren.
+4a7dfc52 Nicht bewegen.
+52b068ea Nicht bewegen…
+c1e5c71d Perfekt, bleiben Sie so
+464e6bdd Hautanalyse
+0fdc4515 Ein Foto von vorne, automatisch aufgenommen, wenn das Licht stimmt.
+bfe7be08 1 Min.
+009913ff Rötungen
+feb399bd Dunklere Bereiche
+f889be92 Teint (ITA°)
+9cda0a52 Die Haut per Foto zu verfolgen ist nur sinnvoll, wenn jedes Foto unter gleichen Bedingungen entsteht. KŌMØ prüft Bildausschnitt, Licht und Schärfe vor der Aufnahme und vergleicht dann jeden Bereich mit Ihrem vorherigen Foto.
+92785baf Das sind fotografische Kennwerte, berechnet aus sichtbarer Farbe und sichtbarem Relief. Sie hängen vom Licht und vom Telefon ab und messen nicht die Biologie der Haut. Sie dienen dazu, Ihre eigene Entwicklung zu verfolgen, nie zur Diagnose.
+75b1e408 Mit Blick zum Tageslicht
+e3139d1c Stellen Sie sich vor ein Fenster, ohne direkte Sonne und ohne Lampe an der Seite. Nehmen Sie jedes Mal denselben Platz.
+c6484bbf Freies Gesicht
+afa39b7f Ohne Make-up und Brille, Haare zurückgebunden. Saubere, trockene Haut.
+a8905d5c Halten Sie das Telefon auf Augenhöhe, mit ausgestrecktem Arm. Das Foto wird automatisch aufgenommen, wenn alles grün ist.
+c347028e Die gemessene Farbe hängt vom Licht, von der Kamera und ihrer Bildverarbeitung ab: Vergleichen Sie nur Fotos, die am selben Ort mit demselben Telefon aufgenommen wurden.
+3457c8b0 Diese Kennwerte beschreiben das Aussehen. Sie erkennen weder Krankheiten noch auffällige Muttermale: Gehen Sie im Zweifel zu einer Hautärztin oder einem Hautarzt.
+# modules/vision-acuity.js
+f59fd2b1 {0}: Die größten E wurden nicht erkannt. Prüfen Sie den Abstand und Ihre Brille; wenn das so bleibt, lassen Sie sich untersuchen.
+13c944bb Kleinste Größe des Bildschirms erreicht: Ergebnis begrenzt.
+d2e34481 Je niedriger der logMAR-Wert, desto besser das Sehen.
+b6f474df Das entspricht {0}/10 als Dezimalwert. {1}
+260c0e22 Nahsehschärfe · besseres Auge
+2fd6e2ef Dezimalwert bei 40 cm: 10/10 entspricht dem Referenzsehen (logMAR 0). Eine Zeile der Tafel entspricht 0,1 logMAR, also etwa 2/10 um 10/10 herum.
+852af3da Rechtes Auge
+9e646647 Linkes Auge
+4fd2bb8f Unterschied zwischen beiden Augen
+e246dc8f Zeilen
+d5a186e6 Zeile
+f11926ab Zwei Zeilen Unterschied oder mehr: Sprechen Sie mit einer Augenärztin, einem Augenarzt oder einer Orthoptistin darüber.
+ece763a8 Eine Zeile = 0,1 logMAR. Ein kleiner Unterschied ist üblich.
+4446e95b Erkannte E
+329e753e In vollständigen Zeilen, beide Augen zusammen.
+875b9c2a Bildschirm in 40 cm
+f2343a5c Behalten Sie Ihre Lesebrille auf, wenn Sie eine tragen. Halten Sie den Bildschirm während des ganzen Tests 40 cm von Ihren Augen entfernt.
+4ea4abdd Nehmen Sie Ihre Brille ab. Halten Sie den Bildschirm während des ganzen Tests 40 cm von Ihren Augen entfernt.
+3df1e864 Ich bin in 40 cm
+12e7d3da Halten Sie den Bildschirm vierzig Zentimeter von Ihren Augen entfernt.
+64e846f2 Übung
+fbb35d37 Decken Sie das linke Auge ab
+d455a975 Mit der Handfläche, ohne zu drücken. Lassen Sie beide Augen hinter der Hand offen.
+101de961 Erledigt
+a86fc790 Decken Sie Ihr linkes Auge mit der Handfläche ab.
+5b3f8693 Auge wechseln: Decken Sie das rechte Auge ab
+aab3dfa6 Gleicher Abstand, gleiche Geste.
+e6e8c846 Decken Sie jetzt Ihr rechtes Auge ab.
+e46ec961 Nahsehschärfe
+03b15e8c In welche Richtung zeigt das E? Ein Auge nach dem anderen, in 40 cm.
+6745c7b3 4 Min.
+a7a445d4 Kalibrierter Bildschirm
+86239d51 Unterschied zwischen den Augen
+9cdaba78 Entsprechung in /10
+bc9cdd3d Das Nahsehen lässt mit dem Alter nach und kann sich auf einem Auge verändern, ohne dass man es merkt, weil das andere Auge ausgleicht. Jedes Auge einzeln unter gleichen Bedingungen zu messen, macht eine Veränderung früh sichtbar.
+c5dea40d Die Tafel mit logarithmischer Abstufung, Buchstabe für Buchstabe bewertet, ist die Referenzmethode klinischer Studien. Am Telefon wird der Abstand von Hand gehalten und die Größe hängt von der Kalibrierung ab: Die KŌMØ-Version wurde noch nicht mit einer Untersuchung in der Praxis verglichen.
+39ede36d Eine Karte im Bankkartenformat
+f3f30cfb Bankkarte, Gesundheitskarte oder Ausweis: Damit wird Ihr Bildschirm vermessen. Nur einmal pro Telefon.
+6c01da5a Heller Bildschirm, beleuchteter Raum
+74958492 Stellen Sie die Bildschirmhelligkeit auf das Maximum und schalten Sie den Nachtmodus aus. Vermeiden Sie Spiegelungen.
+61ebbdf5 40 cm von Ihren Augen entfernt
+882ce7a1 Messen Sie einmal mit dem Maßband 40 cm zwischen Ihren Augen und dem Bildschirm ab und halten Sie diesen Abstand.
+615e24e0 Ein Auge nach dem anderen
+4a0e565e Sie decken ein Auge mit der Handfläche ab, ohne zu drücken, dann das andere.
+e9a47775 In welche Richtung zeigt das E?
+e7df20df Wischen Sie in Richtung der Balken des E oder tippen Sie auf den Pfeil. Wenn Sie zögern, raten Sie: Das ist so vorgesehen. Wenn Sie nichts sehen, tippen Sie auf „?“.
+60e21098 Mit meiner Lesekorrektur
+f6e69273 Lesebrille oder Kontaktlinsen für die Nähe, wenn Sie welche tragen. Wählen Sie diese Option auch, wenn Sie keine tragen.
+4bea9b75 Ohne meine Brille
+d9873037 Um Ihr Sehen ohne Korrektur zu verfolgen. Nur mit anderen Messungen ohne Brille verglichen.
+adae9a1d Der Abstand zählt: Bei 36 statt 40 cm wirkt das Ergebnis etwa eine halbe Zeile besser.
+ccaa2c7b Bildschirmhelligkeit und Beleuchtung verändern das Ergebnis: Vergleichen Sie Messungen mit demselben Telefon im selben Raum.
+dcbac895 Dieser Test ersetzt keine Untersuchung bei einer Augenärztin, einem Augenarzt oder in der Orthoptik. Er erkennt weder ein Glaukom noch Netzhauterkrankungen.
+ae367d26 Die Auflösung des Bildschirms begrenzt die kleinsten Größen: Wenn Sie alle lesen, ist das Ergebnis begrenzt.
+# modules/vision-contrast.js
+e5fd9888 Die ersten, kontrastreichen E wurden nicht erkannt: Prüfen Sie Abstand, Helligkeit und Ihre Brille.
+9961e460 Kontrastempfindlichkeit
+d2a48ec9 log CS
+e7ed7341 Sie erkennen ein E noch bei {0} % Kontrast. Je höher die Zahl, desto besser sehen Sie blasse Formen. Auf der gedruckten Referenztafel gilt erst ein Unterschied von mindestens 0,30 als echte Veränderung.
+20094f4b Schwächster gelesener Kontrast
+1f2a8ca5 Helligkeitsunterschied zwischen dem E und dem weißen Hintergrund.
+18ecdc3a Bestandene Dreiergruppen
+cfb687fd Grenze dieses Bildschirms erreicht ({0} log CS): Ergebnis begrenzt.
+85c67e03 Abbruch bei der ersten Dreiergruppe, in der 2 von 3 E verfehlt wurden.
+8c14e00f Bildschirm in 40 cm, beide Augen offen
+c37ba5cf Helligkeit auf Maximum, Nachtmodus aus. Die E werden immer blasser: Lassen Sie sich Zeit und raten Sie, wenn nötig.
+626faa6a Die E werden verblassen. Lassen Sie sich Zeit und raten Sie, wenn Sie zögern.
+2a86be42 Kontrast
+9ee1184f Immer blassere E. Wie weit sehen Sie sie?
+fa8cf289 2 Min.
+d584d8b6 Bildschirm
+467943e9 Empfindlichkeit in log CS
+1f24db2e Blasse Formen zu sehen zählt im Alltag: Stufen, Gesichter, Autofahren bei Nacht. Die Kontrastempfindlichkeit kann sinken, während die Sehschärfe gut bleibt, zum Beispiel bei einem beginnenden grauen Star.
+264f17e6 Die Pelli-Robson-Tafel ist ein Referenztest. Am Telefon gibt der Bildschirm die Graustufen der gedruckten Tafel nicht exakt wieder: Die KŌMØ-Version wurde nicht mit der Tafel verglichen, und Ergebnisse sind nur mit demselben Telefon vergleichbar.
+ee9154fe Helligkeit auf Maximum, Nachtmodus und automatische Farbanpassung aus. Keine Spiegelungen auf dem Bildschirm.
+c71046f0 In 40 cm, beide Augen offen
+d3df6133 Mit Ihrer Lesebrille, wenn Sie eine tragen.
+2a701937 Das E wird verblassen
+7315240e Wischen Sie in Richtung der Balken oder tippen Sie auf den Pfeil. Wenn Sie zögern, raten Sie: Der Test hört von selbst auf.
+1d07187b Oder ohne Brille, wenn Sie keine tragen.
+d45b02fe Ein 8-Bit-Bildschirm kommt nicht unter einen bestimmten Kontrast (etwa {0} log CS bei Standardeinstellung): Darüber hinaus ist das Ergebnis begrenzt.
+ac9d5ffd Helligkeit, Nachtmodus, automatische Farbanpassung und Spiegelungen verändern die angezeigten Kontraste: Behalten Sie dieselben Einstellungen bei.
+dd8983a4 Dieser Test stellt keine Diagnose. Ein anhaltender Rückgang sollte augenärztlich abgeklärt werden.
+# modules/vision-ui.js
+aea4bb33 nach rechts
+a7c3c23d nach links
+8b164b1c nach oben
+4eeb52c8 nach unten
+69537781 Bildschirm bereits kalibriert
+6de25dbf Kalibrierung für diesen Bildschirm gespeichert am {0}.
+eba6d772 Diese Kalibrierung behalten
+1f986a34 Neu kalibrieren
+732d07f5 Karte hier
+09f27f1b Rahmenbreite
+5c5dd99c {0} mm · {1} px/mm
+d138b8d3 Stellen Sie die Karte hochkant an den Bildschirm und passen Sie den Rahmen an ihre Breite an.
+ddbd8024 Stellen Sie die Karte
+8557a504 hochkant
+3204d58c an den Bildschirm, in die obere linke Ecke des Rahmens. Passen Sie den Rahmen an, bis er genau so breit ist wie die Karte.
+80ed508f Kleiner
+c1b817b9 Größer
+35381c43 Die Breite passt
+54df6fd7 Ich weiß nicht
+5c190df4 Gut erkannt
+4e1dfaa2 Es zeigte {0}
+# modules/heart-rate.js
+d998235b Der Blitz geht auf diesem Telefon nicht an
+242d5e10 Der Browser gibt keinen Zugriff auf den Blitz. Setzen Sie sich in die Nähe einer Lampe oder eines Fensters: Das Licht muss durch Ihre Fingerkuppe scheinen. Andernfalls wählen Sie die Messung über das Gesicht.
+c67b0589 Trotzdem versuchen
+acc300ba Legen Sie den Zeigefinger auf Objektiv und Blitz
+e39d9a36 Bringen Sie Ihr Gesicht in den Kreis, mit Blick zum Licht
+911afa70 Trotzdem messen
+baf0d24b Legen Sie den Zeigefinger auf das hintere Objektiv, ohne fest zu drücken.
+e52a10ec Bringen Sie Ihr Gesicht in den Kreis und bewegen Sie sich nicht mehr.
+d204a0ef Messung gestartet, ohne dass Finger oder Gesicht gut erkannt wurden.
+bb16bf1d Perfekt, nicht mehr bewegen
+f9bf93cc Nicht bewegen. Atmen Sie normal.
+b1ad363d Lassen Sie den Finger auf dem Objektiv
+b654c0d5 Bleiben Sie im Kreis
+becae535 Legen Sie den Finger wieder auf.
+865d2c5e Bringen Sie Ihr Gesicht wieder in Position.
+7e7a55d3 Messung läuft, atmen Sie normal
+e5f145cf Der Zeigefinger 30 Sekunden auf der Kamera oder Ihr Gesicht im Licht.
+9e1e35e2 Kamera
+55411ec9 Blitz
+e0e6f479 Ruhepuls
+7c82c819 Signalklarheit
+e5a92658 Stabilität
+b008a175 Der Ruhepuls, unter gleichen Bedingungen gemessen, ist ein einfacher Anhaltspunkt für Ihre Form und Erholung. Ein anhaltender Anstieg um einige Schläge kann auf Müdigkeit, Stress oder eine beginnende Krankheit hindeuten.
+b917d1c2 Die Pulsmessung mit der Handykamera wurde bei gesunden Erwachsenen mit dem Elektrokardiogramm verglichen, mit geringen Abweichungen in Ruhe, etwas schlechter über das Gesicht. Die KŌMØ-Version selbst wurde noch nicht validiert.
+99302710 Sitzend, ruhig, seit 5 Minuten
+decf6964 Keine Anstrengung und kein Kaffee kurz davor. Messen Sie am besten morgens, zur gleichen Tageszeit.
+cf789183 Die Zeigefingerkuppe auf dem Objektiv
+b654c5ae Decken Sie hinteres Objektiv und Blitz ab, ohne fest zu drücken. Der Blitz kann etwas warm werden: Das ist normal.
+ee242603 Oder berührungslos, über das Gesicht
+a09fcb54 Mit Blick zu einem Fenster, das Gesicht ruhig im Kreis. Etwas weniger genau als mit dem Finger.
+0fb7012f Finger auf der hinteren Kamera
+f34bf50d Am genauesten. Der Blitz geht an, wenn Ihr Telefon es erlaubt.
+ac100a8f Gesicht, Frontkamera
+4f0ef9e7 Berührungslos. Braucht gutes Licht und Stillhalten.
+d4bdccec Dies ist kein Elektrokardiogramm: Die Messung erkennt keine Rhythmusstörungen wie Vorhofflimmern.
+189f2f1b Bewegung, Kälte (blasse Finger) und zu starker Fingerdruck verschlechtern das Signal; die Messung wird dann abgelehnt.
+a99b8997 Messungen mit Finger und mit Gesicht werden nur untereinander verglichen, nie miteinander.
+5641872e Sehr niedriger oder sehr hoher Puls mit Unwohlsein, Atemnot oder Brustschmerzen: Rufen Sie die 112 an.
+a7b404a8 American Heart Association. All About Heart Rate (Pulse).
+# modules/sit-to-stand.js
+f80252bd Sensorrate auf diesem Gerät zu niedrig.
+1942f984 Nur {0} von 9 erwarteten Bewegungen erkannt.
+cd23ac65 Störbewegungen erkannt: Halten Sie das Telefon fest an die Brust gedrückt.
+96d1bb52 Zeit für 5 Aufsteher
+a095a96f Vom Startsignal bis zum Ende des 5. Aufstehens. Je kürzer, desto kräftiger und schneller Ihre Beine. Vergleichen Sie sich vor allem mit sich selbst, mit demselben Stuhl.
+b3c0f735 Erkannte Bewegungen
+a5906a22 Erwartet werden 5 Aufsteher und 4 Rückkehren in den Sitz.
+7d78ef90 Sensorrate
+56eb29f7 Hz
+15797015 Anzahl der Messwerte des Beschleunigungssensors pro Sekunde auf diesem Telefon.
+33ac61fb Dauer außerhalb plausibler Grenzen: Beginnen Sie neu.
+a289268b Zugriff auf die Bewegungssensoren verweigert. Nutzen Sie den Modus mit einer anderen Person.
+451433e7 Setzen Sie sich in die Mitte des Stuhls
+ff999e14 Rücken gerade, Füße flach. Stehen Sie auf das Signal hin ganz auf und setzen Sie sich wieder, 5-mal, so schnell wie möglich.
+e2513334 Ich bin bereit
+84453459 Telefon an der Brust
+24b91ef4 Verschränken Sie die Arme und halten Sie es flach. Nicht bewegen.
+bbf2199d Verschränken Sie die Arme, das Telefon an der Brust. Nicht bewegen.
+586aaee5 Stehen Sie auf
+91480c71 Anhalten
+785d2f6a Der Test endet nach dem 5. Aufstehen von selbst.
+d0750833 Fertig.
+ce3d8827 Start
+029e4696 Die Hilfsperson tippt auf „Start“ und sagt „Los“, dann auf „Stopp“, wenn die Person nach dem 5. Aufstehen steht.
+4b7f7705 Stopp
+b8b7863e Aufstehen × 5
+207f9f26 Stehen Sie 5-mal auf und setzen Sie sich wieder, so schnell wie möglich.
+913bc4c5 Lautsprecher
+216a6cda Der 5-fache Aufsteh-Test ist ein anerkannter klinischer Test mit veröffentlichten Referenzwerten für die Zeitmessung von Hand. Die automatische Zeitmessung durch das KŌMØ-Telefon wurde noch nicht mit einer Stoppuhr oder einer Kraftmessplatte verglichen.
+0a103d5d Stabiler Stuhl ohne Rollen, an eine Wand gestellt.
+5e8d96dd Sitzhöhe etwa 45 cm, Füße flach.
+40e21d10 Brechen Sie sofort ab bei Schmerzen, Schwindel oder ungewöhnlicher Atemnot.
+ec362fb8 Wenn Sie schon gestürzt sind oder Ihr Gleichgewicht unsicher ist, machen Sie den Test mit jemandem an Ihrer Seite.
+aa62f9f6 Gesamtzeit
+62caf0b0 Dauer jedes Aufstehens
+ad76aa3d Gleichmäßigkeit
+56a28a17 Ohne Hände von einem Stuhl aufzustehen erfordert Beinkraft und Koordination. Es ist einer der in der Klinik am häufigsten genutzten Funktionstests.
+f8d58839 Ein stabiler Stuhl
+b05aa3ca Ohne Rollen, an eine Wand gestellt. Setzen Sie sich in die Mitte, Rücken gerade, Füße flach.
+67cbb875 Verschränken Sie die Arme und halten Sie das Telefon flach am Brustbein. Es erkennt jedes Aufstehen.
+581fe77d 5-mal, so schnell wie möglich
+3eed2de6 Stehen Sie auf das Tonsignal hin ganz auf und setzen Sie sich wieder, 5-mal ohne Pause.
+dff11ff4 Allein, das Telefon stoppt die Zeit
+e3d08cae Mit einer Person, die die Zeit stoppt
+b5c4d5bf Die veröffentlichten Werte wurden in der Klinik mit der Stoppuhr ermittelt: Sie dienen als Anhaltspunkt, nicht als Urteil.
+233e6b88 Stuhlhöhe und Schuhe verändern das Ergebnis: Behalten Sie sie von Mal zu Mal bei.
+# modules/gait-speed.js
+099d7bdd Kein Gehen erkannt.
+9d08df2b Das Anhalten wurde nicht erkannt: Bleiben Sie nach der Ziellinie 2 Sekunden still stehen.
+3ae6b1a6 Dauer außerhalb plausibler Grenzen für 4 Meter.
+8094f007 Gehgeschwindigkeit
+fce7ab93 Strecke von 4 Metern geteilt durch die Gehzeit, Start und Anhalten inbegriffen. Je schneller, desto besser. Vergleichen Sie sich vor allem mit sich selbst.
+823f1621 Zeit für 4 m
+bb0a043e Von der ersten Bewegung bis zum vollständigen Stillstand.
+40b933f6 Erkannte Schritte
+64560ffb Schritte
+0900843c Gezählt an den senkrechten Erschütterungen des Telefons.
+94761b38 Geschätzte Schrittfrequenz
+15f7e610 Schritte/min
+7d35f3f9 Anzahl der Schritte pro Minute beim Gehen.
+76caf941 Von Ihrer Hilfsperson gestoppt.
+3770f6d8 Füße hinter der Startlinie
+de731bd8 Gehen Sie auf das Signal hin in Ihrem üblichen Tempo bis hinter die Ziellinie, bleiben Sie dann stehen und bewegen Sie sich nicht.
+53d13ece Halten Sie es flach und bleiben Sie still.
+5d0fe5cc Telefon an der Brust. Bleiben Sie still.
+59d9fd4f Gehen Sie
+d0fd6dcc Bleiben Sie direkt nach der Linie stehen und bewegen Sie sich nicht.
+bfbdb556 Die Hilfsperson tippt beim ersten Schritt auf „Start“, dann auf „Stopp“, wenn der erste Fuß die Ziellinie überquert.
+dd5ff4fe Gehen Sie 4 Meter in Ihrem üblichen Tempo.
+a800b634 Die Gehgeschwindigkeit ist einer der am besten untersuchten Funktionswerte. Hier erfolgen Start und Ziel aus dem Stand, und die Zeit wird vom Telefon erkannt: Der Wert ist langsamer als in Studien mit fliegendem Start und wurde von KŌMØ noch nicht validiert.
+746fb7b3 Ebener, trockener, freier Boden, mit einem Halt in Reichweite.
+4207967c Tragen Sie Ihre üblichen Schuhe und nutzen Sie Ihre Gehhilfe, falls Sie eine haben.
+20013531 Zeit für 4 Meter
+78f57f5f Anzahl der Schritte
+f1fd3e9c Schrittfrequenz
+e08ff1a2 Das Tempo, in dem man natürlich geht, fasst Kraft, Gleichgewicht und Ausdauer zusammen. Es ist einer der am meisten untersuchten Funktionswerte.
+7f73e2fb Markieren Sie 4 Meter
+3987a3dd Messen Sie mit dem Maßband 4 Meter auf ebenem Boden ab. Markieren Sie Start und Ziel mit Klebeband.
+f516c586 Halten Sie es flach am Brustbein, Arme verschränkt oder eine Hand darauf.
+b89258f5 Ihr übliches Tempo
+eb071f6e Gehen Sie auf das Signal hin wie gewohnt, nicht so schnell wie möglich. Bleiben Sie direkt nach der Linie stehen.
+8b5a9f59 Start und Anhalten inbegriffen: Vergleichen Sie nicht direkt mit veröffentlichten Werten mit fliegendem Start.
+e0f35364 Eine falsch gemessene Strecke verfälscht das Ergebnis im gleichen Verhältnis.
+# modules/balance.js
+e992df58 Füße nebeneinander
+a6367663 Füße geschlossen, nebeneinander.
+75b81195 Semi-Tandem
+52fbbb06 Die Seite eines Fußes am großen Zeh des anderen.
+a47bcb4a Tandem
+7a531167 Ein Fuß direkt vor dem anderen, Ferse an den Zehen.
+2d6bc54a Auf einem Bein
+e915dcbd Heben Sie auf das Signal hin einen Fuß neben den Knöchel, ohne ihn zu berühren.
+6237b996 Vom Signal bis zu dem Moment, in dem der Fuß wieder aufsetzt (höchstens 45 s). Je länger, desto besser das Gleichgewicht. Vergleichen Sie sich mit sich selbst, immer auf demselben Bein.
+ff8cd9a8 Nicht versucht: Die vorherige Position wurde keine 10 Sekunden gehalten. Das ist die Sicherheitsregel des Tests.
+79ba607b Stand auf einem Bein
+8f431120 Geschaffte Positionen
+d68e3294 Eine Position zählt, wenn sie 10 s gehalten wird; auf einem Bein zählt jeder Versuch.
+2bde3510 Tandemstand
+10f41885 Ein Fuß vor dem anderen. Keine 10 s zu halten deutet bei älteren Menschen auf ein erhöhtes Sturzrisiko hin (CDC).
+c1864c7b Schwanken mit geschlossenen Füßen
+e049f98c Kleine Bewegungen des Oberkörpers, um das Gleichgewicht zu halten, vom Telefon gemessen. Je niedriger, desto stabiler stehen Sie.
+f4c7fd5f Schwanken im Tandemstand
+7b1b787b Gleiche Messung, Füße in einer Linie.
+e6ed99bc Schwanken auf einem Bein
+664becb0 Gleiche Messung, während des Stands auf einem Bein.
+7c62b0e3 {0} Arme verschränkt, Telefon flach an der Brust, Blick geradeaus.
+65c46798 Auf beiden Füßen, Arme verschränkt
+4708c75a Nehmen Sie die Position ein
+c43c9f44 Telefon an der Brust. Nicht bewegen.
+0905b6be Arme verschränkt. Heben Sie auf das Signal hin einen Fuß.
+77a91685 Nehmen Sie die Position ein. Nicht bewegen.
+4b55693b Anheben
+7e4a48bb Halten
+39969db0 Setzen Sie den Fuß ab, sobald Sie das Gleichgewicht verlieren.
+69ba27d7 Bewegen Sie die Füße nicht.
+8bb3a28d Zugriff auf die Bewegungssensoren verweigert.
+8e2735ee Wir hören hier auf.
+9f18df34 Wir hören hier auf
+f1c5b4d5 Die Position wurde keine 10 Sekunden gehalten. Zu Ihrer Sicherheit geht der Test heute nicht weiter.
+9c27ea98 Ergebnis ansehen
+40a6ed05 Gut. Nächste Position.
+05f04ac6 Gleichgewicht im Stand
+01f76409 Vier immer schwierigere Positionen, bis zum Stand auf einem Bein.
+23a9bf92 3 Min.
+3dbdb7e4 Schwanken des Oberkörpers
+8e702264 Das Gleichgewicht lässt mit den Jahren unmerklich nach, lange vor einem Sturz. Die Zeit auf einem Bein und das leichte Schwanken des Oberkörpers machen diese Fähigkeit verfolgbar und zeigen die Wirkung eines Trainings.
+e01dc7b0 Die Positionen und ihre Steigerungsregel entsprechen dem 4-Stufen-Test der CDC; für die Zeit auf einem Bein gibt es veröffentlichte Referenzwerte. Die automatische Erkennung des Gleichgewichtsverlusts und die Messung des Schwankens durch das KŌMØ-Telefon wurden noch nicht validiert.
+9386633f Stellen Sie sich in eine Zimmerecke oder an eine Arbeitsplatte, mit einem Stuhl vor sich, um sich abfangen zu können.
+b6713577 Barfuß oder in flachen Schuhen, auf hartem, rutschfestem Boden.
+2c381a74 Brechen Sie bei Schwindel, Schmerzen oder Unwohlsein ab.
+5a96f0a5 Vier Positionen, je 10 Sekunden
+222a74d7 Füße nebeneinander, dann Semi-Tandem, dann Tandem. Zur nächsten geht es nur, wenn die vorherige gehalten wurde.
+81a1eb1b Dann auf einem Bein
+0f8dfb8a Bis zu 45 Sekunden. Setzen Sie den Fuß ab, sobald Sie das Gleichgewicht verlieren: Das Telefon erkennt es.
+35c9abf3 Arme verschränkt, Telefon an der Brust
+1edf5039 Halten Sie es während des ganzen Tests flach auf dem Brustbein, den Blick geradeaus gerichtet.
+5b474fcf Der Gleichgewichtsverlust wird an der Erschütterung des aufsetzenden Fußes erkannt: Eine abrupte Armbewegung kann sie nachahmen, ein sehr sanft aufgesetzter Fuß kann unbemerkt bleiben.
+ad0c6ec9 Das Schwanken hängt davon ab, wie Sie das Telefon halten: Halten Sie es immer gleich.
+7315d68a Die veröffentlichten Referenzwerte für den Einbeinstand wurden mit der Stoppuhr in 3 Versuchen ermittelt: Sie dienen als Anhaltspunkt, nicht als Urteil.
+1fc1b057 Dieser Test ersetzt keine Gleichgewichtsuntersuchung durch Physiotherapie oder ärztliches Personal.
+5726c8fa Centers for Disease Control and Prevention. STEADI — The 4-Stage Balance Test.
+# modules/tapping.js
+3934fb30 Tipper in 2 × 10 s
+63883c1c Tipper
+2c396ea3 Gesamtzahl der Tipper, rechte und linke Hand. Je höher, desto schneller Ihre feinen Bewegungen. Vergleichen Sie nur Messungen mit demselben Telefon.
+551f03ad Rechte Hand
+9d00b586 Tipper in 10 Sekunden.
+91e5b447 Linke Hand
+957d8680 Unterschied zwischen den Händen
+f20ac50d Ein kleiner Unterschied zugunsten der dominanten Hand ist üblich.
+9919fb31 Rhythmusunregelmäßigkeit, rechts
+71b9b40e Schwankung des Abstands zwischen zwei Tippern (Variationskoeffizient). Je niedriger, desto gleichmäßiger der Rhythmus.
+1a3cb9d3 Rhythmusunregelmäßigkeit, links
+35df7c61 Gleiche Berechnung für die linke Hand.
+23a87328 Treffer auf den Zielen
+801ab380 Anteil der Tipper, die auf den Zielen A und B gelandet sind.
+7e65cd5a Zu wenige Tipper mit einer Hand: Prüfen Sie die Position und beginnen Sie neu.
+2a9fcd24 {0}: Tippen Sie zum Start auf das erste Ziel
+6f8591fa {0}: abwechselnd A, B, A, B…
+7dfdc083 Wechseltippen
+ddd98770 Tippen Sie abwechselnd auf zwei Ziele, 10 Sekunden pro Hand.
+760d4652 Tippen auf dem Smartphone wurde vor allem bei der Parkinson-Krankheit untersucht. Für die Allgemeinbevölkerung gibt es mit diesem Protokoll noch keine veröffentlichten Referenzwerte: Vergleichen Sie sich mit sich selbst.
+cde63b50 Anzahl der Tipper
+af908eb1 Asymmetrie rechts / links
+2d6993ff Gleichmäßigkeit des Rhythmus
+3d550f8b Genauigkeit
+f11b5de7 Tempo und Gleichmäßigkeit einer feinen, sich wiederholenden Bewegung spiegeln die motorische Steuerung wider. Über die Zeit verfolgt, zeigen sie, ob Ihre Bewegungen ihre Schnelligkeit behalten.
+a7b4dfbc Telefon flach
+f48b8845 Legen Sie das Telefon mit dem Bildschirm nach oben auf einen Tisch. Setzen Sie sich direkt davor.
+7aeb60b4 Ein einziger Finger
+91d1f00a Nur der Zeigefinger, das Handgelenk auf dem Tisch. Tippen Sie auf A, dann auf B, so schnell und genau wie möglich.
+c9503095 Zweimal 10 Sekunden
+8d76bc2d Zuerst die rechte Hand, dann die linke. Die Zeit läuft ab Ihrem ersten Tipper.
+8a2b8567 Die Bildschirmgröße verändert den Abstand zwischen den Zielen: Vergleichen Sie nur Messungen mit demselben Gerät.
+bc3bfc39 Das Ergebnis hängt von der Anstrengung und von der Übung mit dem Test ab.
+4fb2b465 Nur der Zeigefinger, das Handgelenk aufgelegt. Tippen Sie auf A, dann B, dann A… so schnell und genau wie möglich. Die Zeit läuft ab dem ersten Tipper.
+aa82cad3 Los geht’s
+1ee9fb95 Rechte Hand. Tippen Sie auf A, dann auf B, so schnell wie möglich.
+2aff684f Dieselbe Bewegung mit dem linken Zeigefinger.
+f345681d Wechseln Sie die Hand.
+# modules/tremor.js
+3ccfaa61 {0}: Sensorrate auf diesem Gerät zu niedrig.
+fb4b412d {0}: Aufnahme zu kurz.
+fd580cee {0}: Der Arm hat sich während der Messung bewegt. Beginnen Sie neu und halten Sie den Arm still.
+0aa3cf3f Tremor bei ausgestrecktem Arm · stärker betroffene Hand
+0648ebb4 Stärke der kleinen Erschütterungen der in die Luft gehaltenen Hand, vom Telefon gemessen. Jeder Mensch hat ein leichtes natürliches Zittern. Verfolgen Sie Ihren eigenen Trend: Ein deutlicher, anhaltender Anstieg sollte ärztlich besprochen werden.
+44fb9f6f Effektivwert der Amplitude zwischen 2 und 15 Hz.
+6d4159ab Hauptfrequenz, rechts
+3708e648 Anzahl der Schwingungen des Zitterns pro Sekunde, zwischen 3 und 12 Hz.
+bf66ce85 Hauptfrequenz, links
+d510b260 Gleiche Messung für die linke Hand.
+904d281e Sitzend, den Arm in Schulterhöhe vor sich ausgestreckt, das Telefon flach in der Handfläche, Bildschirm nach oben. Nicht festhalten.
+e23e7b06 Strecken Sie den Arm aus
+bb7cfa2c Halten Sie ihn still, ohne Anstrengung.
+27bebc4e Strecken Sie den Arm aus und halten Sie ihn still.
+a0706d73 Arm ausgestreckt, ruhig. Atmen Sie normal.
+a36e293b Legen Sie den Arm ab. Jetzt die linke Hand.
+b7e504e0 Zittern der Hände
+47cf9c87 Arm ausgestreckt, Telefon in der Hand, 20 Sekunden pro Hand.
+85f58c98 Stärke des Zitterns
+99ca31e1 Frequenz
+9d4a8d0c Rechts und links
+6da96ec1 Das Zittern der Hände schwankt mit Müdigkeit, Kaffee, Stress, manchen Medikamenten und manchmal einer Krankheit. Es immer gleich zu messen zeigt, ob es sich mit der Zeit verändert, statt sich auf den Eindruck zu verlassen.
+618327a6 Der Beschleunigungssensor ist ein anerkanntes Instrument, um Stärke und Frequenz eines Zitterns zu messen, und das Telefon wurde bei Parkinson-Patienten eingesetzt. Die KŌMØ-Version wurde in der Allgemeinbevölkerung nicht validiert; die natürliche Schwankung von Tag zu Tag ist groß.
+3340c632 Sitzend, Arm ausgestreckt
+bd6a504b Arm in Schulterhöhe vor sich ausgestreckt, Ellbogen nicht abgestützt. Das Telefon liegt flach in der Handfläche.
+aeedb32b 20 Sekunden pro Hand
+991b68fd Rechte Hand, dann linke Hand. Halten Sie den Arm still und atmen Sie normal.
+dcf9b0df Unter gleichen Bedingungen
+d27472c0 Gleiche Tageszeit, kein Kaffee und keine Anstrengung kurz davor: Das Zittern schwankt stark mit diesen Faktoren.
+913ee368 Der Beschleunigungssensor erfasst auch Armbewegungen und die Drehung des Telefons: Ein ermüdender Arm erhöht den Wert.
+8c5647ef Das Zittern schwankt stark von Stunde zu Stunde und von Tag zu Tag: Nur ein Trend über mehrere Messungen ist aussagekräftig.
+e314410d Diese Messung unterscheidet keine Arten von Zittern und stellt keine Diagnose.
+# modules/reaction.js
+a6c5a250 Mittlere Reaktionszeit (Median)
+b12add81 Zeit zwischen dem Erscheinen des Signals und Ihrer Berührung, in Tausendstelsekunden. Der mittlere Wert Ihrer Versuche wird übernommen. Je kürzer, desto schneller sind Sie. Der Bildschirm des Telefons fügt eine eigene Verzögerung hinzu: Vergleichen Sie sich auf demselben Gerät.
+7b6c9f11 Schwankung
+c3a87bb4 Standardabweichung der Reaktionszeiten. Eine gleichmäßige Antwort von Versuch zu Versuch spricht für stabile Aufmerksamkeit.
+ed1197f3 Gültige Versuche
+8f61b49a Versuche, die weder zu früh noch verpasst waren.
+cf6b9cef Zu frühe Antworten
+914fd2e3 Vor dem Signal berührt oder weniger als 0,1 s danach.
+42250577 Verpasste Antworten
+cacd9345 Keine Antwort innerhalb von 1,5 s.
+07e3d59a Weniger als {0} gültige Versuche: Wiederholen Sie den Test in Ruhe.
+9f976d54 Warten…
+0974d458 Zu früh
+d9b7856c Tippen!
+51f3f8ee Reaktionszeit
+975af83d Tippen Sie auf den Bildschirm, sobald die Scheibe die Farbe wechselt.
+335f6e4f Die einfache Reaktionszeit ist ein anerkannter Labortest. Am Telefon schwankt die Verzögerung von Bildschirm und Berührung je nach Gerät: Vergleichen Sie sich zuerst mit sich selbst, auf demselben Gerät.
+e28395e1 Die einfache Reaktionszeit misst die Verarbeitungsgeschwindigkeit: ein Signal wahrnehmen und darauf antworten. Ihre Gleichmäßigkeit von Versuch zu Versuch zählt so viel wie ihr Mittelwert.
+dde94e40 In Ruhe, 2 Minuten
+5613df2c Setzen Sie sich, das Telefon liegt auf einem Tisch. Schalten Sie Benachrichtigungen aus.
+d8c1c473 Immer derselbe Finger
+13fc4cfc Der Zeigefinger der dominanten Hand, nah am Bildschirm.
+1dcd451b Tippen Sie, sobald es orange wird
+6f777d71 3 Übungsversuche, dann 20 gemessene Versuche. Wenn Sie zu früh tippen, zählt der Versuch nicht.
+edaa20e6 Die Verzögerung von Anzeige und Berührung (oft mehrere Dutzend Millisekunden) kommt zum Ergebnis hinzu und hängt vom Gerät ab.
+d637816c Müdigkeit, Koffein und Tageszeit beeinflussen das Ergebnis.
+ccbc1f4e Tippen Sie, sobald die Scheibe orange wird
+fce09dc2 Halten Sie den Finger nah am Bildschirm. Zuerst 3 Versuche zum Üben.
+59610e18 Tippen Sie auf den Bildschirm, sobald die Scheibe orange wird.
+3b67a019 Bereit
+520501fc Antwortfeld
+e993c31e Übung {0} / {1}
+8f9abf46 Übung beendet
+82eeb84f Jetzt {0} gemessene Versuche, etwa eine Minute.
+2c35a9cc Versuch {0} / {1}
+# modules/choice-reaction.js
+40a3317b Wahlreaktionszeit
+7ae218df Zeit, um das richtige Feld zu erkennen und zu berühren, in Tausendstelsekunden (mittlerer Wert der richtigen Antworten). Sie ist länger als die einfache Reaktionszeit, weil man wählen muss. Vergleichen Sie sich auf demselben Telefon.
+5df9682c Feldfehler
+b0fa68e0 Falsches Feld berührt. Tempo auf Kosten von Fehlern ergibt kein besseres Ergebnis.
+27bf1957 Standardabweichung der richtigen Antworten: wie gleichmäßig Ihre Aufmerksamkeit ist.
+cdaa4cd7 Vor dem Kreuz berührt oder weniger als 0,15 s danach: Das ist Vorwegnahme, keine Reaktion.
+16e0b4c0 Keine Antwort innerhalb von 2 Sekunden.
+8e9b729e Weniger als {0} richtige und gültige Antworten: Wiederholen Sie den Test in Ruhe.
+a7198281 Tippen Sie auf das Feld, in dem das Kreuz erscheint
+7cfbdd3c So schnell wie möglich, ohne das Feld zu verwechseln. Halten Sie einen Finger jeder Hand nah am Bildschirm. Zuerst 4 Übungsversuche.
+bc28b97d Tippen Sie auf das Feld, in dem das Kreuz erscheint.
+696d0d0f Feld {0}
+108019ae Jetzt {0} gemessene Versuche, etwa anderthalb Minuten.
+3e08322b In einem der vier Felder erscheint ein Kreuz: Tippen Sie so schnell wie möglich darauf.
+850c3bd1 Fehler
+9ef82c09 Schnell und richtig zu wählen fordert Aufmerksamkeit und Verarbeitungsgeschwindigkeit. Dieser Test ergänzt die einfache Reaktionszeit: Der Unterschied zwischen beiden spiegelt die Entscheidungszeit wider.
+192714fb Die Reaktionszeit mit 4 Wahlmöglichkeiten ist ein anerkannter Labortest. Auf einem Touchscreen unterscheidet sich die Bewegung von einer Tastatur, und die Verzögerung hängt vom Gerät ab: Die KŌMØ-Version wurde nicht validiert.
+2753e41f In Ruhe, 3 Minuten
+b3b5c165 Sitzend, das Telefon auf einem Tisch oder in beiden Händen. Schalten Sie Benachrichtigungen aus.
+8261fd9a Vier Felder
+cf23cee0 In einem davon erscheint ein Kreuz. Tippen Sie so schnell wie möglich auf dieses Feld, ohne sich zu irren.
+22613dca Die Verzögerung von Bildschirm und Berührung kommt zum Ergebnis hinzu: Vergleichen Sie sich auf demselben Gerät.
+c4a1083a Müdigkeit, Tageszeit und Übung mit dem Test beeinflussen das Ergebnis.
+# modules/spatial-span.js
+52c0b772 Keine Sequenz aufgezeichnet.
+087266e0 Räumliche Merkspanne
+b3507089 Quadrate
+ea3df98e Die längste Folge von Quadraten, die Sie sich gemerkt und in der richtigen Reihenfolge wiedergegeben haben. Je länger sie ist, desto leistungsfähiger ist Ihr visuell-räumliches Arbeitsgedächtnis.
+4609e537 Gesamtpunktzahl
+e14e025e Spanne multipliziert mit der Anzahl richtiger Folgen: feiner als die Spanne allein.
+9153f005 Richtige Folgen
+863715af Zwei Folgen pro Länge; der Test endet, wenn beide verfehlt werden.
+da7fe79a Quadrat {0}
+b542c9b9 Schauen Sie…
+6e6f8c2e Sie sind dran: Tippen Sie die Quadrate in derselben Reihenfolge an
+bcacc9b5 Merken Sie sich die Reihenfolge der Quadrate
+d263aae4 Quadrate leuchten nacheinander auf. Tippen Sie sie danach in derselben Reihenfolge an. Ein Übungsversuch zum Start.
+f0984be0 Merken Sie sich die Reihenfolge der aufleuchtenden Quadrate.
+f8907014 Übungsversuch
+34eadc55 Die Folgen werden mit jeder Stufe um ein Quadrat länger. Der Test endet, wenn zwei Folgen gleicher Länge verfehlt werden.
+1c2c315c Folge von {0} Quadraten
+b9b7f72a Räumliches Gedächtnis
+4c30de27 Quadrate leuchten auf: Tippen Sie sie danach in derselben Reihenfolge an.
+117a09e9 Sich eine Folge von Positionen einige Sekunden lang zu merken, fordert das Arbeitsgedächtnis, das im Alltag hilft, sich zu orientieren oder einer Anweisung zu folgen. Es lässt sich unter gleichen Bedingungen gut über die Zeit verfolgen.
+74a8fb99 Der Corsi-Block-Test ist ein anerkannter neuropsychologischer Test mit standardisiertem Ablauf. Hier sind die Touch-Version und die Anordnung der Quadrate KŌMØ-eigen: Veröffentlichte Normen gelten nicht direkt.
+26602486 In Ruhe, 4 Minuten
+03986ace Ohne Ablenkung oder Benachrichtigungen. Halten Sie das Telefon vor sich.
+d87f3f7a Schauen, dann wiederholen
+f3643acf Die Quadrate leuchten nacheinander auf. Wenn Sie dran sind, tippen Sie sie in derselben Reihenfolge an.
+96289fa2 Touch-Version und Anordnung der Quadrate weichen vom Originaltest ab: Vergleichen Sie sich mit Ihren eigenen Ergebnissen.
+80e7627a Es gibt einen Lerneffekt: Die ersten Wiederholungen können sich ohne echte Veränderung verbessern.
+8ac9895c Müdigkeit und momentane Aufmerksamkeit beeinflussen das Ergebnis.
+# modules/voice-mpt.js
+ee1cd323 Nur {0} von {1} Versuchen gültig: Das veröffentlichte Ergebnis ist ein Mittelwert aus 3 Versuchen.
+0a007b35 Nur {0} von {1} Versuchen gültig: Das veröffentlichte Ergebnis ist ein Mittelwert aus 3 Versuchen.
+46e54563 Raum zu laut, um das Ende des Tons richtig zu erkennen.
+0d555ab3 Maximale Phonationszeit
+b614cea5 Wie lange Sie den Ton „a“ mit einem einzigen Atemzug halten, gemittelt über 3 Versuche. Bei gesunden Erwachsenen von 65 bis 90 Jahren liegt der veröffentlichte Mittelwert bei etwa 23 s für Männer und 21 s für Frauen, mit großen Unterschieden zwischen Personen. Vergleichen Sie sich vor allem mit sich selbst.
+26359285 Bester Versuch
+965b8b3b Der längste der 3 Versuche.
+8e83b89e Unterschied zwischen den Versuchen
+fe9fb886 Unterschied zwischen dem längsten und dem kürzesten. Ein großer Unterschied macht den Mittelwert weniger zuverlässig: Vielleicht wurde ein Versuch verfehlt.
+07026404 Ein Versuch zählt, wenn der Ton mindestens {0} Sekunde gehalten wurde.
+3c18f293 Setzen Sie sich aufrecht hin
+b77edd2f Versuch {0} von {1}
+1f13c65e Auf das Signal: Atmen Sie tief ein und halten Sie dann „aaa“ so lange wie möglich, in normaler Lautstärke.
+9c19581c Atmen Sie auf das Signal hin tief ein und halten Sie dann den Ton a so lange wie möglich.
+91f1e430 Versuch {0}.
+8de649ac Aaa…
+a9c2ab3c Los: „aaaaa“
+97012e19 Halten… weiter… bis der Atem zu Ende ist
+5ee8e1cb Drei Versuche, eine Minute Pause dazwischen
+20b98e6e Das Telefon vor Ihnen, Mikrofon zu Ihnen gerichtet, etwa 30 cm entfernt. Ruhiger Raum, Tür geschlossen.
+908132da Mikrofon einschalten
+8498421a Kein Zugriff auf das Mikrofon: {0}. Erlauben Sie das Mikrofon in den Browsereinstellungen.
+85fb44ba Tippen, um das Mikrofon einzuschalten
+e1c94907 Einschalten
+8817186e Kein Ton gehört
+c0752219 Halten Sie das Telefon näher und sprechen Sie in normaler Lautstärke. Wir wiederholen diesen Versuch.
+a62f8a37 Neu beginnen
+e2d5e087 Versuch {0} aufgezeichnet. Holen Sie Luft: eine Minute Pause.
+829b931a Pause starten
+c814ce37 Pause
+a265aa31 Atmen Sie normal. Der nächste Versuch beginnt, wenn der Kreis abgelaufen ist.
+d881d49f Phonationszeit
+1d106788 Den Ton „a“ so lange wie möglich halten, dreimal.
+b87b5637 Mittlere Dauer
+23a5bb96 Einen Ton lange zu halten erfordert Atem und einen guten Schluss der Stimmlippen. Es ist ein einfaches Maß für die Atem- und Stimmreserve, das sich gut über die Zeit verfolgen lässt.
+5fb4bb53 Die maximale Phonationszeit ist eine Routineuntersuchung in der Phoniatrie, mit einem Protokoll und veröffentlichten Werten bei älteren Erwachsenen, mit der Stoppuhr gemessen. Die automatische Erkennung von Beginn und Ende des Tons durch das Telefonmikrofon wurde nicht validiert.
+18b4875e Bleiben Sie sitzen: Einen Ton sehr lange zu halten kann schwindlig machen.
+060b88b9 Brechen Sie bei Schwindel, Husten oder Beschwerden in der Brust ab.
+0f251574 Tief einatmen, dann „aaa“
+c1035014 Halten Sie den Ton so lange wie möglich, in Gesprächslautstärke, ohne die Stimme zu forcieren.
+db5c9956 Sitzend, aufrecht
+3c1fff3d Das Telefon etwa 30 cm vor Ihnen, Mikrofon zu Ihnen gerichtet.
+f44bb1d0 In einem ruhigen Raum
+d96fd64d Das Mikrofon unterscheidet Ihre Stimme vom Raumgeräusch. Kein Fernseher, keine Gespräche in der Nähe.
+1fa64bc6 Das Mikrofon erkennt das Ende des Tons an Lautstärke und Gleichmäßigkeit: Ein sehr leiser oder sehr behauchter Ton am Ende eines Versuchs kann etwas zu früh abgeschnitten werden.
+99fd0b47 Das Ergebnis hängt stark von Anstrengung und Motivation ab: Führen Sie jeden Versuch bis zum Ende des Atems.
+1917e7ca Die veröffentlichten Werte wurden mit der Stoppuhr bei Erwachsenen ab 65 Jahren gemessen, mit großen Unterschieden zwischen Personen: Sie dienen als Anhaltspunkt, nicht als Norm.
+d15d9c55 Diese Messung ersetzt weder eine Spirometrie noch eine Stimmuntersuchung durch eine Fachperson.
+# modules/waist-height.js
+11e775ae Die Richtwerte und die Messmethode stammen von NICE (2025). Sie messen selbst mit einem Maßband und geben den Wert von Hand ein: Die Genauigkeit hängt davon ab, wie das Maßband anliegt und wie Sie ablesen. Das Telefon selbst misst nichts.
+d56f1795 hohe zentrale Adipositas
+437c65bd einem noch weiter erhöhten Gesundheitsrisiko
+aabe6d1a erhöhte zentrale Adipositas
+e3d4138d einem erhöhten Gesundheitsrisiko
+c492d6f9 gesunde zentrale Fettverteilung
+88471816 keinem erhöhten Gesundheitsrisiko
+f5d496eb Körpergröße außerhalb des erwarteten Bereichs ({0} bis {1} cm).
+ff28e320 Taillenumfang außerhalb des erwarteten Bereichs ({0} bis {1} cm).
+6dbe3c7d Die beiden Messungen des Taillenumfangs weichen um mehr als {0} cm ab: Messen Sie erneut.
+a2fe206f Bei {0} liegen Sie im Bereich „{1}“, den das NICE mit {2} verbindet.
+431bed5f Bei {0} liegen Sie unter 0,4, unterhalb der NICE-Schwellen.
+5c15eaff Taille / Größe
+0310eba6 Ihr Taillenumfang geteilt durch Ihre Körpergröße. Er spiegelt das Fett um den Bauch wider, einen Hinweis, den das Gewicht allein nicht gibt. Empfehlung des NICE: den Taillenumfang unter der Hälfte der Körpergröße halten (unter 0,5). {0}
+7c960f47 Taillenumfang
+1d9620d3 Mittelwert Ihrer beiden Messungen, auf halber Höhe zwischen dem unteren Rippenrand und dem oberen Hüftrand.
+12a89788 Körpergröße
+6db9a740 Größe im Stehen, ohne Schuhe.
+8c004610 Unterschied zwischen beiden Messungen
+10b78625 Ab {0} cm wird die Messung nicht übernommen.
+9a9c88aa Bestätigen
+114c1e58 Geben Sie einen Wert zwischen {0} und {1} cm ein.
+bd4ede80 Ihre Körpergröße
+29a1f58d Im Stehen, ohne Schuhe. Wenn Sie sie länger nicht gemessen haben, messen Sie sie an einer Wand.
+d91ab22a Finden Sie die richtige Höhe
+1f8d7c65 Ertasten Sie den unteren Rippenrand und den oberen Hüftrand. Das Maßband liegt auf halber Höhe dazwischen, waagerecht, auf der Haut, ohne einzuschnüren.
+9e0867ca Atmen Sie normal aus
+8e54f05a Entspannen Sie den Bauch, atmen Sie ohne Druck aus und lesen Sie den Wert am Ende der Ausatmung ab.
+a76630db Ich habe meinen Wert
+cf5f1ef6 Taillenumfang, 1. Messung
+27046a3d Auf einen halben Zentimeter genau.
+9d97c995 Eine zweite Messung
+cdc70d59 Nehmen Sie das Maßband ab, legen Sie es auf derselben Höhe wieder an und messen Sie erneut, wieder am Ende der Ausatmung.
+dcd509f1 Taillenumfang, 2. Messung
+4d509c6f Ohne auf die erste zu schauen.
+f2f6ebd3 Die beiden Messungen weichen zu stark ab
+2ba29c6c {0} cm Unterschied. Prüfen Sie, ob das Maßband waagerecht und auf derselben Höhe liegt, und beginnen Sie neu.
+9c19a83b Trotzdem ansehen
+46a2a926 Ein Maßband, zwei geführte Messungen, ein klarer Anhaltspunkt.
+0cd7ef93 Maßband
+9e34b6cf Eingabe
+fab19727 Taille-zu-Größe-Verhältnis
+9834fc7c Fett um den Bauch ist mit einem höheren Risiko für Typ-2-Diabetes und Herz-Kreislauf-Erkrankungen verbunden, auch wenn das Gewicht normal wirkt. Das Taille-zu-Größe-Verhältnis ist einfach, kostenlos und wird vom NICE im Vereinigten Königreich ergänzend zum BMI empfohlen.
+530c28ba Ein flexibles Maßband
+1b0a7ca9 Ein Schneidermaßband genügt. Im Stehen, Bauch frei, wenn möglich vor einem Spiegel.
+1ca020d1 Auf halber Höhe zwischen Rippen und Hüften
+841001fd Das Maßband liegt auf halber Höhe zwischen unterem Rippenrand und oberem Hüftrand, waagerecht, ohne einzuschnüren.
+81ccd4c4 Nach einer normalen Ausatmung
+12672d1b Lesen Sie den Wert am Ende der Ausatmung ab, mit entspanntem Bauch. Zwei Messungen, um Fehler zu begrenzen.
+8c108d07 Die NICE-Schwellen gelten für Erwachsene mit einem BMI unter 35; darüber gelten sie nicht.
+35e9bfaa Ein Fehler beim Anlegen oder Ablesen des Maßbands von ein bis zwei Zentimetern verändert das Verhältnis um etwa 0,01.
+768aae53 Das Verhältnis misst Fett nicht direkt: Es unterscheidet weder Fett von Muskeln noch tiefes Bauchfett von Unterhautfett.
+ce7ca1cd Dies ist keine Diagnose. Sprechen Sie mit Ihrer Ärztin oder Ihrem Arzt über Ihr Ergebnis, wenn Sie in einem Risikobereich liegen.

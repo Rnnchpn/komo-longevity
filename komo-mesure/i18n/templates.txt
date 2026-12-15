@@ -1,0 +1,71 @@
+# Gabarits français (généré par i18n/build.mjs, ne pas modifier à la main) : clé gabarit
+ba3b7b2f {0} test
+87a331d4 {0} tests
+63b88b6f {0} fait
+1782fd14 {0} faits
+92475706 Prochain test conseillé · {0}
+e363f8ec Premier test conseillé · {0}
+8432649e Domaine {0}
+8f3b0909 Les tests · {0}
+6ebba484 Accord donné le {0}.
+725b3dd0 Niveau de preuve {0} : pourquoi ?
+4f2afbc5 Le test s’est interrompu : {0}
+eb5af338 Glissez : à gauche aujourd’hui, à droite le {0}.
+26679e4a depuis le {0}
+b8644fca protocole {0}
+15ade756 {0} mesure retenue
+377a1830 {0} mesures retenues
+37635aaf Au moins {0} caractères
+120199a5 Encore {0} caractères
+16ef335e Rattacher {0} mesure à mon compte
+ab609715 Rattacher {0} mesures à mon compte
+71b9a3c7 {0} mesure rattachée à votre compte.
+f9a1861b {0} mesures rattachées à votre compte.
+77a57cd1 {0} mesure a été faite sans compte sur ce téléphone.
+aede6b03 {0} mesures ont été faites sans compte sur ce téléphone.
+20661761 Renvoyer l’e-mail ({0} s)
+7a4d0e7e Choisissez un mot de passe d’au moins {0} caractères.
+de1b9db3 Niveau de preuve inconnu : {0}
+92f76ade Caméra trop lente ({0} images/s).
+bc6a761d Teint (ITA°) · {0}
+b4ed7328 Caméra inaccessible : {0}. Autorisez la caméra dans les réglages du navigateur.
+f59fd2b1 {0} : les plus grands E n’ont pas été reconnus. Vérifiez la distance et vos lunettes ; si cela persiste, consultez.
+b6f474df Soit {0}/10 en équivalent décimal. {1}
+e7ed7341 Vous distinguez encore un E à {0} % de contraste. Plus le chiffre est haut, mieux vous voyez les formes pâles. Sur la planche papier de référence, seul un écart d’au moins 0,30 est considéré comme un vrai changement.
+cfb687fd Limite de cet écran atteinte ({0} log CS) : résultat plafonné.
+d45b02fe Un écran 8 bits ne descend pas sous un certain contraste (environ {0} log CS avec un réglage d’écran standard) : au-delà, le résultat est plafonné.
+6de25dbf Calibrage enregistré le {0} pour cet écran.
+5c5dd99c {0} mm · {1} px/mm
+4e1dfaa2 Il pointait {0}
+1942f984 Seulement {0} mouvements détectés sur 9 attendus.
+7c62b0e3 {0} Bras croisés, téléphone à plat contre la poitrine, regard droit devant.
+2a9fcd24 {0} : touchez la première cible pour commencer
+6f8591fa {0} : alternez A, B, A, B…
+3ccfaa61 {0} : fréquence du capteur trop basse sur cet appareil.
+fb4b412d {0} : enregistrement trop court.
+fd580cee {0} : le bras a bougé pendant la mesure. Recommencez en gardant le bras immobile.
+07e3d59a Moins de {0} essais valides : refaites le test au calme.
+e993c31e Entraînement {0} / {1}
+82eeb84f Maintenant {0} essais mesurés, environ une minute.
+2c35a9cc Essai {0} / {1}
+8e9b729e Moins de {0} réponses justes et valides : refaites le test au calme.
+696d0d0f Case {0}
+108019ae Maintenant {0} essais mesurés, environ une minute et demie.
+da7fe79a Carré {0}
+1c2c315c Suite de {0} carrés
+ee1cd323 Seulement {0} essais valides sur {1} : le résultat publié est une moyenne de 3 essais.
+0a007b35 Seulement {0} essai valide sur {1} : le résultat publié est une moyenne de 3 essais.
+07026404 Un essai compte si le son a été tenu au moins {0} seconde.
+b77edd2f Essai {0} sur {1}
+91f1e430 Essai {0}.
+8498421a Microphone inaccessible : {0}. Autorisez le micro dans les réglages du navigateur.
+e2d5e087 Essai {0} enregistré. Reprenez votre souffle : une minute de repos.
+f5d496eb Taille hors de la plage attendue ({0} à {1} cm).
+ff28e320 Tour de taille hors de la plage attendue ({0} à {1} cm).
+6dbe3c7d Les deux mesures du tour de taille diffèrent de plus de {0} cm : refaites la mesure.
+a2fe206f À {0}, vous êtes dans la zone « {1} », que NICE associe à {2}.
+431bed5f À {0}, vous êtes sous 0,4, en dessous des repères NICE.
+0310eba6 Votre tour de taille divisé par votre taille. Il reflète la graisse accumulée autour du ventre, un repère que le poids seul ne donne pas. Repère de NICE : garder un tour de taille inférieur à la moitié de sa taille (moins de 0,5).{0}
+10b78625 Au-delà de {0} cm, la mesure n’est pas retenue.
+114c1e58 Entrez une valeur entre {0} et {1} cm.
+2ba29c6c {0} cm d’écart. Vérifiez que le mètre est bien horizontal et au même niveau, puis recommencez.
