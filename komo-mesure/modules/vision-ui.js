@@ -2,11 +2,12 @@
 
 import { CARD_MM, eSvg, loadCalibration, saveCalibration } from '../engine/optotype.js';
 import { liveStep } from '../engine/ui.js';
+import { locale } from '../engine/i18n.js';
 
 export { liveStep };
 
 const TOWARD = { right: 'vers la droite', left: 'vers la gauche', up: 'vers le haut', down: 'vers le bas' };
-const fmtDate = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+const fmtDate = (iso) => new Date(iso).toLocaleDateString(locale(), { day: 'numeric', month: 'long' });
 
 // Calibrage : la carte posée debout contre l'écran, on fait coïncider sa largeur (petit côté, 53,98 mm).
 export async function calibrate(ctx, { force = false } = {}) {

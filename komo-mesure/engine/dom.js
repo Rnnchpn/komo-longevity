@@ -39,7 +39,11 @@ export function choose(container, options, onPick = null) {
   });
 }
 
-export function formatNumber(value, digits = 0, locale = 'fr-FR') {
+// Les nombres suivent la langue choisie (virgule ou point décimal).
+let numberLocale = 'fr-FR';
+export function setNumberLocale(locale) { numberLocale = locale || 'fr-FR'; }
+
+export function formatNumber(value, digits = 0, locale = numberLocale) {
   if (!Number.isFinite(value)) return '—';
   return value.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }

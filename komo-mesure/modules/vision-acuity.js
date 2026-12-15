@@ -4,15 +4,16 @@
 
 import { ACUITY, createAcuityTest, heightMm, floorLevel, decimalFromLogMAR } from '../engine/optotype.js';
 import { calibrate, chartUI, liveStep, practice } from './vision-ui.js';
+import { formatNumber } from '../engine/dom.js';
 
 const round = (x, d) => Math.round(x * 10 ** d) / 10 ** d;
-const fr = (x, d = 1) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fr = (x, d = 1) => formatNumber(x, d);
 const tenth = (logMAR) => round(10 * decimalFromLogMAR(logMAR), 1);
 
 export function analyzeAcuity({ right, left }) {
   const flags = [];
-  for (const [eye, r] of [['droit', right], ['gauche', left]]) {
-    if (r.ceilingFailed) flags.push(`Œil ${eye} : les plus grands E n’ont pas été reconnus. Vérifiez la distance et vos lunettes ; si cela persiste, consultez.`);
+  for (const [eye, r] of [['Œil droit', right], ['Œil gauche', left]]) {
+    if (r.ceilingFailed) flags.push(`${eye} : les plus grands E n’ont pas été reconnus. Vérifiez la distance et vos lunettes ; si cela persiste, consultez.`);
   }
   const best = Math.min(right.logMAR, left.logMAR);
   const gap = Math.abs(right.logMAR - left.logMAR);

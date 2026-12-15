@@ -27,7 +27,10 @@ import { resampleMotion, swayRms } from '../engine/motion.js';
 import { levelDb, periodicity } from '../engine/audio.js';
 import { phonation, noiseFloor, analyzeMpt } from '../modules/voice-mpt.js';
 import { analyzeWaist, band } from '../modules/waist-height.js';
-import { createAccount, AUTH, errorMessage } from '../engine/account.js';
+import { createAccount, AUTH, errorMessage, signupData, parseAuthRedirect } from '../engine/account.js';
+import { LANGS, keyOf, normalize, pickLang, parseCatalog, parseTemplates, createTranslator, plural, fmt } from '../engine/i18n.js';
+import { extractAll, extractFrom, isCitation } from '../i18n/extract.mjs';
+import { readFileSync } from 'node:fs';
 import { createUsage, cleanMeta, USAGE } from '../engine/usage.js';
 
 // Signal synthétique : téléphone immobile (gravité sur z), avec des salves de mouvement vertical.
@@ -619,6 +622,111 @@ test('compte : création avec confirmation par e-mail et messages clairs', async
   assert.equal(errorMessage(null, 0), 'Pas de connexion internet. Réessayez.');
   const offline = createAccount({ storage: memStorage(), fetchImpl: async () => { throw new Error('offline'); } });
   assert.equal((await offline.signIn('a@b.fr', 'x')).error, 'Pas de connexion internet. Réessayez.');
+});
+
+test('compte : inscription alignée sur PULSE, adresse déjà inscrite, renvoi du lien et retour connecté', async () => {
+  // Mêmes données que l'inscription patient de PULSE (profil, rôle), plus la source pour KŌMØ Command.
+  assert.deepEqual(signupData({ firstName: ' Ana ', lastName: 'Ruiz ', lang: 'es' }), {
+    first_name: 'Ana', last_name: 'Ruiz', full_name: 'Ana Ruiz', locale: 'es-ES',
+    komo_account_type: 'patient', komo_onboarding_target: 'home', source: 'komo-mesure',
+  });
+  assert.equal(signupData({ lang: 'xx' }).locale, 'fr-FR');
+  // Avec la confirmation par e-mail, une adresse déjà inscrite revient sans erreur mais sans identité.
+  const known = createAccount({ storage: memStorage(), fetchImpl: fakeAuth({ signup: () => [200, { id: 'u3', email: 'u3@ex.fr', identities: [] }] }).fetchImpl });
+  const dup = await known.signUp('u3@ex.fr', 'motdepasse1', { firstName: 'A', lastName: 'B' });
+  assert.equal(dup.ok, false);
+  assert.equal(dup.exists, true);
+  const taken = createAccount({ storage: memStorage(), fetchImpl: fakeAuth({ signup: () => [422, { error_code: 'user_already_exists' }] }).fetchImpl });
+  assert.equal((await taken.signUp('u3@ex.fr', 'motdepasse1')).exists, true);
+  // Adresse pas encore confirmée : le code est rendu pour proposer un nouveau lien.
+  const { calls, fetchImpl } = fakeAuth({
+    'token?grant_type=password': () => [400, { error_code: 'email_not_confirmed' }],
+    resend: () => [200, {}],
+    user: ({ init }) => (init.headers.Authorization === 'Bearer jeton' ? [200, { id: 'u4', email: 'u4@ex.fr' }] : [401, {}]),
+  });
+  const storage = memStorage();
+  const acc = createAccount({ storage, fetchImpl, now: () => 2_000_000 });
+  const pending = await acc.signIn('u4@ex.fr', 'motdepasse1');
+  assert.equal(pending.code, 'email_not_confirmed');
+  assert.equal((await acc.resendConfirmation('u4@ex.fr')).ok, true);
+  const resend = calls.find((c) => c.path.startsWith('resend'));
+  assert.deepEqual(resend.body, { type: 'signup', email: 'u4@ex.fr' });
+  assert.ok(resend.path.includes(encodeURIComponent(AUTH.redirect)));
+  // Le lien de confirmation ramène dans Mesure avec les jetons dans l'adresse : la session est enregistrée comme PULSE.
+  assert.equal(parseAuthRedirect('#/history'), null);
+  assert.deepEqual(parseAuthRedirect('#error=access_denied&error_code=otp_expired&error_description=x'), { error: 'otp_expired', description: 'x' });
+  const tokens = parseAuthRedirect('#access_token=jeton&refresh_token=r4&expires_in=3600&token_type=bearer&type=signup');
+  const done = await acc.completeRedirect(tokens);
+  assert.deepEqual(done, { ok: true, type: 'signup', user: { id: 'u4', email: 'u4@ex.fr' } });
+  const stored = JSON.parse(storage.getItem(AUTH.storageKey));
+  assert.equal(stored.refresh_token, 'r4');
+  assert.equal(stored.expires_at, 2000 + 3600);
+  assert.equal(stored.type, undefined);
+  assert.equal(errorMessage({ error_code: 'otp_expired' }, 400), 'Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.');
+});
+
+test('langues : choix de la langue, gabarits, pluriels et espaces conservés', () => {
+  assert.deepEqual(LANGS.map((l) => l.code), ['fr', 'en', 'es', 'it', 'de']);
+  assert.deepEqual(pickLang({ search: '?lang=de', stored: 'en', languages: ['fr-FR'] }), { code: 'de', remember: true });
+  assert.deepEqual(pickLang({ stored: 'it', languages: ['fr-FR'] }), { code: 'it', remember: false });
+  assert.equal(pickLang({ languages: ['pt-BR', 'es-ES'] }).code, 'es');
+  assert.equal(pickLang({ languages: ['ja-JP'] }).code, 'en');
+  assert.equal(pickLang({ search: '?lang=xx', languages: [] }).code, 'fr');
+  assert.equal(keyOf('  Bonjour   tout le monde '), keyOf('Bonjour tout le monde'));
+  assert.equal(normalize(' a \n b '), 'a b');
+  const catalog = parseCatalog([
+    '# commentaire',
+    `${keyOf('Main droite')} Right hand`,
+    `${keyOf('{0} : enregistrement trop court.')} {0}: recording too short.`,
+    `${keyOf('{0} mesures retenues')} {0} valid measurements`,
+    `${keyOf('Ligne un')} Line one\\nline two`,
+  ].join('\n'));
+  const templates = parseTemplates([
+    `${keyOf('{0} : enregistrement trop court.')} {0} : enregistrement trop court.`,
+    `${keyOf('{0} mesures retenues')} {0} mesures retenues`,
+  ].join('\n'));
+  const t = createTranslator(catalog, templates);
+  assert.equal(t('Main droite : enregistrement trop court.'), 'Right hand: recording too short.');
+  assert.equal(t(plural(3, '{0} mesure retenue', '{0} mesures retenues')), '3 valid measurements');
+  assert.equal(t(' Main droite '), ' Right hand ');
+  assert.equal(t('Ligne un'), 'Line one\nline two');
+  assert.equal(t('72'), '72');
+  assert.equal(t('Texte inconnu'), 'Texte inconnu');
+  assert.equal(t('Main droite · 2 / 2'), 'Right hand · 2 / 2');
+  assert.equal(t('Texte inconnu · 3'), 'Texte inconnu · 3');
+  assert.equal(t('4 Main droite'), '4 Right hand');
+  assert.equal(t('+0,5 Main droite'), '+0,5 Right hand');
+  assert.equal(t('4 unités'), '4 unités');
+  assert.equal(fmt('Essai {0} / {1}', 2, 20), 'Essai 2 / 20');
+  // Une référence scientifique se cite telle quelle ; une phrase qui cite une année se traduit.
+  assert.equal(isCitation('Wang W., den Brinker A.C. & de Haan G. (2017). Algorithmic Principles.'), true);
+  assert.equal(isCitation('NICE (2025). Overweight and obesity management.'), true);
+  assert.equal(isCitation('Les repères sont ceux de NICE (2025). La mesure est faite par vous-même.'), false);
+});
+
+test('langues : chaque texte de l’app est traduit en anglais, espagnol, italien et allemand', async () => {
+  const all = await extractAll();
+  assert.ok(all.length > 900, `${all.length} textes relevés`);
+  const ids = new Set(all.map((s) => s.id));
+  assert.equal(ids.size, all.length, 'deux textes différents ont la même clé');
+  // Le relevé distingue le texte du code : classes CSS, chemins, références et balises ne sont pas traduits.
+  const sample = extractFrom(`h('p', { class: 'muted small' }, 'Bonjour', h('a', { href: '#/consent' }, 'Confidentialité'));
+    label(1, 2, 'tour de taille', 'acc'); const u = \`\${n} essais\`; const css = 'translate(4px, 2px)';
+    const ref = 'Doe J. (2001). A title. Journal, 1, 2.';`, new Set(['muted', 'small', 'acc']));
+  assert.deepEqual(sample.map((s) => s.text), ['Bonjour', 'Confidentialité', 'tour de taille', '{0} essais']);
+  const templates = parseCatalog(readFileSync(new URL('../i18n/templates.txt', import.meta.url), 'utf8'));
+  assert.deepEqual([...templates.keys()].sort(), all.filter((s) => s.template).map((s) => s.id).sort(), 'templates.txt à régénérer : node komo-mesure/i18n/build.mjs');
+  for (const { code } of LANGS.filter((l) => l.code !== 'fr')) {
+    const cat = parseCatalog(readFileSync(new URL(`../i18n/${code}.txt`, import.meta.url), 'utf8'));
+    const missing = all.filter((s) => !cat.has(s.id));
+    assert.deepEqual(missing.map((s) => `${s.id} ${s.text}`), [], `${code} : textes sans traduction`);
+    assert.deepEqual([...cat.keys()].filter((id) => !ids.has(id)), [], `${code} : clés qui ne correspondent plus à aucun texte`);
+    for (const s of all.filter((x) => x.template)) {
+      const want = (s.text.match(/\{\d+\}/g) || []).sort().join();
+      const got = (cat.get(s.id).match(/\{\d+\}/g) || []).sort().join();
+      assert.equal(got, want, `${code} ${s.id} : trous du gabarit`);
+    }
+  }
 });
 
 test('historique : chaque compte ne voit que ses mesures, rattachement des mesures sans compte', () => {

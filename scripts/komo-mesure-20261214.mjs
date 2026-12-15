@@ -17,6 +17,10 @@ await mkdir(out, { recursive: true });
 for (const entry of ['index.html', 'app.js', 'styles.css', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'engine', 'modules']) {
   await cp(join(src, entry), join(out, entry), { recursive: true });
 }
+// Langues (15/12/2026) : seuls les catalogues servis partent en ligne, pas les outils d'extraction.
+const LANG_FILES = ['en.txt', 'es.txt', 'it.txt', 'de.txt', 'templates.txt'];
+await mkdir(join(out, 'i18n'), { recursive: true });
+for (const f of LANG_FILES) await cp(join(src, 'i18n', f), join(out, 'i18n', f));
 
 const html = await readFile(join(out, 'index.html'), 'utf8');
 for (const required of ['./app.js', './styles.css', './manifest.webmanifest', 'noindex']) {
@@ -24,7 +28,7 @@ for (const required of ['./app.js', './styles.css', './manifest.webmanifest', 'n
 }
 const modules = await readdir(join(out, 'modules'));
 const engine = await readdir(join(out, 'engine'));
-for (const e of ['contract.js', 'ui.js', 'audio.js', 'account.js', 'usage.js', 'scenes.js', 'motion.js', 'ppg.js', 'image.js', 'optotype.js']) {
+for (const e of ['contract.js', 'ui.js', 'audio.js', 'account.js', 'usage.js', 'scenes.js', 'motion.js', 'ppg.js', 'image.js', 'optotype.js', 'i18n.js', 'dom.js']) {
   if (!engine.includes(e)) throw new Error(`[komo-mesure] moteur manquant : ${e}`);
 }
 for (const m of [
@@ -33,6 +37,10 @@ for (const m of [
   'reaction.js', 'choice-reaction.js', 'spatial-span.js', 'voice-mpt.js', 'waist-height.js',
 ]) {
   if (!modules.includes(m)) throw new Error(`[komo-mesure] module manquant : ${m}`);
+}
+const langs = await readdir(join(out, 'i18n'));
+for (const f of LANG_FILES) {
+  if (!langs.includes(f)) throw new Error(`[komo-mesure] langue manquante : ${f}`);
 }
 const pulseApp = await readFile(join(root, 'site', 'pulse-v14', 'app.js'), 'utf8');
 if (!pulseApp.includes('./mesure/')) throw new Error('[komo-mesure] lien PULSE → ./mesure/ absent');

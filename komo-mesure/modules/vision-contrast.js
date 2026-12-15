@@ -5,8 +5,9 @@
 
 import { CONTRAST, contrastLevels, createContrastTest, heightForDegrees, loadCalibration } from '../engine/optotype.js';
 import { chartUI, liveStep, practice } from './vision-ui.js';
+import { formatNumber } from '../engine/dom.js';
 
-const fr = (x, d = 2) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fr = (x, d = 2) => formatNumber(x, d);
 
 export function analyzeContrast(res) {
   const flags = [];

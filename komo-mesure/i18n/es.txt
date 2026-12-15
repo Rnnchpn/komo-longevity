@@ -1,0 +1,993 @@
+# KŌMØ Mesure · Español (es-ES). Una línea por texto: clave traducción. Las claves vienen del texto francés (i18n/build.mjs).
+7ada9bc2 Atrás
+1cd04668 Historial
+94d57feb Mi cuenta
+ee53efe0 Iniciar sesión
+dd32e598 Evidencia
+1193fdff Idioma
+3217a540 Cómo funciona
+473150d5 Elige un ámbito
+faca5ffc Movimiento, corazón, visión, equilibrio… Cada prueba dura unos minutos y se explica con imágenes.
+5c9b45cd El teléfono mide
+d9157e2f Cámara, micrófono, pantalla táctil, acelerómetro: cronometra, cuenta y registra por ti.
+6be5fcfd Compárate contigo mismo
+6f1cf3cf Repite la prueba dentro de unas semanas: KŌMØ muestra la diferencia con tu última medición.
+b0137c45 Los 15 ámbitos
+ba3b7b2f {0} prueba
+87a331d4 {0} pruebas
+30700c29 Próximamente
+63b88b6f {0} hecha
+1782fd14 {0} hechas
+ca7f3f73 Nuestros compromisos
+c38c26b5 El nivel de evidencia, siempre visible
+37f5f31b Cada prueba indica, de la A a la E, lo que la ciencia permite afirmar.
+e343bc29 Tus resultados se quedan en este teléfono
+cecfa3fe Resultados, fotos y señales de los sensores no salen del dispositivo.
+d3967671 Ni nota global, ni «edad biológica»
+654b0e69 Te comparas contigo mismo, prueba a prueba.
+10e9207d No es un diagnóstico
+60a8c282 KŌMØ Mesure sigue funciones del cuerpo. Ante cualquier duda, consulta a un profesional sanitario.
+cf73e53f KŌMØ Mesure · con PULSE
+e30e2a6c Tu trayectoria continúa.
+3220d1e0 Tu cuerpo, medido en casa.
+b017241a En naranja, los ámbitos medidos en los últimos 30 días. Toca un segmento para abrirlo o continúa con la prueba recomendada.
+8e967df2 Entre dos chequeos en un centro KŌMØ, sigue tú mismo tu cuerpo: pruebas guiadas de pocos minutos, con los sensores de tu teléfono.
+f371e70f Los 15 ámbitos KŌMØ. Toca un segmento para abrirlo.
+5aeb4ffc medidos en los últimos 30 días
+ef53402a pendientes
+43dc1f49 disponibles
+346ad51f en preparación
+92475706 Siguiente prueba recomendada · {0}
+e363f8ec Primera prueba recomendada · {0}
+438156b4 La más antigua, para repetir
+09b42850 Sesión iniciada
+b1c0c97a Iniciar sesión en mi cuenta KŌMØ →
+5a4292cd ¿Cómo funciona?
+13d24210 KŌMØ Mesure · prototipo. No es un producto sanitario. Tus resultados se quedan en este dispositivo.
+5b12f499 Privacidad
+9919d08a Lo que mide el teléfono
+faf78c3f En preparación
+8432649e Ámbito {0}
+ceee54d4 Lo que medimos
+984f9ffe Cómo
+158c7116 Por qué seguirlo
+8f3b0909 Las pruebas · {0}
+bab177af Lo que se prepara
+3908f6bc Empezar
+6126603a Acepto y continúo
+c2f712f9 Tus mediciones te pertenecen.
+a3a02f50 KŌMØ mide funciones del cuerpo. No es un producto sanitario.
+ebd7cb46 Tus resultados se quedan aquí
+821fe5bc Resultados, fotos y señales de los sensores se quedan en este teléfono. No se envía nada de ello.
+6522c72c Estadísticas de uso anónimas
+8a680c1a Para mejorar la app, KŌMØ cuenta las pruebas abiertas, terminadas o interrumpidas, y el tipo de dispositivo. Nunca un resultado, nunca un vínculo con tu cuenta. Puedes rechazarlo abajo.
+7356e233 Tú tienes el control
+d15364b8 Exporta o borra todo, en cualquier momento, desde el historial.
+6d3a5459 Ante la duda
+c8866d3e Dolor, malestar, inquietud: detén la prueba y consúltalo con un profesional.
+76caef5b Compartir estadísticas de uso anónimas (ningún resultado).
+4547bc8c He entendido y acepto que mis mediciones se guarden en este dispositivo.
+6ebba484 Consentimiento dado el {0}.
+61a48d89 Lo que mide KŌMØ
+725b3dd0 Nivel de evidencia {0}: ¿por qué?
+1009783d Estoy listo
+9ecf00bf Siguiente
+b1ca04a2 Continuar
+74fb2bc7 Seguridad
+8d4385cd Antes de empezar
+ce40701e Marca cada punto.
+0126b605 Acelerómetro
+de4e8903 Método
+07ad80c1 ¿Cómo quieres hacerlo?
+3fad2bd0 Recomendado
+cbc1d0b1 Salir
+4f2afbc5 La prueba se ha interrumpido: {0}
+9e151683 El resultado de esta prueba está incompleto y no se ha guardado. Vuelve a intentarlo; si se repite, avisa al equipo KŌMØ.
+f7b906d5 La prueba no ha podido empezar
+b6441780 Reintentar
+38f7335f Comparar con la foto anterior
+a60bb896 Foto de hoy
+e0f732ce Foto anterior
+eb5af338 Desliza: a la izquierda hoy, a la derecha el {0}.
+4dafd8be Tu foto de referencia. Se queda en este teléfono.
+26679e4a desde el {0}
+75fdbaf2 Primera medición: tu punto de referencia
+4ff7d79c Cronometrado por otra persona
+cb65c2bd Cronometrado por el teléfono
+7d805922 Cámara frontal
+c9f04b30 Dedo sobre la cámara
+84d012e0 Cámara sobre la cara
+38864b34 Con corrección de cerca
+dab67892 Sin corrección
+c7f41969 Micrófono
+0fccc0eb Medición con cinta métrica, introducida a mano
+a13344aa Pantalla táctil
+be1f0303 ¿Lo intentamos de nuevo?
+303d2db9 La medición no se ha conservado:
+b8644fca protocolo {0}
+04e8a6ee La variación normal de una vez a otra aún no está establecida para esta prueba: una pequeña diferencia puede ser solo ruido de medición.
+1b120e61 Límites de la medición
+47231f69 Referencias científicas
+77564ab9 Repetir
+a5bc84cb Terminar
+a0a56ce4 Guarda tus mediciones a tu nombre
+1dd01416 Crea tu cuenta KŌMØ, la misma que en PULSE. Tus resultados se quedan en este teléfono.
+0722ac59 Exportar (JSON)
+cc3c1861 Borrar todo
+5a9398ba Confirmar: borrar todo
+7d66e7e1 Tu trayectoria
+15ade756 {0} medición válida
+377a1830 {0} mediciones válidas
+30cefd52 no conservada
+ca23529d Aún no hay mediciones.
+ff19589b Hacer una primera prueba
+74aabd59 Mostrar la contraseña
+028b201f Mostrar
+8a83b74d Ocultar
+29eecbcb Ocultar la contraseña
+37635aaf Al menos {0} caracteres
+120199a5 Faltan {0} caracteres
+6c1992c3 Añade números y letras
+2d3fc191 Aceptable
+df95ff63 Segura
+16ef335e Vincular {0} medición a mi cuenta
+ab609715 Vincular {0} mediciones a mi cuenta
+71b9a3c7 {0} medición vinculada a tu cuenta.
+f9a1861b {0} mediciones vinculadas a tu cuenta.
+66da9579 Cerrar sesión
+8002292d Cuenta
+8820dd65 Cuenta KŌMØ
+876375c1 Has iniciado sesión
+99df6245 La misma cuenta que PULSE
+9313adcd Tus citas y chequeos en centro siguen en PULSE. Ambos se vinculan con el mismo correo.
+d022f846 Tus mediciones se quedan en este teléfono
+3bea962e Por ahora, no se envía ningún resultado a KŌMØ. Se guardan bajo tu cuenta: otra persona que inicie sesión en este teléfono no las ve.
+77a57cd1 {0} medición se hizo sin cuenta en este teléfono.
+aede6b03 {0} mediciones se hicieron sin cuenta en este teléfono.
+dc94cd28 Cerrar sesión solo afecta a este teléfono. Tus mediciones se quedan aquí, guardadas bajo tu cuenta.
+3b1a25d7 Abrir PULSE
+f69cebab Reenviar el correo
+20661761 Reenviar el correo ({0} s)
+fe78a252 Te hemos enviado un nuevo enlace.
+72d8febd Último paso
+ff35d8b9 Confirma tu dirección
+ec31621a Acabamos de enviar un enlace a
+2df97d83 Ábrelo en este teléfono: volverás aquí con la sesión iniciada.
+d56ed827 Abre tu correo
+4b3e1fc2 Toca el enlace de confirmación en el correo de KŌMØ
+8d9cd863 Vuelve a KŌMØ Mesure
+e56e4ea9 ¿Nada tras un minuto? Mira en la carpeta de spam o reenvía el enlace.
+1f17bf4a Ya he confirmado: iniciar sesión
+e8818e9a Crear mi cuenta
+01b6c31c Nombre
+953dd555 Apellidos
+95709602 Contraseña
+0ce7bb02 KŌMØ solo conserva tu nombre y tu correo (servidores en París), para gestionar tu cuenta.
+c4d051b2 Política de privacidad
+97e6919b ¿Has olvidado la contraseña?
+dfec1d47 Primero escribe tu correo arriba.
+8c266172 Si existe una cuenta con este correo, acabamos de enviar un enlace para elegir una nueva contraseña. Se abre en PULSE.
+61985a3e Escribe tu nombre.
+77f6f069 Escribe tus apellidos.
+1312d73c Escribe un correo electrónico válido.
+7a4d0e7e Elige una contraseña de al menos {0} caracteres.
+c159c56c Escribe tu contraseña.
+6ecf3372 Creando…
+15f34aee Iniciando sesión…
+3bea9e12 Iniciar sesión con este correo
+1c0d37be Recibir un nuevo enlace
+c6004c68 Bienvenido. Tu cuenta KŌMØ está lista.
+edd63624 Bienvenido. Has iniciado sesión en tu cuenta KŌMØ.
+d71182cb Ya tengo cuenta: iniciar sesión
+d1d9d3f6 ¿Aún no tienes cuenta? Crear una
+7d429600 Crea tu cuenta
+b40c519e Una sola cuenta para KŌMØ Mesure y PULSE.
+da447c9b Con el mismo correo y la misma contraseña que en PULSE.
+5452d178 Tus mediciones guardadas a tu nombre, incluso en un teléfono compartido
+e0de6d56 El mismo acceso que PULSE: citas, chequeos en centro
+4265e1e2 Tus resultados se quedan en este teléfono: no se envía nada
+c3cdd2f9 La app también funciona sin cuenta: tus mediciones se quedan en este teléfono.
+0b35318b Dirección confirmada. Bienvenido a tu cuenta KŌMØ.
+7a288393 Has iniciado sesión en tu cuenta KŌMØ.
+1431d4fb Ya
+36993cf4 un pico = un latido
+4eabb527 cintura
+9ddba368 estatura
+d7452d23 reaccionar
+ce5d3f28 elegir
+5400fdd0 recordar
+8c9d0898 tocar rápido
+929d7d15 quedarse quieto
+952b6b26 3 intentos
+845e8029 duración del sonido
+0ccbce3e LMXJVSD
+af215884 regularidad de las noches
+f1a17a95 luz
+2eb31462 distancia
+e8847066 encuadre
+19f0f419 más pequeño
+20ec0c32 más pálido
+5ad0ecc6 ID
+7a0182d3 foto guiada, nunca un diagnóstico
+f2c5ecbd ninguna caloría
+6100d62b respirar
+5f4f6853 ¿cómo estás?
+31f51e58 solo tú respondes
+24dc38f0 un único historial
+4df04a2a Medición validada
+8dad0044 Medición suficientemente validada para el uso previsto.
+93d1bda1 Medición prometedora
+d19c4cd1 La prueba es reconocida, pero su realización con el teléfono por KŌMØ aún no se ha validado frente a un método de referencia.
+f7731535 Medida indirecta o declarativa
+e56725c9 Respuesta a un cuestionario o estimación indirecta, no una medición instrumental.
+16d49472 No conservada
+528870a5 Medición poco fiable: KŌMØ no la incluye.
+f9ce55a5 Requiere equipo
+d5dc18e3 Imposible sin equipo externo.
+de1b9db3 Nivel de evidencia desconocido: {0}
+fb0a3fde Correo o contraseña incorrectos.
+bf7e5ba5 Primero confirma tu dirección: abre el enlace recibido por correo.
+10933ec2 Ya existe una cuenta con este correo. Inicia sesión.
+8dbb1893 Esta dirección de correo no se acepta. Compruébala.
+d4ed2ae4 Por ahora no se puede enviar un correo a esta dirección.
+d3d3131a Comprueba tu correo y tu contraseña.
+c1fc3ab6 Este enlace ha caducado o ya se ha usado. Pide uno nuevo.
+01b96cf3 Contraseña demasiado débil: al menos 8 caracteres, con letras y números.
+5e10dcc1 Demasiados correos enviados. Vuelve a intentarlo en unos minutos.
+5c4cb29b Demasiados intentos. Vuelve a intentarlo en unos minutos.
+54220c98 La creación de cuentas no está abierta por el momento.
+015110cb Sin conexión a internet. Vuelve a intentarlo.
+5d338f75 El servicio de inicio de sesión no responde. Vuelve a intentarlo en un momento.
+32a660ac Cámara no disponible en este navegador.
+92f76ade Cámara demasiado lenta ({0} imágenes/s).
+09df9169 Grabación demasiado corta.
+98ed2d42 El dedo no cubría bien el objetivo y el flash.
+8953fdd2 Iluminación de la cara insuficiente.
+486e48bb Señal de pulso demasiado débil o con demasiado ruido.
+abc746c2 Pulso inestable durante la medición: quédate quieto y vuelve a empezar.
+7793b1f3 Frecuencia cardiaca en reposo
+bff3b719 Latidos del corazón por minuto, sentado y en calma. Referencia de la American Heart Association para el adulto en reposo: de 60 a 100; un valor más bajo es frecuente en deportistas. Sigue sobre todo tu propia tendencia, medida en las mismas condiciones.
+5856256e Nitidez del pulso
+706f571d Relación señal/ruido del pulso captado. Cuanto más alta, más fiable es la medición.
+a6074840 Estabilidad durante la medición
+6f3ef1d4 Diferencia entre los tres tercios de la grabación.
+aaad7a8f Imágenes por segundo
+67dad766 img/s
+f3dbf84d Cadencia de la cámara durante la medición.
+85991ba6 Duración analizada
+d61bdc1b Duración de la grabación conservada.
+5c025e6f muy clara
+b2247f1e clara
+e5af9bcb intermedia
+e3a2f5fd morena
+4c37166a marrón
+40d12864 oscura
+0eb92f5f micrófono no disponible en este navegador
+# modules/index.js
+40a8304d Movimiento
+ee3ef37a Levantarse, caminar, mover las articulaciones.
+e176331a La fuerza de las piernas y la soltura al caminar.
+c6a1553c El teléfono cronometra dos gestos cotidianos: levantarse cinco veces de una silla y caminar cuatro metros.
+b1e645c4 Son pruebas de movilidad que se usan en la práctica clínica. Repetidas en las mismas condiciones, muestran cómo evolucionas.
+328de77e Timed Up and Go
+d0585644 Acelerómetro y giroscopio, el mismo motor que la velocidad de marcha.
+9774c5a6 Amplitud articular y postura
+ab44a8de Cámara y estimación de la postura; protocolo de encuadre por definir.
+21f19800 Corazón
+e78b819c Frecuencia cardiaca y recuperación.
+348330cf Tu frecuencia cardiaca en reposo.
+354271fd Con cada latido, la sangre cambia muy ligeramente el color de la piel. La cámara capta ese ritmo en la yema del dedo, con el flash, o en la cara.
+4a283dbd Varía con el entrenamiento, el cansancio o el estrés: medida siempre en calma y a la misma hora, esas variaciones se hacen visibles.
+cdca8d77 Recuperación tras un esfuerzo estandarizado
+3418dd91 Frecuencia cardiaca antes y después de la prueba de sentarse y levantarse.
+bbdbec56 Electrocardiograma, presión arterial
+03ab1ca7 Nivel E: imposible sin un aparato específico.
+0475613c Silueta y metabolismo
+a0a92f95 Estatura, perímetro de cintura, hábitos.
+3ea0dfa3 La silueta alrededor del abdomen.
+bdfe85e1 Una cinta métrica, dos medidas del perímetro de cintura y tu estatura: la app calcula la relación entre ambas.
+a5c0e470 El NICE, la autoridad sanitaria británica, recomienda esta relación para estimar la grasa situada alrededor del abdomen.
+b30c25b5 Actividad y sedentarismo declarados
+1ccf9255 Cuestionario breve (nivel C).
+cc4fd0c3 Glucemia, colesterol, composición corporal
+e872fde8 Nivel E: imposible solo con el teléfono.
+b346a933 Cognición
+f85c48a8 Velocidad, atención, memoria.
+761485c9 Tu velocidad de reacción, tu atención y tu memoria de trabajo.
+28d7e9d5 Reaccionar a una señal, elegir la casilla correcta entre cuatro, recordar el orden de cuadrados que se iluminan.
+d3963768 Son tareas clásicas de la psicología experimental. Hazlas a la misma hora del día para compararte bien.
+bfba42e4 Memoria verbal inmediata y diferida
+35ea44d4 Listas de palabras por construir en francés, sin reutilizar un test protegido.
+15a117d4 Neuromotor
+e144aef7 Rapidez y regularidad de los gestos finos.
+4ee7b6b2 La rapidez y la regularidad de tus gestos finos.
+8ca353cd Toca dos dianas lo más rápido posible y luego sostén el teléfono con el brazo extendido: el acelerómetro capta las pequeñas oscilaciones de la mano.
+7df3bf19 La regularidad cuenta tanto como la velocidad. Seguir ambas muestra cómo evolucionan tus gestos con el tiempo.
+603bb574 Respiración y voz
+9d70c3c2 Aliento y fonación.
+f4c6b798 Cuánto tiempo mantienes un sonido.
+873a9ec4 Inspira a fondo y mantén una «aaa» el máximo tiempo posible. El micrófono mide la duración del sonido, en tres intentos.
+a2ee19ba Es una prueba sencilla de la voz que se usa en logopedia. Depende del aliento y del control de la voz.
+a4f4c06c Espirometría
+17d9ee4b Nivel E: requiere un espirómetro.
+60ac6cd7 Sueño y recuperación
+09a3b406 Regularidad, calidad percibida, alerta.
+6e458bdb La regularidad de tus noches y la calidad percibida.
+2999c5a9 Un cuestionario breve, en preparación. Colocado sobre la cama, un teléfono no puede medir las fases del sueño: no lo ofreceremos.
+2fd22788 El sueño influye en la energía, el ánimo y la recuperación: llevar un registro ayuda a interpretar tus otras mediciones.
+be0c2d73 Cuestionario de sueño
+c0bc66b4 Nivel C. Licencia de los cuestionarios validados por verificar antes de usarlos.
+3e3563a6 Fases del sueño con el teléfono
+ce3f2ed6 Nivel D: poco fiable sin un sensor llevado encima.
+2fff4e88 Piel
+63823caf Seguimiento fotográfico estandarizado.
+5ffc1be8 El aspecto de tu piel, foto tras foto.
+191f5bfe La cámara te guía para encuadrar e iluminar tu cara siempre igual y luego comprueba la luz, la distancia y el encuadre.
+88aeeb62 Solo se comparan de verdad las fotos tomadas en las mismas condiciones. Desliza entre dos fechas para ver qué ha cambiado.
+b3140f66 Perfiles derecho e izquierdo
+8c1e6b89 Mismo motor de encuadre, dos vistas de tres cuartos.
+70cc2449 Visión
+4ab65fb6 Agudeza de cerca ojo por ojo, sensibilidad al contraste.
+a462e475 Tu agudeza de cerca, ojo por ojo, y tu sensibilidad al contraste.
+4a39bbe7 Primero se calibra la pantalla con una tarjeta. A 40 cm, letras E cada vez más pequeñas y luego cada vez más pálidas: indica hacia dónde apuntan.
+abab16a4 La visión de cerca cambia con la edad, a menudo sin que nos demos cuenta. Este seguimiento no sustituye una consulta de oftalmología.
+7bac7ab1 Visión de los colores
+deff0d1b Láminas pseudoisocromáticas libres de derechos por diseñar; depende de la pantalla.
+5b68e136 Retina, presión intraocular, refracción
+645080ee Nivel E.
+1a41aa8e Audición
+4e44dea8 Umbrales auditivos, derecho e izquierdo.
+1b0612a7 Lo que oyes, oído por oído.
+1a332f4c En preparación: sonidos cada vez más débiles, a la derecha y luego a la izquierda, con auriculares cuyo volumen real conoce KŌMØ.
+558fee78 Sin auriculares conocidos, una prueba de audición en el teléfono no es fiable. Preferimos esperar antes que ofrecer una medición falsa.
+bf0357ba Audiometría tonal
+86e5ceb0 Válida solo con auriculares calibrados conocidos; lista de auriculares por establecer.
+247edbe1 Comprensión del habla en ruido
+840f72aa Menos sensible al equipo que la audiometría tonal.
+4a7653e4 Boca y dientes
+3572a53f Seguimiento fotográfico y hábitos.
+dac3b7a1 El aspecto de tus dientes y encías.
+ec12d05e En preparación: fotos guiadas, encuadradas siempre igual.
+c9245b02 Observar, nunca diagnosticar: las fotos sirven para hacer un seguimiento y comentarlo con tu dentista.
+6ef5bad1 Fotos guiadas de dientes y encías
+b9b65720 Observación, nunca diagnóstico de caries (nivel C).
+c25a5e2d Equilibrio
+3e300cc1 De pie, sobre un pie, en tándem.
+9b6fbea5 El tiempo que aguantas en cuatro posiciones cada vez más difíciles.
+444e03e1 Pies juntos, semitándem, tándem y luego sobre un pie. Con el teléfono contra el pecho, cronometra y mide tus oscilaciones.
+7cb4643d Este protocolo en cuatro etapas procede del programa STEADI de los CDC de Estados Unidos, dedicado a la prevención de caídas.
+3ee46470 Equilibrio con los ojos cerrados
+93e2fc70 Mismo motor; solo instrucciones de voz, seguridad por reforzar.
+9fabddb3 Alimentación y estilo de vida
+9f29a400 Hábitos declarados.
+af779439 Tus hábitos alimentarios, tal como los describes.
+ec46d2f7 En preparación: un cuestionario breve. Ninguna caloría contada, ninguna foto de plato analizada.
+891690ab Tus hábitos dan contexto a tus otras mediciones.
+65ce8e22 Cuestionario alimentario breve
+38c4f8e6 Nivel C; ninguna caloría mostrada.
+20ad8e61 Bienestar
+89659a8e Ánimo, estrés percibido, calidad de vida.
+a596536e Tu ánimo, tu estrés percibido, tu calidad de vida.
+c2f298de En preparación: cuestionarios validados, una vez verificada su licencia.
+ee6f8d90 KŌMØ nunca lee tus emociones en tu cara o en tu voz: solo tú dices cómo estás.
+ae17070d Cuestionarios validados
+8293ac03 Nivel C. Licencia por verificar para cada cuestionario.
+c4984383 Emociones leídas en la cara o la voz
+c311e295 Excluido por principio.
+2a659678 Funciones sensoriales
+df509859 Visión y audición juntas, sin pruebas duplicadas.
+0a49f6da Visión y audición juntas.
+e221d80b Las mismas pruebas que en Visión y Audición: nada se mide dos veces, un único historial.
+88cf3685 Ver y oír se siguen mejor juntos: este ámbito los reúne en una misma página.
+cd3ed26a La misma prueba que en Visión: un único historial.
+aa66f082 Audiometría y habla en ruido
+e6ab6e60 Ver Audición: depende de auriculares conocidos.
+4def8b60 Disponible
+9c1d49f1 Requiere app nativa
+599c2963 Descartado
+827e71ef 40 cm
+e3ec41a6 E hacia la derecha
+de511d9f E hacia abajo
+c3ad275c E hacia la izquierda
+9d361491 E hacia arriba
+# modules/skin.js
+6de89878 Frente
+7514d471 Mejilla derecha
+b4500f13 Mejilla izquierda
+f6f9bb4a Una zona de la cara no se veía bien (pelo, sombra o encuadre).
+c812d721 Foto poco nítida.
+8cac6b61 Rojeces de las mejillas
+a3cd65da La proporción de rojo en el color de tus mejillas, en la escala a* de los colorímetros. Cuanto más sube la cifra, más roja parece la piel. Esta cifra solo tiene sentido comparada con tus propias fotos.
+d33b5a9e Irregularidades del tono
+a1475e36 Variaciones de claridad a escala de las manchas, sin contar las sombras de la cara.
+407ed075 Superficie de zonas más oscuras
+0139f1a5 Proporción de piel claramente más oscura que la de su alrededor.
+f4a01118 Textura aparente
+7c9e86f5 Relieve fino visible: poros, arruguitas, grano.
+ffaee90d Rojeces de la frente (a*)
+a3416433 Componente roja del color, en la frente.
+bc6a761d Tono (ITA°) · {0}
+7056fef8 Referencia del color de piel, útil para seguir el bronceado. No es una nota.
+7c3405b6 Cara dentro del óvalo
+1a97857c Coloca la cara dentro del óvalo, con los ojos sobre la línea
+a8e34477 Luz suficiente
+63de134a Acércate a una ventana, de cara a la luz
+4af73534 Luz uniforme
+b38fb242 La luz debe venir de frente, no de un lado
+1c2e6ddd Quieto
+4d458d88 No te muevas
+b4ed7328 Cámara inaccesible: {0}. Permite el acceso a la cámara en los ajustes del navegador.
+584504eb Coloca la cara dentro del óvalo
+eeaed2cc Hacer la foto de todos modos
+5b8ac55c Coloca la cara dentro del óvalo, de cara a una ventana.
+a09fba35 Foto hecha sin que se hayan superado todos los controles.
+4a7dfc52 No te muevas.
+52b068ea No te muevas…
+c1e5c71d Perfecto, quédate así
+464e6bdd Análisis de la piel
+0fdc4515 Una foto de frente, que se hace sola cuando la luz es buena.
+bfe7be08 1 min
+009913ff Rojeces
+feb399bd Zonas más oscuras
+f889be92 Tono (ITA°)
+9cda0a52 Seguir tu piel en fotos solo tiene sentido si cada foto se hace en las mismas condiciones. KŌMØ comprueba el encuadre, la luz y la nitidez antes de disparar, y luego compara cada zona con tu foto anterior.
+92785baf Son índices fotográficos, calculados a partir del color y el relieve visibles. Dependen de la luz y del teléfono, y no miden la biología de la piel. Sirven para seguir tu propia evolución, nunca para hacer un diagnóstico.
+75b1e408 De cara a la luz del día
+e3139d1c Colócate frente a una ventana, sin sol directo ni lámpara a un lado. Usa siempre el mismo lugar.
+c6484bbf Cara despejada
+afa39b7f Sin maquillaje ni gafas, con el pelo recogido. Piel limpia y seca.
+a8905d5c Sostén el teléfono a la altura de los ojos, con el brazo extendido. La foto se hace sola cuando todo está en verde.
+c347028e El color medido depende de la luz, de la cámara y de su procesamiento de imagen: compara solo fotos hechas en el mismo lugar, con el mismo teléfono.
+3457c8b0 Estos índices describen el aspecto. No detectan enfermedades ni lunares sospechosos: ante la duda, consulta a un dermatólogo.
+# modules/vision-acuity.js
+f59fd2b1 {0}: no se reconocieron las E más grandes. Comprueba la distancia y tus gafas; si persiste, consulta a un profesional.
+13c944bb Se alcanzó el tamaño más pequeño de la pantalla: resultado limitado.
+d2e34481 Cuanto más bajo el logMAR, mejor es la vista.
+b6f474df Es decir, {0}/10 en equivalente decimal. {1}
+260c0e22 Agudeza de cerca · mejor ojo
+2fd6e2ef Equivalente decimal a 40 cm: 10/10 corresponde a la visión de referencia (logMAR 0). Una línea de la lámina equivale a 0,1 logMAR, es decir, unos 2/10 alrededor de 10/10.
+852af3da Ojo derecho
+9e646647 Ojo izquierdo
+4fd2bb8f Diferencia entre los dos ojos
+e246dc8f líneas
+d5a186e6 línea
+f11926ab Dos líneas de diferencia o más: coméntalo con un oftalmólogo o un óptico-optometrista.
+ece763a8 Una línea = 0,1 logMAR. Una pequeña diferencia es habitual.
+4446e95b E reconocidas
+329e753e En las líneas completas, los dos ojos juntos.
+875b9c2a Pantalla a 40 cm
+f2343a5c Déjate puestas las gafas de lectura si las usas. Mantén la pantalla a 40 cm de los ojos durante toda la prueba.
+4ea4abdd Quítate las gafas. Mantén la pantalla a 40 cm de los ojos durante toda la prueba.
+3df1e864 Estoy a 40 cm
+12e7d3da Mantén la pantalla a cuarenta centímetros de los ojos.
+64e846f2 Práctica
+fbb35d37 Tápate el ojo izquierdo
+d455a975 Con la palma, sin apretar. Mantén los dos ojos abiertos detrás de la mano.
+101de961 Hecho
+a86fc790 Tápate el ojo izquierdo con la palma.
+5b3f8693 Cambia de ojo: tápate el ojo derecho
+aab3dfa6 Misma distancia, mismo gesto.
+e6e8c846 Ahora tápate el ojo derecho.
+e46ec961 Agudeza visual de cerca
+03b15e8c ¿Hacia dónde apunta la E? Un ojo tras otro, a 40 cm.
+6745c7b3 4 min
+a7a445d4 Pantalla calibrada
+86239d51 Diferencia entre los ojos
+9cdaba78 Equivalente en /10
+bc9cdd3d La vista de cerca baja con la edad y puede cambiar en un ojo sin que nos demos cuenta, porque el otro ojo compensa. Medir cada ojo por separado, en las mismas condiciones, permite ver una evolución a tiempo.
+c5dea40d La lámina de progresión logarítmica, puntuada letra a letra, es el método de referencia de los estudios clínicos. Con el teléfono, la distancia se mantiene a mano y el tamaño depende de la calibración: la versión de KŌMØ aún no se ha comparado con un examen en consulta.
+39ede36d Una tarjeta del tamaño de una tarjeta bancaria
+f3f30cfb Tarjeta bancaria, tarjeta sanitaria o documento de identidad: sirve para medir tu pantalla. Solo una vez por teléfono.
+6c01da5a Pantalla luminosa, habitación iluminada
+74958492 Sube el brillo de la pantalla al máximo y desactiva el modo nocturno. Evita los reflejos.
+61ebbdf5 A 40 cm de tus ojos
+882ce7a1 Mide una vez 40 cm con una cinta métrica entre tus ojos y la pantalla, y mantén esa distancia.
+615e24e0 Un ojo tras otro
+4a0e565e Te taparás un ojo con la palma, sin apretar, y luego el otro.
+e9a47775 ¿Hacia dónde apunta la E?
+e7df20df Desliza el dedo en el sentido de las barras de la E, o toca la flecha. Si dudas, adivina: está previsto. Si no ves nada, toca «?».
+60e21098 Con mi corrección para leer
+f6e69273 Gafas o lentillas de cerca si las usas. Elige también esta opción si no las usas.
+4bea9b75 Sin mis gafas
+d9873037 Para seguir tu vista sin corrección. Solo se compara con otras mediciones sin gafas.
+adae9a1d La distancia importa: a 36 cm en lugar de 40, el resultado parece media línea mejor.
+ccaa2c7b El brillo de la pantalla y la iluminación cambian el resultado: compara mediciones hechas con el mismo teléfono, en la misma habitación.
+dcbac895 Esta prueba no sustituye un examen con el oftalmólogo o el óptico-optometrista. No detecta glaucoma ni enfermedades de la retina.
+ae367d26 La resolución de la pantalla limita los tamaños más pequeños: si los lees todos, el resultado queda limitado.
+# modules/vision-contrast.js
+e5fd9888 No se reconocieron las primeras E, muy contrastadas: comprueba la distancia, el brillo y tus gafas.
+9961e460 Sensibilidad al contraste
+d2a48ec9 log CS
+e7ed7341 Todavía distingues una E con un {0} % de contraste. Cuanto más alta la cifra, mejor ves las formas pálidas. En la lámina impresa de referencia, solo una diferencia de al menos 0,30 se considera un cambio real.
+20094f4b Contraste más bajo leído
+1f2a8ca5 Diferencia de luminosidad entre la E y el fondo blanco.
+18ecdc3a Tríos superados
+cfb687fd Límite de esta pantalla alcanzado ({0} log CS): resultado limitado.
+85c67e03 Parada en el primer trío en que se fallaron 2 E de 3.
+8c14e00f Pantalla a 40 cm, con los dos ojos abiertos
+c37ba5cf Brillo al máximo, modo nocturno desactivado. Las E serán cada vez más pálidas: tómate tu tiempo y adivina si hace falta.
+626faa6a Las E van a palidecer. Tómate tu tiempo y adivina si dudas.
+2a86be42 Contraste
+9ee1184f E cada vez más pálidas. ¿Hasta dónde las ves?
+fa8cf289 2 min
+d584d8b6 Pantalla
+467943e9 Sensibilidad en log CS
+1f24db2e Ver las formas pálidas importa a diario: escalones, caras, conducción nocturna. La sensibilidad al contraste puede bajar aunque la agudeza siga siendo buena, por ejemplo con una catarata incipiente.
+264f17e6 La lámina de Pelli-Robson es una prueba de referencia. En el teléfono, la pantalla no reproduce exactamente los niveles de gris de la lámina impresa: la versión de KŌMØ no se ha comparado con la lámina, y los resultados solo se comparan con el mismo teléfono.
+ee9154fe Brillo al máximo, modo nocturno y ajuste automático del color desactivados. Sin reflejos en la pantalla.
+c71046f0 A 40 cm, con los dos ojos abiertos
+d3df6133 Con tus gafas de lectura si las usas.
+2a701937 La E va a palidecer
+7315240e Desliza en el sentido de las barras o toca la flecha. Si dudas, adivina: la prueba se detiene sola.
+1d07187b O sin gafas si no las usas.
+d45b02fe Una pantalla de 8 bits no baja de cierto contraste (unos {0} log CS con un ajuste de pantalla estándar): más allá, el resultado queda limitado.
+ac9d5ffd El brillo, el modo nocturno, el ajuste automático del color y los reflejos modifican los contrastes mostrados: mantén los mismos ajustes.
+dd8983a4 Esta prueba no hace ningún diagnóstico. Una bajada duradera merece la opinión de un oftalmólogo.
+# modules/vision-ui.js
+aea4bb33 hacia la derecha
+a7c3c23d hacia la izquierda
+8b164b1c hacia arriba
+4eeb52c8 hacia abajo
+69537781 Pantalla ya calibrada
+6de25dbf Calibración guardada el {0} para esta pantalla.
+eba6d772 Mantener esta calibración
+1f986a34 Volver a calibrar
+732d07f5 Tarjeta aquí
+09f27f1b Ancho del marco
+5c5dd99c {0} mm · {1} px/mm
+d138b8d3 Coloca la tarjeta de pie contra la pantalla y ajusta el marco a su anchura.
+ddbd8024 Coloca la tarjeta
+8557a504 de pie
+3204d58c contra la pantalla, encajada en la esquina superior izquierda del marco. Ajusta hasta que el marco tenga exactamente la anchura de la tarjeta.
+80ed508f Reducir
+c1b817b9 Ampliar
+35381c43 La anchura coincide
+54df6fd7 No lo sé
+5c190df4 Bien visto
+4e1dfaa2 Apuntaba {0}
+# modules/heart-rate.js
+d998235b El flash no se enciende en este teléfono
+242d5e10 El navegador no da acceso al flash. Colócate cerca de una lámpara o de una ventana: la luz debe atravesar la yema del dedo. Si no, elige la medición por la cara.
+c67b0589 Intentarlo de todos modos
+acc300ba Pon el índice sobre el objetivo y el flash
+e39d9a36 Coloca la cara dentro del círculo, de cara a la luz
+911afa70 Medir de todos modos
+baf0d24b Pon el índice sobre el objetivo trasero, sin apretar fuerte.
+e52a10ec Coloca la cara dentro del círculo y no te muevas.
+d204a0ef Medición iniciada sin que se detectara bien el dedo o la cara.
+bb16bf1d Perfecto, no te muevas
+f9bf93cc No te muevas. Respira con normalidad.
+b1ad363d Mantén el dedo sobre el objetivo
+b654c0d5 Quédate dentro del círculo
+becae535 Vuelve a poner el dedo.
+865d2c5e Vuelve a colocar la cara.
+7e7a55d3 Midiendo, respira con normalidad
+e5f145cf El índice sobre la cámara durante 30 segundos, o la cara a la luz.
+9e1e35e2 Cámara
+55411ec9 Flash
+e0e6f479 Pulso en reposo
+7c82c819 Nitidez de la señal
+e5a92658 Estabilidad
+b008a175 El pulso en reposo, medido en las mismas condiciones, es una referencia sencilla de tu forma y tu recuperación. Una subida duradera de unos latidos puede reflejar cansancio, estrés o una enfermedad que empieza.
+b917d1c2 La medición del pulso con la cámara del teléfono se ha comparado con el electrocardiograma en adultos sanos, con diferencias pequeñas en reposo, algo peores con la cara. La versión de KŌMØ aún no se ha validado.
+99302710 Sentado, en calma, desde hace 5 minutos
+decf6964 Sin esfuerzo ni café justo antes. Mide preferiblemente por la mañana, a la misma hora del día.
+cf789183 La yema del índice sobre el objetivo
+b654c5ae Tapa el objetivo trasero y el flash, sin apretar fuerte. El flash puede calentarse un poco: es normal.
+ee242603 O sin contacto, con la cara
+a09fcb54 Frente a una ventana, la cara quieta dentro del círculo. Algo menos precisa que con el dedo.
+0fb7012f Dedo sobre la cámara trasera
+f34bf50d La más precisa. El flash se enciende si tu teléfono lo permite.
+ac100a8f Cara, cámara frontal
+4f0ef9e7 Sin contacto. Requiere buena luz y quedarse quieto.
+d4bdccec No es un electrocardiograma: la medición no detecta trastornos del ritmo como la fibrilación auricular.
+189f2f1b Los movimientos, el frío (dedos pálidos) y una presión demasiado fuerte del dedo degradan la señal; entonces la medición se rechaza.
+a99b8997 Las mediciones con el dedo y con la cara solo se comparan entre sí, nunca una con otra.
+5641872e Pulso muy bajo o muy alto con malestar, falta de aire o dolor en el pecho: llama al 112.
+a7b404a8 American Heart Association. All About Heart Rate (Pulse).
+# modules/sit-to-stand.js
+f80252bd Frecuencia del sensor demasiado baja en este dispositivo.
+1942f984 Solo se detectaron {0} movimientos de 9 esperados.
+cd23ac65 Movimientos parásitos detectados: mantén el teléfono bien pegado al pecho.
+96d1bb52 Tiempo para 5 levantamientos
+a095a96f Desde la señal de salida hasta el final del 5.º levantamiento. Cuanto más corto, más fuertes y rápidas son tus piernas. Compárate sobre todo contigo mismo, con la misma silla.
+b3c0f735 Movimientos detectados
+a5906a22 Se esperan 5 levantamientos y 4 vueltas a la posición sentada.
+7d78ef90 Frecuencia del sensor
+56eb29f7 Hz
+15797015 Número de lecturas del acelerómetro por segundo en este teléfono.
+33ac61fb Duración fuera de los límites plausibles: vuelve a empezar.
+a289268b Acceso a los sensores de movimiento denegado. Usa el modo con otra persona.
+451433e7 Siéntate en el centro de la silla
+ff999e14 Espalda recta, pies planos. A la señal, levántate del todo y vuelve a sentarte, 5 veces, lo más rápido posible.
+e2513334 Estoy listo
+84453459 Teléfono contra el pecho
+24b91ef4 Cruza los brazos sujetándolo en plano. No te muevas.
+bbf2199d Cruza los brazos, con el teléfono contra el pecho. No te muevas.
+586aaee5 Levántate
+91480c71 Parar
+785d2f6a La prueba se detiene sola tras el 5.º levantamiento.
+d0750833 Terminado.
+ce3d8827 Salida
+029e4696 La otra persona toca «Salida» diciendo «Ya», y luego «Stop» cuando la persona está de pie tras el 5.º levantamiento.
+4b7f7705 Stop
+b8b7863e Sentarse y levantarse × 5
+207f9f26 Levántate y siéntate 5 veces, lo más rápido posible.
+913bc4c5 Altavoz
+216a6cda La prueba de sentarse y levantarse × 5 es una prueba clínica reconocida, con valores de referencia publicados para el cronometraje manual. El cronometraje automático con el teléfono de KŌMØ aún no se ha comparado con un cronómetro ni con una plataforma de fuerza.
+0a103d5d Silla estable, sin ruedas, apoyada contra una pared.
+5e8d96dd Altura del asiento de unos 45 cm, pies planos.
+40e21d10 Para de inmediato si sientes dolor, mareo o una falta de aire inusual.
+ec362fb8 Si ya te has caído o tu equilibrio es frágil, haz la prueba con alguien a tu lado.
+aa62f9f6 Tiempo total
+62caf0b0 Duración de cada levantamiento
+ad76aa3d Regularidad
+56a28a17 Levantarse de una silla sin las manos requiere fuerza en las piernas y coordinación. Es una de las pruebas funcionales más usadas en la práctica clínica.
+f8d58839 Una silla estable
+b05aa3ca Sin ruedas, apoyada contra una pared. Siéntate en el centro, con la espalda recta y los pies planos.
+67cbb875 Cruza los brazos sujetando el teléfono en plano contra el esternón. Detecta cada levantamiento.
+581fe77d 5 veces, lo más rápido posible
+3eed2de6 Al pitido, levántate del todo y vuelve a sentarte, 5 veces sin parar.
+dff11ff4 Solo, el teléfono cronometra
+e3d08cae Con otra persona que cronometra
+b5c4d5bf Los valores publicados se obtuvieron con cronómetro, en clínica: sirven de referencia, no de veredicto.
+233e6b88 La altura de la silla y el calzado cambian el resultado: mantén los mismos de una vez a otra.
+# modules/gait-speed.js
+099d7bdd No se ha detectado ninguna marcha.
+9d08df2b No se detectó la parada: quédate quieto 2 segundos después de la línea de llegada.
+3ae6b1a6 Duración fuera de los límites plausibles para 4 metros.
+8094f007 Velocidad de marcha
+fce7ab93 Distancia de 4 metros dividida por el tiempo de marcha, salida y parada incluidas. Cuanto más rápido, mejor. Compárate sobre todo contigo mismo.
+823f1621 Tiempo en 4 m
+bb0a043e Desde el primer movimiento hasta la parada completa.
+40b933f6 Pasos detectados
+64560ffb pasos
+0900843c Contados a partir de las sacudidas verticales del teléfono.
+94761b38 Cadencia estimada
+15f7e610 pasos/min
+7d35f3f9 Número de pasos por minuto durante la marcha.
+76caf941 Cronometrado por la otra persona.
+3770f6d8 Pies detrás de la línea de salida
+de731bd8 A la señal, camina a tu ritmo habitual hasta pasar la línea de llegada, y luego detente y no te muevas.
+53d13ece Sujétalo en plano y quédate quieto.
+5d0fe5cc Teléfono contra el pecho. Quédate quieto.
+59d9fd4f Camina
+d0fd6dcc Detente justo después de la línea y quédate quieto.
+bfbdb556 La otra persona toca «Salida» en el primer paso, y luego «Stop» cuando el primer pie cruza la línea de llegada.
+dd5ff4fe Camina 4 metros a tu ritmo habitual.
+a800b634 La velocidad de marcha es uno de los indicadores funcionales mejor estudiados. Aquí la salida y la llegada son desde parado, y el tiempo lo detecta el teléfono: el valor es más lento que en los estudios con salida lanzada y KŌMØ aún no lo ha validado.
+746fb7b3 Suelo plano, seco y despejado, con un apoyo al alcance de la mano.
+4207967c Lleva tu calzado habitual y tu ayuda para caminar si la usas.
+20013531 Tiempo en 4 metros
+78f57f5f Número de pasos
+f1fd3e9c Cadencia
+e08ff1a2 La velocidad a la que caminamos de forma natural resume la fuerza, el equilibrio y la resistencia. Es uno de los indicadores funcionales más estudiados.
+7f73e2fb Marca 4 metros
+3987a3dd Mide 4 metros con una cinta métrica sobre un suelo plano. Marca la salida y la llegada con cinta adhesiva.
+f516c586 Sujétalo en plano contra el esternón, con los brazos cruzados o una mano encima.
+b89258f5 Tu ritmo habitual
+eb071f6e A la señal, camina como siempre, no lo más rápido posible. Detente justo después de la línea.
+8b5a9f59 Salida y parada incluidas: no lo compares directamente con los valores publicados con salida lanzada.
+e0f35364 Una distancia mal medida falsea el resultado en la misma proporción.
+# modules/balance.js
+e992df58 Pies juntos, uno al lado del otro
+a6367663 Pies juntos, uno al lado del otro.
+75b81195 Semitándem
+52fbbb06 El borde de un pie contra el dedo gordo del otro.
+a47bcb4a Tándem
+7a531167 Un pie justo delante del otro, el talón contra los dedos.
+2d6bc54a Sobre un pie
+e915dcbd A la señal, levanta un pie cerca del tobillo, sin tocarlo.
+6237b996 Desde la señal hasta que el pie vuelve a apoyarse (45 s como máximo). Cuanto más tiempo, mejor equilibrio. Compárate contigo mismo, siempre con el mismo pie.
+ff8cd9a8 No intentado: la posición anterior no se mantuvo 10 segundos. Es la regla de seguridad de la prueba.
+79ba607b Equilibrio sobre un pie
+8f431120 Posiciones superadas
+d68e3294 Una posición cuenta si se mantiene 10 s; sobre un pie, cuenta cualquier intento.
+2bde3510 Equilibrio en tándem
+10f41885 Un pie delante del otro. No aguantar 10 s indica un mayor riesgo de caída en las personas mayores (CDC).
+c1864c7b Oscilaciones con los pies juntos
+e049f98c Pequeños movimientos del tronco para mantener el equilibrio, medidos por el teléfono. Cuanto más bajo, más estable estás.
+f4c7fd5f Oscilaciones en tándem
+7b1b787b La misma medición, con los pies alineados.
+e6ed99bc Oscilaciones sobre un pie
+664becb0 La misma medición, durante el equilibrio sobre un pie.
+7c62b0e3 {0} Brazos cruzados, teléfono en plano contra el pecho, mirada al frente.
+65c46798 Sobre los dos pies, brazos cruzados
+4708c75a Colócate en posición
+c43c9f44 Teléfono contra el pecho. No te muevas.
+0905b6be Brazos cruzados. A la señal, levanta un pie.
+77a91685 Colócate en posición. No te muevas.
+4b55693b Levanta
+7e4a48bb Aguanta
+39969db0 Apoya el pie en cuanto pierdas el equilibrio.
+69ba27d7 No muevas los pies.
+8bb3a28d Acceso a los sensores de movimiento denegado.
+8e2735ee Lo dejamos aquí.
+9f18df34 Lo dejamos aquí
+f1c5b4d5 La posición no se mantuvo 10 segundos. Por tu seguridad, la prueba no sigue hoy.
+9c27ea98 Ver el resultado
+40a6ed05 Bien. Siguiente posición.
+05f04ac6 Equilibrio de pie
+01f76409 Cuatro posiciones cada vez más difíciles, hasta sostenerse sobre un pie.
+23a9bf92 3 min
+3dbdb7e4 Oscilaciones del tronco
+8e702264 El equilibrio disminuye discretamente con los años, mucho antes de una caída. El tiempo sobre un pie y las pequeñas oscilaciones del tronco permiten seguir esta capacidad y ver el efecto de un entrenamiento.
+e01dc7b0 Las posiciones y su regla de progresión son las de la prueba de 4 etapas de los CDC; el tiempo sobre un pie tiene valores de referencia publicados. La detección automática de la pérdida de equilibrio y la medición de las oscilaciones con el teléfono de KŌMØ aún no se han validado.
+9386633f Colócate en una esquina de la habitación o junto a una encimera, con una silla delante, para poder agarrarte.
+b6713577 Descalzo o con calzado plano, sobre un suelo duro y antideslizante.
+2c381a74 Para si sientes mareo, dolor o malestar.
+5a96f0a5 Cuatro posiciones, 10 segundos cada una
+222a74d7 Pies juntos, luego semitándem, luego tándem. Solo se pasa a la siguiente si la anterior se ha mantenido.
+81a1eb1b Luego sobre un pie
+0f8dfb8a Hasta 45 segundos. Apoya el pie en cuanto pierdas el equilibrio: el teléfono lo detecta.
+35c9abf3 Brazos cruzados, teléfono contra el pecho
+1edf5039 Sujétalo en plano sobre el esternón durante toda la prueba, con la mirada fija al frente.
+5b474fcf La pérdida de equilibrio se detecta por la sacudida del pie al apoyarse: un gesto brusco del brazo puede imitarla, y un pie apoyado muy suavemente puede pasar desapercibido.
+ad0c6ec9 Las oscilaciones dependen de cómo sujetas el teléfono: sujétalo siempre de la misma manera.
+7315d68a Los valores de referencia publicados de la prueba sobre un pie se obtuvieron con cronómetro, en 3 intentos: sirven de referencia, no de veredicto.
+1fc1b057 Esta prueba no sustituye una valoración del equilibrio por un fisioterapeuta o un médico.
+5726c8fa Centers for Disease Control and Prevention. STEADI — The 4-Stage Balance Test.
+# modules/tapping.js
+3934fb30 Toques en 2 × 10 s
+63883c1c toques
+2c396ea3 Número total de toques, mano derecha y mano izquierda. Cuanto más alto, más rápidos son tus gestos finos. Compara solo mediciones hechas con el mismo teléfono.
+551f03ad Mano derecha
+9d00b586 Toques en 10 segundos.
+91e5b447 Mano izquierda
+957d8680 Diferencia entre las manos
+f20ac50d Es habitual una pequeña diferencia a favor de la mano dominante.
+9919fb31 Irregularidad del ritmo, derecha
+71b9b40e Variación del intervalo entre dos toques (coeficiente de variación). Cuanto más bajo, más regular es el ritmo.
+1a3cb9d3 Irregularidad del ritmo, izquierda
+35df7c61 El mismo cálculo para la mano izquierda.
+23a87328 Toques en las dianas
+801ab380 Proporción de toques que cayeron en las dianas A y B.
+7e65cd5a Muy pocos toques con una mano: comprueba la posición y vuelve a empezar.
+2a9fcd24 {0}: toca la primera diana para empezar
+6f8591fa {0}: alterna A, B, A, B…
+7dfdc083 Toques alternos
+ddd98770 Toca dos dianas de forma alterna, 10 segundos por mano.
+760d4652 Los toques en smartphone se han estudiado sobre todo en la enfermedad de Parkinson. Aún no hay referencias publicadas para la población general con este protocolo: compárate contigo mismo.
+cde63b50 Número de toques
+af908eb1 Asimetría derecha / izquierda
+2d6993ff Regularidad del ritmo
+3d550f8b Precisión
+f11b5de7 La velocidad y la regularidad de un gesto fino y repetitivo reflejan el control motor. Seguidas en el tiempo, muestran si tus gestos conservan su rapidez.
+a7b4dfbc Teléfono en plano
+f48b8845 Pon el teléfono sobre una mesa, con la pantalla hacia arriba. Siéntate justo enfrente.
+7aeb60b4 Un solo dedo
+91d1f00a Solo el índice, con la muñeca apoyada en la mesa. Toca A y luego B, lo más rápido y preciso posible.
+c9503095 Dos veces 10 segundos
+8d76bc2d Primero la mano derecha, luego la izquierda. El cronómetro arranca con tu primer toque.
+8a2b8567 El tamaño de la pantalla cambia la distancia entre las dianas: compara solo mediciones hechas con el mismo dispositivo.
+bc3bfc39 El resultado depende del esfuerzo realizado y de la práctica con la prueba.
+4fb2b465 Solo el índice, con la muñeca apoyada. Toca A, luego B, luego A… lo más rápido y preciso posible. El cronómetro arranca con el primer toque.
+aa82cad3 Vamos
+1ee9fb95 Mano derecha. Toca A y luego B, lo más rápido posible.
+2aff684f El mismo gesto con el índice izquierdo.
+f345681d Cambia de mano.
+# modules/tremor.js
+3ccfaa61 {0}: frecuencia del sensor demasiado baja en este dispositivo.
+fb4b412d {0}: grabación demasiado corta.
+fd580cee {0}: el brazo se ha movido durante la medición. Vuelve a empezar manteniendo el brazo quieto.
+0aa3cf3f Temblor con el brazo extendido · mano más afectada
+0648ebb4 Intensidad de las pequeñas sacudidas de la mano sostenida en el aire, medidas por el teléfono. Todo el mundo tiene un ligero temblor natural. Sigue tu propia tendencia: una subida clara y duradera merece comentarse con un médico.
+44fb9f6f Amplitud eficaz entre 2 y 15 Hz.
+6d4159ab Frecuencia dominante, derecha
+3708e648 Número de oscilaciones por segundo del temblor, entre 3 y 12 Hz.
+bf66ce85 Frecuencia dominante, izquierda
+d510b260 La misma medición para la mano izquierda.
+904d281e Sentado, con el brazo extendido delante a la altura del hombro y el teléfono en plano en la palma, con la pantalla hacia arriba. No lo aprietes.
+e23e7b06 Extiende el brazo
+bb7cfa2c Mantenlo quieto, sin forzar.
+27bebc4e Extiende el brazo y mantenlo quieto.
+a0706d73 Brazo extendido, quieto. Respira con normalidad.
+a36e293b Descansa el brazo. Ahora la mano izquierda.
+b7e504e0 Temblor de las manos
+47cf9c87 Brazo extendido, teléfono en la mano, 20 segundos por mano.
+85f58c98 Intensidad del temblor
+99ca31e1 Frecuencia
+9d4a8d0c Derecha e izquierda
+6da96ec1 El temblor de las manos varía con el cansancio, el café, el estrés, algunos medicamentos y a veces una enfermedad. Medirlo siempre de la misma manera permite ver si cambia con el tiempo, en lugar de fiarse de la impresión.
+618327a6 El acelerómetro es un instrumento reconocido para medir la intensidad y la frecuencia de un temblor, y el teléfono se ha usado en pacientes con Parkinson. La versión de KŌMØ, en población general, no se ha validado; la variación natural de un día a otro es grande.
+3340c632 Sentado, con el brazo extendido
+bd6a504b Brazo extendido delante a la altura del hombro, con el codo sin apoyar. El teléfono descansa en plano en la palma.
+aeedb32b 20 segundos por mano
+991b68fd Mano derecha y luego mano izquierda. Mantén el brazo quieto y respira con normalidad.
+dcf9b0df En las mismas condiciones
+d27472c0 A la misma hora del día, sin café ni esfuerzo justo antes: el temblor varía mucho según estos factores.
+913ee368 El acelerómetro también capta los movimientos del brazo y la rotación del teléfono: un brazo que se cansa aumenta la cifra.
+8c5647ef El temblor fluctúa mucho de una hora a otra y de un día a otro: solo tiene sentido una tendencia a lo largo de varias mediciones.
+e314410d Esta medición no distingue los tipos de temblor y no hace ningún diagnóstico.
+# modules/reaction.js
+a6c5a250 Tiempo de reacción mediano
+b12add81 Tiempo que pasa entre la aparición de la señal y tu toque, en milésimas de segundo. Se conserva el valor central de tus intentos. Cuanto más corto, más rápido eres. La pantalla del teléfono añade su propio retraso: compárate en el mismo dispositivo.
+7b6c9f11 Variabilidad
+c3a87bb4 Desviación típica de los tiempos de reacción. Una respuesta regular de un intento a otro refleja una atención estable.
+ed1197f3 Intentos válidos
+8f61b49a Intentos ni demasiado pronto ni fallados.
+cf6b9cef Respuestas demasiado pronto
+914fd2e3 Toque antes de la señal, o menos de 0,1 s después.
+42250577 Respuestas falladas
+cacd9345 Sin respuesta en 1,5 s.
+07e3d59a Menos de {0} intentos válidos: repite la prueba con calma.
+9f976d54 Espera…
+0974d458 Demasiado pronto
+d9b7856c ¡Toca!
+51f3f8ee Tiempo de reacción
+975af83d Toca la pantalla en cuanto el disco cambie de color.
+335f6e4f El tiempo de reacción simple es una prueba de laboratorio reconocida. En el teléfono, la latencia de la pantalla y del toque varía según el dispositivo: compárate primero contigo mismo, en el mismo dispositivo.
+e28395e1 El tiempo de reacción simple mide la velocidad de procesamiento: percibir una señal y responder a ella. Su regularidad de un intento a otro cuenta tanto como su media.
+dde94e40 Con calma, 2 minutos
+5613df2c Siéntate, con el teléfono sobre una mesa. Desactiva las notificaciones.
+d8c1c473 Siempre el mismo dedo
+13fc4cfc El índice de la mano dominante, cerca de la pantalla.
+1dcd451b Toca en cuanto se ponga naranja
+6f777d71 3 intentos de práctica y luego 20 intentos medidos. Si tocas demasiado pronto, el intento no cuenta.
+edaa20e6 La latencia de visualización y de toque (a menudo varias decenas de milisegundos) se suma al resultado y depende del dispositivo.
+d637816c El cansancio, la cafeína y la hora del día influyen en el resultado.
+ccbc1f4e Toca en cuanto el disco se ponga naranja
+fce09dc2 Mantén el dedo cerca de la pantalla. Primero, 3 intentos de práctica.
+59610e18 Toca la pantalla en cuanto el disco se ponga naranja.
+3b67a019 Listo
+520501fc Zona de respuesta
+e993c31e Práctica {0} / {1}
+8f9abf46 Práctica terminada
+82eeb84f Ahora {0} intentos medidos, alrededor de un minuto.
+2c35a9cc Intento {0} / {1}
+# modules/choice-reaction.js
+40a3317b Tiempo de reacción de elección
+7ae218df Tiempo para localizar la casilla correcta y tocarla, en milésimas de segundo (valor central de las respuestas correctas). Es más largo que el tiempo de reacción simple porque hay que elegir. Compárate en el mismo teléfono.
+5df9682c Errores de casilla
+b0fa68e0 Casilla equivocada. Ir rápido a costa de errores no mejora el resultado.
+27bf1957 Desviación típica de las respuestas correctas: la regularidad de tu atención.
+cdaa4cd7 Toque antes de la cruz, o menos de 0,15 s después: es anticipación, no reacción.
+16e0b4c0 Sin respuesta en 2 segundos.
+8e9b729e Menos de {0} respuestas correctas y válidas: repite la prueba con calma.
+a7198281 Toca la casilla donde aparece la cruz
+7cfbdd3c Lo más rápido posible, sin equivocarte de casilla. Mantén un dedo de cada mano cerca de la pantalla. Primero, 4 intentos de práctica.
+bc28b97d Toca la casilla donde aparece la cruz.
+696d0d0f Casilla {0}
+108019ae Ahora {0} intentos medidos, alrededor de un minuto y medio.
+3e08322b Aparece una cruz en una de las cuatro casillas: tócala lo más rápido posible.
+850c3bd1 Errores
+9ef82c09 Elegir rápido y bien requiere atención y velocidad de procesamiento. Esta prueba completa el tiempo de reacción simple: la diferencia entre ambos refleja el tiempo de decisión.
+192714fb El tiempo de reacción con 4 opciones es una prueba de laboratorio reconocida. En una pantalla táctil, el gesto difiere del de un teclado y la latencia depende del dispositivo: la versión de KŌMØ no se ha validado.
+2753e41f Con calma, 3 minutos
+b3b5c165 Sentado, con el teléfono sobre una mesa o sujeto con las dos manos. Desactiva las notificaciones.
+8261fd9a Cuatro casillas
+cf23cee0 Aparece una cruz en una de ellas. Toca esa casilla lo más rápido posible, sin equivocarte.
+22613dca La latencia de la pantalla y del toque se suma al resultado: compárate en el mismo dispositivo.
+c4a1083a El cansancio, la hora del día y la práctica con la prueba influyen en el resultado.
+# modules/spatial-span.js
+52c0b772 No se ha registrado ninguna secuencia.
+087266e0 Amplitud de memoria espacial
+b3507089 cuadrados
+ea3df98e La secuencia más larga de cuadrados que has recordado y reproducido en orden. Cuanto más larga, más eficaz es tu memoria de trabajo visoespacial.
+4609e537 Puntuación total
+e14e025e Amplitud multiplicada por el número de secuencias correctas: más fina que la amplitud sola.
+9153f005 Secuencias correctas
+863715af Dos secuencias por longitud; la prueba se detiene cuando se fallan las dos.
+da7fe79a Cuadrado {0}
+b542c9b9 Mira…
+6e6f8c2e Te toca: toca los cuadrados en el mismo orden
+bcacc9b5 Recuerda el orden de los cuadrados
+d263aae4 Unos cuadrados se iluminarán uno a uno. Después, tócalos en el mismo orden. Un intento para empezar.
+f0984be0 Recuerda el orden de los cuadrados que se iluminan.
+f8907014 Intento de práctica
+34eadc55 Las secuencias se alargarán un cuadrado en cada nivel. La prueba se detiene cuando se fallan dos secuencias de la misma longitud.
+1c2c315c Secuencia de {0} cuadrados
+b9b7f72a Memoria espacial
+4c30de27 Unos cuadrados se iluminan: después, tócalos en el mismo orden.
+117a09e9 Recordar una secuencia de posiciones durante unos segundos requiere memoria de trabajo, útil a diario para orientarse o seguir una instrucción. Se puede seguir bien en el tiempo, en las mismas condiciones.
+74a8fb99 La prueba de los cubos de Corsi es una prueba neuropsicológica reconocida, con un procedimiento estandarizado. Aquí, la versión táctil y la disposición de los cuadrados son propias de KŌMØ: las normas publicadas no se aplican directamente.
+26602486 Con calma, 4 minutos
+03986ace Sin distracciones ni notificaciones. Sostén el teléfono delante de ti.
+d87f3f7a Mira y luego repite
+f3643acf Los cuadrados se iluminan uno a uno. Cuando te toque, tócalos en el mismo orden.
+96289fa2 La versión táctil y la disposición de los cuadrados difieren de la prueba original: compárate con tus propios resultados.
+80e7627a Existe un efecto de aprendizaje: las primeras repeticiones pueden mejorar sin un cambio real.
+8ac9895c El cansancio y la atención del momento influyen en el resultado.
+# modules/voice-mpt.js
+ee1cd323 Solo {0} intentos válidos de {1}: el resultado publicado es una media de 3 intentos.
+0a007b35 Solo {0} intento válido de {1}: el resultado publicado es una media de 3 intentos.
+46e54563 Habitación demasiado ruidosa para detectar bien el final del sonido.
+0d555ab3 Tiempo máximo de fonación
+b614cea5 Cuánto tiempo mantienes el sonido «a» con una sola inspiración, de media en 3 intentos. En adultos sanos de 65 a 90 años, la media publicada es de unos 23 s en los hombres y 21 s en las mujeres, con grandes diferencias entre personas. Compárate sobre todo contigo mismo.
+26359285 Mejor intento
+965b8b3b El más largo de los 3 intentos.
+8e83b89e Diferencia entre intentos
+fe9fb886 Diferencia entre el más largo y el más corto. Una gran diferencia hace la media menos fiable: quizá se falló un intento.
+07026404 Un intento cuenta si el sonido se mantuvo al menos {0} segundo.
+3c18f293 Siéntate bien recto
+b77edd2f Intento {0} de {1}
+1f13c65e A la señal: inspira a fondo y mantén «aaa» el máximo tiempo posible, a volumen normal.
+9c19581c A la señal, inspira a fondo y mantén el sonido a el máximo tiempo posible.
+91f1e430 Intento {0}.
+8de649ac Aaa…
+a9c2ab3c Adelante: «aaaaa»
+97012e19 Aguanta… un poco más… hasta el final del aliento
+5ee8e1cb Tres intentos, un minuto de descanso entre cada uno
+20b98e6e El teléfono delante de ti, con el micrófono hacia ti, a unos 30 cm. Habitación tranquila, puerta cerrada.
+908132da Activar el micrófono
+8498421a Micrófono inaccesible: {0}. Permite el micrófono en los ajustes del navegador.
+85fb44ba Toca para activar el micrófono
+e1c94907 Activar
+8817186e No se ha oído ningún sonido
+c0752219 Acerca el teléfono y habla a volumen normal. Repetimos este intento.
+a62f8a37 Volver a empezar
+e2d5e087 Intento {0} registrado. Recupera el aliento: un minuto de descanso.
+829b931a Empezar el descanso
+c814ce37 Descansa
+a265aa31 Respira con normalidad. El siguiente intento empieza al final del círculo.
+d881d49f Tiempo de fonación
+1d106788 Mantener el sonido «a» el máximo tiempo posible, tres veces.
+b87b5637 Duración media
+23a5bb96 Mantener un sonido mucho tiempo requiere aliento y un buen cierre de las cuerdas vocales. Es una medida sencilla de la reserva respiratoria y vocal, que se sigue bien en el tiempo.
+5fb4bb53 El tiempo máximo de fonación es una exploración habitual en foniatría, con un protocolo y valores publicados en adultos mayores, medidos con cronómetro. La detección automática del inicio y el final del sonido con el micrófono del teléfono no se ha validado.
+18b4875e Quédate sentado: mantener un sonido mucho tiempo puede marear.
+060b88b9 Para si sientes mareo, tos o molestias en el pecho.
+0f251574 Inspira a fondo y luego «aaa»
+c1035014 Mantén el sonido el máximo tiempo posible, a volumen de conversación, sin forzar la voz.
+db5c9956 Sentado, bien recto
+3c1fff3d El teléfono delante de ti a unos 30 cm, con el micrófono hacia ti.
+f44bb1d0 En una habitación tranquila
+d96fd64d El micrófono distingue tu voz del ruido de la habitación. Sin televisión ni conversaciones alrededor.
+1fa64bc6 El micrófono detecta el final del sonido por su nivel y su regularidad: un sonido muy débil o muy velado al final del intento puede cortarse un poco antes.
+99fd0b47 El resultado depende mucho del esfuerzo y la motivación: haz cada intento hasta el final del aliento.
+1917e7ca Los valores publicados se midieron con cronómetro en adultos de 65 años o más, con grandes diferencias entre personas: sirven de referencia, no de norma.
+d15d9c55 Esta medición no sustituye una espirometría ni una exploración de la voz por un especialista.
+# modules/waist-height.js
+11e775ae Los valores de referencia y el método de medición son los de NICE (2025). Tú mismo haces la medición con una cinta métrica y la introduces a mano: su precisión depende de cómo se coloque la cinta y de la lectura. El teléfono no mide nada por sí mismo.
+d56f1795 adiposidad central elevada
+437c65bd un riesgo para la salud aún mayor
+aabe6d1a adiposidad central aumentada
+e3d4138d un mayor riesgo para la salud
+c492d6f9 adiposidad central saludable
+88471816 ningún aumento del riesgo para la salud
+f5d496eb Estatura fuera del rango esperado (de {0} a {1} cm).
+ff28e320 Perímetro de cintura fuera del rango esperado (de {0} a {1} cm).
+6dbe3c7d Las dos medidas del perímetro de cintura difieren en más de {0} cm: vuelve a medir.
+a2fe206f Con {0}, estás en la zona «{1}», que el NICE asocia a {2}.
+431bed5f Con {0}, estás por debajo de 0,4, bajo los umbrales del NICE.
+5c15eaff Cintura / estatura
+0310eba6 Tu perímetro de cintura dividido por tu estatura. Refleja la grasa acumulada alrededor del abdomen, una referencia que el peso por sí solo no da. Recomendación del NICE: mantener el perímetro de cintura por debajo de la mitad de la estatura (menos de 0,5). {0}
+7c960f47 Perímetro de cintura
+1d9620d3 Media de tus dos medidas, a medio camino entre la parte baja de las costillas y la parte alta de las caderas.
+12a89788 Estatura
+6db9a740 Estatura de pie, sin zapatos.
+8c004610 Diferencia entre las dos medidas
+10b78625 Por encima de {0} cm, la medición no se conserva.
+9a9c88aa Confirmar
+114c1e58 Introduce un valor entre {0} y {1} cm.
+bd4ede80 Tu estatura
+29a1f58d De pie, sin zapatos. Si no la has medido hace poco, mídela contra una pared.
+d91ab22a Encuentra el nivel correcto
+1f8d7c65 Localiza la parte baja de las costillas y la parte alta de las caderas. La cinta pasa a medio camino, bien horizontal, sobre la piel, sin apretar.
+9e0867ca Espira con normalidad
+8e54f05a Relaja el abdomen, suelta el aire sin forzar y lee la medida al final de la espiración.
+a76630db Ya tengo la medida
+cf5f1ef6 Perímetro de cintura, 1.ª medida
+27046a3d Con una precisión de medio centímetro.
+9d97c995 Una segunda medida
+cdc70d59 Retira la cinta, vuelve a colocarla al mismo nivel y mide de nuevo, siempre al final de la espiración.
+dcd509f1 Perímetro de cintura, 2.ª medida
+4d509c6f Sin mirar la primera.
+f2f6ebd3 Las dos medidas son demasiado diferentes
+2ba29c6c {0} cm de diferencia. Comprueba que la cinta esté bien horizontal y al mismo nivel, y vuelve a empezar.
+9c19a83b Ver de todos modos
+46a2a926 Una cinta métrica, dos medidas guiadas, una referencia clara.
+0cd7ef93 Cinta métrica
+9e34b6cf Introducción manual
+fab19727 Índice cintura / estatura
+9834fc7c La grasa acumulada alrededor del abdomen se asocia a un mayor riesgo de diabetes tipo 2 y de enfermedades cardiovasculares, incluso cuando el peso parece normal. El índice cintura / estatura es sencillo, gratuito y recomendado por el NICE en el Reino Unido como complemento del IMC.
+530c28ba Una cinta métrica flexible
+1b0a7ca9 Sirve una de costura. De pie, con el abdomen descubierto, delante de un espejo si es posible.
+1ca020d1 A medio camino entre costillas y caderas
+841001fd La cinta pasa a medio camino entre la parte baja de las costillas y la parte alta de las caderas, bien horizontal, sin apretar.
+81ccd4c4 Tras una espiración normal
+12672d1b Lee la medida al final de la espiración, con el abdomen relajado. Dos medidas, para limitar los errores.
+8c108d07 Los umbrales del NICE se refieren a adultos con un IMC inferior a 35; por encima, no se aplican.
+35e9bfaa Un error de colocación de la cinta o de lectura de uno o dos centímetros cambia el índice en unos 0,01.
+768aae53 El índice no mide directamente la grasa: no distingue la grasa del músculo ni la grasa profunda de la grasa bajo la piel.
+ce7ca1cd No es un diagnóstico. Habla de tu resultado con tu médico si estás en una zona de riesgo.

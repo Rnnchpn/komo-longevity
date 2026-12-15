@@ -4,6 +4,8 @@
 
 const scene = (id, body) => `<svg class="scene sc-${id}" viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const label = (x, y, text, cls = '') => `<text x="${x}" y="${y}" class="lbl ${cls}" text-anchor="middle">${text}</text>`;
+// Plusieurs lettres posées chacune à son x, dans un seul texte : « LMMJVSD » se traduit d'un bloc (« MTWTFSS »).
+const letters = (xs, y, text, cls = '') => `<text x="${xs.join(' ')}" y="${y}" class="lbl ${cls}" text-anchor="middle">${text}</text>`;
 const f = (n) => Number(n.toFixed(1));
 
 // Onde de pouls (photopléthysmographie) : montée rapide, pic, encoche dicrote, décroissance.
@@ -136,7 +138,7 @@ export const SCENES = {
     <path d="M40 40v8M36 44h8" class="sl-star"/><path d="M150 30v6M147 33h6" class="sl-star d2"/><path d="M30 120v6M27 123h6" class="sl-star d3"/>
     ${label(138, 70, 'z', 'sl-z')}${label(150, 54, 'z', 'sl-z d2')}${label(162, 38, 'z', 'sl-z d3')}
     ${[60, 66, 58, 62, 64, 56, 61].map((hgt, i) => `<rect x="${180 + i * 18}" y="${150 - hgt}" width="10" height="${hgt}" rx="5" class="acc sl-bar" style="--i:${i}"/>`).join('')}
-    ${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => label(185 + i * 18, 170, d)).join('')}
+    ${letters([185, 203, 221, 239, 257, 275, 293], 170, 'LMMJVSD')}
     ${label(240, 194, 'régularité des nuits')}`),
 
   skin: scene('skin', `
@@ -165,7 +167,7 @@ export const SCENES = {
     <rect x="114" y="88" width="14" height="36" rx="6" class="he-cup he-l"/><rect x="192" y="88" width="14" height="36" rx="6" class="he-cup he-r"/>
     <path d="M100 96c-6 6-6 18 0 24M88 88c-11 11-11 29 0 40M76 80c-16 16-16 40 0 56" class="acc he-wl"/>
     <path d="M220 96c6 6 6 18 0 24M232 88c11 11 11 29 0 40M244 80c16 16 16 40 0 56" class="acc he-wr"/>
-    ${label(40, 112, 'G')}${label(280, 112, 'D')}
+    ${letters([40, 280], 112, 'GD')}
     ${[30, 24, 18, 13, 9, 6].map((hgt, i) => `<rect x="${126 + i * 12}" y="${186 - hgt}" width="8" height="${hgt}" rx="3" class="he-vol" style="--i:${i}"/>`).join('')}`),
 
   oral: scene('oral', `

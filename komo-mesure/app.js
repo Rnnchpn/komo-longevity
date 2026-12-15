@@ -1,18 +1,24 @@
 // KŌMØ Mesure — application autonome ouverte depuis PULSE.
 // Routage par ancre : #/ · #/consent · #/d/<domaine> · #/m/<module> · #/r/<mesure> · #/history · #/account
 
-import { h, formatNumber } from './engine/dom.js';
+import { h, formatNumber, setNumberLocale } from './engine/dom.js';
+import * as i18n from './engine/i18n.js';
 import { createStore, previousComparable, comparable } from './engine/store.js';
 import { evidenceOf } from './engine/evidence.js';
 import * as sensors from './engine/sensors.js';
 import { openCamera } from './engine/camera.js';
 import { savePhoto, loadPhoto, deletePhoto } from './engine/photos.js';
-import { createAccount } from './engine/account.js';
+import { createAccount, AUTH, parseAuthRedirect, errorMessage } from './engine/account.js';
 import { createUsage } from './engine/usage.js';
 import { ICONS, ART } from './engine/art.js';
 import { SCENES, HOW, bodyMap } from './engine/scenes.js';
 import { checkOutput } from './engine/contract.js';
 import { DOMAINS, MODULES, STATUS_LABEL, moduleById } from './modules/index.js';
+
+// La langue est choisie avant tout affichage ; le français reste la langue source des textes et des résultats.
+await i18n.init();
+setNumberLocale(i18n.locale());
+const { t, fmt, plural } = i18n;
 
 const root = document.getElementById('app');
 const account = createAccount();
@@ -103,7 +109,24 @@ function sparkline(values, { w = 120, h: hh = 36, cls = 'spark' } = {}) {
   return html(`<svg viewBox="0 0 ${w} ${hh}" class="${cls}" aria-hidden="true"><path d="${d}" class="spark-line" pathLength="1"/><circle cx="${lx}" cy="${ly}" r="3.5" class="spark-dot"/></svg>`, 'spark-wrap');
 }
 
-const dateFr = (iso, opts = { day: 'numeric', month: 'short' }) => new Date(iso).toLocaleDateString('fr-FR', opts);
+const dateOf = (iso, opts = { day: 'numeric', month: 'short' }) => new Date(iso).toLocaleDateString(i18n.locale(), opts);
+const dateTime = (iso, opts = { dateStyle: 'medium', timeStyle: 'short' }) => new Date(iso).toLocaleString(i18n.locale(), opts);
+
+// Choix de la langue : la page est rechargée pour tout réafficher dans la nouvelle langue.
+const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
+function langPicker(cls = '') {
+  const sel = h('select', {
+    class: 'lang-select',
+    'aria-label': t('Langue'),
+    translate: 'no',
+    onchange: (e) => {
+      i18n.setLang(e.target.value);
+      document.documentElement.classList.add('switching');
+      setTimeout(() => location.reload(), reduceMotion ? 0 : 180);
+    },
+  }, i18n.LANGS.map((l) => h('option', { value: l.code, selected: l.code === i18n.lang() }, l.name)));
+  return h('label', { class: `lang ${cls}` }, html(GLOBE, 'ic'), sel);
+}
 
 // --- Accueil ---------------------------------------------------------------------
 // État d'un domaine pour la carte : mesuré ces 30 derniers jours, tests disponibles, ou en préparation.
@@ -131,7 +154,7 @@ function renderHome() {
   const count = (s) => DOMAINS.filter((d) => states[d.id] === s).length;
   const returning = records.length > 0;
   const user = account.user();
-  const today = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const today = new Date().toLocaleDateString(i18n.locale(), { weekday: 'long', day: 'numeric', month: 'long' });
 
   const how = h('section', { class: 'reveal' },
     h('h2', { class: 'section-title' }, 'Comment ça marche'),
@@ -154,7 +177,7 @@ function renderHome() {
         ic,
         h('span', { class: 'tile-num mono' }, String(d.number).padStart(2, '0')),
         h('strong', { class: 'tile-name' }, d.name),
-        h('span', { class: 'tile-meta' }, avail ? `${avail} test${avail > 1 ? 's' : ''}${done ? ` · ${done} fait${done > 1 ? 's' : ''}` : ''}` : 'Bientôt'));
+        h('span', { class: 'tile-meta' }, avail ? plural(avail, '{0} test', '{0} tests') : 'Bientôt', done ? h('span', {}, ' · ', plural(done, '{0} fait', '{0} faits')) : null));
     })));
 
   const trustItem = (ic, title, text, i) => h('div', { class: 'trust-item', style: { '--i': i } }, html(TRUST_ICONS[ic], 'ic'), h('div', {}, h('b', {}, title), h('span', {}, text)));
@@ -180,12 +203,12 @@ function renderHome() {
       h('span', { class: 'lg-soon' }, h('i'), h('b', {}, String(count('soon'))), 'en préparation')),
     h('a', { class: 'btn btn-signal btn-block hero-go', href: `#/m/${next.id}` },
       h('span', { class: 'btn-cta-text' },
-        h('small', {}, todo.length ? `${returning ? 'Prochain' : 'Premier'} test conseillé · ${next.duration}` : 'Le plus ancien à refaire'),
+        h('small', {}, todo.length ? fmt(returning ? 'Prochain test conseillé · {0}' : 'Premier test conseillé · {0}', next.duration) : 'Le plus ancien à refaire'),
         h('strong', {}, next.title)),
       h('span', { class: 'go-arrow', 'aria-hidden': 'true' }, '→')),
     h('div', { class: 'hero-sub' },
       user
-        ? h('a', { class: 'account-chip on', href: '#/account' }, h('span', { class: 'dot' }), `Connecté · ${user.email}`)
+        ? h('a', { class: 'account-chip on', href: '#/account' }, h('span', { class: 'dot' }), 'Connecté', ' · ', h('span', { translate: 'no' }, user.email))
         : h('a', { class: 'account-chip', href: '#/account' }, 'Se connecter à mon compte KŌMØ →'),
       returning ? null : h('button', { class: 'text-light', type: 'button', onclick: () => how.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }) }, 'Comment ça marche ?')));
 
@@ -195,8 +218,10 @@ function renderHome() {
       hero,
       returning ? [tiles, how] : [how, tiles],
       trust,
-      h('p', { class: 'foot muted small' }, 'KŌMØ Mesure · prototype. Ce n’est pas un dispositif médical. Vos résultats restent sur cet appareil. ',
-        h('a', { href: '#/consent' }, 'Confidentialité'))));
+      h('footer', { class: 'foot' },
+        langPicker(),
+        h('p', { class: 'muted small' }, 'KŌMØ Mesure · prototype. Ce n’est pas un dispositif médical. Vos résultats restent sur cet appareil. ',
+          h('a', { href: '#/consent' }, 'Confidentialité')))));
 }
 
 // --- Domaine ---------------------------------------------------------------------
@@ -260,7 +285,7 @@ function renderConsent(next = '#/') {
     h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !usage.optedOut(), onchange: (e) => usage.setOptOut(!e.target.checked) }), h('span', {}, 'Partager les statistiques d’usage anonymes (aucun résultat).')),
     h('label', { class: 'check' }, box, h('span', {}, 'J’ai compris et j’accepte que mes mesures soient enregistrées sur cet appareil.')),
     go,
-    store.consent() ? h('p', { class: 'muted small center' }, `Accord donné le ${new Date(store.consent().at).toLocaleString('fr-FR')}.`) : null));
+    store.consent() ? h('p', { class: 'muted small center' }, fmt('Accord donné le {0}.', dateTime(store.consent().at))) : null));
 }
 
 // --- Parcours d'un test ----------------------------------------------------------
@@ -353,7 +378,7 @@ function flow(m) {
       out = await m.run({
         h,
         stage,
-        say: sensors.speak,
+        say: (text) => sensors.speak(t(text), i18n.locale()),
         beep: sensors.beep,
         vibrate: sensors.vibrate,
         wait: sensors.wait,
@@ -447,7 +472,7 @@ async function renderResult(m, record, retry, { replay = false } = {}) {
       photoBlock = h('figure', { class: 'compare' },
         h('div', { class: 'compare-box' }, h('img', { src: before, alt: 'Photo précédente' }), top),
         range,
-        h('figcaption', { class: 'muted small' }, `Glissez : à gauche aujourd’hui, à droite le ${dateFr(prev.at)}.`));
+        h('figcaption', { class: 'muted small' }, fmt('Glissez : à gauche aujourd’hui, à droite le {0}.', dateOf(prev.at))));
     } else if (now) {
       photoBlock = h('figure', { class: 'photo' }, h('img', { src: now, alt: 'Photo du jour' }), h('figcaption', { class: 'muted small' }, 'Votre photo de référence. Elle reste sur ce téléphone.'));
     }
@@ -457,7 +482,7 @@ async function renderResult(m, record, retry, { replay = false } = {}) {
   if (ok && prev) {
     const delta = p.value - prev.result.primary.value;
     compare = h('div', { class: `compare-chip ${trendClass(delta, record.result.direction)}` },
-      deltaText(p.value, prev.result.primary.value, p.digits, p.unit), h('span', {}, ` depuis le ${dateFr(prev.at)}`));
+      deltaText(p.value, prev.result.primary.value, p.digits, p.unit), ' ', h('span', {}, fmt('depuis le {0}', dateOf(prev.at))));
   } else if (ok) {
     compare = h('div', { class: 'compare-chip flat' }, 'Première mesure : votre point de référence');
   }
@@ -489,13 +514,18 @@ async function renderResult(m, record, retry, { replay = false } = {}) {
     photoBlock,
     h('div', { class: 'center' }, evidenceBadge(record.evidence, true)),
     ok && record.result.secondary.length ? h('div', { class: 'metrics' }, record.result.secondary.map(metricTile)) : null,
-    h('p', { class: 'muted small center' }, `${methodLabel} · protocole ${record.protocolVersion} · ${new Date(record.at).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })}`),
+    h('p', { class: 'muted small center' }, methodLabel, ' · ', fmt('protocole {0}', record.protocolVersion), ' · ', dateTime(record.at)),
     ok && prev ? h('p', { class: 'muted small center' }, 'La variation normale d’une fois sur l’autre n’est pas encore établie pour ce test : un petit écart peut n’être que du bruit de mesure.') : null,
     h('details', { class: 'evidence-box' }, h('summary', {}, 'Limites de la mesure'), h('ul', {}, m.limits.map((l) => h('li', { class: 'small' }, l)))),
     h('details', { class: 'evidence-box' }, h('summary', {}, 'Références scientifiques'), h('ul', {}, m.references.map((r) => h('li', { class: 'small' }, h('a', { href: r.url, target: '_blank', rel: 'noopener' }, r.label))))),
     h('div', { class: 'cta two' },
       h('button', { class: 'btn', type: 'button', onclick: retry }, 'Refaire'),
-      h('a', { class: 'btn btn-primary', href: `#/d/${m.domain}` }, 'Terminer')));
+      h('a', { class: 'btn btn-primary', href: `#/d/${m.domain}` }, 'Terminer')),
+    // Sans compte : une invitation discrète, après un résultat retenu, à ranger ses mesures sous son nom.
+    ok && !replay && !account.user() ? h('a', { class: 'account-nudge', href: '#/signup' },
+      html(TRUST_ICONS.phone, 'ic'),
+      h('span', {}, h('b', {}, 'Gardez vos mesures sous votre nom'), h('small', {}, 'Créez votre compte KŌMØ, le même que PULSE. Vos résultats restent sur ce téléphone.')),
+      h('span', { class: 'go-arrow', 'aria-hidden': 'true' }, '→')) : null);
   show(topBar(replay ? '#/history' : `#/d/${m.domain}`), node);
   if (ok) {
     if (!replay) sensors.vibrate([20, 40, 20]);
@@ -526,11 +556,11 @@ function renderHistory() {
     groups.length ? groups.map(({ m, recs }, i) => {
       const valid = recs.filter((r) => r.quality?.valid);
       return h('section', { class: 'hist-card', style: { '--i': i } },
-        h('div', { class: 'hist-head' }, icon(m.domain, 'dicon small'), h('div', {}, h('strong', {}, m.title), h('span', { class: 'muted small' }, `${valid.length} mesure${valid.length > 1 ? 's' : ''} retenue${valid.length > 1 ? 's' : ''}`)), evidenceBadge(m.evidence.grade)),
+        h('div', { class: 'hist-head' }, icon(m.domain, 'dicon small'), h('div', {}, h('strong', {}, m.title), h('span', { class: 'muted small' }, plural(valid.length, '{0} mesure retenue', '{0} mesures retenues'))), evidenceBadge(m.evidence.grade)),
         sparkline(valid.map((r) => r.result.primary.value), { w: 300, h: 56, cls: 'spark big' }),
         h('ul', { class: 'hist-list' }, recs.slice().reverse().map((r) => h('li', { class: r.quality?.valid ? '' : 'invalid' },
           h('a', { href: `#/r/${encodeURIComponent(r.id)}` },
-            h('span', {}, new Date(r.at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })),
+            h('span', {}, dateTime(r.at, { dateStyle: 'short', timeStyle: 'short' })),
             h('span', { class: 'mono' }, r.quality?.valid ? `${formatNumber(r.result.primary.value, r.result.primary.digits)} ${r.result.primary.unit}` : 'non retenue'),
             h('span', { class: 'chev', 'aria-hidden': 'true' }, '›'))))));
     }) : h('div', { class: 'empty' }, html(ART.welcome, 'hero-art'), h('p', { class: 'muted center' }, 'Aucune mesure pour l’instant.'), h('a', { class: 'btn btn-primary btn-block', href: '#/' }, 'Faire un premier test')),
@@ -538,75 +568,202 @@ function renderHistory() {
 }
 
 // --- Compte KŌMØ -----------------------------------------------------------------
-// Le même compte que PULSE. Les mesures restent sur le téléphone ; le compte sert à les séparer
-// entre personnes sur un même appareil et, plus tard, à l'abonnement et à la sauvegarde.
-function renderAccount(mode = 'signin', notice = '') {
-  const user = account.user();
-  if (user) {
-    const guests = store.guestCount();
-    const adopt = h('button', { class: 'btn btn-primary btn-block', type: 'button' }, `Rattacher ${guests} mesure${guests > 1 ? 's' : ''} à mon compte`);
-    adopt.addEventListener('click', () => { const n = store.adopt(); renderAccount('signin', `${n} mesure${n > 1 ? 's' : ''} rattachée${n > 1 ? 's' : ''} à votre compte.`); });
-    const out = h('button', { class: 'btn', type: 'button' }, 'Se déconnecter');
-    out.addEventListener('click', async () => { out.disabled = true; await account.signOut(); location.hash = '#/'; });
-    show(topBar('#/', 'Compte'), h('main', { class: 'wrap narrow flow' },
-      h('p', { class: 'eyebrow' }, 'Compte KŌMØ'),
-      h('h1', { class: 'step-title' }, 'Vous êtes connecté'),
-      h('p', { class: 'lead muted' }, user.email),
-      notice ? h('p', { class: 'notice ok', role: 'status' }, notice) : null,
-      h('ul', { class: 'points' },
-        h('li', {}, h('strong', {}, 'Le même compte que PULSE'), h('span', { class: 'muted small' }, 'Vos rendez-vous et bilans en centre restent dans PULSE. Les deux se retrouvent avec le même e-mail.')),
-        h('li', {}, h('strong', {}, 'Vos mesures restent sur ce téléphone'), h('span', { class: 'muted small' }, 'Pour l’instant, aucun résultat n’est envoyé à KŌMØ. Elles sont rangées sous votre compte : une autre personne qui se connecte sur ce téléphone ne les voit pas.'))),
-      guests ? h('section', { class: 'card-note' }, h('p', {}, `${guests} mesure${guests > 1 ? 's ont été faites' : ' a été faite'} sans compte sur ce téléphone.`), adopt) : null,
-      h('p', { class: 'muted small center' }, 'La déconnexion ne concerne que ce téléphone. Vos mesures y restent, rangées sous votre compte.'),
-      h('div', { class: 'cta two' }, out, h('a', { class: 'btn btn-primary', href: '../' }, 'Ouvrir PULSE'))));
-    return;
+// Le même compte que PULSE, créé avec les mêmes données que l'inscription patient de PULSE.
+// Les mesures restent sur le téléphone ; le compte sert à les séparer entre personnes sur un même appareil
+// et, plus tard, à l'abonnement et à la sauvegarde.
+const PRIVACY_URL = () => (i18n.lang() === 'fr' ? 'https://komolongevity.com/fr/confidentialite/' : 'https://komolongevity.com/en/privacy/');
+const MAIL_ART = '<svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="30" width="116" height="74" rx="12" class="mail-body"/><path d="M26 36l54 40 54-40" class="mail-flap"/><circle cx="128" cy="32" r="13" class="mail-dot"/><path d="M122 32l4.5 4.5L135 28" class="mail-tick"/></svg>';
+
+// Mot de passe : affichage à la demande et jauge de solidité (longueur, lettres et chiffres).
+function passwordField(autocomplete, placeholder, withMeter) {
+  const input = h('input', { type: 'password', name: 'password', autocomplete, required: true, placeholder, class: 'pw-input' });
+  const toggle = h('button', { class: 'pw-toggle', type: 'button', 'aria-label': 'Afficher le mot de passe', 'aria-pressed': 'false' }, 'Afficher');
+  toggle.addEventListener('click', () => {
+    const shown = input.type === 'text';
+    input.type = shown ? 'password' : 'text';
+    toggle.textContent = shown ? 'Afficher' : 'Masquer';
+    toggle.setAttribute('aria-pressed', String(!shown));
+    toggle.setAttribute('aria-label', shown ? 'Afficher le mot de passe' : 'Masquer le mot de passe');
+    input.focus();
+  });
+  let meter = null;
+  if (withMeter) {
+    const bars = h('span', { class: 'pw-bars', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
+    const note = h('span', { class: 'pw-note' }, fmt('Au moins {0} caractères', AUTH.minPassword));
+    meter = h('div', { class: 'pw-meter', 'data-level': '0' }, bars, note);
+    input.addEventListener('input', () => {
+      const v = input.value;
+      const level = v.length < AUTH.minPassword ? (v ? 1 : 0) : (/[a-zA-Z]/.test(v) && /\d/.test(v) ? (v.length >= 12 ? 3 : 2) : 1);
+      meter.dataset.level = String(level);
+      note.textContent = level === 0 ? fmt('Au moins {0} caractères', AUTH.minPassword)
+        : v.length < AUTH.minPassword ? fmt('Encore {0} caractères', AUTH.minPassword - v.length)
+          : level === 1 ? 'Ajoutez des chiffres et des lettres' : level === 2 ? 'Correct' : 'Solide';
+    });
   }
+  return { input, node: h('div', {}, h('div', { class: 'pw-wrap' }, input, toggle), meter) };
+}
+
+const EMAIL_EXAMPLE = { fr: 'vous@exemple.fr', en: 'you@example.com', es: 'tu@ejemplo.es', it: 'tu@esempio.it', de: 'du@beispiel.de' };
+const field = (label, input, hint = null) => h('label', { class: 'field' }, h('span', {}, label), input, hint);
+
+function renderSignedIn(user, notice) {
+  const guests = store.guestCount();
+  const adopt = h('button', { class: 'btn btn-primary btn-block', type: 'button' }, plural(guests, 'Rattacher {0} mesure à mon compte', 'Rattacher {0} mesures à mon compte'));
+  adopt.addEventListener('click', () => { const n = store.adopt(); renderAccount('signin', plural(n, '{0} mesure rattachée à votre compte.', '{0} mesures rattachées à votre compte.')); });
+  const out = h('button', { class: 'btn', type: 'button' }, 'Se déconnecter');
+  out.addEventListener('click', async () => { out.disabled = true; await account.signOut(); location.hash = '#/'; });
+  show(topBar('#/', 'Compte'), h('main', { class: 'wrap narrow flow' },
+    h('div', { class: 'account-badge', 'aria-hidden': 'true' }, h('span', { translate: 'no' }, (user.email || '?').slice(0, 1).toUpperCase())),
+    h('p', { class: 'eyebrow center' }, 'Compte KŌMØ'),
+    h('h1', { class: 'step-title center' }, 'Vous êtes connecté'),
+    h('p', { class: 'lead muted center', translate: 'no' }, user.email),
+    notice ? h('p', { class: 'notice ok', role: 'status' }, notice) : null,
+    h('ul', { class: 'points' },
+      h('li', {}, h('strong', {}, 'Le même compte que PULSE'), h('span', { class: 'muted small' }, 'Vos rendez-vous et bilans en centre restent dans PULSE. Les deux se retrouvent avec le même e-mail.')),
+      h('li', {}, h('strong', {}, 'Vos mesures restent sur ce téléphone'), h('span', { class: 'muted small' }, 'Pour l’instant, aucun résultat n’est envoyé à KŌMØ. Elles sont rangées sous votre compte : une autre personne qui se connecte sur ce téléphone ne les voit pas.'))),
+    guests ? h('section', { class: 'card-note' }, h('p', {}, plural(guests, '{0} mesure a été faite sans compte sur ce téléphone.', '{0} mesures ont été faites sans compte sur ce téléphone.')), adopt) : null,
+    h('p', { class: 'muted small center' }, 'La déconnexion ne concerne que ce téléphone. Vos mesures y restent, rangées sous votre compte.'),
+    h('div', { class: 'cta two' }, out, h('a', { class: 'btn btn-primary', href: '../' }, 'Ouvrir PULSE')),
+    h('div', { class: 'center' }, langPicker('inline'))));
+}
+
+// Après l'inscription : l'adresse doit être confirmée par le lien reçu (réglage du compte KŌMØ).
+function renderCheckMail(email) {
+  const status = h('p', { class: 'form-error', role: 'status' });
+  const resend = h('button', { class: 'btn btn-block', type: 'button' }, 'Renvoyer l’e-mail');
+  let wait = null;
+  const cooldown = (sec) => {
+    resend.disabled = true;
+    let left = sec;
+    resend.textContent = fmt('Renvoyer l’e-mail ({0} s)', left);
+    clearInterval(wait);
+    wait = setInterval(() => {
+      left -= 1;
+      if (left <= 0 || !resend.isConnected) { clearInterval(wait); resend.disabled = false; resend.textContent = 'Renvoyer l’e-mail'; return; }
+      resend.textContent = fmt('Renvoyer l’e-mail ({0} s)', left);
+    }, 1000);
+  };
+  resend.addEventListener('click', async () => {
+    resend.disabled = true;
+    const r = await account.resendConfirmation(email);
+    status.className = r.ok ? 'notice ok' : 'form-error';
+    status.textContent = r.ok ? 'Un nouveau lien vient de partir.' : r.error;
+    cooldown(r.ok ? 60 : 10);
+  });
+  show(topBar('#/account', 'Compte'), h('main', { class: 'wrap narrow flow check-mail' },
+    html(MAIL_ART, 'mail-art'),
+    h('p', { class: 'eyebrow center' }, 'Dernière étape'),
+    h('h1', { class: 'step-title center' }, 'Confirmez votre adresse'),
+    h('p', { class: 'lead muted center' }, 'Un lien vient d’être envoyé à', ' ', h('b', { translate: 'no' }, email), '. ', 'Ouvrez-le sur ce téléphone : vous reviendrez ici, connecté.'),
+    h('ol', { class: 'mail-steps' },
+      h('li', {}, 'Ouvrez votre messagerie'),
+      h('li', {}, 'Touchez le lien de confirmation dans l’e-mail KŌMØ'),
+      h('li', {}, 'Revenez dans KŌMØ Mesure')),
+    h('p', { class: 'muted small center' }, 'Rien reçu après une minute ? Regardez dans les indésirables, ou renvoyez le lien.'),
+    status,
+    h('div', { class: 'cta' }, resend,
+      h('button', { class: 'btn btn-primary btn-block', type: 'button', onclick: () => renderAccount('signin', '', email) }, 'J’ai confirmé : me connecter'))));
+  cooldown(30);
+}
+
+function renderAccount(mode = 'signin', notice = '', presetEmail = '') {
+  const user = account.user();
+  if (user) { renderSignedIn(user, notice); return; }
 
   const signup = mode === 'signup';
-  const email = h('input', { type: 'email', name: 'email', autocomplete: 'email', inputmode: 'email', required: true, placeholder: 'vous@exemple.fr' });
-  const password = h('input', { type: 'password', name: 'password', autocomplete: signup ? 'new-password' : 'current-password', required: true, minlength: signup ? 8 : null, placeholder: signup ? 'Au moins 8 caractères' : '' });
-  const first = signup ? h('input', { type: 'text', name: 'first', autocomplete: 'given-name', placeholder: 'Prénom' }) : null;
+  const email = h('input', { type: 'email', name: 'email', autocomplete: 'email', inputmode: 'email', autocapitalize: 'off', spellcheck: 'false', required: true, placeholder: EMAIL_EXAMPLE[i18n.lang()] || EMAIL_EXAMPLE.fr, value: presetEmail || null, translate: 'no' });
+  const pw = passwordField(signup ? 'new-password' : 'current-password', signup ? fmt('Au moins {0} caractères', AUTH.minPassword) : '', signup);
+  const first = signup ? h('input', { type: 'text', name: 'given-name', autocomplete: 'given-name', autocapitalize: 'words', required: true, translate: 'no' }) : null;
+  const last = signup ? h('input', { type: 'text', name: 'family-name', autocomplete: 'family-name', autocapitalize: 'words', required: true, translate: 'no' }) : null;
+  // Clavier du téléphone : « suivant » passe au champ d'après, « OK » sur le mot de passe envoie.
+  const chain = [first, last, email, pw.input].filter(Boolean);
+  chain.forEach((input, i) => {
+    const next = chain[i + 1];
+    input.setAttribute('enterkeyhint', next ? 'next' : signup ? 'done' : 'go');
+    if (next) input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); next.focus(); } });
+  });
   const err = h('p', { class: 'form-error', role: 'alert' });
+  const fix = h('div', { class: 'form-fix' });
   const submit = h('button', { class: 'btn btn-primary btn-block', type: 'submit' }, signup ? 'Créer mon compte' : 'Se connecter');
+  const fail = (msg, input = null, action = null) => {
+    err.textContent = msg;
+    fix.replaceChildren(...(action ? [action] : []));
+    if (input) { input.focus(); input.classList.add('shake'); setTimeout(() => input.classList.remove('shake'), 500); }
+  };
   const form = h('form', { class: 'form', novalidate: true },
-    first ? h('label', { class: 'field' }, h('span', {}, 'Prénom'), first) : null,
-    h('label', { class: 'field' }, h('span', {}, 'E-mail'), email),
-    h('label', { class: 'field' }, h('span', {}, 'Mot de passe'), password),
-    err, submit);
+    signup ? h('div', { class: 'field-row' }, field('Prénom', first), field('Nom', last)) : null,
+    field('E-mail', email),
+    field('Mot de passe', pw.node),
+    signup ? h('p', { class: 'muted small legal' }, 'Seuls vos nom et e-mail sont conservés par KŌMØ (serveurs à Paris), pour gérer votre compte. ',
+      h('a', { href: PRIVACY_URL(), target: '_blank', rel: 'noopener' }, 'Politique de confidentialité')) : null,
+    err, fix, submit);
   const forgot = h('button', { class: 'text-btn', type: 'button' }, 'Mot de passe oublié ?');
   forgot.addEventListener('click', async () => {
-    if (!email.value.includes('@')) { err.textContent = 'Entrez d’abord votre e-mail ci-dessus.'; email.focus(); return; }
+    if (!email.value.includes('@')) { fail('Entrez d’abord votre e-mail ci-dessus.', email); return; }
     forgot.disabled = true;
     const r = await account.resetPassword(email.value.trim());
     forgot.disabled = false;
-    if (r.ok) renderAccount('signin', 'Si un compte existe avec cet e-mail, un lien pour choisir un nouveau mot de passe vient d’être envoyé. Il ouvre PULSE.');
-    else err.textContent = r.error;
+    if (r.ok) renderAccount('signin', 'Si un compte existe avec cet e-mail, un lien pour choisir un nouveau mot de passe vient d’être envoyé. Il ouvre PULSE.', email.value.trim());
+    else fail(r.error);
   });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    err.textContent = '';
+    fail('');
     const em = email.value.trim();
-    if (!/^\S+@\S+\.\S+$/.test(em)) { err.textContent = 'Entrez une adresse e-mail valide.'; email.focus(); return; }
-    if (password.value.length < (signup ? 8 : 1)) { err.textContent = signup ? 'Choisissez un mot de passe d’au moins 8 caractères.' : 'Entrez votre mot de passe.'; password.focus(); return; }
+    if (signup && !first.value.trim()) { fail('Entrez votre prénom.', first); return; }
+    if (signup && !last.value.trim()) { fail('Entrez votre nom.', last); return; }
+    if (!/^\S+@\S+\.\S+$/.test(em)) { fail('Entrez une adresse e-mail valide.', email); return; }
+    if (pw.input.value.length < (signup ? AUTH.minPassword : 1)) { fail(signup ? fmt('Choisissez un mot de passe d’au moins {0} caractères.', AUTH.minPassword) : 'Entrez votre mot de passe.', pw.input); return; }
     submit.disabled = true;
+    submit.classList.add('busy');
     submit.textContent = signup ? 'Création…' : 'Connexion…';
-    const r = signup ? await account.signUp(em, password.value, { firstName: first.value.trim() }) : await account.signIn(em, password.value);
+    const r = signup
+      ? await account.signUp(em, pw.input.value, { firstName: first.value, lastName: last.value, lang: i18n.lang() })
+      : await account.signIn(em, pw.input.value);
     submit.disabled = false;
+    submit.classList.remove('busy');
     submit.textContent = signup ? 'Créer mon compte' : 'Se connecter';
-    if (!r.ok) { err.textContent = r.error; return; }
+    if (!r.ok) {
+      if (r.exists) { fail(r.error, null, h('button', { class: 'btn btn-block', type: 'button', onclick: () => renderAccount('signin', '', em) }, 'Me connecter avec cet e-mail')); return; }
+      if (r.code === 'email_not_confirmed') {
+        fail(r.error, null, h('button', { class: 'btn btn-block', type: 'button', onclick: () => renderCheckMail(em) }, 'Recevoir un nouveau lien'));
+        return;
+      }
+      fail(r.error);
+      return;
+    }
     usage.track(signup ? 'account_signed_up' : 'account_signed_in', { device: device.kind });
-    if (r.confirm) { renderAccount('signin', `Dernière étape : ouvrez le lien envoyé à ${em} pour confirmer votre adresse, puis connectez-vous ici.`); return; }
-    renderAccount('signin', 'Bienvenue. Vous êtes connecté à votre compte KŌMØ.');
+    if (r.confirm) { renderCheckMail(em); return; }
+    renderAccount('signin', signup ? 'Bienvenue. Votre compte KŌMØ est prêt.' : 'Bienvenue. Vous êtes connecté à votre compte KŌMØ.');
   });
-  const switchLink = h('button', { class: 'text-btn', type: 'button', onclick: () => renderAccount(signup ? 'signin' : 'signup') }, signup ? 'J’ai déjà un compte : me connecter' : 'Pas encore de compte ? En créer un');
-  show(topBar('#/', 'Compte'), h('main', { class: 'wrap narrow flow' },
+  const switchLink = h('button', { class: 'text-btn', type: 'button', onclick: () => renderAccount(signup ? 'signin' : 'signup', '', email.value.trim()) }, signup ? 'J’ai déjà un compte : me connecter' : 'Pas encore de compte ? En créer un');
+  show(topBar('#/', 'Compte'), h('main', { class: 'wrap narrow flow account-page' },
     h('p', { class: 'eyebrow' }, 'Compte KŌMØ'),
     h('h1', { class: 'step-title' }, signup ? 'Créer votre compte' : 'Se connecter'),
     h('p', { class: 'lead muted' }, signup ? 'Un seul compte pour KŌMØ Mesure et PULSE.' : 'Avec le même e-mail et le même mot de passe que PULSE.'),
+    signup ? h('ul', { class: 'perks' },
+      h('li', {}, 'Vos mesures rangées sous votre nom, même sur un téléphone partagé'),
+      h('li', {}, 'Le même accès que PULSE : rendez-vous, bilans en centre'),
+      h('li', {}, 'Vos résultats restent sur ce téléphone : rien n’est envoyé')) : null,
     notice ? h('p', { class: 'notice', role: 'status' }, notice) : null,
     form,
     h('div', { class: 'form-links' }, signup ? null : forgot, switchLink),
     h('p', { class: 'muted small center' }, 'Sans compte, l’app fonctionne aussi : vos mesures restent sur ce téléphone.')));
+}
+
+// Retour d'un lien de confirmation envoyé par e-mail : la session est enregistrée, puis l'écran du compte s'ouvre.
+async function consumeAuthRedirect() {
+  const tokens = parseAuthRedirect(location.hash);
+  if (!tokens) return false;
+  history.replaceState(null, '', `${location.pathname}${location.search}#/account`);
+  if (tokens.error) {
+    renderAccount('signin', errorMessage({ error_code: tokens.error }, 400));
+    return true;
+  }
+  const r = await account.completeRedirect(tokens);
+  if (r.ok) usage.track('account_signed_in', { device: device.kind });
+  renderAccount('signin', r.ok ? (r.type === 'signup' ? 'Adresse confirmée. Bienvenue dans votre compte KŌMØ.' : 'Vous êtes connecté à votre compte KŌMØ.') : r.error);
+  return true;
 }
 
 // --- Routage ---------------------------------------------------------------------
@@ -614,7 +771,7 @@ function renderAccount(mode = 'signin', notice = '') {
 const depthOf = (hash) => {
   if (hash.startsWith('#/r/')) return 3;
   if (hash.startsWith('#/m/')) return 2;
-  if (hash.startsWith('#/d/') || ['#/history', '#/account', '#/consent'].includes(hash)) return 1;
+  if (hash.startsWith('#/d/') || ['#/history', '#/account', '#/signup', '#/consent'].includes(hash)) return 1;
   return 0;
 };
 let lastDepth = depthOf(location.hash || '#/');
@@ -622,6 +779,8 @@ let lastDepth = depthOf(location.hash || '#/');
 function route() {
   document.body.classList.remove('immersive');
   const hash = location.hash || '#/';
+  // Lien de confirmation ouvert alors que l'app était déjà ouverte dans cet onglet.
+  if (parseAuthRedirect(hash)) { consumeAuthRedirect(); return; }
   const depth = depthOf(hash);
   document.documentElement.dataset.nav = depth > lastDepth ? 'forward' : depth < lastDepth ? 'back' : 'same';
   lastDepth = depth;
@@ -639,11 +798,13 @@ function route() {
   else if (hash === '#/consent') renderConsent();
   else if (hash === '#/history') renderHistory();
   else if (hash === '#/account') renderAccount();
+  else if (hash === '#/signup') renderAccount('signup');
   else renderHome();
 }
 
 addEventListener('hashchange', route);
-route();
+i18n.observe(document.body);
+if (!(await consumeAuthRedirect())) route();
 usage.track('mesure_opened', {
   device: device.kind,
   standalone: Boolean(globalThis.matchMedia?.('(display-mode: standalone)').matches || globalThis.navigator?.standalone),

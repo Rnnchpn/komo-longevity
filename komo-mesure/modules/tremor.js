@@ -49,10 +49,10 @@ export function analyzeHand(samples, p = PROTOCOL) {
 
 export function analyzeTremor({ right, left }, p = PROTOCOL) {
   const flags = [];
-  for (const [name, hnd] of [['droite', right], ['gauche', left]]) {
-    if (!(hnd.rate >= p.minSampleRateHz)) flags.push(`Main ${name} : fréquence du capteur trop basse sur cet appareil.`);
-    else if (!Number.isFinite(hnd.rmsCm)) flags.push(`Main ${name} : enregistrement trop court.`);
-    else if (hnd.rmsCm > p.maxRmsCm) flags.push(`Main ${name} : le bras a bougé pendant la mesure. Recommencez en gardant le bras immobile.`);
+  for (const [name, hnd] of [['Main droite', right], ['Main gauche', left]]) {
+    if (!(hnd.rate >= p.minSampleRateHz)) flags.push(`${name} : fréquence du capteur trop basse sur cet appareil.`);
+    else if (!Number.isFinite(hnd.rmsCm)) flags.push(`${name} : enregistrement trop court.`);
+    else if (hnd.rmsCm > p.maxRmsCm) flags.push(`${name} : le bras a bougé pendant la mesure. Recommencez en gardant le bras immobile.`);
   }
   const worst = Math.max(right.rmsCm, left.rmsCm);
   return {

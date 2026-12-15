@@ -55,7 +55,11 @@ export function analyzeMpt(trials, p = PROTOCOL) {
   const ok = trials.filter((t) => t.durationS >= p.minTrialS);
   const ds = ok.map((t) => t.durationS);
   const flags = [];
-  if (ok.length < p.trials) flags.push(`Seulement ${ok.length} essai${ok.length > 1 ? 's' : ''} valide${ok.length > 1 ? 's' : ''} sur ${p.trials} : le résultat publié est une moyenne de 3 essais.`);
+  if (ok.length < p.trials) {
+    flags.push(ok.length > 1
+      ? `Seulement ${ok.length} essais valides sur ${p.trials} : le résultat publié est une moyenne de 3 essais.`
+      : `Seulement ${ok.length} essai valide sur ${p.trials} : le résultat publié est une moyenne de 3 essais.`);
+  }
   if (trials.some((t) => t.floorDb > -35)) flags.push('Pièce trop bruyante pour détecter correctement la fin du son.');
   return {
     result: {

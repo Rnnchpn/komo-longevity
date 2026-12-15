@@ -1,0 +1,993 @@
+# KŌMØ Mesure · English (en-GB). One line per text: key translation. Keys come from the French source (i18n/build.mjs).
+7ada9bc2 Back
+1cd04668 History
+94d57feb My account
+ee53efe0 Sign in
+dd32e598 Evidence
+1193fdff Language
+3217a540 How it works
+473150d5 Choose a domain
+faca5ffc Movement, heart, vision, balance… Each test takes a few minutes and is explained with pictures.
+5c9b45cd Your phone measures
+d9157e2f Camera, microphone, touchscreen, accelerometer: it times, counts and records for you.
+6be5fcfd Compare yourself with yourself
+6f1cf3cf Repeat the test in a few weeks: KŌMØ shows the change since your last measurement.
+b0137c45 The 15 domains
+ba3b7b2f {0} test
+87a331d4 {0} tests
+30700c29 Coming soon
+63b88b6f {0} done
+1782fd14 {0} done
+ca7f3f73 Our commitments
+c38c26b5 The level of evidence, always shown
+37f5f31b Each test states, from A to E, what science allows us to say about it.
+e343bc29 Your results stay on this phone
+cecfa3fe Results, photos and sensor signals never leave the device.
+d3967671 No overall score, no “biological age”
+654b0e69 You are compared with yourself, test by test.
+10e9207d Not a diagnosis
+60a8c282 KŌMØ Mesure tracks body functions. If in doubt, talk to a health professional.
+cf73e53f KŌMØ Mesure · with PULSE
+e30e2a6c Your trajectory continues.
+3220d1e0 Your body, measured at home.
+b017241a In orange, the domains measured in the last 30 days. Tap a segment to open it, or continue with the suggested test.
+8e967df2 Between two assessments at a KŌMØ centre, track your own body: guided tests of a few minutes, using your phone’s sensors.
+f371e70f The 15 KŌMØ domains. Tap a segment to open it.
+5aeb4ffc measured in the last 30 days
+ef53402a to do
+43dc1f49 available
+346ad51f in preparation
+92475706 Next suggested test · {0}
+e363f8ec First suggested test · {0}
+438156b4 The oldest one to redo
+09b42850 Signed in
+b1c0c97a Sign in to my KŌMØ account →
+5a4292cd How does it work?
+13d24210 KŌMØ Mesure · prototype. This is not a medical device. Your results stay on this device.
+5b12f499 Privacy
+9919d08a What the phone measures
+faf78c3f In preparation
+8432649e Domain {0}
+ceee54d4 What we measure
+984f9ffe How
+158c7116 Why track it
+8f3b0909 Tests · {0}
+bab177af What’s coming
+3908f6bc Start
+6126603a I agree and continue
+c2f712f9 Your measurements belong to you.
+a3a02f50 KŌMØ measures body functions. This is not a medical device.
+ebd7cb46 Your results stay here
+821fe5bc Results, photos and sensor signals stay on this phone. None of it is sent.
+6522c72c Anonymous usage statistics
+8a680c1a To improve the app, KŌMØ counts tests opened, completed or interrupted, and the type of device. Never a result, never a link to your account. You can opt out below.
+7356e233 You stay in control
+d15364b8 Export or erase everything, at any time, from the history.
+6d3a5459 If in doubt
+c8866d3e Pain, feeling unwell, worry: stop the test and talk to a professional.
+76caef5b Share anonymous usage statistics (no results).
+4547bc8c I understand and agree that my measurements are stored on this device.
+6ebba484 Consent given on {0}.
+61a48d89 What KŌMØ measures
+725b3dd0 Level of evidence {0}: why?
+1009783d I’m ready
+9ecf00bf Next
+b1ca04a2 Continue
+74fb2bc7 Safety
+8d4385cd Before you start
+ce40701e Tick each point.
+0126b605 Accelerometer
+de4e8903 Method
+07ad80c1 How would you like to do it?
+3fad2bd0 Recommended
+cbc1d0b1 Quit
+4f2afbc5 The test stopped: {0}
+9e151683 The result of this test is incomplete and was not saved. Try again; if it happens again, report it to the KŌMØ team.
+f7b906d5 The test could not start
+b6441780 Try again
+38f7335f Compare with the previous photo
+a60bb896 Today’s photo
+e0f732ce Previous photo
+eb5af338 Slide: today on the left, {0} on the right.
+4dafd8be Your reference photo. It stays on this phone.
+26679e4a since {0}
+75fdbaf2 First measurement: your reference point
+4ff7d79c Timed by someone else
+cb65c2bd Timed by the phone
+7d805922 Front camera
+c9f04b30 Finger on the camera
+84d012e0 Camera on the face
+38864b34 With near correction
+dab67892 Without correction
+c7f41969 Microphone
+0fccc0eb Tape measure, entered manually
+a13344aa Touchscreen
+be1f0303 Shall we try again?
+303d2db9 The measurement was not kept:
+b8644fca protocol {0}
+04e8a6ee The normal variation from one time to the next has not yet been established for this test: a small difference may just be measurement noise.
+1b120e61 Limits of the measurement
+47231f69 Scientific references
+77564ab9 Redo
+a5bc84cb Finish
+a0a56ce4 Keep your measurements under your name
+1dd01416 Create your KŌMØ account, the same as PULSE. Your results stay on this phone.
+0722ac59 Export (JSON)
+cc3c1861 Erase everything
+5a9398ba Confirm: erase everything
+7d66e7e1 Your trajectory
+15ade756 {0} valid measurement
+377a1830 {0} valid measurements
+30cefd52 not kept
+ca23529d No measurements yet.
+ff19589b Take a first test
+74aabd59 Show password
+028b201f Show
+8a83b74d Hide
+29eecbcb Hide password
+37635aaf At least {0} characters
+120199a5 {0} more characters
+6c1992c3 Add numbers and letters
+2d3fc191 Fair
+df95ff63 Strong
+16ef335e Link {0} measurement to my account
+ab609715 Link {0} measurements to my account
+71b9a3c7 {0} measurement linked to your account.
+f9a1861b {0} measurements linked to your account.
+66da9579 Sign out
+8002292d Account
+8820dd65 KŌMØ account
+876375c1 You are signed in
+99df6245 The same account as PULSE
+9313adcd Your appointments and centre assessments stay in PULSE. Both are linked by the same email.
+d022f846 Your measurements stay on this phone
+3bea962e For now, no result is sent to KŌMØ. They are filed under your account: someone else signing in on this phone cannot see them.
+77a57cd1 {0} measurement was taken without an account on this phone.
+aede6b03 {0} measurements were taken without an account on this phone.
+dc94cd28 Signing out only affects this phone. Your measurements stay here, filed under your account.
+3b1a25d7 Open PULSE
+f69cebab Resend the email
+20661761 Resend the email ({0} s)
+fe78a252 A new link is on its way.
+72d8febd Last step
+ff35d8b9 Confirm your email address
+ec31621a A link has just been sent to
+2df97d83 Open it on this phone: you will come back here, signed in.
+d56ed827 Open your mailbox
+4b3e1fc2 Tap the confirmation link in the KŌMØ email
+8d9cd863 Come back to KŌMØ Mesure
+e56e4ea9 Nothing after a minute? Check your spam folder, or resend the link.
+1f17bf4a I’ve confirmed: sign me in
+e8818e9a Create my account
+01b6c31c First name
+953dd555 Last name
+95709602 Password
+0ce7bb02 Only your name and email are kept by KŌMØ (servers in Paris), to manage your account.
+c4d051b2 Privacy policy
+97e6919b Forgot your password?
+dfec1d47 Enter your email above first.
+8c266172 If an account exists with this email, a link to choose a new password has just been sent. It opens PULSE.
+61985a3e Enter your first name.
+77f6f069 Enter your last name.
+1312d73c Enter a valid email address.
+7a4d0e7e Choose a password of at least {0} characters.
+c159c56c Enter your password.
+6ecf3372 Creating…
+15f34aee Signing in…
+3bea9e12 Sign in with this email
+1c0d37be Get a new link
+c6004c68 Welcome. Your KŌMØ account is ready.
+edd63624 Welcome. You are signed in to your KŌMØ account.
+d71182cb I already have an account: sign in
+d1d9d3f6 No account yet? Create one
+7d429600 Create your account
+b40c519e One account for KŌMØ Mesure and PULSE.
+da447c9b With the same email and password as PULSE.
+5452d178 Your measurements filed under your name, even on a shared phone
+e0de6d56 The same access as PULSE: appointments, centre assessments
+4265e1e2 Your results stay on this phone: nothing is sent
+c3cdd2f9 The app also works without an account: your measurements stay on this phone.
+0b35318b Address confirmed. Welcome to your KŌMØ account.
+7a288393 You are signed in to your KŌMØ account.
+1431d4fb Go
+36993cf4 one peak = one beat
+4eabb527 waist
+9ddba368 height
+d7452d23 react
+ce5d3f28 choose
+5400fdd0 remember
+8c9d0898 tap fast
+929d7d15 hold still
+952b6b26 3 attempts
+845e8029 length of the sound
+0ccbce3e MTWTFSS
+af215884 regular nights
+f1a17a95 light
+2eb31462 distance
+e8847066 framing
+19f0f419 smaller
+20ec0c32 fainter
+5ad0ecc6 LR
+7a0182d3 guided photo, never a diagnosis
+f2c5ecbd no calories
+6100d62b breathe
+5f4f6853 how are you?
+31f51e58 only you answer
+24dc38f0 one single history
+4df04a2a Validated measurement
+8dad0044 Measurement sufficiently validated for its intended use.
+93d1bda1 Promising measurement
+d19c4cd1 The test is recognised, but KŌMØ’s phone version has not yet been validated against a reference method.
+f7731535 Indirect or self-reported measure
+e56725c9 Answer to a questionnaire or indirect estimate, not an instrumental measurement.
+16d49472 Not kept
+528870a5 Measurement not reliable enough: KŌMØ does not include it.
+f9ce55a5 Equipment required
+d5dc18e3 Impossible without external equipment.
+de1b9db3 Unknown level of evidence: {0}
+fb0a3fde Incorrect email or password.
+bf7e5ba5 Confirm your address first: open the link you received by email.
+10933ec2 An account already exists with this email. Sign in.
+8dbb1893 This email address is not accepted. Please check it.
+d4ed2ae4 An email cannot be sent to this address for now.
+d3d3131a Check your email and password.
+c1fc3ab6 This link has expired or has already been used. Ask for a new one.
+01b96cf3 Password too weak: at least 8 characters, with letters and numbers.
+5e10dcc1 Too many emails sent. Try again in a few minutes.
+5c4cb29b Too many attempts. Try again in a few minutes.
+54220c98 Account creation is not open at the moment.
+015110cb No internet connection. Try again.
+5d338f75 The sign-in service is not responding. Try again in a moment.
+32a660ac Camera not available in this browser.
+92f76ade Camera too slow ({0} frames/s).
+09df9169 Recording too short.
+98ed2d42 The finger did not fully cover the lens and the flash.
+8953fdd2 Not enough light on the face.
+486e48bb Pulse signal too weak or too noisy.
+abc746c2 Unstable pulse during the measurement: stay still and start again.
+7793b1f3 Resting heart rate
+bff3b719 Heartbeats per minute, seated and calm. American Heart Association reference for adults at rest: 60 to 100; lower is common in athletes. Above all, follow your own trend, measured in the same conditions.
+5856256e Pulse clarity
+706f571d Signal-to-noise ratio of the captured pulse. The higher it is, the more reliable the measurement.
+a6074840 Stability during the measurement
+6f3ef1d4 Difference between the three thirds of the recording.
+aaad7a8f Frames per second
+67dad766 fps
+f3dbf84d Camera frame rate during the measurement.
+85991ba6 Duration analysed
+d61bdc1b Length of the recording kept.
+5c025e6f very light
+b2247f1e light
+e5af9bcb intermediate
+e3a2f5fd tan
+4c37166a brown
+40d12864 dark
+0eb92f5f microphone unavailable in this browser
+# modules/index.js
+40a8304d Movement
+ee3ef37a Standing up, walking, moving your joints.
+e176331a Leg strength and ease of walking.
+c6a1553c The phone times two everyday movements: standing up five times from a chair and walking four metres.
+b1e645c4 These are mobility tests used in clinical practice. Repeated in the same conditions, they show how you are changing.
+328de77e Timed Up and Go
+d0585644 Accelerometer and gyroscope, same engine as walking speed.
+9774c5a6 Joint range and posture
+ab44a8de Camera and pose estimation; framing protocol to be defined.
+21f19800 Heart
+e78b819c Heart rate and recovery.
+348330cf Your resting heart rate.
+354271fd With each beat, the blood very slightly changes the colour of the skin. The camera picks up this rhythm at your fingertip, with the flash, or on your face.
+4a283dbd It varies with training, fatigue or stress: always measured at rest and at the same time of day, these variations become visible.
+cdca8d77 Recovery after a standardised effort
+3418dd91 Heart rate before and after the sit-to-stand test.
+bbdbec56 Electrocardiogram, blood pressure
+03ab1ca7 Level E: impossible without a dedicated device.
+0475613c Body shape and metabolism
+a0a92f95 Height, waist, habits.
+3ea0dfa3 Your shape around the waist.
+bdfe85e1 A tape measure, two waist measurements and your height: the app calculates the ratio between them.
+a5c0e470 NICE, the UK health authority, recommends this ratio to estimate fat around the waist.
+b30c25b5 Self-reported activity and sitting time
+1ccf9255 Short questionnaire (level C).
+cc4fd0c3 Blood sugar, cholesterol, body composition
+e872fde8 Level E: impossible with the phone alone.
+b346a933 Cognition
+f85c48a8 Speed, attention, memory.
+761485c9 Your reaction speed, attention and working memory.
+28d7e9d5 React to a signal, choose the right box out of four, remember the order of squares that light up.
+d3963768 These are classic tasks from experimental psychology. Do them at the same time of day to compare yourself properly.
+bfba42e4 Immediate and delayed verbal memory
+35ea44d4 Word lists to be built in French, without reusing a protected test.
+15a117d4 Neuromotor
+e144aef7 Speed and regularity of fine movements.
+4ee7b6b2 The speed and regularity of your fine movements.
+8ca353cd Tap two targets as fast as possible, then hold the phone at arm’s length: the accelerometer picks up the small oscillations of your hand.
+7df3bf19 Regularity matters as much as speed. Tracking both shows how your movements change over time.
+603bb574 Breathing and voice
+9d70c3c2 Breath and phonation.
+f4c6b798 How long you can hold a sound.
+873a9ec4 Breathe in deeply, then hold an “aaa” for as long as possible. The microphone measures the length of the sound, over three attempts.
+a2ee19ba This is a simple voice test used in speech therapy. It depends on breath and voice control.
+a4f4c06c Spirometry
+17d9ee4b Level E: requires a spirometer.
+60ac6cd7 Sleep and recovery
+09a3b406 Regularity, perceived quality, alertness.
+6e458bdb How regular your nights are and how well you feel you slept.
+2999c5a9 A short questionnaire, in preparation. Lying on the bed, a phone cannot measure sleep stages: we will not offer it.
+2fd22788 Sleep affects energy, mood and recovery: keeping track of it helps to read your other measurements.
+be0c2d73 Sleep questionnaire
+c0bc66b4 Level C. Licence of validated questionnaires to be checked before use.
+3e3563a6 Sleep stages from the phone
+ce3f2ed6 Level D: unreliable without a wearable sensor.
+2fff4e88 Skin
+63823caf Standardised photo tracking.
+5ffc1be8 The appearance of your skin, photo after photo.
+191f5bfe The camera guides you to frame and light your face the same way every time, then checks the light, distance and framing.
+88aeeb62 Only photos taken in the same conditions can truly be compared. Slide between two dates to see what has changed.
+b3140f66 Right and left profiles
+8c1e6b89 Same framing engine, two three-quarter views.
+70cc2449 Vision
+4ab65fb6 Near acuity eye by eye, contrast sensitivity.
+a462e475 Your near acuity, eye by eye, and your contrast sensitivity.
+4a39bbe7 The screen is first calibrated with a card. At 40 cm, smaller and smaller E’s, then fainter and fainter: show which way they point.
+abab16a4 Near vision changes with age, often without us noticing. This tracking does not replace an eye examination.
+7bac7ab1 Colour vision
+deff0d1b Royalty-free pseudo-isochromatic plates to be designed; depends on the screen.
+5b68e136 Retina, intraocular pressure, refraction
+645080ee Level E.
+1a41aa8e Hearing
+4e44dea8 Hearing thresholds, right and left.
+1b0612a7 What you hear, ear by ear.
+1a332f4c In preparation: quieter and quieter sounds, on the right then on the left, with earphones whose real volume KŌMØ knows.
+558fee78 Without known earphones, a hearing test on a phone is not reliable. We prefer to wait rather than offer a false measurement.
+bf0357ba Pure-tone audiometry
+86e5ceb0 Only valid with known calibrated earphones; list of earphones to be established.
+247edbe1 Speech understanding in noise
+840f72aa Less sensitive to the equipment than pure-tone audiometry.
+4a7653e4 Mouth and teeth
+3572a53f Photo tracking and habits.
+dac3b7a1 The appearance of your teeth and gums.
+ec12d05e In preparation: guided photos, always framed the same way.
+c9245b02 Observe, never diagnose: the photos help you track and talk about it with your dentist.
+6ef5bad1 Guided photos of teeth and gums
+b9b65720 Observation, never a diagnosis of decay (level C).
+c25a5e2d Balance
+3e300cc1 Standing, on one foot, in tandem.
+9b6fbea5 How long you hold four increasingly difficult positions.
+444e03e1 Feet side by side, semi-tandem, tandem, then on one foot. With the phone against your chest, it times you and measures your sway.
+7cb4643d This four-stage protocol comes from the STEADI programme of the US CDC, dedicated to fall prevention.
+3ee46470 Balance with eyes closed
+93e2fc70 Same engine; voice instructions only, safety to be reinforced.
+9fabddb3 Diet and lifestyle
+9f29a400 Self-reported habits.
+af779439 Your eating habits, as you describe them.
+ec46d2f7 In preparation: a short questionnaire. No calories counted, no plate photos analysed.
+891690ab Your habits give context to your other measurements.
+65ce8e22 Short diet questionnaire
+38c4f8e6 Level C; no calories shown.
+20ad8e61 Well-being
+89659a8e Mood, perceived stress, quality of life.
+a596536e Your mood, your perceived stress, your quality of life.
+c2f298de In preparation: validated questionnaires, once their licence has been checked.
+ee6f8d90 KŌMØ never reads your emotions from your face or voice: only you say how you are.
+ae17070d Validated questionnaires
+8293ac03 Level C. Licence to be checked for each questionnaire.
+c4984383 Emotions read from the face or voice
+c311e295 Excluded on principle.
+2a659678 Sensory functions
+df509859 Vision and hearing together, with no duplicate tests.
+0a49f6da Vision and hearing together.
+e221d80b The same tests as in Vision and Hearing: nothing is measured twice, one single history.
+88cf3685 Seeing and hearing are best followed together: this domain brings them onto one page.
+cd3ed26a Same test as in Vision: one single history.
+aa66f082 Audiometry and speech in noise
+e6ab6e60 See Hearing: depends on known earphones.
+4def8b60 Available
+9c1d49f1 Native app required
+599c2963 Not kept
+827e71ef 40 cm
+e3ec41a6 E pointing right
+de511d9f E pointing down
+c3ad275c E pointing left
+9d361491 E pointing up
+# modules/skin.js
+6de89878 Forehead
+7514d471 Right cheek
+b4500f13 Left cheek
+f6f9bb4a An area of the face was not clearly visible (hair, shadow or framing).
+c812d721 Photo not sharp enough.
+8cac6b61 Cheek redness
+a3cd65da The share of red in the colour of your cheeks, on the a* scale used by colorimeters. The higher the number, the redder the skin looks. This number only means something compared with your own photos.
+d33b5a9e Uneven skin tone
+a1475e36 Variations in lightness at the scale of spots, excluding facial shadows.
+407ed075 Area of darker zones
+0139f1a5 Share of skin clearly darker than its surroundings.
+f4a01118 Visible texture
+7c9e86f5 Fine visible relief: pores, fine lines, grain.
+ffaee90d Forehead redness (a*)
+a3416433 Red component of the colour, on the forehead.
+bc6a761d Skin tone (ITA°) · {0}
+7056fef8 A skin colour marker, useful for following a tan. It is not a score.
+7c3405b6 Face in the oval
+1a97857c Place your face in the oval, eyes on the line
+a8e34477 Enough light
+63de134a Move closer to a window, facing the light
+4af73534 Even light
+b38fb242 The light should come from the front, not from one side
+1c2e6ddd Still
+4d458d88 Don’t move
+b4ed7328 Camera unavailable: {0}. Allow the camera in your browser settings.
+584504eb Place your face in the oval
+eeaed2cc Take the photo anyway
+5b8ac55c Place your face in the oval, facing a window.
+a09fba35 Photo taken before all checks were passed.
+4a7dfc52 Don’t move.
+52b068ea Don’t move…
+c1e5c71d Perfect, stay like that
+464e6bdd Skin analysis
+0fdc4515 A front-facing photo, taken automatically when the light is right.
+bfe7be08 1 min
+009913ff Redness
+feb399bd Darker zones
+f889be92 Skin tone (ITA°)
+9cda0a52 Tracking your skin in photos only makes sense if every photo is taken in the same conditions. KŌMØ checks the framing, light and sharpness before taking the picture, then compares each area with your previous photo.
+92785baf These are photographic indices, calculated from visible colour and relief. They depend on the light and the phone, and do not measure the biology of the skin. They are for following your own changes, never for making a diagnosis.
+75b1e408 Facing daylight
+e3139d1c Stand facing a window, without direct sun or a lamp to one side. Use the same spot every time.
+c6484bbf Face uncovered
+afa39b7f No make-up or glasses, hair tied back. Clean, dry skin.
+a8905d5c Hold the phone at eye level, arm outstretched. The photo is taken automatically when everything is green.
+c347028e The measured colour depends on the light, the camera and its image processing: only compare photos taken in the same place, with the same phone.
+3457c8b0 These indices describe appearance. They do not detect disease or a suspicious mole: if in doubt, see a dermatologist.
+# modules/vision-acuity.js
+f59fd2b1 {0}: the largest E’s were not recognised. Check the distance and your glasses; if this persists, see a professional.
+13c944bb Smallest size on the screen reached: result capped.
+d2e34481 The lower the logMAR, the better the vision.
+b6f474df That is {0}/10 in decimal equivalent. {1}
+260c0e22 Near acuity · better eye
+2fd6e2ef Decimal equivalent at 40 cm: 10/10 corresponds to reference vision (logMAR 0). One line of the chart equals 0.1 logMAR, about 2/10 around 10/10.
+852af3da Right eye
+9e646647 Left eye
+4fd2bb8f Difference between the two eyes
+e246dc8f lines
+d5a186e6 line
+f11926ab A difference of two lines or more: talk to an ophthalmologist or an orthoptist.
+ece763a8 One line = 0.1 logMAR. A small difference is common.
+4446e95b E’s recognised
+329e753e On complete lines, both eyes combined.
+875b9c2a Screen at 40 cm
+f2343a5c Keep your reading glasses on if you wear them. Hold the screen 40 cm from your eyes throughout the test.
+4ea4abdd Take off your glasses. Hold the screen 40 cm from your eyes throughout the test.
+3df1e864 I’m at 40 cm
+12e7d3da Hold the screen forty centimetres from your eyes.
+64e846f2 Practice
+fbb35d37 Cover your left eye
+d455a975 With your palm, without pressing. Keep both eyes open behind your hand.
+101de961 Done
+a86fc790 Cover your left eye with your palm.
+5b3f8693 Switch eyes: cover your right eye
+aab3dfa6 Same distance, same gesture.
+e6e8c846 Now cover your right eye.
+e46ec961 Near visual acuity
+03b15e8c Which way does the E point? One eye after the other, at 40 cm.
+6745c7b3 4 min
+a7a445d4 Calibrated screen
+86239d51 Difference between the eyes
+9cdaba78 Equivalent in /10
+bc9cdd3d Near vision declines with age and can change in one eye without you noticing, because the other eye compensates. Measuring each eye separately, in the same conditions, makes it possible to see a change early.
+c5dea40d The logarithmic-progression chart, scored letter by letter, is the reference method in clinical studies. On a phone, the distance is held by hand and the size depends on calibration: the KŌMØ version has not yet been compared with an in-office examination.
+39ede36d A card the size of a bank card
+f3f30cfb Bank card, health insurance card or ID card: it is used to measure your screen. Only once per phone.
+6c01da5a Bright screen, lit room
+74958492 Turn screen brightness to maximum and switch off night mode. Avoid reflections.
+61ebbdf5 40 cm from your eyes
+882ce7a1 Measure 40 cm once with a tape measure between your eyes and the screen, and keep that distance.
+615e24e0 One eye after the other
+4a0e565e You will cover one eye with your palm, without pressing, then the other.
+e9a47775 Which way does the E point?
+e7df20df Swipe in the direction of the E’s bars, or tap the arrow. If you hesitate, guess: that is expected. If you see nothing, tap “?”.
+60e21098 With my reading correction
+f6e69273 Near glasses or contact lenses if you wear them. Also choose this option if you don’t wear any.
+4bea9b75 Without my glasses
+d9873037 To follow your uncorrected vision. Only compared with other measurements without glasses.
+adae9a1d Distance matters: at 36 cm instead of 40, the score looks about half a line better.
+ccaa2c7b Screen brightness and lighting change the result: compare measurements taken with the same phone, in the same room.
+dcbac895 This test does not replace an examination by an ophthalmologist or orthoptist. It does not detect glaucoma or retinal disease.
+ae367d26 The screen’s resolution limits the smallest sizes: if you read them all, the result is capped.
+# modules/vision-contrast.js
+e5fd9888 The first, high-contrast E’s were not recognised: check the distance, brightness and your glasses.
+9961e460 Contrast sensitivity
+d2a48ec9 log CS
+e7ed7341 You can still make out an E at {0}% contrast. The higher the number, the better you see faint shapes. On the reference paper chart, only a difference of at least 0.30 is considered a real change.
+20094f4b Faintest contrast read
+1f2a8ca5 Difference in brightness between the E and the white background.
+18ecdc3a Triplets passed
+cfb687fd This screen’s limit reached ({0} log CS): result capped.
+85c67e03 Stopped at the first triplet where 2 out of 3 E’s were missed.
+8c14e00f Screen at 40 cm, both eyes open
+c37ba5cf Brightness at maximum, night mode off. The E’s will get fainter and fainter: take your time, then guess if needed.
+626faa6a The E’s will fade. Take your time, and guess if you hesitate.
+2a86be42 Contrast
+9ee1184f Fainter and fainter E’s. How far can you see them?
+fa8cf289 2 min
+d584d8b6 Screen
+467943e9 Sensitivity in log CS
+1f24db2e Seeing faint shapes matters every day: steps, faces, driving at night. Contrast sensitivity can drop while acuity stays good, for example with an early cataract.
+264f17e6 The Pelli-Robson chart is a reference test. On a phone, the screen does not exactly reproduce the grey levels of the printed chart: the KŌMØ version has not been compared with the chart, and results can only be compared on the same phone.
+ee9154fe Brightness at maximum, night mode and automatic colour adjustment off. No reflections on the screen.
+c71046f0 At 40 cm, both eyes open
+d3df6133 With your reading glasses if you wear them.
+2a701937 The E will fade
+7315240e Swipe in the direction of the bars, or tap the arrow. When you hesitate, guess: the test stops by itself.
+1d07187b Or without glasses if you don’t wear any.
+d45b02fe An 8-bit screen cannot go below a certain contrast (about {0} log CS with standard screen settings): beyond that, the result is capped.
+ac9d5ffd Brightness, night mode, automatic colour adjustment and reflections change the displayed contrast: keep the same settings.
+dd8983a4 This test makes no diagnosis. A lasting decline deserves an ophthalmologist’s opinion.
+# modules/vision-ui.js
+aea4bb33 to the right
+a7c3c23d to the left
+8b164b1c up
+4eeb52c8 down
+69537781 Screen already calibrated
+6de25dbf Calibration saved on {0} for this screen.
+eba6d772 Keep this calibration
+1f986a34 Recalibrate
+732d07f5 Card here
+09f27f1b Frame width
+5c5dd99c {0} mm · {1} px/mm
+d138b8d3 Stand the card upright against the screen, and adjust the frame to its width.
+ddbd8024 Place the card
+8557a504 upright
+3204d58c against the screen, tucked into the top left corner of the frame. Adjust until the frame is exactly the width of the card.
+80ed508f Smaller
+c1b817b9 Larger
+35381c43 The width matches
+54df6fd7 I don’t know
+5c190df4 Well spotted
+4e1dfaa2 It pointed {0}
+# modules/heart-rate.js
+d998235b The flash does not turn on with this phone
+242d5e10 The browser does not give access to the flash. Sit near a lamp or a window: the light must shine through your fingertip. Otherwise, choose the face measurement.
+c67b0589 Try anyway
+acc300ba Place your index finger on the lens and the flash
+e39d9a36 Place your face in the circle, facing the light
+911afa70 Measure anyway
+baf0d24b Place your index finger on the rear lens, without pressing hard.
+e52a10ec Place your face in the circle and keep still.
+d204a0ef Measurement started without the finger or face being properly detected.
+bb16bf1d Perfect, keep still
+f9bf93cc Keep still. Breathe normally.
+b1ad363d Keep your finger on the lens
+b654c0d5 Stay in the circle
+becae535 Put your finger back.
+865d2c5e Put your face back in place.
+7e7a55d3 Measuring, breathe normally
+e5f145cf Your index finger on the camera for 30 seconds, or your face in the light.
+9e1e35e2 Camera
+55411ec9 Flash
+e0e6f479 Resting pulse
+7c82c819 Signal clarity
+e5a92658 Stability
+b008a175 Your resting pulse, measured in the same conditions, is a simple marker of your fitness and recovery. A lasting rise of a few beats can reflect fatigue, stress or an illness starting.
+b917d1c2 Measuring the pulse with a phone camera has been compared with the electrocardiogram in healthy adults, with small differences at rest, slightly less good with the face. The KŌMØ version itself has not yet been validated.
+99302710 Seated, calm, for 5 minutes
+decf6964 No exercise or coffee just before. Measure preferably in the morning, at the same time of day.
+cf789183 Your index fingertip on the lens
+b654c5ae Cover the rear lens and the flash, without pressing hard. The flash may warm up a little: that’s normal.
+ee242603 Or contact-free, with your face
+a09fcb54 Facing a window, face still in the circle. A little less accurate than the finger.
+0fb7012f Finger on the rear camera
+f34bf50d The most accurate. The flash turns on if your phone allows it.
+ac100a8f Face, front camera
+4f0ef9e7 Contact-free. Needs good light and keeping still.
+d4bdccec This is not an electrocardiogram: the measurement does not detect rhythm disorders such as atrial fibrillation.
+189f2f1b Movement, cold (pale fingers) and pressing the finger too hard degrade the signal; the measurement is then rejected.
+a99b8997 Finger and face measurements are only compared with their own kind, never with each other.
+5641872e Very low or very high pulse with feeling unwell, breathlessness or chest pain: call 112.
+a7b404a8 American Heart Association. All About Heart Rate (Pulse).
+# modules/sit-to-stand.js
+f80252bd Sensor rate too low on this device.
+1942f984 Only {0} movements detected out of 9 expected.
+cd23ac65 Unwanted movements detected: keep the phone flat against your chest.
+96d1bb52 Time for 5 stands
+a095a96f From the start signal to the end of the 5th stand. The shorter it is, the stronger and faster your legs. Above all, compare yourself with yourself, using the same chair.
+b3c0f735 Movements detected
+a5906a22 5 stands and 4 returns to sitting are expected.
+7d78ef90 Sensor rate
+56eb29f7 Hz
+15797015 Number of accelerometer readings per second on this phone.
+33ac61fb Duration outside plausible limits: start again.
+a289268b Access to motion sensors denied. Use the mode with someone else.
+451433e7 Sit in the middle of the chair
+ff999e14 Back straight, feet flat. At the signal, stand up fully then sit back down, 5 times, as fast as possible.
+e2513334 I’m ready
+84453459 Phone against your chest
+24b91ef4 Cross your arms, holding it flat. Keep still.
+bbf2199d Cross your arms, phone against your chest. Keep still.
+586aaee5 Stand up
+91480c71 Stop
+785d2f6a The test stops by itself after the 5th stand.
+d0750833 Finished.
+ce3d8827 Start
+029e4696 The helper taps “Start” while saying “Go”, then “Stop” when the person is standing after the 5th stand.
+4b7f7705 Stop
+b8b7863e Sit-to-stand × 5
+207f9f26 Stand up and sit down 5 times, as fast as possible.
+913bc4c5 Speaker
+216a6cda The 5-times sit-to-stand is a recognised clinical test, with published reference values for manual timing. Automatic timing by the KŌMØ phone app has not yet been compared with a stopwatch or a force platform.
+0a103d5d A stable chair, without wheels, set against a wall.
+5e8d96dd Seat height of about 45 cm, feet flat.
+40e21d10 Stop immediately in case of pain, dizziness or unusual breathlessness.
+ec362fb8 If you have fallen before or your balance is fragile, do the test with someone beside you.
+aa62f9f6 Total time
+62caf0b0 Duration of each stand
+ad76aa3d Regularity
+56a28a17 Standing up from a chair without your hands requires leg strength and coordination. It is one of the most widely used functional tests in clinical practice.
+f8d58839 A stable chair
+b05aa3ca Without wheels, set against a wall. Sit in the middle, back straight, feet flat.
+67cbb875 Cross your arms, holding the phone flat against your breastbone. It detects each stand.
+581fe77d 5 times, as fast as possible
+3eed2de6 At the beep, stand up fully then sit back down, 5 times without stopping.
+dff11ff4 Alone, the phone times you
+e3d08cae With someone timing you
+b5c4d5bf The published values were obtained with a stopwatch, in clinical settings: they are a guide, not a verdict.
+233e6b88 Chair height and shoes change the result: keep them the same each time.
+# modules/gait-speed.js
+099d7bdd No walking detected.
+9d08df2b The stop was not detected: stay still for 2 seconds after the finish line.
+3ae6b1a6 Duration outside plausible limits for 4 metres.
+8094f007 Walking speed
+fce7ab93 Distance of 4 metres divided by the walking time, start and stop included. The faster, the better. Above all, compare yourself with yourself.
+823f1621 Time over 4 m
+bb0a043e From the first movement to a complete stop.
+40b933f6 Steps detected
+64560ffb steps
+0900843c Counted from the phone’s vertical jolts.
+94761b38 Estimated cadence
+15f7e610 steps/min
+7d35f3f9 Number of steps per minute while walking.
+76caf941 Timed by your helper.
+3770f6d8 Feet behind the start line
+de731bd8 At the signal, walk at your usual pace until past the finish line, then stop and keep still.
+53d13ece Hold it flat and keep still.
+5d0fe5cc Phone against your chest. Keep still.
+59d9fd4f Walk
+d0fd6dcc Stop just after the line and keep still.
+bfbdb556 The helper taps “Start” at the first step, then “Stop” when the first foot crosses the finish line.
+dd5ff4fe Walk 4 metres at your usual pace.
+a800b634 Walking speed is one of the best-studied functional indicators. Here the start and finish are from standstill, and the time is detected by the phone: the value is slower than in studies with a flying start and has not yet been validated by KŌMØ.
+746fb7b3 Flat, dry, clear floor, with something to hold on to within reach.
+4207967c Keep your usual shoes and your walking aid if you use one.
+20013531 Time over 4 metres
+78f57f5f Number of steps
+f1fd3e9c Cadence
+e08ff1a2 The speed at which you naturally walk sums up strength, balance and endurance. It is one of the most studied functional indicators.
+7f73e2fb Mark out 4 metres
+3987a3dd Measure 4 metres with a tape measure on a flat floor. Mark the start and finish with adhesive tape.
+f516c586 Hold it flat against your breastbone, arms crossed or one hand on top.
+b89258f5 Your usual pace
+eb071f6e At the signal, walk as usual, not as fast as possible. Stop just after the line.
+8b5a9f59 Start and stop included: do not compare directly with published flying-start values.
+e0f35364 A badly measured distance skews the result by the same proportion.
+# modules/balance.js
+e992df58 Feet side by side
+a6367663 Feet together, side by side.
+75b81195 Semi-tandem
+52fbbb06 The side of one foot against the big toe of the other.
+a47bcb4a Tandem
+7a531167 One foot just in front of the other, heel against toes.
+2d6bc54a On one foot
+e915dcbd At the signal, lift one foot near the ankle, without touching it.
+6237b996 From the signal until the foot comes back down (45 s at most). The longer, the better your balance. Compare yourself with yourself, always on the same foot.
+ff8cd9a8 Not attempted: the previous position was not held for 10 seconds. This is the test’s safety rule.
+79ba607b Standing on one foot
+8f431120 Positions passed
+d68e3294 A position counts if held for 10 s; on one foot, every attempt counts.
+2bde3510 Holding tandem
+10f41885 One foot in front of the other. Not holding for 10 s signals a higher risk of falling in older adults (CDC).
+c1864c7b Sway, feet together
+e049f98c Small movements of the trunk to keep your balance, measured by the phone. The lower, the more stable you are.
+f4c7fd5f Sway in tandem
+7b1b787b Same measurement, feet in line.
+e6ed99bc Sway on one foot
+664becb0 Same measurement, while standing on one foot.
+7c62b0e3 {0} Arms crossed, phone flat against your chest, looking straight ahead.
+65c46798 On both feet, arms crossed
+4708c75a Get into position
+c43c9f44 Phone against your chest. Keep still.
+0905b6be Arms crossed. At the signal, lift one foot.
+77a91685 Get into position. Keep still.
+4b55693b Lift
+7e4a48bb Hold
+39969db0 Put your foot down as soon as you lose your balance.
+69ba27d7 Don’t move your feet.
+8bb3a28d Access to motion sensors denied.
+8e2735ee We’ll stop there.
+9f18df34 We’ll stop there
+f1c5b4d5 The position was not held for 10 seconds. For your safety, the test goes no further today.
+9c27ea98 See the result
+40a6ed05 Good. Next position.
+05f04ac6 Standing balance
+01f76409 Four increasingly difficult positions, up to standing on one foot.
+23a9bf92 3 min
+3dbdb7e4 Trunk sway
+8e702264 Balance declines quietly over the years, long before a fall. The time held on one foot and the small sways of the trunk make it possible to follow this ability, and to see the effect of training.
+e01dc7b0 The positions and their progression rule are those of the CDC 4-stage test; the time on one foot has published reference values. Automatic detection of loss of balance and the measurement of sway by the KŌMØ phone app have not yet been validated.
+9386633f Stand in a corner of the room or against a worktop, with a chair in front of you, so you can catch yourself.
+b6713577 Barefoot or in flat shoes, on a hard, non-slip floor.
+2c381a74 Stop if you feel dizzy, in pain or unwell.
+5a96f0a5 Four positions, 10 seconds each
+222a74d7 Feet side by side, then semi-tandem, then tandem. You only move on to the next one if the previous one is held.
+81a1eb1b Then on one foot
+0f8dfb8a Up to 45 seconds. Put your foot down as soon as you lose your balance: the phone detects it.
+35c9abf3 Arms crossed, phone against your chest
+1edf5039 Hold it flat on your breastbone throughout the test, looking straight ahead.
+5b474fcf Loss of balance is detected by the jolt of the foot coming down: a sudden arm movement can imitate it, a foot put down very gently can go unnoticed.
+ad0c6ec9 Sway depends on how you hold the phone: always hold it the same way.
+7315d68a The published reference values for the one-foot test were obtained with a stopwatch, over 3 attempts: they are a guide, not a verdict.
+1fc1b057 This test does not replace a balance assessment by a physiotherapist or a doctor.
+5726c8fa Centers for Disease Control and Prevention. STEADI — The 4-Stage Balance Test.
+# modules/tapping.js
+3934fb30 Taps in 2 × 10 s
+63883c1c taps
+2c396ea3 Total number of taps, right hand and left hand. The higher it is, the faster your fine movements. Only compare measurements taken on the same phone.
+551f03ad Right hand
+9d00b586 Taps in 10 seconds.
+91e5b447 Left hand
+957d8680 Difference between hands
+f20ac50d A small difference in favour of the dominant hand is common.
+9919fb31 Rhythm irregularity, right
+71b9b40e Variation in the interval between two taps (coefficient of variation). The lower, the more regular the rhythm.
+1a3cb9d3 Rhythm irregularity, left
+35df7c61 Same calculation for the left hand.
+23a87328 Taps on target
+801ab380 Share of taps that landed on targets A and B.
+7e65cd5a Too few taps for one hand: check your position and start again.
+2a9fcd24 {0}: tap the first target to begin
+6f8591fa {0}: alternate A, B, A, B…
+7dfdc083 Alternate tapping
+ddd98770 Tap two targets alternately, 10 seconds per hand.
+760d4652 Smartphone tapping has mainly been studied in Parkinson’s disease. There are no published reference values yet for the general population with this protocol: compare yourself with yourself.
+cde63b50 Number of taps
+af908eb1 Right / left asymmetry
+2d6993ff Rhythm regularity
+3d550f8b Accuracy
+f11b5de7 The speed and regularity of a fine, repetitive movement reflect motor control. Followed over time, it shows whether your movements keep their speed.
+a7b4dfbc Phone flat
+f48b8845 Put the phone on a table, screen facing up. Sit squarely in front of it.
+7aeb60b4 A single finger
+91d1f00a Index finger only, wrist resting on the table. Tap A then B, as fast and as accurately as possible.
+c9503095 Twice 10 seconds
+8d76bc2d Right hand first, then left hand. The timer starts at your first tap.
+8a2b8567 Screen size changes the distance between the targets: only compare measurements taken on the same device.
+bc3bfc39 The result depends on the effort made and on practice with the test.
+4fb2b465 Index finger only, wrist resting. Tap A, then B, then A… as fast and as accurately as possible. The timer starts at the first tap.
+aa82cad3 Let’s go
+1ee9fb95 Right hand. Tap A then B, as fast as possible.
+2aff684f Same gesture with your left index finger.
+f345681d Switch hands.
+# modules/tremor.js
+3ccfaa61 {0}: sensor rate too low on this device.
+fb4b412d {0}: recording too short.
+fd580cee {0}: the arm moved during the measurement. Start again, keeping your arm still.
+0aa3cf3f Outstretched-arm tremor · most affected hand
+0648ebb4 Intensity of the small shakes of the hand held in the air, measured by the phone. Everyone has a slight natural tremor. Follow your own trend: a clear and lasting rise is worth discussing with a doctor.
+44fb9f6f Root-mean-square amplitude between 2 and 15 Hz.
+6d4159ab Dominant frequency, right
+3708e648 Number of tremor oscillations per second, between 3 and 12 Hz.
+bf66ce85 Dominant frequency, left
+d510b260 Same measurement for the left hand.
+904d281e Seated, arm stretched out in front of you at shoulder height, phone flat in your palm, screen facing up. Don’t grip.
+e23e7b06 Stretch out your arm
+bb7cfa2c Keep it still, without straining.
+27bebc4e Stretch out your arm and keep it still.
+a0706d73 Arm outstretched, still. Breathe normally.
+a36e293b Rest your arm. Left hand now.
+b7e504e0 Hand tremor
+47cf9c87 Arm outstretched, phone in your hand, 20 seconds per hand.
+85f58c98 Tremor intensity
+99ca31e1 Frequency
+9d4a8d0c Right and left
+6da96ec1 Hand tremor varies with fatigue, coffee, stress, some medicines and sometimes an illness. Always measuring it the same way shows whether it changes over time, rather than relying on impressions.
+618327a6 The accelerometer is a recognised instrument for measuring the intensity and frequency of a tremor, and the phone has been used in patients with Parkinson’s. The KŌMØ version, in the general population, has not been validated; natural day-to-day variation is large.
+3340c632 Seated, arm outstretched
+bd6a504b Arm stretched out in front of you at shoulder height, elbow unsupported. The phone rests flat in your palm.
+aeedb32b 20 seconds per hand
+991b68fd Right hand then left hand. Keep your arm still and breathe normally.
+dcf9b0df In the same conditions
+d27472c0 Same time of day, no coffee or exercise just before: tremor varies a lot with these factors.
+913ee368 The accelerometer also picks up arm movements and the phone’s rotation: a tiring arm increases the number.
+8c5647ef Tremor fluctuates a lot from hour to hour and day to day: only a trend over several measurements is meaningful.
+e314410d This measurement does not distinguish types of tremor and makes no diagnosis.
+# modules/reaction.js
+a6c5a250 Median reaction time
+b12add81 Time between the signal appearing and your touch, in thousandths of a second. The middle value of your attempts is kept. The shorter, the faster you are. The phone’s screen adds its own delay: compare yourself on the same device.
+7b6c9f11 Variability
+c3a87bb4 Standard deviation of reaction times. A consistent response from one attempt to the next reflects steady attention.
+ed1197f3 Valid attempts
+8f61b49a Attempts neither too early nor missed.
+cf6b9cef Responses too early
+914fd2e3 Touched before the signal, or less than 0.1 s after.
+42250577 Missed responses
+cacd9345 No response within 1.5 s.
+07e3d59a Fewer than {0} valid attempts: redo the test somewhere calm.
+9f976d54 Wait…
+0974d458 Too early
+d9b7856c Tap!
+51f3f8ee Reaction time
+975af83d Tap the screen as soon as the disc changes colour.
+335f6e4f Simple reaction time is a recognised laboratory test. On a phone, screen and touch latency varies by device: compare yourself with yourself first, on the same device.
+e28395e1 Simple reaction time measures processing speed: perceiving a signal and responding to it. Its consistency from one attempt to the next matters as much as its average.
+dde94e40 Somewhere calm, 2 minutes
+5613df2c Sit down, with the phone on a table. Turn off notifications.
+d8c1c473 Always the same finger
+13fc4cfc Index finger of your dominant hand, held near the screen.
+1dcd451b Tap as soon as it turns orange
+6f777d71 3 practice attempts, then 20 measured attempts. If you tap too early, the attempt does not count.
+edaa20e6 Display and touch latency (often several tens of milliseconds) is added to the result and depends on the device.
+d637816c Fatigue, caffeine and the time of day affect the result.
+ccbc1f4e Tap as soon as the disc turns orange
+fce09dc2 Keep your finger near the screen. First, 3 attempts to practise.
+59610e18 Tap the screen as soon as the disc turns orange.
+3b67a019 Ready
+520501fc Response area
+e993c31e Practice {0} / {1}
+8f9abf46 Practice finished
+82eeb84f Now {0} measured attempts, about one minute.
+2c35a9cc Attempt {0} / {1}
+# modules/choice-reaction.js
+40a3317b Choice reaction time
+7ae218df Time to spot the right box and tap it, in thousandths of a second (middle value of the correct answers). It is longer than simple reaction time because you have to choose. Compare yourself on the same phone.
+5df9682c Wrong-box errors
+b0fa68e0 Wrong box tapped. Going fast at the cost of errors does not make a better score.
+27bf1957 Standard deviation of correct answers: how steady your attention is.
+cdaa4cd7 Touched before the cross, or less than 0.15 s after: that is anticipation, not a reaction.
+16e0b4c0 No response within 2 seconds.
+8e9b729e Fewer than {0} correct, valid answers: redo the test somewhere calm.
+a7198281 Tap the box where the cross appears
+7cfbdd3c As fast as possible, without tapping the wrong box. Keep one finger of each hand near the screen. First, 4 practice attempts.
+bc28b97d Tap the box where the cross appears.
+696d0d0f Box {0}
+108019ae Now {0} measured attempts, about a minute and a half.
+3e08322b A cross appears in one of the four boxes: tap it as fast as you can.
+850c3bd1 Errors
+9ef82c09 Choosing quickly and correctly draws on attention and processing speed. This test complements simple reaction time: the difference between the two reflects decision time.
+192714fb Four-choice reaction time is a recognised laboratory test. On a touchscreen, the gesture differs from a keyboard and latency depends on the device: the KŌMØ version has not been validated.
+2753e41f Somewhere calm, 3 minutes
+b3b5c165 Seated, with the phone on a table or held in both hands. Turn off notifications.
+8261fd9a Four boxes
+cf23cee0 A cross appears in one of them. Tap that box as fast as possible, without making a mistake.
+22613dca Screen and touch latency is added to the result: compare yourself on the same device.
+c4a1083a Fatigue, the time of day and practice with the test affect the result.
+# modules/spatial-span.js
+52c0b772 No sequence recorded.
+087266e0 Spatial memory span
+b3507089 squares
+ea3df98e The longest sequence of squares you remembered and reproduced in order. The longer it is, the more effective your visuospatial working memory.
+4609e537 Total score
+e14e025e Span multiplied by the number of correct sequences: finer than the span alone.
+9153f005 Correct sequences
+863715af Two sequences per length; the test stops when both are missed.
+da7fe79a Square {0}
+b542c9b9 Watch…
+6e6f8c2e Your turn: tap the squares in the same order
+bcacc9b5 Remember the order of the squares
+d263aae4 Squares will light up one by one. Then tap them in the same order. One practice attempt to start.
+f0984be0 Remember the order of the squares that light up.
+f8907014 Practice attempt
+34eadc55 Sequences will get one square longer at each level. The test stops when two sequences of the same length are missed.
+1c2c315c Sequence of {0} squares
+b9b7f72a Spatial memory
+4c30de27 Squares light up: then tap them in the same order.
+117a09e9 Remembering a sequence of positions for a few seconds draws on working memory, useful every day for finding your way or following instructions. It can be followed well over time, in the same conditions.
+74a8fb99 The Corsi block-tapping test is a recognised neuropsychological test with a standardised procedure. Here, the touch version and the layout of the squares are specific to KŌMØ: published norms do not apply directly.
+26602486 Somewhere calm, 4 minutes
+03986ace No distractions or notifications. Hold the phone in front of you.
+d87f3f7a Watch, then repeat
+f3643acf The squares light up one by one. When it is your turn, tap them in the same order.
+96289fa2 The touch version and the layout of the squares differ from the original test: compare yourself with your own results.
+80e7627a There is a learning effect: the first repetitions may improve without any real change.
+8ac9895c Fatigue and your attention at the time affect the result.
+# modules/voice-mpt.js
+ee1cd323 Only {0} valid attempts out of {1}: the published result is an average of 3 attempts.
+0a007b35 Only {0} valid attempt out of {1}: the published result is an average of 3 attempts.
+46e54563 Room too noisy to detect the end of the sound correctly.
+0d555ab3 Maximum phonation time
+b614cea5 How long you hold the sound “a” on a single breath, averaged over 3 attempts. In healthy adults aged 65 to 90, the published average is about 23 s for men and 21 s for women, with large differences from one person to another. Above all, compare yourself with yourself.
+26359285 Best attempt
+965b8b3b The longest of the 3 attempts.
+8e83b89e Difference between attempts
+fe9fb886 Difference between the longest and the shortest. A large difference makes the average less reliable: an attempt may have been missed.
+07026404 An attempt counts if the sound was held for at least {0} second.
+3c18f293 Sit up straight
+b77edd2f Attempt {0} of {1}
+1f13c65e At the signal: breathe in deeply, then hold “aaa” for as long as possible, at normal volume.
+9c19581c At the signal, breathe in deeply, then hold the sound a for as long as possible.
+91f1e430 Attempt {0}.
+8de649ac Aaa…
+a9c2ab3c Go: “aaaaa”
+97012e19 Hold… keep going… until you run out of breath
+5ee8e1cb Three attempts, one minute’s rest between each
+20b98e6e The phone in front of you, microphone facing you, about 30 cm away. Quiet room, door closed.
+908132da Turn on the microphone
+8498421a Microphone unavailable: {0}. Allow the microphone in your browser settings.
+85fb44ba Tap to turn on the microphone
+e1c94907 Turn on
+8817186e No sound heard
+c0752219 Bring the phone closer and speak at normal volume. Let’s redo this attempt.
+a62f8a37 Start again
+e2d5e087 Attempt {0} recorded. Catch your breath: one minute’s rest.
+829b931a Start the rest
+c814ce37 Rest
+a265aa31 Breathe normally. The next attempt starts when the circle ends.
+d881d49f Phonation time
+1d106788 Hold the sound “a” for as long as possible, three times.
+b87b5637 Average duration
+23a5bb96 Holding a sound for a long time takes breath and good closure of the vocal cords. It is a simple measure of respiratory and vocal reserve that can be followed well over time.
+5fb4bb53 Maximum phonation time is a routine examination in phoniatrics, with a protocol and published values in older adults, measured with a stopwatch. Automatic detection of the start and end of the sound by the phone’s microphone has not been validated.
+18b4875e Stay seated: holding a sound for a very long time can make you dizzy.
+060b88b9 Stop if you feel dizzy, cough or have chest discomfort.
+0f251574 Breathe in deeply, then “aaa”
+c1035014 Hold the sound for as long as possible, at conversational volume, without straining your voice.
+db5c9956 Seated, upright
+3c1fff3d The phone in front of you, about 30 cm away, microphone facing you.
+f44bb1d0 In a quiet room
+d96fd64d The microphone tells your voice apart from the room’s noise. No television or conversation around you.
+1fa64bc6 The microphone detects the end of the sound from its level and steadiness: a very faint or breathy sound at the end of an attempt may be cut a little early.
+99fd0b47 The result depends a lot on effort and motivation: take each attempt to the end of your breath.
+1917e7ca The published values were measured with a stopwatch in adults aged 65 and over, with large differences between people: they are a guide, not a norm.
+d15d9c55 This measurement replaces neither spirometry nor a voice examination by a specialist.
+# modules/waist-height.js
+11e775ae The cut-offs and the measuring method are those of NICE (2025). You take the measurement yourself with a tape measure and type it in: its accuracy depends on where the tape sits and how it is read. The phone itself measures nothing.
+d56f1795 high central adiposity
+437c65bd a further increased health risk
+aabe6d1a increased central adiposity
+e3d4138d an increased health risk
+c492d6f9 healthy central adiposity
+88471816 no increased health risk
+f5d496eb Height outside the expected range ({0} to {1} cm).
+ff28e320 Waist outside the expected range ({0} to {1} cm).
+6dbe3c7d The two waist measurements differ by more than {0} cm: measure again.
+a2fe206f At {0}, you are in the “{1}” zone, which NICE associates with {2}.
+431bed5f At {0}, you are below 0.4, under the NICE thresholds.
+5c15eaff Waist / height
+0310eba6 Your waist divided by your height. It reflects fat accumulated around the waist, a marker that weight alone does not give. NICE guidance: keep your waist to less than half your height (below 0.5). {0}
+7c960f47 Waist
+1d9620d3 Average of your two measurements, midway between the bottom of the ribs and the top of the hips.
+12a89788 Height
+6db9a740 Standing height, without shoes.
+8c004610 Difference between the two measurements
+10b78625 Above {0} cm, the measurement is not kept.
+9a9c88aa Confirm
+114c1e58 Enter a value between {0} and {1} cm.
+bd4ede80 Your height
+29a1f58d Standing, without shoes. If you haven’t measured it recently, measure it against a wall.
+d91ab22a Find the right level
+1f8d7c65 Locate the bottom of your ribs and the top of your hips. The tape goes midway between them, level, on the skin, without pulling tight.
+9e0867ca Breathe out normally
+8e54f05a Relax your belly, breathe out without forcing, and read the measurement at the end of the breath out.
+a76630db I have my measurement
+cf5f1ef6 Waist, 1st measurement
+27046a3d To the nearest half centimetre.
+9d97c995 A second measurement
+cdc70d59 Remove the tape, then put it back at the same level and measure again, always at the end of a breath out.
+dcd509f1 Waist, 2nd measurement
+4d509c6f Without looking at the first one.
+f2f6ebd3 The two measurements are too different
+2ba29c6c {0} cm apart. Check that the tape is level and at the same height, then start again.
+9c19a83b See anyway
+46a2a926 A tape measure, two guided measurements, one clear marker.
+0cd7ef93 Tape measure
+9e34b6cf Manual entry
+fab19727 Waist-to-height ratio
+9834fc7c Fat accumulated around the waist is associated with a higher risk of type 2 diabetes and cardiovascular disease, even when weight seems normal. The waist-to-height ratio is simple, free, and recommended by NICE in the UK alongside BMI.
+530c28ba A flexible tape measure
+1b0a7ca9 A sewing tape is fine. Standing, belly uncovered, in front of a mirror if possible.
+1ca020d1 Midway between ribs and hips
+841001fd The tape goes halfway between the bottom of the ribs and the top of the hips, level, without pulling tight.
+81ccd4c4 After a normal breath out
+12672d1b Read the measurement at the end of a breath out, belly relaxed. Two measurements, to limit errors.
+8c108d07 The NICE thresholds apply to adults with a BMI below 35; above that, they do not apply.
+35e9bfaa Placing the tape or reading it one or two centimetres off changes the ratio by about 0.01.
+768aae53 The ratio does not measure fat directly: it does not distinguish fat from muscle, or deep fat from fat under the skin.
+ce7ca1cd This is not a diagnosis. Talk to your doctor about your result if you are in a risk zone.

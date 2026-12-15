@@ -9,14 +9,62 @@ export const AUTH = {
   // Clé publique (publishable), déjà présente dans PULSE : elle n'ouvre aucun droit sans session ni règle d'accès.
   key: 'sb_publishable_3sUsinfJ_nMFI44OXozkKQ_jmGG8w7n',
   storageKey: 'sb-uqlolefsiktbznnymriy-auth-token',
-  // Adresse autorisée par la configuration Supabase Auth pour les liens envoyés par e-mail.
-  redirect: 'https://pulse.komolongevity.com/',
+  // Lien de confirmation de l'adresse : retour dans Mesure, connecté. Si cette adresse n'est pas dans la liste
+  // autorisée de Supabase Auth, Supabase renvoie vers l'adresse du site (PULSE), qui connecte aussi la personne.
+  redirect: 'https://pulse.komolongevity.com/mesure/',
+  // Mot de passe oublié : l'écran de nouveau mot de passe est dans PULSE.
+  recoverRedirect: 'https://pulse.komolongevity.com/',
+  minPassword: 8,
 };
+
+// Locale du profil au format de PULSE (profiles.locale).
+const PROFILE_LOCALE = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', it: 'it-IT', de: 'de-DE' };
+
+// Données du compte, alignées sur l'inscription patient de PULSE (même déclencheur handle_new_komo_user,
+// même profil, même rôle). « source » permet à KŌMØ Command de compter les comptes créés depuis Mesure.
+export function signupData({ firstName = '', lastName = '', lang = 'fr' } = {}) {
+  const first = String(firstName).trim();
+  const last = String(lastName).trim();
+  return {
+    first_name: first,
+    last_name: last,
+    full_name: `${first} ${last}`.trim(),
+    locale: PROFILE_LOCALE[lang] || 'fr-FR',
+    komo_account_type: 'patient',
+    komo_onboarding_target: 'home',
+    source: 'komo-mesure',
+  };
+}
+
+// Jetons renvoyés dans l'adresse par le lien de confirmation (#access_token=…) ou une erreur (#error=…).
+export function parseAuthRedirect(hash = '') {
+  const raw = String(hash).replace(/^#/, '');
+  if (!/(^|&)(access_token|error|error_code)=/.test(raw)) return null;
+  const p = new URLSearchParams(raw);
+  if (p.get('error') || p.get('error_code')) return { error: p.get('error_code') || p.get('error'), description: p.get('error_description') || '' };
+  const accessToken = p.get('access_token');
+  const refreshToken = p.get('refresh_token');
+  if (!accessToken || !refreshToken) return null;
+  return {
+    access_token: accessToken,
+    refresh_token: refreshToken,
+    token_type: p.get('token_type') || 'bearer',
+    expires_in: Number(p.get('expires_in')) || 3600,
+    expires_at: Number(p.get('expires_at')) || undefined,
+    type: p.get('type') || '',
+  };
+}
 
 const MESSAGES = {
   invalid_credentials: 'E-mail ou mot de passe incorrect.',
   email_not_confirmed: 'Confirmez d’abord votre adresse : ouvrez le lien reçu par e-mail.',
   user_already_exists: 'Un compte existe déjà avec cet e-mail. Connectez-vous.',
+  email_exists: 'Un compte existe déjà avec cet e-mail. Connectez-vous.',
+  email_address_invalid: 'Cette adresse e-mail n’est pas acceptée. Vérifiez-la.',
+  email_address_not_authorized: 'Impossible d’envoyer un e-mail à cette adresse pour le moment.',
+  validation_failed: 'Vérifiez votre e-mail et votre mot de passe.',
+  otp_expired: 'Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.',
+  access_denied: 'Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.',
   weak_password: 'Mot de passe trop faible : au moins 8 caractères, avec lettres et chiffres.',
   over_email_send_rate_limit: 'Trop d’e-mails envoyés. Réessayez dans quelques minutes.',
   over_request_rate_limit: 'Trop de tentatives. Réessayez dans quelques minutes.',
@@ -83,26 +131,46 @@ export function createAccount({
 
     async signIn(email, password) {
       const r = await call('token?grant_type=password', { body: { email, password } });
-      if (!r.ok || !r.body?.access_token) return { ok: false, error: errorMessage(r.body, r.status) };
+      if (!r.ok || !r.body?.access_token) return { ok: false, error: errorMessage(r.body, r.status), code: r.body?.error_code || r.body?.code || null };
       const s = save(r.body);
       return { ok: true, user: { id: s.user.id, email: s.user.email || '' } };
     },
 
-    async signUp(email, password, { firstName = '' } = {}) {
+    async signUp(email, password, profile = {}) {
       const r = await call(`signup?redirect_to=${encodeURIComponent(config.redirect)}`, {
-        body: { email, password, data: { first_name: firstName, locale: 'fr', source: 'komo-mesure' } },
+        body: { email, password, data: signupData(profile) },
       });
-      if (!r.ok) return { ok: false, error: errorMessage(r.body, r.status) };
+      if (!r.ok) return { ok: false, error: errorMessage(r.body, r.status), exists: ['user_already_exists', 'email_exists'].includes(r.body?.error_code || r.body?.code) };
       if (r.body?.access_token) {
         const s = save(r.body);
         return { ok: true, confirm: false, user: { id: s.user.id, email: s.user.email || '' } };
       }
+      // Avec la confirmation par e-mail, Supabase répond sans erreur pour une adresse déjà inscrite
+      // (pour ne pas révéler qui a un compte) : l'utilisateur renvoyé n'a alors aucune identité.
+      const u = r.body?.user || r.body;
+      if (Array.isArray(u?.identities) && u.identities.length === 0) return { ok: false, exists: true, error: MESSAGES.user_already_exists };
       return { ok: true, confirm: true };
     },
 
-    async resetPassword(email) {
-      const r = await call(`recover?redirect_to=${encodeURIComponent(config.redirect)}`, { body: { email } });
+    // Renvoie l'e-mail de confirmation d'inscription.
+    async resendConfirmation(email) {
+      const r = await call(`resend?redirect_to=${encodeURIComponent(config.redirect)}`, { body: { type: 'signup', email } });
       return r.ok ? { ok: true } : { ok: false, error: errorMessage(r.body, r.status) };
+    },
+
+    async resetPassword(email) {
+      const r = await call(`recover?redirect_to=${encodeURIComponent(config.recoverRedirect || config.redirect)}`, { body: { email } });
+      return r.ok ? { ok: true } : { ok: false, error: errorMessage(r.body, r.status) };
+    },
+
+    // Retour du lien de confirmation dans Mesure : enregistre la session, au même format que PULSE.
+    async completeRedirect(tokens) {
+      if (!tokens?.access_token) return { ok: false, error: errorMessage(null, 0) };
+      const r = await call('user', { method: 'GET', token: tokens.access_token });
+      if (!r.ok || !r.body?.id) return { ok: false, error: errorMessage(r.body, r.status) };
+      const { type, ...session } = tokens;
+      const s = save({ ...session, user: r.body });
+      return { ok: true, type, user: { id: s.user.id, email: s.user.email || '' } };
     },
 
     // Jeton valide pour un appel serveur, renouvelé si besoin sous le verrou partagé avec PULSE.

@@ -12,6 +12,7 @@ Statut : **prototype**. Aucune mesure n’a encore été validée contre une mé
 | --- | --- |
 | `engine/` | Moteur commun : statistiques, accéléromètre, micro, caméra, analyse d’image (CIELAB), photopléthysmographie, optotypes et calibrage d’écran, historique local, photos (IndexedDB), illustrations et scènes animées des domaines, niveaux de preuve, norme des tests (`contract.js`) et composants d’écran communs (`ui.js`) |
 | `modules/` | Un fichier par test, avec son protocole versionné et sa fonction d’analyse pure ; `index.js` décrit les 15 domaines |
+| `i18n/` | Catalogues de traduction (anglais, espagnol, italien, allemand), gabarits des textes composés et outils de relevé (`extract.mjs`, `build.mjs`) |
 | `tests/` | Tests unitaires (`node --test komo-mesure/tests/engine.test.mjs`) sur des signaux synthétiques |
 
 Chaque enregistrement sépare les données brutes, le résultat calculé, la qualité, la méthode, l’appareil et la version du protocole.
@@ -22,9 +23,20 @@ Les résultats restent sur l’appareil (`localStorage`, et IndexedDB pour les v
 
 - Le même compte que PULSE (Supabase Auth du projet KŌMØ Pulse, région Paris), sans bibliothèque : `engine/account.js` appelle directement le service d’authentification.
 - Mesure est servie sur le même domaine que PULSE : la session est lue et écrite sous la même clé et au même format que la bibliothèque Supabase de PULSE. Quelqu’un de connecté à PULSE l’est aussi dans Mesure. Le renouvellement du jeton passe par le même verrou de navigateur (`lock:sb-…-auth-token`), pour ne jamais renouveler deux fois le même jeton.
-- Connexion, création de compte (confirmation par e-mail), mot de passe oublié (le lien ouvre PULSE), déconnexion de ce téléphone seulement.
+- Connexion, création de compte, mot de passe oublié (le lien ouvre PULSE), déconnexion de ce téléphone seulement.
+- Création de compte alignée sur l’inscription patient de PULSE : prénom, nom, e-mail, mot de passe d’au moins 8 caractères (jauge de solidité), mêmes données de profil (`signupData` : `first_name`, `last_name`, `full_name`, `locale` de la langue choisie, `komo_account_type: patient`, `komo_onboarding_target: home`) plus `source: komo-mesure` pour que Command compte les comptes créés depuis Mesure. Le même déclencheur `handle_new_komo_user` crée le profil.
+- Confirmation par e-mail (réglage actuel du projet) : écran « Confirmez votre adresse », renvoi du lien (`resend`, avec délai), et retour dans Mesure déjà connecté : le lien revient sur `pulse.komolongevity.com/mesure/#access_token=…`, la session est enregistrée au format de PULSE (`completeRedirect`). Un lien expiré ou déjà utilisé affiche un message clair. Si l’adresse `https://pulse.komolongevity.com/mesure/**` n’est pas dans la liste des redirections autorisées de Supabase Auth, le lien ouvre PULSE, qui connecte aussi la personne.
+- Adresse déjà inscrite (Supabase ne le dit pas en clair quand la confirmation est active) : proposée à la connexion avec cet e-mail. Adresse pas encore confirmée à la connexion : renvoi du lien en un geste.
+- Après un résultat retenu, sans compte : une invitation discrète à ranger ses mesures sous son nom.
 - Chaque mesure porte le compte connecté au moment de la mesure (`owner`), ou aucun en mode sans compte. Sur un téléphone partagé, chacun ne voit, n’exporte et n’efface que ses propres mesures. Les mesures faites sans compte peuvent être rattachées au compte après connexion.
 - Aucun résultat de santé n’est envoyé au serveur : la base Supabase n’est pas certifiée HDS. La sauvegarde en ligne attend le choix d’un hébergeur certifié.
+
+## Langues
+
+- Français (langue source), anglais, espagnol, italien et allemand. Choix automatique selon la langue du téléphone (anglais par défaut), modifiable en bas de l’accueil et dans le compte, ou par `?lang=de` dans l’adresse ; le choix est gardé sur le téléphone (`komo.mesure.lang`).
+- Le code reste écrit en français. `engine/i18n.js` traduit chaque texte au moment où il s’affiche (attributs `aria-label`, `title`, `placeholder` et voix comprises), d’après des catalogues `i18n/<langue>.txt` : une ligne par texte, `clé traduction`, où la clé est l’empreinte du texte français. Les textes composés (`${n} mesures`, « Main droite : … ») passent par des gabarits (`i18n/templates.txt`). Un élément marqué `translate="no"` (e-mail, nom, valeurs saisies) n’est jamais traduit. Nombres et dates suivent la langue.
+- Après toute modification d’un texte : `node komo-mesure/i18n/build.mjs` régénère les gabarits et liste ce qui manque (`--missing de`) ; le test « chaque texte de l’app est traduit » échoue tant qu’un texte n’a pas sa traduction dans les quatre langues.
+- Traductions faites sans relecture native : à faire relire, en priorité les textes médicaux (niveaux de preuve, limites, sécurité). Les références scientifiques sont citées telles quelles. Le numéro d’urgence est le 15 en français et le 112 ailleurs. Les e-mails de confirmation de Supabase restent en français. PULSE lui-même n’existe qu’en français et en anglais.
 
 ## Statistiques d’usage anonymes (supervision dans KŌMØ Command)
 

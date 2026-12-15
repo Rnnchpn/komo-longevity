@@ -4,7 +4,8 @@
 
 export const DIRS = ['right', 'down', 'left', 'up'];
 const ANGLE = { right: 0, down: 90, left: 180, up: 270 };
-export const DIR_LABEL = { right: 'droite', down: 'bas', left: 'gauche', up: 'haut' };
+// Nom lu par les lecteurs d'écran, en phrase entière pour être traduit d'un bloc.
+const E_LABEL = { right: 'E vers la droite', down: 'E vers le bas', left: 'E vers la gauche', up: 'E vers le haut' };
 
 // Carte au format ID-1 (carte bancaire, carte Vitale, carte d'identité) : ISO/IEC 7810.
 export const CARD_MM = { long: 85.6, short: 53.98, radius: 3.18 };
@@ -12,7 +13,7 @@ export const CARD_MM = { long: 85.6, short: 53.98, radius: 3.18 };
 // E dont les trois branches pointent vers « dir ». Grille de 5 × 5 : chaque trait vaut 1/5 de la hauteur.
 export function eSvg(dir, sizePx, fill = '#000') {
   const s = Math.max(1, sizePx);
-  return `<svg width="${s.toFixed(2)}" height="${s.toFixed(2)}" viewBox="0 0 5 5" aria-label="E vers le ${DIR_LABEL[dir]}" role="img"><path d="M0 0H5V1H1V2H5V3H1V4H5V5H0Z" fill="${fill}" transform="rotate(${ANGLE[dir]} 2.5 2.5)"/></svg>`;
+  return `<svg width="${s.toFixed(2)}" height="${s.toFixed(2)}" viewBox="0 0 5 5" aria-label="${E_LABEL[dir]}" role="img"><path d="M0 0H5V1H1V2H5V3H1V4H5V5H0Z" fill="${fill}" transform="rotate(${ANGLE[dir]} 2.5 2.5)"/></svg>`;
 }
 
 // Hauteur d'un optotype : 5 minutes d'arc à logMAR 0, multipliées par 10^logMAR.
