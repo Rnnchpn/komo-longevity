@@ -10,6 +10,7 @@ import { analyzeSitToStand, analyzeHelperTiming } from '../modules/sit-to-stand.
 import { analyzeGait, analyzeGaitHelper } from '../modules/gait-speed.js';
 import { checkModule, checkOutput } from '../engine/contract.js';
 import { ART } from '../engine/art.js';
+import { SCENES, HOW, bodyMap, pulseWave, sine } from '../engine/scenes.js';
 import { DOMAINS, MODULES, moduleById } from '../modules/index.js';
 import { rgbToLab, ita, itaCategory, isSkin } from '../engine/image.js';
 import { checkFrame, analyzeSkin, FACE } from '../modules/skin.js';
@@ -156,6 +157,24 @@ test('catalogue : 15 domaines, modules disponibles complets', () => {
     assert.ok(['A', 'B', 'C', 'D', 'E'].includes(m.evidence.grade));
     assert.ok(m.references.length > 0 && m.limits.length > 0);
   }
+});
+
+test('accueil et domaines : une scène et une explication par domaine, une carte sans note', () => {
+  assert.deepEqual(Object.keys(SCENES).sort(), DOMAINS.map((d) => d.id).sort());
+  assert.equal(HOW.length, 3);
+  for (const d of DOMAINS) {
+    assert.match(SCENES[d.id], /^<svg class="scene sc-/, d.id);
+    assert.ok(!/NaN|undefined/.test(SCENES[d.id]), d.id);
+    for (const k of ['what', 'how', 'why']) assert.ok(d.story?.[k]?.length > 20, `${d.id}.story.${k}`);
+  }
+  const states = ['done', 'ready', 'soon'];
+  const map = bodyMap(DOMAINS, (d) => states[d.number % 3]);
+  assert.equal((map.match(/class="seg seg-/g) || []).length, 15);
+  assert.equal((map.match(/class="seg seg-done"/g) || []).length, 5);
+  assert.ok(DOMAINS.every((d) => map.includes(`href="#/d/${d.id}"`)));
+  assert.ok(!/NaN|undefined/.test(map));
+  assert.match(pulseWave(0, 180, 100, 40, 3), /^M0 100(C[\d.\s-]+){12}$/);
+  assert.match(sine(0, 40, 10, 5, 20), /^M0 10(q[\d.\s-]+){4}$/);
 });
 
 // --- Peau : images synthétiques -------------------------------------------------

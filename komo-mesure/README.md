@@ -10,7 +10,7 @@ Statut : **prototype**. Aucune mesure n’a encore été validée contre une mé
 
 | Dossier | Rôle |
 | --- | --- |
-| `engine/` | Moteur commun : statistiques, accéléromètre, micro, caméra, analyse d’image (CIELAB), photopléthysmographie, optotypes et calibrage d’écran, historique local, photos (IndexedDB), illustrations, niveaux de preuve, norme des tests (`contract.js`) et composants d’écran communs (`ui.js`) |
+| `engine/` | Moteur commun : statistiques, accéléromètre, micro, caméra, analyse d’image (CIELAB), photopléthysmographie, optotypes et calibrage d’écran, historique local, photos (IndexedDB), illustrations et scènes animées des domaines, niveaux de preuve, norme des tests (`contract.js`) et composants d’écran communs (`ui.js`) |
 | `modules/` | Un fichier par test, avec son protocole versionné et sa fonction d’analyse pure ; `index.js` décrit les 15 domaines |
 | `tests/` | Tests unitaires (`node --test komo-mesure/tests/engine.test.mjs`) sur des signaux synthétiques |
 
@@ -28,7 +28,9 @@ Les données restent sur l’appareil (`localStorage`, et IndexedDB pour les vig
 
 ## Interface
 
-- Écrans enchaînés par l’API View Transitions (repli CSS), animations coupées si « réduire les animations » est activé.
+- Accueil : un héros sombre qui dit en une phrase pourquoi on est là, la carte des 15 domaines (anneau de 15 segments autour d’une silhouette balayée par un scanner), « Comment ça marche » en trois étapes animées, puis les engagements (niveau de preuve, données sur le téléphone, ni note globale ni âge biologique, pas un diagnostic). La carte est une couverture, jamais une note : un segment est orange si le domaine a été mesuré ces 30 derniers jours, gris clair s’il a des tests disponibles, à peine visible s’il est en préparation. Chaque segment ouvre son domaine.
+- Chaque domaine a sa scène animée (`engine/scenes.js`) qui montre ce que le téléphone mesure et comment (chaise et 4 m chronométrés, onde de pouls au doigt, mètre ruban et rapport taille, signal, case et séquence de carrés…), puis trois lignes : ce qu’on mesure, comment, pourquoi le suivre (`story` dans `modules/index.js`). Aucune valeur affichée dans une scène n’est un résultat ou une norme.
+- Écrans enchaînés par l’API View Transitions (repli CSS) : glissement vers la droite quand on avance, vers la gauche quand on revient, et l’icône d’un domaine passe de sa tuile à l’en-tête de sa page. Les sections apparaissent quand elles entrent à l’écran ; la scène d’un domaine recule en parallaxe au défilement quand le navigateur le permet. Le résultat se révèle (mise au point, décompte, éclat). Si « réduire les animations » est activé, tout est figé sur une image lisible.
 - Chaque test : présentation, étapes illustrées et animées (`guide`), sécurité, choix de la méthode, écran de mesure sombre et immersif, résultat avec comparaison à la mesure précédente comparable.
 - Chaque résultat affiche son niveau de preuve, une explication en mots simples, les limites et les références.
 - Écran de mesure commun à tous les tests (`engine/ui.js`) : consigne illustrée, mise en position avec un anneau qui se vide, décompte 3-2-1 avec voix, son et vibration, grand chiffre en direct.

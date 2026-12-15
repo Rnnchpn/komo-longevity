@@ -9,6 +9,7 @@ import { openCamera } from './engine/camera.js';
 import { savePhoto, loadPhoto, deletePhoto } from './engine/photos.js';
 import { createAccount } from './engine/account.js';
 import { ICONS, ART } from './engine/art.js';
+import { SCENES, HOW, bodyMap } from './engine/scenes.js';
 import { checkOutput } from './engine/contract.js';
 import { DOMAINS, MODULES, STATUS_LABEL, moduleById } from './modules/index.js';
 
@@ -18,6 +19,7 @@ const account = createAccount();
 const store = createStore(undefined, { owner: () => account.user()?.id || null });
 const device = sensors.deviceInfo();
 const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const DAY = 864e5;
 
 const html = (markup, cls = '') => {
   const el = h('div', { class: cls });
@@ -26,9 +28,21 @@ const html = (markup, cls = '') => {
 };
 
 // --- Transitions ---------------------------------------------------------------
+// Les sections marquées .reveal apparaissent quand elles entrent à l'écran (et leurs animations ne démarrent qu'alors).
+const revealer = 'IntersectionObserver' in globalThis && !reduceMotion
+  ? new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    revealer.unobserve(e.target);
+  }), { rootMargin: '0px 0px -6% 0px', threshold: 0.06 })
+  : null;
+if (revealer) document.documentElement.classList.add('reveal-on');
+
 function show(...nodes) {
   const apply = () => {
+    revealer?.disconnect();
     root.replaceChildren(...nodes.flat(Infinity).filter(Boolean));
+    root.querySelectorAll('.reveal').forEach((el) => (revealer ? revealer.observe(el) : el.classList.add('in')));
     globalThis.scrollTo?.(0, 0);
   };
   if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
@@ -88,47 +102,96 @@ function sparkline(values, { w = 120, h: hh = 36, cls = 'spark' } = {}) {
 const dateFr = (iso, opts = { day: 'numeric', month: 'short' }) => new Date(iso).toLocaleDateString('fr-FR', opts);
 
 // --- Accueil ---------------------------------------------------------------------
+// État d'un domaine pour la carte : mesuré ces 30 derniers jours, tests disponibles, ou en préparation.
+// C'est une couverture, jamais une note.
+function domainState(d, recent) {
+  const mods = d.items.filter((it) => it.module && it.status === 'available').map((it) => it.module);
+  if (!mods.length) return 'soon';
+  return mods.some((id) => recent.has(id)) ? 'done' : 'ready';
+}
+
+const TRUST_ICONS = {
+  evidence: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="11"/><path d="M9.5 18.5 14 8l4.5 10.5M11 15h6" class="accent"/></svg>',
+  phone: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="14" height="22" rx="3"/><path d="M11 6h6"/><path d="M11 15l2.2 2.2L17.5 13" class="accent"/></svg>',
+  noscore: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l5-6 4 3 5-7 6 5"/><circle cx="24" cy="15" r="2" class="accent"/><path d="M4 24h20"/></svg>',
+  care: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25s-9-5.5-9-12.5A5 5 0 0 1 14 9a5 5 0 0 1 9 3.5C23 19.5 14 25 14 25z"/><path d="M14 13v6M11 16h6" class="accent"/></svg>',
+};
+
 function renderHome() {
   const records = store.all().filter((r) => r.quality?.valid);
-  const recent = new Set(records.filter((r) => Date.now() - Date.parse(r.at) < 30 * 864e5).map((r) => r.moduleId));
+  const recent = new Set(records.filter((r) => Date.now() - Date.parse(r.at) < 30 * DAY).map((r) => r.moduleId));
   const todo = MODULES.filter((m) => !recent.has(m.id));
-  const next = todo[0] || MODULES[0];
+  const lastAt = (m) => Math.max(...validRecords(m.id).map((r) => Date.parse(r.at)), 0);
+  const next = todo[0] || MODULES.slice().sort((a, b) => lastAt(a) - lastAt(b))[0];
+  const states = Object.fromEntries(DOMAINS.map((d) => [d.id, domainState(d, recent)]));
+  const count = (s) => DOMAINS.filter((d) => states[d.id] === s).length;
+  const returning = records.length > 0;
+  const user = account.user();
   const today = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 
-  const domainTiles = DOMAINS.map((d, i) => {
-    const avail = d.items.filter((it) => it.status === 'available').length;
-    const done = d.items.filter((it) => it.module && validRecords(it.module).length).length;
-    return h('a', { class: `tile ${avail ? '' : 'tile-soon'}`, href: `#/d/${d.id}`, style: { '--i': i } },
-      icon(d.id),
-      h('span', { class: 'tile-num mono' }, String(d.number).padStart(2, '0')),
-      h('strong', { class: 'tile-name' }, d.name),
-      h('span', { class: 'tile-meta' }, avail ? `${avail} test${avail > 1 ? 's' : ''}${done ? ` · ${done} fait${done > 1 ? 's' : ''}` : ''}` : 'Bientôt'));
-  });
+  const how = h('section', { class: 'reveal' },
+    h('h2', { class: 'section-title' }, 'Comment ça marche'),
+    h('div', { class: 'how' }, [
+      ['01', 'Choisissez un domaine', 'Mouvement, cœur, vision, équilibre… Chaque test dure quelques minutes et s’explique en images.'],
+      ['02', 'Le téléphone mesure', 'Caméra, micro, écran tactile, accéléromètre : il chronomètre, compte et enregistre pour vous.'],
+      ['03', 'Comparez-vous à vous-même', 'Refaites le test dans quelques semaines : KŌMØ montre l’écart avec votre dernière mesure.'],
+    ].map(([n, t, s], i) => h('div', { class: 'how-step', style: { '--i': i } },
+      html(HOW[i], 'how-art'),
+      h('div', {}, h('span', { class: 'n' }, n), h('b', {}, t), h('p', {}, s))))));
+
+  const tiles = h('section', { class: 'reveal' },
+    h('h2', { class: 'section-title' }, 'Les 15 domaines'),
+    h('div', { class: 'tiles' }, DOMAINS.map((d, i) => {
+      const avail = d.items.filter((it) => it.status === 'available').length;
+      const done = d.items.filter((it) => it.module && validRecords(it.module).length).length;
+      const ic = icon(d.id);
+      ic.style.setProperty('view-transition-name', `dom-${d.id}`);
+      return h('a', { class: `tile tile-${states[d.id]}`, href: `#/d/${d.id}`, style: { '--i': i } },
+        ic,
+        h('span', { class: 'tile-num mono' }, String(d.number).padStart(2, '0')),
+        h('strong', { class: 'tile-name' }, d.name),
+        h('span', { class: 'tile-meta' }, avail ? `${avail} test${avail > 1 ? 's' : ''}${done ? ` · ${done} fait${done > 1 ? 's' : ''}` : ''}` : 'Bientôt'));
+    })));
+
+  const trustItem = (ic, title, text, i) => h('div', { class: 'trust-item', style: { '--i': i } }, html(TRUST_ICONS[ic], 'ic'), h('div', {}, h('b', {}, title), h('span', {}, text)));
+  const trust = h('section', { class: 'reveal' },
+    h('h2', { class: 'section-title' }, 'Nos engagements'),
+    h('div', { class: 'trust' },
+      trustItem('evidence', 'Le niveau de preuve, toujours affiché', 'Chaque test indique, de A à E, ce que la science permet d’en dire.', 0),
+      trustItem('phone', 'Vos résultats restent sur ce téléphone', 'Résultats, photos et signaux des capteurs ne quittent pas l’appareil.', 1),
+      trustItem('noscore', 'Ni note globale, ni « âge biologique »', 'Vous êtes comparé à vous-même, test par test.', 2),
+      trustItem('care', 'Pas un diagnostic', 'KŌMØ Mesure suit des fonctions du corps. En cas de doute, parlez-en à un professionnel de santé.', 3)));
+
+  const hero = h('section', { class: 'home-hero' },
+    h('p', { class: 'eyebrow' }, returning ? today : 'KŌMØ Mesure · avec PULSE'),
+    h('h1', {}, returning ? 'Votre trajectoire continue.' : 'Votre corps, mesuré chez vous.'),
+    h('p', { class: 'lead' }, returning
+      ? 'En orange, les domaines mesurés ces 30 derniers jours. Touchez un segment pour l’ouvrir, ou continuez avec le test conseillé.'
+      : 'Entre deux bilans en centre KŌMØ, suivez vous-même votre corps : des tests guidés de quelques minutes, avec les capteurs de votre téléphone.'),
+    html(bodyMap(DOMAINS, (d) => states[d.id]), 'map-wrap'),
+    returning ? null : h('p', { class: 'map-caption' }, 'Les 15 domaines KŌMØ. Touchez un segment pour l’ouvrir.'),
+    h('div', { class: 'map-legend' },
+      returning ? h('span', { class: 'lg-done' }, h('i'), h('b', {}, String(count('done'))), 'mesurés ces 30 jours') : null,
+      h('span', { class: 'lg-ready' }, h('i'), h('b', {}, String(count('ready'))), returning ? 'à faire' : 'disponibles'),
+      h('span', { class: 'lg-soon' }, h('i'), h('b', {}, String(count('soon'))), 'en préparation')),
+    h('a', { class: 'btn btn-signal btn-block hero-go', href: `#/m/${next.id}` },
+      h('span', { class: 'btn-cta-text' },
+        h('small', {}, todo.length ? `${returning ? 'Prochain' : 'Premier'} test conseillé · ${next.duration}` : 'Le plus ancien à refaire'),
+        h('strong', {}, next.title)),
+      h('span', { class: 'go-arrow', 'aria-hidden': 'true' }, '→')),
+    h('div', { class: 'hero-sub' },
+      user
+        ? h('a', { class: 'account-chip on', href: '#/account' }, h('span', { class: 'dot' }), `Connecté · ${user.email}`)
+        : h('a', { class: 'account-chip', href: '#/account' }, 'Se connecter à mon compte KŌMØ →'),
+      returning ? null : h('button', { class: 'text-light', type: 'button', onclick: () => how.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }) }, 'Comment ça marche ?')));
 
   show(
     topBar(null),
     h('main', { class: 'wrap' },
-      h('section', { class: 'hero' },
-        h('p', { class: 'eyebrow' }, today),
-        h('h1', {}, records.length ? 'Votre trajectoire continue.' : 'Mesurez ce que votre corps sait faire.'),
-        h('p', { class: 'lead muted' }, 'Des tests guidés, faits seul avec votre téléphone. Refaites-les dans quelques semaines pour voir ce qui change.'),
-        account.user()
-          ? h('a', { class: 'account-chip on', href: '#/account' }, h('span', { class: 'dot' }), `Connecté · ${account.user().email}`)
-          : h('a', { class: 'account-chip', href: '#/account' }, 'Se connecter à mon compte KŌMØ →')),
-      h('a', { class: 'next-card', href: `#/m/${next.id}` },
-        h('div', { class: 'next-text' },
-          h('span', { class: 'eyebrow light' }, todo.length ? 'Prochain test conseillé' : 'Tous vos tests sont à jour'),
-          h('strong', {}, next.title),
-          h('span', { class: 'light-muted' }, `${next.duration} · ${DOMAINS.find((d) => d.id === next.domain)?.name}`)),
-        h('span', { class: 'next-go', 'aria-hidden': 'true' }, '→'),
-        html(ART.welcome, 'next-art')),
-      h('div', { class: 'stats-row' },
-        h('div', {}, h('b', { class: 'mono' }, String(records.length)), h('span', {}, 'mesures')),
-        h('div', {}, h('b', { class: 'mono' }, String(MODULES.length)), h('span', {}, 'tests disponibles')),
-        h('div', {}, h('b', { class: 'mono' }, '15'), h('span', {}, 'domaines'))),
-      h('h2', { class: 'section-title' }, 'Les 15 domaines'),
-      h('div', { class: 'tiles' }, domainTiles),
-      h('p', { class: 'foot muted small' }, 'KŌMØ Mesure · prototype. Ce n’est pas un dispositif médical. Vos données restent sur cet appareil. ',
+      hero,
+      returning ? [tiles, how] : [how, tiles],
+      trust,
+      h('p', { class: 'foot muted small' }, 'KŌMØ Mesure · prototype. Ce n’est pas un dispositif médical. Vos résultats restent sur cet appareil. ',
         h('a', { href: '#/consent' }, 'Confidentialité'))));
 }
 
@@ -136,13 +199,21 @@ function renderHome() {
 function renderDomain(id) {
   const d = DOMAINS.find((x) => x.id === id);
   if (!d) { location.hash = '#/'; return; }
+  const avail = d.items.filter((it) => it.status === 'available').length;
+  const ic = icon(d.id, 'dicon big');
+  ic.style.setProperty('view-transition-name', `dom-${d.id}`);
+  const row = (k, text) => h('div', { class: 'story-row' }, h('b', {}, k), h('p', {}, text));
   show(
     topBar('#/'),
     h('main', { class: 'wrap narrow' },
-      h('div', { class: 'domain-hero' }, icon(d.id, 'dicon big'),
-        h('p', { class: 'eyebrow' }, `Domaine ${String(d.number).padStart(2, '0')}`),
-        h('h1', {}, d.name),
-        h('p', { class: 'lead muted' }, d.tagline)),
+      h('section', { class: 'scene-card' },
+        html(SCENES[d.id] || '', 'scene-wrap'),
+        h('span', { class: 'scene-cap' }, avail ? 'Ce que mesure le téléphone' : 'En préparation')),
+      h('div', { class: 'domain-head' }, ic,
+        h('div', {}, h('p', { class: 'eyebrow' }, `Domaine ${String(d.number).padStart(2, '0')}`), h('h1', {}, d.name))),
+      h('p', { class: 'lead muted domain-lead' }, d.tagline),
+      d.story ? h('section', { class: 'story' }, row('Ce qu’on mesure', d.story.what), row('Comment', d.story.how), row('Pourquoi le suivre', d.story.why)) : null,
+      h('h2', { class: 'section-title' }, avail ? `Les tests · ${avail}` : 'Ce qui se prépare'),
       h('div', { class: 'list' }, d.items.map((it, i) => {
         const m = it.module ? moduleById(it.module) : null;
         if (m) {
@@ -395,6 +466,7 @@ async function renderResult(m, record, retry, { replay = false } = {}) {
   const node = h('main', { class: 'wrap narrow result-page' },
     h('p', { class: 'eyebrow center' }, m.title),
     ok ? h('section', { class: 'result-hero' },
+      h('span', { class: 'burst', 'aria-hidden': 'true' }),
       h('div', { class: 'result-value' }, big, h('span', { class: 'unit' }, ` ${p.unit}`)),
       h('p', { class: 'result-label' }, p.label),
       compare,
@@ -418,6 +490,7 @@ async function renderResult(m, record, retry, { replay = false } = {}) {
   if (ok) {
     if (!replay) sensors.vibrate([20, 40, 20]);
     setTimeout(() => countUp(big, p.value, p.digits), reduceMotion ? 0 : 250);
+    if (!reduceMotion) setTimeout(() => node.querySelector('.result-hero')?.classList.add('revealed'), 1100);
   }
 }
 
@@ -526,9 +599,21 @@ function renderAccount(mode = 'signin', notice = '') {
 }
 
 // --- Routage ---------------------------------------------------------------------
+// Profondeur d'un écran : sert à animer l'avancée (vers la droite) ou le retour (vers la gauche).
+const depthOf = (hash) => {
+  if (hash.startsWith('#/r/')) return 3;
+  if (hash.startsWith('#/m/')) return 2;
+  if (hash.startsWith('#/d/') || ['#/history', '#/account', '#/consent'].includes(hash)) return 1;
+  return 0;
+};
+let lastDepth = depthOf(location.hash || '#/');
+
 function route() {
   document.body.classList.remove('immersive');
   const hash = location.hash || '#/';
+  const depth = depthOf(hash);
+  document.documentElement.dataset.nav = depth > lastDepth ? 'forward' : depth < lastDepth ? 'back' : 'same';
+  lastDepth = depth;
   if (hash.startsWith('#/m/')) {
     const m = moduleById(decodeURIComponent(hash.slice(4)));
     if (!m) { location.hash = '#/'; return; }
