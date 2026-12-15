@@ -1,0 +1,21 @@
+{
+  "name": "komo-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "KŌMØ — auto-mesure sur smartphone et iPad (web app, 15 domaines).",
+  "scripts": {
+    "prepare-assets": "node scripts/prepare-assets.mjs",
+    "dev": "npm run prepare-assets && vite --host",
+    "build": "npm run prepare-assets && vite build",
+    "preview": "vite preview --host",
+    "test": "node --test test/*.test.js",
+    "e2e": "node e2e/smoke.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.4.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.4"
+  }
+}
