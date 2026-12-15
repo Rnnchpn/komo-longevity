@@ -11,7 +11,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const site = join(root, 'site');
 const src = join(root, 'src', 'refonte-2026');
 const { allPages } = await import(pathToFileURL(join(src, 'site.mjs')).href);
-const { ROUTES, LANGS, ORIGIN } = await import(pathToFileURL(join(src, 'content.mjs')).href);
+const { ROUTES, LANGS, ORIGIN, PRICES, UNIT_PRICE, MESURE_URL } = await import(pathToFileURL(join(src, 'content.mjs')).href);
 
 // 1. Ressources
 const assets = join(site, 'assets', 'refonte');
@@ -49,7 +49,10 @@ if (existsSync(sitemapPath)) {
 
 // 4. Contrôles
 const fail = [];
-const FORBIDDEN = [/Motion Age/, /Motion Score/, /200\s?€|€\s?200\b/, /39\s?€|€\s?39\b/, /buy\.stripe\.com/, /reserver-motion-cannes/, /150\+/, /119 param/, /\d\s?€|€\s?\d|\bEUR\b|priceCurrency/];
+const FORBIDDEN = [/Motion Age/, /Motion Score/, /200\s?€|€\s?200\b/, /39\s?€|€\s?39\b/, /buy\.stripe\.com/, /reserver-motion-cannes/, /150\+/, /119 param/];
+// 15/12/2026 : les prix sont publics. Tout montant affiché doit venir de commerce.mjs (prix ou prix à l'unité).
+const ALLOWED_AMOUNTS = new Set([...Object.values(PRICES), ...Object.values(UNIT_PRICE)].map(String));
+const amountsIn = (html) => [...html.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/€\s?(\d[\d,]*)|(\d[\d\u00A0\u202F ]*)[\u00A0\u202F ]?€/g)].map((m) => (m[1] || m[2]).replace(/[^\d]/g, ''));
 const resolves = (href) => {
   const clean = decodeURIComponent(href.split('#')[0].split('?')[0]);
   if (!clean || clean === '/') return existsSync(join(site, 'index.html'));
@@ -61,6 +64,7 @@ for (const [rel, html] of Object.entries(pages)) {
   const h1 = (html.match(/<h1\b/g) || []).length;
   if (h1 !== 1) fail.push(`${rel} : ${h1} h1`);
   for (const re of FORBIDDEN) if (re.test(html)) fail.push(`${rel} : terme retiré ${re}`);
+  for (const a of amountsIn(html)) if (!ALLOWED_AMOUNTS.has(a)) fail.push(`${rel} : montant ${a} € absent des tarifs de commerce.mjs`);
   if (!/<html lang="(fr|en|es)"/.test(html)) fail.push(`${rel} : langue absente`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch (e) { fail.push(`${rel} : JSON-LD invalide`); } }
   for (const m of html.matchAll(/<script type="application\/json" id="k-i18n">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch (e) { fail.push(`${rel} : i18n invalide`); } }
@@ -72,7 +76,7 @@ for (const [rel, html] of Object.entries(pages)) {
 }
 for (const l of LANGS) {
   const homeHtml = pages[`${l}/index.html`];
-  for (const must of ['data-evo', 'id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="prestations"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes])
+  for (const must of ['data-evo', 'id="parcours"', 'id="pourquoi"', 'id="apres"', 'data-price="390"', MESURE_URL, 'id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="prestations"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes])
     if (!homeHtml.includes(must)) fail.push(`${l}/index.html : manque ${must}`);
 }
 for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/ibm-plex-mono-latin-400-normal.woff2', 'fonts/cormorant-garamond-latin-500-normal.woff2', 'img/hero-walk-1280.webp', 'img/hero-walk-1280.avif', 'img/hero-walk-portrait.avif'])

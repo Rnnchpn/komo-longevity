@@ -1,9 +1,10 @@
 // KŌMØ Motion — contenus de la refonte (FR, EN, ES).
 // Sources : protocole PULSE KOMO_MOTION_V4 (consultation Longévité clé en main, parcours par défaut), offres :
-// consultation 90 min, contrôle 60 min ; aucun tarif affiché sur le site, lieux : Clinique HIRO (Beausoleil, Monaco) et Maison Epigenetic (Palm Beach, Cannes).
+// consultation 90 min, contrôle 60 min ; tarifs publics et offre commerciale dans commerce.mjs (15/12/2026), lieux : Clinique HIRO (Beausoleil, Monaco) et Maison Epigenetic (Palm Beach, Cannes).
 // Règles éditoriales : pas de diagnostic, pas de promesse, pas de score composite ni d'« âge » du mouvement.
 
 import { stepsForTrack, DEFAULT_TRACK } from '../../pulse-v14-src/motion-protocol.mjs';
+import { withCommerce } from './commerce.mjs';
 
 export const ORIGIN = 'https://komolongevity.com';
 export const EMAIL = 'contact@komolongevity.com';
@@ -1059,4 +1060,6 @@ function numTypo(value) {
   return value;
 }
 
-export const T = { fr: frTypo(fr), en: numTypo(en), es: numTypo(es) };
+// 15/12/2026 : l'offre commerciale (parcours, tarifs, suites après les résultats) vient de commerce.mjs.
+export const T = { fr: frTypo(withCommerce('fr', fr, N_MEASURES)), en: numTypo(withCommerce('en', en, N_MEASURES)), es: numTypo(withCommerce('es', es, N_MEASURES)) };
+export { PRICES, MESURE_URL, UNIT_PRICE, money } from './commerce.mjs';
