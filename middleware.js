@@ -38,7 +38,8 @@ export default async function middleware(request) {
   const incomingUrl = new URL(request.url);
   const hostname = (request.headers.get('host') || incomingUrl.hostname).split(':')[0].toLowerCase();
 
-  const isCommandApi = incomingUrl.pathname === '/command-api';
+  // /command-api → état partagé (command-state) ; /command-api/mesure → supervision de KŌMØ Mesure (command-mesure, lecture seule).
+  const isCommandApi = incomingUrl.pathname === '/command-api' || incomingUrl.pathname === '/command-api/mesure';
   const isCommandPath = incomingUrl.pathname === '/command' || incomingUrl.pathname.startsWith('/command/');
   if (hostname === COMMAND_HOST || isCommandPath || isCommandApi) {
     const authorization = request.headers.get('authorization') || '';
@@ -66,7 +67,8 @@ export default async function middleware(request) {
     }
 
     if (isCommandApi) {
-      const target = 'https://uqlolefsiktbznnymriy.supabase.co/functions/v1/command-state';
+      const fn = incomingUrl.pathname === '/command-api/mesure' ? 'command-mesure' : 'command-state';
+      const target = 'https://uqlolefsiktbznnymriy.supabase.co/functions/v1/' + fn + incomingUrl.search;
       const headers = new Headers();
       headers.set('authorization', authorization);
       headers.set('content-type', request.headers.get('content-type') || 'application/json');

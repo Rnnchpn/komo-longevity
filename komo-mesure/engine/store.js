@@ -1,10 +1,11 @@
-// Historique local. Les données restent sur l'appareil (localStorage) : aucun envoi serveur.
+// Historique local. Les résultats restent sur l'appareil (localStorage) : aucun envoi serveur.
 // Chaque enregistrement distingue données brutes, résultat calculé, conditions et version du protocole.
 // Chaque mesure appartient au compte KŌMØ connecté au moment de la mesure (owner), ou à personne (mode sans compte) :
 // sur un téléphone partagé, chacun ne voit que ses propres mesures.
 
 export const STORE_KEY = 'komo.mesure.v1';
-export const CONSENT_VERSION = '1.0.0';
+// 1.1.0 : ajout des statistiques d'usage anonymes (jamais un résultat) à l'information donnée.
+export const CONSENT_VERSION = '1.1.0';
 
 function memoryStorage() {
   const data = new Map();

@@ -28,6 +28,7 @@ import { levelDb, periodicity } from '../engine/audio.js';
 import { phonation, noiseFloor, analyzeMpt } from '../modules/voice-mpt.js';
 import { analyzeWaist, band } from '../modules/waist-height.js';
 import { createAccount, AUTH, errorMessage } from '../engine/account.js';
+import { createUsage, cleanMeta, USAGE } from '../engine/usage.js';
 
 // Signal synthétique : téléphone immobile (gravité sur z), avec des salves de mouvement vertical.
 function synth({ rateHz = 60, totalMs, bursts = [], freqHz = 2, amp = 3 }) {
@@ -695,4 +696,54 @@ test('norme : tous les résultats, valides ou refusés, sont conformes', () => {
   const covered = new Set(cases.map(([id]) => id));
   for (const m of MODULES) assert.ok(covered.has(m.id), `aucun cas de conformité pour ${m.id}`);
   for (const [id, out] of cases) assert.deepEqual(checkOutput(out, moduleById(id)), [], id);
+});
+
+test('usage : statistiques anonymes, jamais un résultat, refus et identifiant limité à 13 mois', async () => {
+  const mem = () => { const d = new Map(); return { getItem: (k) => (d.has(k) ? d.get(k) : null), setItem: (k, v) => d.set(k, String(v)), removeItem: (k) => d.delete(k) }; };
+  // Hors de pulse.komolongevity.com, ou sans accord : rien n'est mis en file.
+  const off = createUsage({ storage: mem(), enabled: () => false });
+  assert.equal(off.track('mesure_opened', { device: 'phone' }), false);
+  const noConsent = createUsage({ storage: mem(), enabled: () => true, allowed: () => false });
+  assert.equal(noConsent.track('mesure_opened', { device: 'phone' }), false);
+
+  const storage = mem();
+  const calls = [];
+  let status = 201;
+  let t = Date.parse('2026-12-15T10:00:00Z');
+  const usage = createUsage({ storage, enabled: () => true, now: () => t, fetchImpl: async (url, init) => { calls.push({ url, init }); return { ok: status < 300, status }; } });
+  assert.equal(usage.track('test_completed', { module: 'balance.stance', protocol: '1.0.0', device: 'phone', valid: true, value: 30, result: { primary: 30 }, email: 'x@y.fr' }), true);
+  assert.equal(usage.track('evenement_inconnu', {}), false);
+  const [row] = JSON.parse(storage.getItem(USAGE.queueKey));
+  assert.equal(row.surface, 'mesure');
+  assert.equal(row.entity_id, 'balance.stance');
+  assert.equal('user_id' in row, false);
+  assert.deepEqual(Object.keys(row.metadata).sort(), ['device', 'module', 'protocol', 'valid']);
+  assert.deepEqual(cleanMeta({ value: 12, secondary: [1], kind: 'error', note: 'x'.repeat(65) }), { kind: 'error' });
+
+  // Envoi : la bonne table, la clé publique, puis la file se vide. Une erreur serveur garde la file.
+  status = 503;
+  assert.equal(await usage.flush(), 0);
+  assert.equal(usage.pending(), 1);
+  status = 201;
+  assert.equal(await usage.flush(), 1);
+  assert.equal(usage.pending(), 0);
+  assert.equal(calls[1].url, `${AUTH.url}/rest/v1/komo_product_analytics`);
+  assert.equal(calls[1].init.headers.apikey, AUTH.key);
+
+  // L'identifiant de l'appareil reste le même, puis change après 13 mois, sans être prolongé par l'usage.
+  const id1 = row.anonymous_id;
+  t += 200 * 864e5;
+  usage.track('mesure_opened', { device: 'phone' });
+  t += 200 * 864e5;
+  usage.track('mesure_opened', { device: 'phone' });
+  const ids = JSON.parse(storage.getItem(USAGE.queueKey)).map((r) => r.anonymous_id);
+  assert.equal(ids[0], id1);
+  assert.notEqual(ids[1], id1);
+
+  // Refus : la file est vidée et plus rien n'est ajouté.
+  usage.setOptOut(true);
+  assert.equal(usage.pending(), 0);
+  assert.equal(usage.track('mesure_opened', { device: 'phone' }), false);
+  usage.setOptOut(false);
+  assert.equal(usage.track('mesure_opened', { device: 'phone' }), true);
 });

@@ -8,6 +8,7 @@ import * as sensors from './engine/sensors.js';
 import { openCamera } from './engine/camera.js';
 import { savePhoto, loadPhoto, deletePhoto } from './engine/photos.js';
 import { createAccount } from './engine/account.js';
+import { createUsage } from './engine/usage.js';
 import { ICONS, ART } from './engine/art.js';
 import { SCENES, HOW, bodyMap } from './engine/scenes.js';
 import { checkOutput } from './engine/contract.js';
@@ -18,6 +19,9 @@ const account = createAccount();
 // Chaque mesure appartient au compte connecté (ou à personne, sans compte) : sur un téléphone partagé, chacun voit les siennes.
 const store = createStore(undefined, { owner: () => account.user()?.id || null });
 const device = sensors.deviceInfo();
+// Statistiques d'usage anonymes (jamais un résultat) : seulement sur pulse.komolongevity.com, après l'accord, sauf refus.
+const usage = createUsage({ allowed: () => store.hasConsent() });
+const testMeta = (m, extra = {}) => ({ module: m.id, protocol: m.protocolVersion, device: device.kind, ...extra });
 const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const DAY = 864e5;
 
@@ -249,9 +253,11 @@ function renderConsent(next = '#/') {
     h('h1', {}, 'Vos mesures vous appartiennent.'),
     h('ul', { class: 'points' },
       point('Pas un diagnostic', 'KŌMØ mesure des fonctions du corps. Ce n’est pas un dispositif médical.'),
-      point('Tout reste ici', 'Résultats, photos et signaux des capteurs restent sur ce téléphone. Rien n’est envoyé.'),
+      point('Vos résultats restent ici', 'Résultats, photos et signaux des capteurs restent sur ce téléphone. Rien de cela n’est envoyé.'),
+      point('Statistiques d’usage anonymes', 'Pour améliorer l’app, KŌMØ compte les tests ouverts, terminés ou interrompus, et le type d’appareil. Jamais un résultat, jamais un lien avec votre compte. Vous pouvez refuser ci-dessous.'),
       point('Vous gardez la main', 'Exportez ou effacez tout, à tout moment, depuis l’historique.'),
       point('En cas de doute', 'Douleur, malaise, inquiétude : arrêtez le test et parlez-en à un professionnel.')),
+    h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !usage.optedOut(), onchange: (e) => usage.setOptOut(!e.target.checked) }), h('span', {}, 'Partager les statistiques d’usage anonymes (aucun résultat).')),
     h('label', { class: 'check' }, box, h('span', {}, 'J’ai compris et j’accepte que mes mesures soient enregistrées sur cet appareil.')),
     go,
     store.consent() ? h('p', { class: 'muted small center' }, `Accord donné le ${new Date(store.consent().at).toLocaleString('fr-FR')}.`) : null));
@@ -274,6 +280,7 @@ function flow(m) {
   const state = { method: m.methods ? null : 'default', permission: null };
 
   const intro = () => {
+    usage.track('test_viewed', testMeta(m));
     show(topBar(`#/d/${m.domain}`), h('main', { class: 'wrap narrow flow' },
       progress(0, total),
       html(ART[steps[0]?.art] || ART.welcome, 'hero-art'),
@@ -339,6 +346,7 @@ function flow(m) {
     const quit = h('button', { class: 'icon-btn light', type: 'button', 'aria-label': 'Quitter', onclick: () => { location.hash = `#/d/${m.domain}`; location.reload(); } }, '×');
     root.replaceChildren(h('div', { class: 'live' }, h('div', { class: 'live-top' }, h('span', { class: 'live-title' }, m.title), quit), stage));
     const startedAt = new Date();
+    usage.track('test_started', testMeta(m, { method: state.method }));
     const releaseWake = await sensors.keepAwake();
     let out;
     try {
@@ -355,7 +363,7 @@ function flow(m) {
         requestMotionPermission: () => state.permission || sensors.requestMotionPermission(),
       }, { method: state.method });
     } catch (err) {
-      out = { aborted: true, reason: `Le test s’est interrompu : ${err.message}` };
+      out = { aborted: true, error: true, reason: `Le test s’est interrompu : ${err.message}` };
     }
     releaseWake();
     globalThis.speechSynthesis?.cancel();
@@ -365,9 +373,11 @@ function flow(m) {
       const problems = checkOutput(out, m, { fromRun: true });
       if (problems.length) {
         console.error('[KŌMØ Mesure] résultat hors norme', problems);
-        out = { aborted: true, reason: 'Le résultat de ce test est incomplet et n’a pas été enregistré. Réessayez ; si cela se reproduit, signalez-le à l’équipe KŌMØ.' };
+        out = { aborted: true, nonconform: true, reason: 'Le résultat de ce test est incomplet et n’a pas été enregistré. Réessayez ; si cela se reproduit, signalez-le à l’équipe KŌMØ.' };
       }
     }
+    if (out.aborted) usage.track('test_aborted', testMeta(m, { method: state.method, kind: out.error ? 'error' : out.nonconform ? 'nonconform' : 'aborted' }));
+    else usage.track('test_completed', testMeta(m, { method: out.method || state.method, valid: Boolean(out.quality?.valid) }));
     if (out.aborted) {
       show(topBar(`#/d/${m.domain}`), h('main', { class: 'wrap narrow flow' },
         h('h1', { class: 'step-title' }, 'Le test n’a pas pu démarrer'),
@@ -584,6 +594,7 @@ function renderAccount(mode = 'signin', notice = '') {
     submit.disabled = false;
     submit.textContent = signup ? 'Créer mon compte' : 'Se connecter';
     if (!r.ok) { err.textContent = r.error; return; }
+    usage.track(signup ? 'account_signed_up' : 'account_signed_in', { device: device.kind });
     if (r.confirm) { renderAccount('signin', `Dernière étape : ouvrez le lien envoyé à ${em} pour confirmer votre adresse, puis connectez-vous ici.`); return; }
     renderAccount('signin', 'Bienvenue. Vous êtes connecté à votre compte KŌMØ.');
   });
@@ -633,3 +644,9 @@ function route() {
 
 addEventListener('hashchange', route);
 route();
+usage.track('mesure_opened', {
+  device: device.kind,
+  standalone: Boolean(globalThis.matchMedia?.('(display-mode: standalone)').matches || globalThis.navigator?.standalone),
+  signed_in: Boolean(account.user()),
+});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') usage.flush({ keepalive: true }); });

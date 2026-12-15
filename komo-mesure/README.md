@@ -16,7 +16,7 @@ Statut : **prototype**. Aucune mesure n’a encore été validée contre une mé
 
 Chaque enregistrement sépare les données brutes, le résultat calculé, la qualité, la méthode, l’appareil et la version du protocole.
 Deux mesures ne sont comparées que si la version majeure du protocole, la méthode et le type d’appareil sont identiques.
-Les données restent sur l’appareil (`localStorage`, et IndexedDB pour les vignettes de peau) : aucun résultat n’est envoyé à un serveur, aucune API tierce ni bibliothèque externe n’est appelée.
+Les résultats restent sur l’appareil (`localStorage`, et IndexedDB pour les vignettes de peau) : aucun résultat n’est envoyé à un serveur, aucune API tierce ni bibliothèque externe n’est appelée. Seules des statistiques d’usage anonymes partent vers la base KŌMØ (voir plus bas).
 
 ## Compte KŌMØ
 
@@ -25,6 +25,12 @@ Les données restent sur l’appareil (`localStorage`, et IndexedDB pour les vig
 - Connexion, création de compte (confirmation par e-mail), mot de passe oublié (le lien ouvre PULSE), déconnexion de ce téléphone seulement.
 - Chaque mesure porte le compte connecté au moment de la mesure (`owner`), ou aucun en mode sans compte. Sur un téléphone partagé, chacun ne voit, n’exporte et n’efface que ses propres mesures. Les mesures faites sans compte peuvent être rattachées au compte après connexion.
 - Aucun résultat de santé n’est envoyé au serveur : la base Supabase n’est pas certifiée HDS. La sauvegarde en ligne attend le choix d’un hébergeur certifié.
+
+## Statistiques d’usage anonymes (supervision dans KŌMØ Command)
+
+- `engine/usage.js` envoie à la table `komo_product_analytics` (surface `mesure`) les seuls événements d’usage : app ouverte, test ouvert, commencé, terminé (retenu ou non), interrompu, connexion et création de compte. Les métadonnées sont filtrées par une liste blanche (test, version du protocole, méthode, type d’appareil, retenu oui/non, type d’interruption) : aucune valeur, aucun résultat, aucune photo, aucun signal de capteur, ni l’e-mail ni l’identifiant du compte.
+- Uniquement sur `pulse.komolongevity.com`, après l’accord donné dans l’app, et jamais si la personne a refusé (case dans l’écran Confidentialité). L’identifiant de l’appareil est tiré au hasard, sans lien avec le compte, et renouvelé au bout de 13 mois sans prolongation, comme le recommande la CNIL pour la mesure d’audience.
+- KŌMØ Command (onglet « KŌMØ Mesure ») lit ces événements et les comptes créés depuis Mesure par la fonction `supabase/functions/command-mesure` (lecture seule, mêmes identifiants que Command) et n’affiche que des totaux.
 
 ## Interface
 
