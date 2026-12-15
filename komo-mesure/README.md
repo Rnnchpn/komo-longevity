@@ -53,6 +53,19 @@ Les résultats restent sur l’appareil (`localStorage`, et IndexedDB pour les v
 - Chaque résultat affiche son niveau de preuve, une explication en mots simples, les limites et les références.
 - Écran de mesure commun à tous les tests (`engine/ui.js`) : consigne illustrée, mise en position avec un anneau qui se vide, décompte 3-2-1 avec voix, son et vibration, grand chiffre en direct.
 - Historique : chaque mesure se rouvre (`#/r/<id>`) avec son résultat complet. L’application s’installe sur l’écran d’accueil (manifeste et icônes).
+- **Signature de chaque mesure** (`engine/signature.js`) : sous le résultat, « Ce que le téléphone a enregistré » redessine les données brutes gardées avec la mesure, propres à chaque test. Pouls battement par battement (8 dernières secondes, battements repérés), essais un par un avec la médiane (réaction simple et à choix), échelle des suites (mémoire spatiale), rythme des touches de chaque main (tapping), spectre du tremblement de chaque main, chemin du tronc vu de dessus pour chaque position (équilibre), forme des trois « aaa » (phonation), intensité du mouvement entre le départ et l’arrivée (assis-debout, marche, méthode téléphone), repère sur les seuils NICE (tour de taille), planche ligne par ligne pour chaque œil (acuité), E qui pâlissent (contraste), couleur mesurée de chaque zone (peau). Rien n’est extrapolé : seulement les données de la mesure, aucune norme ajoutée.
+- **Retours en direct** : le temps de chaque essai s’affiche aussitôt (réaction simple et à choix, protocole 1.1.0, comparable aux mesures 1.0.0) avec un point d’avancement par essai ; « Meilleur résultat personnel » quand un résultat bat toutes les mesures comparables précédentes (au moins deux) ; pour la peau, la photo précédente apparaît en transparence pendant le cadrage pour reprendre la même distance et le même angle (elle n’entre pas dans la nouvelle photo).
+
+### Ce que Mesure reprend des meilleures applications
+
+| Idée | D’où elle vient | Dans Mesure |
+| --- | --- | --- |
+| Le temps affiché après chaque essai, la série d’essais visible | Tests de réaction en ligne et jeux d’entraînement cognitif | Réaction simple et à choix |
+| Les touches, la voix et la mémoire spatiale enregistrées comme signaux, pas seulement comme scores | Études sur smartphone comme mPower (Sage Bionetworks) : tapping alterné sur deux cibles, « aaah » tenu, suite de cases à reproduire | Signatures du tapping, de la phonation et de la mémoire |
+| La photo précédente en transparence pour reprendre le même cadrage | Applications de photos de progression | Peau |
+| L’onde du pouls avec chaque battement | Applications de pouls par la caméra | Pouls |
+| Le record personnel | Applications de sport | Tous les tests dont le sens est connu (plus haut ou plus bas = mieux) |
+| Le chemin du tronc vu de dessus, le spectre du tremblement | Plateformes de posturographie et accélérométrie en laboratoire | Équilibre, tremblement |
 
 ## La norme KŌMØ
 

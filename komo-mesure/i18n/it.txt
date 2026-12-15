@@ -991,3 +991,57 @@ fab19727 Rapporto vita / altezza
 35e9bfaa Un errore di posizionamento del metro o di lettura di uno o due centimetri cambia il rapporto di circa 0,01.
 768aae53 Il rapporto non misura direttamente il grasso: non distingue il grasso dal muscolo né il grasso profondo da quello sotto la pelle.
 ce7ca1cd Non è una diagnosi. Parla del tuo risultato con il tuo medico se sei in una zona a rischio.
+# engine/signature.js, skin.js, reaction (15/12/2026)
+5a2cd41c Ciò che il telefono ha registrato
+93bbe206 Il tuo miglior risultato
+4701cd59 Una prova
+2aa26e2a La tua mediana
+10458a2a Casella sbagliata
+2d58407c Mancato
+34bc6494 Le tue prove, una per una
+5569f36f Da sinistra a destra, nell’ordine in cui le hai fatte. La linea arancione è la tua mediana, {0} ms: è il valore che viene tenuto.
+acff1a54 Da sinistra a destra, nell’ordine in cui le hai fatte. Una risposta regolare e senza errori conta quanto la velocità.
+f7d70895 La tua scala di sequenze
+c131a51a Sequenza ricordata
+a23922a3 Sequenza sbagliata
+5e9cd7f9 Ogni quadrato è una sequenza, dalla più corta alla più lunga. Sequenza più lunga ricordata: {0} quadrati.
+19791da2 Ogni quadrato è una sequenza, dalla più corta alla più lunga.
+c493dbf2 {0} tocchi
+da95d6a0 Il ritmo delle tue dita
+196e4ba1 Bersaglio A
+166e46e8 Bersaglio B
+d7ef8bb9 Fuori
+6683a0c5 Ogni tratto è un tocco, nei 10 secondi di ciascuna mano. Tratti fitti e regolari: un gesto rapido e stabile. Uno spazio che aumenta verso la fine può indicare stanchezza.
+b5a314c9 {0} Hz
+86490b25 Lo spettro del tuo tremore
+853fb281 L’altezza del picco indica l’ampiezza del tremore, la sua posizione la frequenza (nella zona colorata, quella che viene tenuta). Tutti hanno un piccolo tremore rapido.
+efcdd76c Uniti
+799a6d00 Un piede
+927ec7a6 Il tuo equilibrio visto dall’alto
+76582a9b Il percorso del tuo tronco in ogni posizione, alla stessa scala per tutte e quattro. Più la traccia resta piccola, più sei stabile.
+5d28e049 Il tuo polso, battito per battito
+576ec456 Battito rilevato
+0e21cce3 Gli ultimi {0} secondi ripresi dalla fotocamera: il colore della pelle cambia leggermente a ogni battito. {1} battiti rilevati in questo tratto.
+1166101b I tuoi tre respiri
+712ca9ca La forma di ogni «aaa», dall’inizio alla fine del suono, come l’ha sentita il microfono sopra il rumore della stanza. Una voce tenuta in modo regolare disegna una banda uniforme.
+8bbc76ce Partenza e arrivo
+36561c55 Le tue cinque alzate
+9583c082 L’intensità del movimento registrata dal telefono contro il petto, dal segnale di partenza alla fine della 5ª alzata. Ogni onda è un’alzata o un ritorno a sedere.
+ced8ffda I tuoi 4 metri
+fdeb82d9 L’intensità del movimento registrata dal telefono, dal segnale di partenza al superamento della linea. Ogni piccola onda è un passo.
+41c92ef9 Il tuo riferimento
+ec9e6f82 0,4–0,5: adiposità centrale sana
+536db61f 0,5–0,6: aumentata
+0ae82624 0,6 e oltre: elevata
+bce6a0da Le soglie sono quelle del NICE per gli adulti con un IMC inferiore a 35. Indicano un rischio per la salute, non una malattia.
+83f10837 La tua tavola, riga per riga
+375f766a E riconosciuta
+d24401e5 E mancata
+c1248709 Ogni riga è una dimensione di E, dalla più grande alla più piccola, con il suo valore in logMAR. Le E scure sono state riconosciute.
+4d2b5021 Le E che sbiadiscono
+0fd5ef90 Almeno 2 E su 3 riconosciute
+2de2f1d3 Meno di 2 su 3
+da453dc3 Ogni casella mostra il contrasto di una tripletta, dalla più scura alla più chiara, con il suo valore in log CS. Il punteggio è quello dell’ultima tripletta superata.
+84189f38 Il tuo incarnato, zona per zona
+5e553561 Il colore medio misurato su ogni zona della foto, ridisegnato così com’è. L* indica la luminosità, a* la quota di rosso. Lo schermo di ogni telefono mostra i colori in modo leggermente diverso.
+5f8c71ef La tua foto precedente, in trasparenza: sovrapponiti alla foto per mantenere la stessa distanza.

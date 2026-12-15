@@ -32,6 +32,7 @@ import { LANGS, keyOf, normalize, pickLang, parseCatalog, parseTemplates, create
 import { extractAll, extractFrom, isCitation } from '../i18n/extract.mjs';
 import { readFileSync } from 'node:fs';
 import { createUsage, cleanMeta, USAGE } from '../engine/usage.js';
+import { signature, SIGNATURES, labToRgb } from '../engine/signature.js';
 
 // Signal synthétique : téléphone immobile (gravité sur z), avec des salves de mouvement vertical.
 function synth({ rateHz = 60, totalMs, bursts = [], freqHz = 2, amp = 3 }) {
@@ -854,4 +855,46 @@ test('usage : statistiques anonymes, jamais un résultat, refus et identifiant l
   assert.equal(usage.track('mesure_opened', { device: 'phone' }), false);
   usage.setOptOut(false);
   assert.equal(usage.track('mesure_opened', { device: 'phone' }), true);
+});
+
+test('signatures : chaque test redessine ses propres données brutes, sans rien inventer', () => {
+  assert.deepEqual([...SIGNATURES].sort(), MODULES.map((m) => m.id).sort(), 'une signature par test');
+  const rec = (moduleId, raw, value, extra = {}) => ({ moduleId, raw, result: { primary: { value } }, quality: { valid: true }, ...extra });
+
+  // Temps de réaction : un point par essai valide, une croix par essai trop tôt, la médiane citée.
+  const trials = Array.from({ length: 20 }, (_, i) => (i === 3 ? { rt: null, early: true } : { rt: 280 + (i % 5) * 10, early: false }));
+  const rt = signature(rec('cognition.reaction', { trials }, 300));
+  assert.equal((rt.svg.match(/<circle /g) || []).length, 19);
+  assert.equal((rt.svg.match(/class="sig-x"/g) || []).length, 1);
+  assert.match(rt.caption, /300 ms/);
+  assert.ok(rt.legend.some((l) => l.label === 'Trop tôt'));
+
+  // Tremblement : le pic du spectre tombe sur la fréquence du tremblement simulé (6 Hz).
+  const sine = (f) => Array.from({ length: 800 }, (_, i) => [i * 20, 0.3 * Math.sin(2 * Math.PI * f * i * 0.02), 0, 9.81]);
+  const tr = signature(rec('neuromotor.tremor', { right: sine(6), left: sine(4.5) }, 20));
+  assert.match(tr.svg, /6,0 Hz/);
+  assert.match(tr.svg, /4,5 Hz/);
+
+  // Équilibre : un chemin par position tenue, à la même échelle.
+  const samples = [];
+  const stages = ['together', 'semitandem', 'tandem', 'single'].map((key, k) => ({ key, heldS: k === 3 ? 5 : 10, lost: k === 3, startT: k * 20000 }));
+  for (const st of stages) for (let t = st.startT; t < st.startT + st.heldS * 1000 + 500; t += 20) samples.push([t, 0.1 * Math.sin(t / 300), 9.81, 0.1 * Math.cos(t / 410)]);
+  const bal = signature(rec('balance.stance', { stages, samples }, 5));
+  assert.equal((bal.svg.match(/class="sig-line/g) || []).length, 4);
+
+  // Tour de taille : le repère est placé sur la valeur mesurée, entre les seuils de NICE.
+  const w = signature(rec('metabolic.whtr', { heightCm: 172, waist1Cm: 86, waist2Cm: 86 }, 0.5));
+  assert.match(w.svg, />0,50</);
+  assert.equal((w.svg.match(/sig-zone/g) || []).length, 4);
+
+  // Teint : la couleur affichée est celle mesurée (aller-retour CIELAB ↔ sRGB).
+  assert.deepEqual(labToRgb(100, 0, 0), [255, 255, 255]);
+  assert.deepEqual(labToRgb(0, 0, 0), [0, 0, 0]);
+  const [L, a, b] = rgbToLab(196, 140, 112);
+  labToRgb(L, a, b).forEach((c, i) => assert.ok(Math.abs(c - [196, 140, 112][i]) <= 1));
+
+  // Pas de signature pour une mesure non retenue, sans données brutes, ou d'un chronométrage à la main.
+  assert.equal(signature({ ...rt, moduleId: 'cognition.reaction', raw: { trials }, quality: { valid: false } }), null);
+  assert.equal(signature(rec('cognition.reaction', null, 300)), null);
+  assert.equal(signature(rec('motion.sts5', { startT: 0, stopT: 9000 }, 9, { method: 'helper' })), null);
 });

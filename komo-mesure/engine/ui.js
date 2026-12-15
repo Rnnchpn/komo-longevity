@@ -94,3 +94,12 @@ export function liveStatus(ctx, { title = '', big = '', unit = '', hint = '', ac
     progress(frac) { fill.style.width = `${Math.max(0, Math.min(1, frac)) * 100}%`; },
   };
 }
+
+// Progression essai par essai, comme les meilleurs tests de réaction : un point par essai, rempli selon l'issue
+// (ok, err : mauvaise case, early : trop tôt, miss : manqué). Le temps de l'essai s'affiche aussitôt après.
+export function trialDots(h, n) {
+  // Au-delà de 12 essais, deux rangées égales plutôt qu'un point orphelin à la ligne.
+  const cols = n > 12 ? Math.ceil(n / 2) : n;
+  const el = h('div', { class: 'trial-dots', 'aria-hidden': 'true', style: { '--cols': cols } }, Array.from({ length: n }, () => h('i')));
+  return { el, mark(i, kind) { const d = el.children[i]; if (d) d.className = kind; } };
+}

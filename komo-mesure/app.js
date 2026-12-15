@@ -13,6 +13,7 @@ import { createUsage } from './engine/usage.js';
 import { ICONS, ART } from './engine/art.js';
 import { SCENES, HOW, bodyMap } from './engine/scenes.js';
 import { checkOutput } from './engine/contract.js';
+import { signature } from './engine/signature.js';
 import { DOMAINS, MODULES, STATUS_LABEL, moduleById } from './modules/index.js';
 
 // La langue est choisie avant tout affichage ; le français reste la langue source des textes et des résultats.
@@ -385,6 +386,11 @@ function flow(m) {
         recordMotion: sensors.recordMotion,
         keepAwake: sensors.keepAwake,
         openCamera,
+        // Dernière photo retenue pour ce test (peau) : sert de repère en transparence pendant le cadrage.
+        previousPhoto: async () => {
+          const prev = store.forModule(m.id).filter((r) => r.hasPhoto && r.quality?.valid).pop();
+          return prev ? loadPhoto(prev.id) : null;
+        },
         requestMotionPermission: () => state.permission || sensors.requestMotionPermission(),
       }, { method: state.method });
     } catch (err) {
@@ -472,7 +478,7 @@ async function renderResult(m, record, retry, { replay = false } = {}) {
       photoBlock = h('figure', { class: 'compare' },
         h('div', { class: 'compare-box' }, h('img', { src: before, alt: 'Photo précédente' }), top),
         range,
-        h('figcaption', { class: 'muted small' }, fmt('Glissez : à gauche aujourd’hui, à droite le {0}.', dateOf(prev.at))));
+        h('figcaption', { class: 'muted small' }, fmt('Glissez : à gauche aujourd’hui, à droite le {0}.', dateOf(prev.at).replace(/\.$/, ''))));
     } else if (now) {
       photoBlock = h('figure', { class: 'photo' }, h('img', { src: now, alt: 'Photo du jour' }), h('figcaption', { class: 'muted small' }, 'Votre photo de référence. Elle reste sur ce téléphone.'));
     }
@@ -486,6 +492,20 @@ async function renderResult(m, record, retry, { replay = false } = {}) {
   } else if (ok) {
     compare = h('div', { class: 'compare-chip flat' }, 'Première mesure : votre point de référence');
   }
+  // Meilleur résultat personnel, parmi au moins trois mesures comparables (comme un record dans une app de sport).
+  const past = series.filter((r) => r.id !== record.id).map((r) => r.result.primary.value).filter(Number.isFinite);
+  const dir = record.result.direction;
+  const best = ok && past.length >= 2 && Number.isFinite(p.value)
+    && ((dir === 'lower-better' && p.value < Math.min(...past)) || (dir === 'higher-better' && p.value > Math.max(...past)));
+
+  // Signature : ce que le téléphone a enregistré pendant ce test, redessiné à partir des données brutes.
+  const sig = ok ? signature(record) : null;
+  const sigBlock = sig ? h('section', { class: 'signature reveal' },
+    h('p', { class: 'eyebrow' }, 'Ce que le téléphone a enregistré'),
+    h('h2', { class: 'sig-title' }, sig.title),
+    html(sig.svg, 'sig-art'),
+    sig.legend.length ? h('ul', { class: 'sig-legend' }, sig.legend.map((l) => h('li', { class: `sig-key-${l.cls}` }, l.label))) : null,
+    h('p', { class: 'muted small sig-caption' }, sig.caption)) : null;
 
   const methodLabel = {
     helper: 'Chronométré par un proche',
@@ -505,6 +525,7 @@ async function renderResult(m, record, retry, { replay = false } = {}) {
       h('div', { class: 'result-value' }, big, h('span', { class: 'unit' }, ` ${p.unit}`)),
       h('p', { class: 'result-label' }, p.label),
       compare,
+      best ? h('div', { class: 'best-chip' }, html('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg>', 'ic'), 'Meilleur résultat personnel') : null,
       p.explain ? h('p', { class: 'result-explain' }, p.explain) : null,
       sparkline(series.map((r) => r.result.primary.value), { w: 260, h: 64, cls: 'spark big' }))
       : h('section', { class: 'retry-card' },
@@ -513,6 +534,7 @@ async function renderResult(m, record, retry, { replay = false } = {}) {
         h('ul', {}, record.quality.flags.map((f) => h('li', {}, f)))),
     photoBlock,
     h('div', { class: 'center' }, evidenceBadge(record.evidence, true)),
+    sigBlock,
     ok && record.result.secondary.length ? h('div', { class: 'metrics' }, record.result.secondary.map(metricTile)) : null,
     h('p', { class: 'muted small center' }, methodLabel, ' · ', fmt('protocole {0}', record.protocolVersion), ' · ', dateTime(record.at)),
     ok && prev ? h('p', { class: 'muted small center' }, 'La variation normale d’une fois sur l’autre n’est pas encore établie pour ce test : un petit écart peut n’être que du bruit de mesure.') : null,

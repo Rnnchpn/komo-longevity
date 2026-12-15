@@ -991,3 +991,57 @@ fab19727 Índice cintura / estatura
 35e9bfaa Un error de colocación de la cinta o de lectura de uno o dos centímetros cambia el índice en unos 0,01.
 768aae53 El índice no mide directamente la grasa: no distingue la grasa del músculo ni la grasa profunda de la grasa bajo la piel.
 ce7ca1cd No es un diagnóstico. Habla de tu resultado con tu médico si estás en una zona de riesgo.
+# engine/signature.js, skin.js, reaction (15/12/2026)
+5a2cd41c Lo que registró el teléfono
+93bbe206 Tu mejor resultado
+4701cd59 Un intento
+2aa26e2a Tu mediana
+10458a2a Casilla equivocada
+2d58407c Fallado
+34bc6494 Tus intentos, uno a uno
+5569f36f De izquierda a derecha, en el orden en que los hiciste. La línea naranja es tu mediana, {0} ms: es el valor que se retiene.
+acff1a54 De izquierda a derecha, en el orden en que los hiciste. Una respuesta regular y sin errores cuenta tanto como la velocidad.
+f7d70895 Tu escalera de secuencias
+c131a51a Secuencia recordada
+a23922a3 Secuencia fallada
+5e9cd7f9 Cada cuadrado es una secuencia, de la más corta a la más larga. Secuencia más larga recordada: {0} cuadrados.
+19791da2 Cada cuadrado es una secuencia, de la más corta a la más larga.
+c493dbf2 {0} toques
+da95d6a0 El ritmo de tus dedos
+196e4ba1 Objetivo A
+166e46e8 Objetivo B
+d7ef8bb9 Fuera
+6683a0c5 Cada trazo es un toque, durante los 10 segundos de cada mano. Trazos juntos y regulares: un gesto rápido y estable. Un espacio que crece hacia el final puede indicar cansancio.
+b5a314c9 {0} Hz
+86490b25 El espectro de tu temblor
+853fb281 La altura del pico indica la amplitud del temblor y su posición, su frecuencia (en la zona sombreada, la que se retiene). Todo el mundo tiene un pequeño temblor rápido.
+efcdd76c Juntos
+799a6d00 Un pie
+927ec7a6 Tu equilibrio visto desde arriba
+76582a9b El recorrido de tu tronco en cada posición, a la misma escala en las cuatro. Cuanto más pequeño el trazo, más estable estás.
+5d28e049 Tu pulso, latido a latido
+576ec456 Latido detectado
+0e21cce3 Los últimos {0} segundos captados por la cámara: el color de la piel cambia muy ligeramente con cada latido. {1} latidos detectados en este tramo.
+1166101b Tus tres respiraciones
+712ca9ca La forma de cada «aaa», desde el inicio hasta el final del sonido, tal como la oyó el micrófono por encima del ruido de la habitación. Una voz sostenida con regularidad dibuja una banda uniforme.
+8bbc76ce Salida y llegada
+36561c55 Tus cinco levantadas
+9583c082 La intensidad del movimiento registrada por el teléfono contra tu pecho, desde la señal de salida hasta el final de la 5.ª levantada. Cada ola es una levantada o una vuelta a sentarse.
+ced8ffda Tus 4 metros
+fdeb82d9 La intensidad del movimiento registrada por el teléfono, desde la señal de salida hasta cruzar la línea. Cada pequeña ola es un paso.
+41c92ef9 Tu referencia
+ec9e6f82 0,4 a 0,5: adiposidad central saludable
+536db61f 0,5 a 0,6: aumentada
+0ae82624 0,6 o más: elevada
+bce6a0da Los umbrales son los de NICE para adultos con un IMC inferior a 35. Indican un riesgo para la salud, no una enfermedad.
+83f10837 Tu optotipo, línea a línea
+375f766a E reconocida
+d24401e5 E fallada
+c1248709 Cada línea es un tamaño de E, de la más grande a la más pequeña, con su valor en logMAR. Las E oscuras se reconocieron.
+4d2b5021 Las E que se desvanecen
+0fd5ef90 Al menos 2 de 3 E reconocidas
+2de2f1d3 Menos de 2 de 3
+da453dc3 Cada casilla muestra el contraste de un triplete, del más oscuro al más pálido, con su valor en log CS. La puntuación es la del último triplete superado.
+84189f38 Tu tono de piel, zona por zona
+5e553561 El color medio medido en cada zona de la foto, redibujado tal cual. L* indica la claridad, a* la proporción de rojo. La pantalla de cada teléfono muestra los colores de forma un poco distinta.
+5f8c71ef Tu foto anterior, en transparencia: colócate encima para mantener la misma distancia.

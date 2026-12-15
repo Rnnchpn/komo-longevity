@@ -2,7 +2,7 @@
 // Toucher l'écran dès que le disque change de couleur. 3 essais d'entraînement puis 20 essais mesurés.
 
 import { median, sd, round } from '../engine/stats.js';
-import { liveStep } from '../engine/ui.js';
+import { liveStep, trialDots } from '../engine/ui.js';
 
 export const PROTOCOL = {
   practiceTrials: 3,
@@ -79,7 +79,8 @@ export default {
   domain: 'cognitive',
   title: 'Temps de réaction',
   short: 'Touchez l’écran dès que le disque change de couleur.',
-  protocolVersion: '1.0.0',
+  // 1.1.0 : le temps de chaque essai s'affiche aussitôt après (même mesure, résultats comparables).
+  protocolVersion: '1.1.0',
   duration: '2 min',
   sensors: ['Écran tactile'],
   evidence: {
@@ -115,11 +116,20 @@ export default {
       await oneTrial(ctx, zone, label, foreperiod());
     }
     await liveStep(ctx, { art: 'welcome', title: 'Entraînement terminé', text: `Maintenant ${PROTOCOL.trials} essais mesurés, environ une minute.`, ok: 'Continuer' });
-    stage.replaceChildren(counter, zone);
+    const dots = trialDots(h, PROTOCOL.trials);
+    stage.replaceChildren(counter, dots.el, zone);
     const trials = [];
     for (let i = 0; i < PROTOCOL.trials; i += 1) {
       counter.textContent = `Essai ${i + 1} / ${PROTOCOL.trials}`;
-      trials.push({ ...(await oneTrial(ctx, zone, label, foreperiod())), index: i });
+      const r = await oneTrial(ctx, zone, label, foreperiod());
+      trials.push({ ...r, index: i });
+      const ok = !r.early && Number.isFinite(r.rt) && r.rt >= PROTOCOL.anticipationMs && r.rt <= PROTOCOL.missMs;
+      dots.mark(i, r.early || (Number.isFinite(r.rt) && r.rt < PROTOCOL.anticipationMs) ? 'early' : ok ? 'ok' : 'miss');
+      if (ok) {
+        zone.className = 'rt-zone rt-done';
+        label.textContent = `${Math.round(r.rt)} ms`;
+        await ctx.wait(650);
+      }
     }
     return { method: 'touch', raw: { trials }, ...analyzeReaction(trials) };
   },

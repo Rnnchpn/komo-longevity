@@ -27,6 +27,11 @@ aede6b03 {0} mesures ont été faites sans compte sur ce téléphone.
 7a4d0e7e Choisissez un mot de passe d’au moins {0} caractères.
 de1b9db3 Niveau de preuve inconnu : {0}
 92f76ade Caméra trop lente ({0} images/s).
+5569f36f De gauche à droite, dans l’ordre où vous les avez faits. La ligne orange est votre médiane, {0} ms : c’est elle qui est retenue.
+5e9cd7f9 Chaque carré est une suite, de la plus courte à la plus longue. Plus longue suite retrouvée : {0} carrés.
+c493dbf2 {0} touches
+b5a314c9 {0} Hz
+0e21cce3 Les {0} dernières secondes captées par la caméra : la couleur de la peau change très légèrement à chaque battement. {1} battements repérés sur ce passage.
 bc6a761d Teint (ITA°) · {0}
 b4ed7328 Caméra inaccessible : {0}. Autorisez la caméra dans les réglages du navigateur.
 f59fd2b1 {0} : les plus grands E n’ont pas été reconnus. Vérifiez la distance et vos lunettes ; si cela persiste, consultez.

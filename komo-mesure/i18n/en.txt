@@ -991,3 +991,57 @@ fab19727 Waist-to-height ratio
 35e9bfaa Placing the tape or reading it one or two centimetres off changes the ratio by about 0.01.
 768aae53 The ratio does not measure fat directly: it does not distinguish fat from muscle, or deep fat from fat under the skin.
 ce7ca1cd This is not a diagnosis. Talk to your doctor about your result if you are in a risk zone.
+# engine/signature.js, skin.js, reaction (15/12/2026)
+5a2cd41c What the phone recorded
+93bbe206 Personal best
+4701cd59 One trial
+2aa26e2a Your median
+10458a2a Wrong box
+2d58407c Missed
+34bc6494 Your trials, one by one
+5569f36f From left to right, in the order you did them. The orange line is your median, {0} ms: that is the value kept.
+acff1a54 From left to right, in the order you did them. Steady answers without mistakes count as much as speed.
+f7d70895 Your sequence ladder
+c131a51a Sequence recalled
+a23922a3 Sequence missed
+5e9cd7f9 Each square is a sequence, from shortest to longest. Longest sequence recalled: {0} squares.
+19791da2 Each square is a sequence, from shortest to longest.
+c493dbf2 {0} taps
+da95d6a0 The rhythm of your fingers
+196e4ba1 Target A
+166e46e8 Target B
+d7ef8bb9 Off target
+6683a0c5 Each line is a tap, over the 10 seconds of each hand. Tight, even lines: a fast, steady movement. Gaps that widen towards the end can be a sign of fatigue.
+b5a314c9 {0} Hz
+86490b25 The spectrum of your tremor
+853fb281 The height of the peak shows how large the tremor is, its position its frequency (in the shaded area, the one that is kept). Everyone has a small, fast tremor.
+efcdd76c Together
+799a6d00 One foot
+927ec7a6 Your balance seen from above
+76582a9b The path of your trunk in each position, on the same scale for all four. The smaller the trace, the steadier you are.
+5d28e049 Your pulse, beat by beat
+576ec456 Beat detected
+0e21cce3 The last {0} seconds captured by the camera: the colour of the skin changes very slightly with each beat. {1} beats detected in this stretch.
+1166101b Your three breaths
+712ca9ca The shape of each “aaa”, from the start to the end of the sound, as the microphone heard it above the room noise. A steadily held voice draws an even band.
+8bbc76ce Start and finish
+36561c55 Your five stands
+9583c082 How hard you moved, as recorded by the phone against your chest, from the start signal to the end of the 5th stand. Each wave is a stand or a sit-down.
+ced8ffda Your 4 metres
+fdeb82d9 How hard you moved, as recorded by the phone, from the start signal to crossing the line. Each small wave is a step.
+41c92ef9 Where you stand
+ec9e6f82 0.4 to 0.5: healthy central adiposity
+536db61f 0.5 to 0.6: increased
+0ae82624 0.6 and above: high
+bce6a0da The thresholds are NICE’s, for adults with a BMI under 35. They indicate a health risk, not a disease.
+83f10837 Your chart, line by line
+375f766a E recognised
+d24401e5 E missed
+c1248709 Each line is one E size, from largest to smallest, with its logMAR value. The dark Es were recognised.
+4d2b5021 The fading Es
+0fd5ef90 At least 2 of 3 Es recognised
+2de2f1d3 Fewer than 2 of 3
+da453dc3 Each box shows the contrast of one triplet, from darkest to palest, with its log CS value. The score is that of the last triplet passed.
+84189f38 Your complexion, zone by zone
+5e553561 The average colour measured on each zone of the photo, redrawn as it is. L* is lightness, a* the amount of red. Each phone screen shows colours slightly differently.
+5f8c71ef Your previous photo, see-through: line yourself up with it to keep the same distance.

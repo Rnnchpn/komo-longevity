@@ -11,6 +11,7 @@ export const SOURCES = [
   'app.js',
   'engine/ui.js', 'engine/art.js', 'engine/scenes.js', 'engine/evidence.js', 'engine/account.js',
   'engine/camera.js', 'engine/optotype.js', 'engine/ppg.js', 'engine/motion.js', 'engine/image.js', 'engine/audio.js',
+  'engine/signature.js',
   'modules/index.js', 'modules/skin.js', 'modules/vision-acuity.js', 'modules/vision-contrast.js', 'modules/vision-ui.js',
   'modules/heart-rate.js', 'modules/sit-to-stand.js', 'modules/gait-speed.js', 'modules/balance.js', 'modules/tapping.js',
   'modules/tremor.js', 'modules/reaction.js', 'modules/choice-reaction.js', 'modules/spatial-span.js', 'modules/voice-mpt.js',
