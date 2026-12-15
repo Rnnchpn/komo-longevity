@@ -29,17 +29,20 @@ export function deviceInfo() {
 
 /* ---------- Mouvement ---------- */
 
-let motionGranted = null;
 
 /** iOS 13+ : l'autorisation doit être demandée pendant un geste de l'utilisateur. */
-export async function requestMotion() {
-  if (motionGranted !== null) return motionGranted;
-  try {
-    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-      motionGranted = (await DeviceMotionEvent.requestPermission()) === 'granted';
-    } else motionGranted = 'DeviceMotionEvent' in window;
-  } catch { motionGranted = false; }
-  return motionGranted;
+/**
+ * Autorisation des capteurs de mouvement. Sur iOS, requestPermission() doit être appelé de façon synchrone
+ * dans un geste de l'utilisateur : la promesse est mémorisée pour que les appels suivants ne la redemandent pas
+ * hors du geste. Un échec technique (appel hors geste) est oublié pour pouvoir réessayer au prochain geste.
+ */
+let motionPromise = null;
+export function requestMotion() {
+  if (motionPromise) return motionPromise;
+  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+    motionPromise = DeviceMotionEvent.requestPermission().then(r => r === 'granted', () => { motionPromise = null; return false; });
+  } else motionPromise = Promise.resolve(typeof window !== 'undefined' && 'DeviceMotionEvent' in window);
+  return motionPromise;
 }
 
 /**

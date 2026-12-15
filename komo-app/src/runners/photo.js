@@ -96,9 +96,10 @@ export async function meal(def, ctx) {
   const g = await capture(ctx, { facing: 'environment', title: 'Photographiez votre assiette', hint: 'Vue du dessus, toute l’assiette dans le cadre, bonne lumière.' });
   screen(ctx, h('h2', 'Analyse de la photo…'), h('p.hint', 'Calcul sur votre appareil ; la photo n’est pas envoyée.'));
   let labels = [];
+  const classify = async cpu => (await classifierModel(cpu)).classify(g.canvas);
   try {
-    const model = await classifierModel();
-    const res = model.classify(g.canvas);
+    let res;
+    try { res = await classify(false); } catch { res = await classify(true); }
     labels = (res.classifications?.[0]?.categories ?? []).map(c => ({ name: c.categoryName, score: c.score }));
   } catch { labels = []; }
   const suggested = new Set(labels.filter(l => l.score > 0.08).flatMap(l => LABEL_GROUPS[l.name.toLowerCase()] ?? []));

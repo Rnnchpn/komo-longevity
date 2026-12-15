@@ -84,8 +84,10 @@ export function maxPhonationTime(input, sr0) {
   const flags = [];
   if (top - floor < 20) flags.push('environnement_bruyant_ou_voix_faible');
   if (top > -1.5) flags.push('saturation_micro');
+  // Moins d'une seconde de voix continue : pas de phonation détectée (on ne rapporte pas 0 s).
+  if (best.len * hop < 1) flags.push('phonation_non_detectee');
   return {
-    mpt: best.len * hop, meanDb: best.len ? mean(Array.from(db.slice(best.start, best.end + 1))) : NaN,
+    mpt: best.len * hop >= 1 ? best.len * hop : NaN, meanDb: best.len ? mean(Array.from(db.slice(best.start, best.end + 1))) : NaN,
     f0Mean: mean(seg), f0Sd: std(seg), noiseDb: floor, snr: top - floor, flags, ok: flags.length === 0,
     start: best.start * hop, end: (best.end + 1) * hop
   };

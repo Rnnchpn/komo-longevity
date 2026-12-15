@@ -9,11 +9,11 @@ async function vision() {
   return mod;
 }
 
-async function create(key, factory) {
+async function create(key, factory, delegates = ['GPU', 'CPU']) {
   if (cache[key]) return cache[key];
   cache[key] = (async () => {
     const mod = await vision();
-    for (const delegate of ['GPU', 'CPU']) {
+    for (const delegate of delegates) {
       try { return await factory(mod, delegate); } catch (e) { if (delegate === 'CPU') throw e; }
     }
   })();
@@ -30,10 +30,11 @@ export const faceModel = () => create('face', (m, delegate) => m.FaceLandmarker.
   runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: false, outputFacialTransformationMatrixes: false
 }));
 
-export const classifierModel = () => create('classifier', (m, delegate) => m.ImageClassifier.createFromOptions(fileset, {
+/** cpu : force le processeur (certains GPU échouent à l'exécution, pas à la création). */
+export const classifierModel = (cpu = false) => create(cpu ? 'classifier-cpu' : 'classifier', (m, delegate) => m.ImageClassifier.createFromOptions(fileset, {
   baseOptions: { modelAssetPath: `${base}models/efficientnet_lite0.tflite`, delegate },
   runningMode: 'IMAGE', maxResults: 5
-}));
+}), cpu ? ['CPU'] : ['GPU', 'CPU']);
 
 /** Horodatage strictement croissant exigé par MediaPipe en mode vidéo. */
 let lastTs = 0;

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 const { registerAll, ALL } = await import('../src/tests/index.js');
-const { TESTS, DOMAINS, LEVELS, KINDS, PLANS, FICHE_FIELDS, testsForDomain, linkedTests } = await import('../src/core/catalog.js');
+const { TESTS, DOMAINS, LEVELS, KINDS, PLANS, FICHE_FIELDS, testsForDomain, linkedTests, planMinutes } = await import('../src/core/catalog.js');
 registerAll();
 
 const TYPES = ['motion', 'ppg', 'pose', 'face', 'mic', 'questionnaire', 'entry', 'custom'];
@@ -53,6 +53,8 @@ test('aucun test ne prétend au niveau A sans validation propre', () => {
 
 test('les parcours ne citent que des tests existants', () => {
   for (const p of Object.values(PLANS)) for (const id of p.tests) assert.ok(TESTS.has(id), `${p.id} → ${id}`);
+  // Durées cibles du cahier des charges : Quick Check ≈ 5 min, bilan 10–15 min, bilan étendu 20–30 min (estimations, à mesurer sur de vrais utilisateurs).
+  for (const p of Object.values(PLANS)) assert.ok(planMinutes(p) <= p.max, `${p.id} : ${planMinutes(p)} min > ${p.max}`);
 });
 
 test('les scores de questionnaires validés suivent la cotation publiée', () => {

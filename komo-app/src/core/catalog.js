@@ -73,19 +73,19 @@ export const linkedTests = id => [...TESTS.values()].filter(t => t.alsoIn.includ
 /** Parcours : durées indicatives, objectifs à vérifier sur de vrais utilisateurs. */
 export const PLANS = {
   quick: {
-    id: 'quick', name: 'Quick Check', target: '≈ 5 min',
-    text: 'Force des jambes, équilibre, pouls, réaction, humeur.',
-    tests: ['m.sts5', 'b.single', 'c.hr', 'co.srt', 'w.mood']
+    id: 'quick', name: 'Quick Check', target: '≈ 5 min', max: 6,
+    text: 'Force des jambes, équilibre et pouls au repos.',
+    tests: ['m.sts5', 'b.single', 'c.hr']
   },
   standard: {
-    id: 'standard', name: 'Bilan KŌMØ', target: '≈ 15 min',
-    text: 'Le Quick Check, plus la marche, l’équilibre en quatre positions, la mémoire, la respiration, le sommeil et le bien-être.',
-    tests: ['co.words', 'm.sts5', 'm.gait4', 'b.stances', 'b.single', 'c.hr', 'r.rate', 'n.tap', 'co.srt', 'co.crt', 's.kss', 's.diary', 'w.who5', 'w.mood', 'co.words.delayed']
+    id: 'standard', name: 'Bilan KŌMØ', target: '10 à 15 min', max: 15,
+    text: 'Le Quick Check, plus la vitesse de marche, la mémoire (apprentissage puis rappel différé) et l’humeur du jour.',
+    tests: ['co.words', 'm.sts5', 'm.gait4', 'b.single', 'c.hr', 'w.mood', 'co.words.delayed']
   },
   extended: {
-    id: 'extended', name: 'Bilan étendu', target: '≈ 30 min',
-    text: 'Le Bilan KŌMØ, plus le Timed Up and Go, la marche d’une minute, le tremblement, la voix, l’attention, la vision de près et l’audition.',
-    tests: ['co.words', 'm.sts5', 'm.sts30', 'm.tug', 'm.gait4', 'm.walk', 'b.stances', 'b.single', 'c.hr', 'r.rate', 'n.tap', 'n.tremor', 'n.prono', 'r.mpt', 'r.reading', 'co.srt', 'co.crt', 'co.stroop', 'co.trails', 'v.near', 'h.audio', 's.kss', 's.diary', 'w.who5', 'w.mood', 'co.words.delayed']
+    id: 'extended', name: 'Bilan étendu', target: '20 à 30 min', max: 30,
+    text: 'Le Bilan KŌMØ, plus le Timed Up and Go, l’équilibre en quatre positions, la respiration, la vitesse de tapotement, le temps de réaction, la somnolence et le bien-être. Vision et audition se font à part (casque et calibrage nécessaires).',
+    tests: ['co.words', 'm.sts5', 'm.gait4', 'm.tug', 'b.stances', 'b.single', 'c.hr', 'r.rate', 'n.tap', 'co.srt', 's.kss', 'w.who5', 'w.mood', 'co.words.delayed']
   }
 };
 
