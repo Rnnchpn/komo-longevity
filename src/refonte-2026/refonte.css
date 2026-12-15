@@ -1440,3 +1440,54 @@ body{background:var(--n0);color:var(--tx);font-feature-settings:"ss01","cv11"}
 .k-spot::before{background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.06),transparent 62%)}
 .js .k-rv{transition:opacity 1s var(--ease-premium) calc(var(--rv,0) * 80ms),transform 1.2s var(--ease-premium) calc(var(--rv,0) * 80ms),box-shadow .6s var(--ease-out)}
 .k-traj .band{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.28)}
+
+/* ══ 15/12/2026 · Offre commerciale — parcours, pourquoi, après les résultats, tarifs publics ════════════════════
+   Même matière que le système NOIR : fonds noirs, filets clairs, un seul accent champagne réservé à l'offre recommandée. */
+.k-path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:none}
+.k-path__step{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,2.6vw,36px);border:1px solid var(--nl);border-radius:28px;background:var(--n1)}
+.k-path__step--bilan{background:linear-gradient(180deg,rgba(217,180,122,.08),rgba(217,180,122,0) 65%),var(--n1);border-color:rgba(217,180,122,.3)}
+.k-path__top{display:flex;justify-content:space-between;align-items:baseline;font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx3)}
+.k-path__n{color:var(--gold)}
+.k-path__step .k-h3{font-size:clamp(22px,2vw,28px);margin:6px 0 0}
+.k-path__price{font-weight:200;font-size:clamp(34px,3.2vw,46px);line-height:1;letter-spacing:-.04em;margin:0;color:var(--tx)}
+.k-path__step .k-body{margin:0;flex:1}
+.k-path__step .k-btn,.k-path__step .k-link{align-self:flex-start;margin-top:6px}
+.k-why{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--nl2)}
+.k-why li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(14px,3vw,40px);padding:clamp(18px,2.2vw,28px) 0;border-bottom:1px solid var(--nl)}
+.k-why .k-h3{font-size:clamp(19px,1.6vw,22px);margin:0}
+.k-why .k-body{margin:0}
+.k-why__not{margin-top:28px;padding-left:14px;border-left:1px solid var(--gold);color:var(--tx3)}
+.k-next{display:grid;border-top:1px solid var(--nl2)}
+.k-next__row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,.7fr);gap:clamp(14px,3vw,44px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--nl)}
+.k-next__row p{margin:0;color:var(--tx2)}
+.k-next__row span{display:block;font:400 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);margin-bottom:8px}
+.k-next__when{color:var(--tx)!important}
+.k-next__then strong{display:block;color:var(--tx);font-weight:620;font-size:clamp(19px,1.6vw,22px);letter-spacing:-.02em;margin-bottom:6px}
+.k-next__offer{color:var(--gold)!important}
+.k-next__row.is-doctor .k-next__then strong{color:var(--gold)}
+.k-next__row.is-doctor .k-next__offer{color:var(--tx3)!important}
+.k-prices--offer{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.k-prices--offer .k-price{grid-column:span 2;position:relative;display:flex;flex-direction:column;gap:12px}
+.k-prices--offer .k-price--suivi,.k-prices--offer .k-price--controle{grid-column:span 3}
+.k-prices--offer .k-price,.k-prices--offer .k-price:nth-child(1),.k-prices--offer .k-price:nth-child(2){background:var(--n1);border:1px solid var(--nl)}
+.k-prices--offer .k-price.is-featured{background:linear-gradient(180deg,rgba(217,180,122,.1),rgba(217,180,122,0) 60%),var(--n1);border-color:rgba(217,180,122,.4)}
+.k-prices--offer .k-price__amount{font-size:clamp(40px,4.2vw,62px);margin-top:4px}
+.k-prices--offer .k-price__unit{white-space:nowrap}
+.k-prices--offer .k-price__what{flex:1}
+.k-price__tag{align-self:flex-start;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--n0);background:var(--gold);border-radius:99px;padding:6px 10px}
+.k-price__was{margin:0;font:400 12px var(--mono);letter-spacing:.06em;color:var(--tx3)}
+.k-price__cta{align-self:flex-start}
+.k-final__mesure{align-self:center;margin-left:8px}
+@media (max-width:1000px){
+  .k-path{grid-template-columns:1fr}
+  .k-prices--offer{grid-template-columns:1fr 1fr}
+  .k-prices--offer .k-price,.k-prices--offer .k-price--suivi{grid-column:span 1}
+  .k-prices--offer .k-price--controle{grid-column:1/-1}
+  .k-next__row{grid-template-columns:1fr 1fr}
+  .k-next__offer{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .k-prices--offer{grid-template-columns:1fr}
+  .k-prices--offer .k-price,.k-prices--offer .k-price--suivi,.k-prices--offer .k-price--controle{grid-column:auto}
+  .k-why li,.k-next__row{grid-template-columns:1fr;gap:8px}
+}

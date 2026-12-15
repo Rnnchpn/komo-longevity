@@ -1,8 +1,8 @@
 // KŌMØ Motion — gabarits de la refonte. Génère toutes les pages (FR, EN, ES) à partir de content.mjs.
 import { readFileSync } from 'node:fs';
-import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES, N_MEASURES } from './content.mjs';
+import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES, N_MEASURES, PRICES, MESURE_URL, UNIT_PRICE, money } from './content.mjs';
 
-export const ASSET_VERSION = '20261209a';
+export const ASSET_VERSION = '20261215a';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -13,7 +13,13 @@ const HERO_PRELOAD = `<link rel="preload" as="image" type="image/avif" media="(m
 const A = (p) => `/assets/refonte/${p}?v=${ASSET_VERSION}`;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Les deux prestations, sans tarif : la durée tient lieu de repère.
-const offerCards = (t) => `<div class="k-prices">${t.offer.items.map((p) => `<div class="k-price"><div class="k-price__name">${esc(p.name)}</div><div class="k-price__amount k-num">${DURATIONS[p.key]}<span class="k-price__unit">min</span></div><p class="k-price__what">${esc(p.what)}</p></div>`).join('')}</div>`;
+// Tarifs : un prix par offre (commerce.mjs), l'offre recommandée mise en avant, le prix à l'unité quand il y a remise.
+const offerCards = (t, lang, R) => `<div class="k-prices k-prices--offer">${t.offer.items.map((p) => {
+  const feat = p.key === 'programme';
+  const unit = UNIT_PRICE[p.key] ? `<p class="k-price__was">${esc(t.offer.unitPrice.replace('{0}', money(lang, UNIT_PRICE[p.key])))}</p>` : '';
+  const cta = p.key === 'mesure' ? `<a class="k-link k-price__cta" href="${MESURE_URL}">${esc(p.cta)}</a>` : '';
+  return `<div class="k-price k-price--${p.key}${feat ? ' is-featured' : ''}" data-price="${PRICES[p.key]}">${feat ? `<span class="k-price__tag">${esc(t.offer.featured)}</span>` : ''}<div class="k-price__name">${esc(p.name)}</div><div class="k-price__amount k-num">${esc(money(lang, PRICES[p.key]))}<span class="k-price__unit">${esc(p.unit)}</span></div>${unit}<p class="k-price__what">${esc(p.what)}</p>${cta}</div>`;
+}).join('')}</div>`;
 
 // ── Tracés d'illustration ────────────────────────────────────────────
 function catmull(pts, close = false) {
@@ -173,7 +179,7 @@ ${scripts.map((s) => `<script src="${A(s)}" defer></script>`).join('\n')}
 const altFor = (key) => Object.fromEntries(LANGS.map((l) => [l, ROUTES[l][key]]));
 
 // Étiquette de section numérotée, façon publication : « 01 — Le bilan ».
-const ORDER = ['bilan', 'science', 'method', 'deroule', 'passport', 'traj', 'adresses', 'prestations', 'founder', 'faq'];
+const ORDER = ['parcours', 'pourquoi', 'bilan', 'science', 'method', 'deroule', 'passport', 'traj', 'apres', 'adresses', 'prestations', 'founder', 'faq'];
 function refLabel(url) {
   const u = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
   let m;
@@ -294,7 +300,8 @@ export function home(lang, path) {
       { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'KŌMØ', url: `${ORIGIN}/`, email: EMAIL, logo: `${ORIGIN}/assets/favicon.svg`,
         founder: { '@type': 'Person', name: t.founder.name, jobTitle: t.founder.role },
         address: { '@type': 'PostalAddress', streetAddress: '45 boulevard de la Croisette', postalCode: '06400', addressLocality: 'Cannes', addressCountry: 'FR' } },
-      { '@type': 'Service', name: 'KŌMØ Motion', description: t.meta.homeDesc, provider: { '@id': `${ORIGIN}/#org` }, areaServed: ['Monaco', 'Cannes'] },
+      { '@type': 'Service', name: 'KŌMØ Motion', description: t.meta.homeDesc, provider: { '@id': `${ORIGIN}/#org` }, areaServed: ['Monaco', 'Cannes'],
+        offers: t.offer.items.map((o) => ({ '@type': 'Offer', name: o.name, price: String(PRICES[o.key]), priceCurrency: 'EUR', url: o.key === 'mesure' ? MESURE_URL : `${ORIGIN}${R.book}` })) },
       { '@type': 'Place', name: 'Maison Epigenetic — KŌMØ Motion Cannes', address: { '@type': 'PostalAddress', streetAddress: 'Place Franklin Roosevelt', postalCode: '06400', addressLocality: 'Cannes', addressCountry: 'FR' } },
       { '@type': 'Place', name: 'Clinique HIRO — KŌMØ Motion Monaco', address: { '@type': 'PostalAddress', postalCode: '06240', addressLocality: 'Beausoleil', addressCountry: 'FR' } },
       { '@type': 'FAQPage', mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
@@ -322,7 +329,7 @@ export function home(lang, path) {
    <p class="k-eyebrow k-eyebrow--light" data-in="1"><i class="k-pulse" aria-hidden="true"></i>${esc(t.hero.eyebrow)}</p>
    <h1 class="k-h1" id="k-hero-title" data-in="1">${esc(t.hero.title)}</h1>
    <p class="k-hero__lead" data-in="2">${esc(t.hero.lead)}</p>
-   <div class="k-hero__cta" data-in="3"><a class="k-btn k-btn--light" href="${R.book}">${esc(t.hero.cta)}</a><a class="k-link" href="#deroule">${esc(t.hero.more)}</a></div>
+   <div class="k-hero__cta" data-in="3"><a class="k-btn k-btn--light" href="${R.book}">${esc(t.hero.cta)}</a><a class="k-link" href="${MESURE_URL}">${esc(t.hero.mesure)}</a></div>
   </div>
  </div>
  <div class="k-wrap"><dl class="k-specs" data-in="3">${t.specs.map(([n, l]) => `<div><dt class="k-num"${/^\d+$/.test(n) ? ` data-count="${n}"` : ''}>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl></div>
@@ -334,6 +341,25 @@ ${evoSection(t)}
  <div class="k-wrap"><p class="k-statement" data-statement>${words}</p></div>
 </section>
 ${ribbons}
+
+<section class="k-section" id="parcours" aria-labelledby="k-path-title">
+ <div class="k-wrap">
+  ${eyebrow(t, 'parcours')}
+  <div class="k-head"><h2 class="k-h2" id="k-path-title">${esc(t.parcours.title)}</h2><p class="k-lead">${esc(t.parcours.lead)}</p></div>
+  <ol class="k-path">${t.parcours.items.map((x, i) => {
+    const price = x.price === 'bilan' ? money(lang, PRICES.bilan) : x.price === 'from' ? t.parcours.from.replace('{0}', money(lang, PRICES.programme)) : x.price;
+    const href = x.key === 'mesure' ? MESURE_URL : x.key === 'bilan' ? R.book : '#prestations';
+    return `<li class="k-path__step k-path__step--${x.key}" data-reveal><div class="k-path__top"><span class="k-path__n k-num">0${i + 1}</span><span class="k-path__where">${esc(x.step)}</span></div><h3 class="k-h3">${esc(x.name)}</h3><p class="k-path__price k-num">${esc(price)}</p><p class="k-body">${esc(x.body)}</p><a class="${x.key === 'bilan' ? 'k-btn k-btn--light' : 'k-link'}" href="${href}">${esc(x.cta)}</a></li>`;
+  }).join('')}</ol>
+ </div>
+</section>
+
+<section class="k-section k-white" id="pourquoi" aria-labelledby="k-why-title">
+ <div class="k-wrap k-split">
+  <div>${eyebrow(t, 'pourquoi')}<h2 class="k-h2" id="k-why-title">${esc(t.pourquoi.title)}</h2><p class="k-lead" style="margin-top:22px">${esc(t.pourquoi.lead)}</p><p class="k-small k-why__not">${esc(t.pourquoi.not)}</p></div>
+  <ol class="k-why">${t.pourquoi.items.map(([h, b]) => `<li data-reveal><h3 class="k-h3">${esc(h)}</h3><p class="k-body">${esc(b)}</p></li>`).join('')}</ol>
+ </div>
+</section>
 
 <section class="k-section" id="bilan" aria-labelledby="k-measures-title">
  <div class="k-wrap">
@@ -410,6 +436,14 @@ ${ribbons}
  </div>
 </section>
 
+<section class="k-section k-white" id="apres" aria-labelledby="k-next-title">
+ <div class="k-wrap">
+  ${eyebrow(t, 'apres')}
+  <div class="k-head"><h2 class="k-h2" id="k-next-title">${esc(t.apres.title)}</h2><p class="k-lead">${esc(t.apres.lead)}</p></div>
+  <div class="k-next" role="list">${t.apres.items.map((x, i) => `<div class="k-next__row${i === t.apres.items.length - 1 ? ' is-doctor' : ''}" role="listitem" data-reveal><p class="k-next__when"><span>${esc(t.apres.when)}</span>${esc(x.when)}</p><p class="k-next__then"><span>${esc(t.apres.then)}</span><strong>${esc(x.then)}</strong>${esc(x.what)}</p><p class="k-next__offer"><span>${esc(t.apres.offerLabel)}</span>${esc(x.offer)}</p></div>`).join('')}</div>
+ </div>
+</section>
+
 <section class="k-section k-dark" id="adresses" aria-labelledby="k-venues-title">
  <div class="k-wrap">
   ${eyebrow(t, 'adresses', true)}
@@ -425,8 +459,8 @@ ${ribbons}
 <section class="k-section" id="prestations" aria-labelledby="k-offer-title">
  <div class="k-wrap">
   ${eyebrow(t, 'prestations')}
-  <div class="k-head"><h2 class="k-h2" id="k-offer-title">${esc(t.offer.title)}</h2></div>
-  ${offerCards(t)}
+  <div class="k-head"><h2 class="k-h2" id="k-offer-title">${esc(t.offer.title)}</h2><p class="k-lead">${esc(t.offer.lead)}</p></div>
+  ${offerCards(t, lang, R)}
   <div class="k-prices__foot"><p class="k-body" style="margin:0">${esc(t.offer.note)}</p><a class="k-btn k-btn--ink" href="${R.book}">${esc(t.offer.cta)}</a></div>
  </div>
 </section>
@@ -463,7 +497,7 @@ ${ribbons}
  <div class="k-wrap k-final">
   <h2 class="k-h2" id="k-final-title">${esc(t.final.title)}</h2>
   <p class="k-lead">${esc(t.final.lead)}</p>
-  <div class="k-final__cta"><a class="k-btn k-btn--light" href="${R.book}?lieu=monaco">${esc(v.monaco.cta)}</a><a class="k-btn k-btn--light" href="${R.book}?lieu=cannes">${esc(v.cannes.cta)}</a></div>
+  <div class="k-final__cta"><a class="k-btn k-btn--light" href="${R.book}?lieu=monaco">${esc(v.monaco.cta)}</a><a class="k-btn k-btn--light" href="${R.book}?lieu=cannes">${esc(v.cannes.cta)}</a><a class="k-link k-final__mesure" href="${MESURE_URL}">${esc(t.final.mesure)}</a></div>
  </div>
 </section>`;
   return page(lang, { page: 'home', title: t.meta.homeTitle, desc: t.meta.homeDesc, path, canonical: lang === 'fr' ? '/' : R.home, alt: { fr: '/', en: ROUTES.en.home, es: ROUTES.es.home }, ld, preload: HERO_PRELOAD }, body, ['refonte.js', 'evolution.js']);
@@ -497,7 +531,7 @@ export function city(lang, which) {
 </section>
 <section class="k-section--tight">
  <div class="k-wrap">
-  ${offerCards(t)}
+  ${offerCards(t, lang, R)}
   <div class="k-prices__foot"><p class="k-body" style="margin:0">${esc(t.offer.note)}</p><a class="k-btn k-btn--ink" href="${R.book}?lieu=${which}">${esc(v.cta)}</a></div>
   <div class="k-cross" style="margin-top:clamp(56px,7vw,96px)"><p><strong>${esc(x.crossQ)}</strong> <span class="k-body" style="display:inline">${esc(x.crossA)}</span></p><a class="k-link" href="${R[other]}">${esc(x.crossLink)}</a></div>
  </div>
@@ -528,7 +562,7 @@ export function booking(lang) {
      <p class="k-error" id="err-lieu" role="alert"></p>
     </fieldset>
     <fieldset class="k-fieldset"><legend><span aria-hidden="true">2</span>${esc(b.s2)}</legend>
-     <div class="k-choices">${choice('prestation', 'bilan', b.bilan[0], b.bilan[1], `<em class="k-num">${DURATIONS.bilan}\u00A0min</em>`)}${choice('prestation', 'controle', b.controle[0], b.controle[1], `<em class="k-num">${DURATIONS.controle}\u00A0min</em>`)}</div>
+     <div class="k-choices">${choice('prestation', 'bilan', b.bilan[0], b.bilan[1], `<em class="k-num">${DURATIONS.bilan}\u00A0min · ${esc(money(lang, PRICES.bilan))}</em>`)}${choice('prestation', 'controle', b.controle[0], b.controle[1], `<em class="k-num">${DURATIONS.controle}\u00A0min · ${esc(money(lang, PRICES.controle))}</em>`)}</div>
      <p class="k-error" id="err-prestation" role="alert"></p>
     </fieldset>
     <fieldset class="k-fieldset"><legend><span aria-hidden="true">3</span>${esc(b.s3)}</legend>
