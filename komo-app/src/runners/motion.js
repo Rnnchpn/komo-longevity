@@ -7,7 +7,7 @@ import { uniform, G } from '../signal/motion.js';
 /**
  * def.motion = {
  *   placement: 'Consigne de placement du téléphone',
- *   phases: [{ id, text, say, dur, maxDur, until(rec, tPhase) → bool, tap:'Libellé', countdown:3, still:true, go:'Partez', end:'Stop' }],
+ *   phases: [{ id, label, text, say, dur, maxDur, until(rec, t0, t) → bool, tap:'Libellé', countdown:3, still:true, go:'Partez', end:'Stop', metronome:bpm }],
  * }
  * def.analyze({ u, rec, marks, ctx }) → { values, flags, quality }
  */
@@ -30,7 +30,8 @@ export async function run(def, ctx) {
       else if (ph.go) { voice.beep({ freq: 1040, ms: 300 }); voice.say(ph.go, { wait: false }); }
       recorder.mark(`${ph.id}:start`);
       const t0 = recorder.elapsed();
-      await Promise.race([phaseLoop(ph, recorder, t0, timer, bar, tapBtn), stop]);
+      const stopMetro = ph.metronome ? voice.metronome(ph.metronome) : null;
+      try { await Promise.race([phaseLoop(ph, recorder, t0, timer, bar, tapBtn), stop]); } finally { stopMetro?.(); }
       recorder.mark(`${ph.id}:end`);
       if (ph.end) { voice.beep({ freq: 520, ms: 400 }); await voice.say(ph.end); }
     }

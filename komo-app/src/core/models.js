@@ -1,7 +1,7 @@
 // Chargement paresseux des modèles de vision MediaPipe, exécutés sur l'appareil (aucune image n'est envoyée).
 let fileset = null;
 const cache = {};
-const base = new URL(import.meta.env?.BASE_URL ?? './', location.href).href;
+const base = typeof location === 'undefined' ? './' : new URL(import.meta.env?.BASE_URL ?? './', location.href).href;
 
 async function vision() {
   const mod = await import('@mediapipe/tasks-vision');

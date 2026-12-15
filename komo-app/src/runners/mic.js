@@ -20,7 +20,7 @@ export async function ambient(ctx, ms = 3000) {
  * def.analyze({ takes: [{ x, sr }], ambient, ctx })
  */
 export async function run(def, ctx) {
-  const cfg = def.mic;
+  const cfg = typeof def.mic === 'function' ? def.mic(ctx) : def.mic;
   const { voice, signal } = ctx;
   const stop = aborted(signal);
   await keepAwake(true);

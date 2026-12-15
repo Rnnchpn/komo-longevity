@@ -64,10 +64,12 @@ export function sitStandEvents(u, d = decompose(u)) {
     return { start: s / fs, peak: i / fs, end: e / fs, vmax: sig[i] };
   };
   const neg = Float64Array.from(v, x => -x);
+  // Rebond du filtre passe-haut après le dernier assis : pic faible, écarté s'il est sous 35 % du pic médian.
+  const keep = list => { const m = median(list.map(e => e.vmax)); return list.filter(e => e.vmax >= 0.35 * m); };
   return {
     v,
-    rises: findPeaks(v, opts).map(i => bounds(v, i)),
-    sits: findPeaks(neg, opts).map(i => bounds(neg, i))
+    rises: keep(findPeaks(v, opts).map(i => bounds(v, i))),
+    sits: keep(findPeaks(neg, opts).map(i => bounds(neg, i)))
   };
 }
 
