@@ -1566,3 +1566,7 @@ a.k-world:hover::after{box-shadow:inset 0 0 0 1px rgba(255,154,98,.7)}
 .k-text__meta a{display:inline-block;padding:4px 0}
 /* Tablette : le bouton Menu remplace la barre dès qu'elle disparaît */
 @media (min-width:901px) and (max-width:1180px){.k-menu-btn{display:block}}
+/* Sept liens dans la barre : jamais sur deux lignes, même quand elle se resserre au défilement */
+.k-nav a,.k-space,.k-header__tools .k-btn{white-space:nowrap}
+.k-header.is-solid .k-header__in,.k-header.is-dark.is-solid .k-header__in{max-width:min(1240px,calc(100% - 24px))}
+@media (min-width:1181px) and (max-width:1360px){.k-nav{gap:15px}.k-header__in{gap:16px}.k-header__tools{gap:11px}.k-nav a,.k-space{font-size:14px}}
