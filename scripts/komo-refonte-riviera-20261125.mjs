@@ -10,16 +10,19 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const site = join(root, 'site');
 const src = join(root, 'src', 'refonte-2026');
-const { allPages } = await import(pathToFileURL(join(src, 'site.mjs')).href);
+const { allPages, textPage } = await import(pathToFileURL(join(src, 'site.mjs')).href);
+const { lire, memeTexte } = await import(pathToFileURL(join(src, 'texte.mjs')).href);
 const { ROUTES, LANGS, ORIGIN } = await import(pathToFileURL(join(src, 'content.mjs')).href);
 
 // 1. Ressources
 const assets = join(site, 'assets', 'refonte');
 await mkdir(join(assets, 'fonts'), { recursive: true });
-for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp']) await copyFile(join(src, f), join(assets, f));
+for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'one.js', 'contact.css', 'og-komo-motion.jpg', 'founder.webp']) await copyFile(join(src, f), join(assets, f));
 for (const f of await readdir(join(src, 'fonts'))) await copyFile(join(src, 'fonts', f), join(assets, 'fonts', f));
 await mkdir(join(assets, 'img'), { recursive: true });
-for (const f of await readdir(join(src, 'img'))) await copyFile(join(src, 'img', f), join(assets, 'img', f));
+await mkdir(join(assets, 'img', 'one'), { recursive: true });
+for (const e of await readdir(join(src, 'img'), { withFileTypes: true })) if (e.isFile()) await copyFile(join(src, 'img', e.name), join(assets, 'img', e.name));
+for (const f of await readdir(join(src, 'img', 'one'))) await copyFile(join(src, 'img', 'one', f), join(assets, 'img', 'one', f));
 
 // 2. Pages
 const pages = allPages();
@@ -29,13 +32,49 @@ for (const [rel, html] of Object.entries(pages)) {
   await writeFile(file, html, 'utf8');
 }
 
+// 2 bis. Pages de texte (légales, professionnels) : même présentation que l'accueil, contenu repris mot pour mot.
+const TEXTES = ['legal', 'privacy', 'cookies', 'terms', 'medical-information', 'intellectual-property', 'cgv', 'partners'];
+const reprises = {}, ecarts = [];
+for (const slug of TEXTES) {
+  const alt = Object.fromEntries(LANGS.map((l) => [l, slug === 'partners' && l === 'en' ? '/partners/' : `/${l}/${slug}/`]));
+  for (const pre of ['', 'fr/', 'en/', 'es/']) {
+    const rel = `${pre}${slug}/index.html`, file = join(site, rel);
+    if (!existsSync(file)) continue;
+    const html = await readFile(file, 'utf8');
+    if (html.includes('komo-refonte')) { reprises[rel] = html; continue; } // déjà reprise (script relancé seul)
+    const x = lire(html);
+    if (!x) continue; // simple renvoi vers la version principale
+    const neuf = textPage(LANGS.includes(x.langue) ? x.langue : 'en', x, `/${pre}${slug}/`, alt);
+    const corps = neuf.slice(neuf.indexOf('<div class="k-wrap k-text">'), neuf.indexOf('</main>'));
+    if (!memeTexte(x.source, corps)) ecarts.push(`${rel} : le texte repris diffère de l'original`);
+    reprises[rel] = neuf;
+    await writeFile(file, neuf, 'utf8');
+  }
+}
+Object.assign(pages, reprises);
+
+// 2 ter. Contact professionnel : formulaire inchangé, couleurs et police de KŌMØ ØNE, menu vers les sections qui existent.
+const { T } = await import(pathToFileURL(join(src, 'content.mjs')).href);
+for (const pre of ['', 'fr/', 'es/']) {
+  const file = join(site, `${pre}contact/index.html`);
+  if (!existsSync(file)) continue;
+  let html = await readFile(file, 'utf8');
+  if (html.includes('refonte/contact.css')) continue;
+  const l = (html.match(/<html lang="(\w\w)/) || [])[1] || 'en', t = T[l], R = ROUTES[l], pro = l === 'en' ? '/partners/' : `/${l}/partners/`;
+  const liens = `<a href="${R.one}">KŌMØ ØNE</a><a href="${R.home}#bilan">${t.nav.bilan}</a><a href="${R.home}#science">${t.nav.science}</a><a href="${R.home}#adresses">${t.nav.adresses}</a><a href="${pro}" aria-current="page">${t.footer.pros}</a>`;
+  html = html.replace(/(<nav class="pro-home-nav"[^>]*>)[\s\S]*?<\/nav>/, `$1${liens}</nav>`).replace(/(<details class="pro-home-menu"><summary>[^<]*<\/summary><nav>)[\s\S]*?<\/nav>/, `$1${liens}</nav>`)
+    .replace('</head>', '<link rel="stylesheet" href="/assets/refonte/contact.css?v=20261222one">\n</head>');
+  if (!html.includes(liens)) ecarts.push(`${pre}contact : menu introuvable`);
+  await writeFile(file, html, 'utf8');
+}
+
 // 3. Plan du site : ajoute les nouvelles adresses.
 const sitemapPath = join(site, 'sitemap.xml');
 if (existsSync(sitemapPath)) {
   let xml = await readFile(sitemapPath, 'utf8');
   const today = new Date().toISOString().slice(0, 10);
   const add = [];
-  for (const l of LANGS) for (const k of ['book', 'monaco', 'cannes']) {
+  for (const l of LANGS) for (const k of ['book', 'monaco', 'cannes', 'one']) {
     const loc = `${ORIGIN}${ROUTES[l][k]}`;
     if (!xml.includes(`<loc>${loc}</loc>`)) add.push(`<url><loc>${loc}</loc><lastmod>${today}</lastmod></url>`);
   }
@@ -48,7 +87,7 @@ if (existsSync(sitemapPath)) {
 }
 
 // 4. Contrôles
-const fail = [];
+const fail = [...ecarts];
 const FORBIDDEN = [/Motion Age/, /Motion Score/, /200\s?€|€\s?200\b/, /39\s?€|€\s?39\b/, /buy\.stripe\.com/, /reserver-motion-cannes/, /150\+/, /119 param/, /\d\s?€|€\s?\d|\bEUR\b|priceCurrency/];
 const resolves = (href) => {
   const clean = decodeURIComponent(href.split('#')[0].split('?')[0]);
@@ -72,14 +111,14 @@ for (const [rel, html] of Object.entries(pages)) {
 }
 for (const l of LANGS) {
   const homeHtml = pages[`${l}/index.html`];
-  for (const must of ['data-evo', 'id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="prestations"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes])
+  for (const must of ['data-evo', 'id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="prestations"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', 'id="one"', ROUTES[l].one, ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes])
     if (!homeHtml.includes(must)) fail.push(`${l}/index.html : manque ${must}`);
 }
-for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/ibm-plex-mono-latin-400-normal.woff2', 'fonts/cormorant-garamond-latin-500-normal.woff2', 'img/hero-walk-1280.webp', 'img/hero-walk-1280.avif', 'img/hero-walk-portrait.avif'])
+for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp', 'one.js', 'fonts/albert-sans-latin-wght-normal.woff2', 'img/one/mer-aube.webp', 'img/one/ipad-seance.webp', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/cormorant-garamond-latin-500-normal.woff2', 'img/hero-walk-1280.webp', 'img/hero-walk-1280.avif', 'img/hero-walk-portrait.avif'])
   if (!existsSync(join(assets, f)) || (await stat(join(assets, f))).size < 1000) fail.push(`ressource manquante ${f}`);
 
 if (fail.length) {
   console.error('[refonte-riviera] ÉCHEC\n  ' + [...new Set(fail)].slice(0, 40).join('\n  '));
   process.exit(1);
 }
-console.log(`[refonte-riviera] PASS · ${Object.keys(pages).length} pages (accueil, réservation, Monaco, Cannes en FR/EN/ES) · liens internes et ancres vérifiés`);
+console.log(`[refonte-riviera] PASS · ${Object.keys(pages).length} pages (accueil, KŌMØ ØNE, réservation, Monaco, Cannes, pages légales et professionnelles en FR/EN/ES) · liens internes et ancres vérifiés`);

@@ -45,7 +45,7 @@
   if (btn) btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
   if (sheet) sheet.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('k-menu-open')) { setMenu(false); btn.focus(); } });
-  window.addEventListener('resize', function () { if (window.innerWidth > 900 && root.classList.contains('k-menu-open')) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1180 && root.classList.contains('k-menu-open')) setMenu(false); });
 
   /* Déclaration : les mots s'éclairent au fil de la lecture. */
   var statement = d.querySelector('[data-statement]');
@@ -389,15 +389,15 @@
       if (stats) {
         ctx.save(); ctx.translate(cx + stats.mx * k, cy + stats.my * k); ctx.rotate(stats.ang);
         ctx.beginPath(); ctx.ellipse(0, 0, stats.a * k, stats.b * k, 0, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(143,208,197,.06)'; ctx.fill();
-        ctx.setLineDash([5, 4]); ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(143,208,197,.85)'; ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(246,243,238,.06)'; ctx.fill();
+        ctx.setLineDash([5, 4]); ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(246,243,238,.85)'; ctx.stroke(); ctx.setLineDash([]);
         ctx.restore();
       }
       ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.lineWidth = 1.15;
       var chunk = 10;
       for (var i = 1; i < n; i += chunk) {
         var age = i / n;
-        ctx.strokeStyle = 'rgba(214,180,120,' + (0.05 + 0.9 * age * age).toFixed(3) + ')';
+        ctx.strokeStyle = 'rgba(255,154,98,' + (0.05 + 0.9 * age * age).toFixed(3) + ')';
         ctx.beginPath();
         var a = P(pts[i - 1]); ctx.moveTo(a[0], a[1]);
         for (var j = i; j < Math.min(n, i + chunk + 1); j++) { var b = P(pts[j]); ctx.lineTo(b[0], b[1]); }
@@ -415,7 +415,7 @@
     var drawStrips = function () {
       if (!sctx) return;
       sctx.clearRect(0, 0, SW, SH);
-      var lanes = [[0, 'rgba(143,208,197,.95)'], [1, 'rgba(214,180,120,.95)']];
+      var lanes = [[0, 'rgba(246,243,238,.95)'], [1, 'rgba(255,154,98,.95)']];
       var top = 34, gap = 30, laneH = (SH - top - gap - 30) / 2, left = 16, right = SW - 16;
       for (var L = 0; L < 2; L++) {
         var y0 = top + L * (laneH + gap), mid = y0 + laneH / 2, ky = (laneH / 2) / SRANGE;

@@ -151,10 +151,11 @@
     }
   }
 
-  /* Couleurs : une par étape. Chapitre 1 solaire ; chapitre 2 du bleu au gris cendre, puis le turquoise KŌMØ. */
-  var HUE = [[255, 122, 97], [255, 190, 72], [255, 155, 181], [127, 176, 255], [214, 186, 150], [158, 152, 147], [61, 219, 200]];
+  /* Couleurs de KŌMØ ØNE : les heures du jour. Chapitre 1, de l'aube au plein jour ; chapitre 2, du bleu à l'ardoise, puis le soleil.
+     Ni rouge ni vert : l'état du cône se lit par son mot et par la lumière qui baisse. */
+  var HUE = [[255, 154, 98], [255, 196, 140], [240, 200, 186], [140, 184, 226], [168, 180, 200], [136, 150, 174], [255, 122, 61]];
   var JOY = [HUE[0], HUE[1], HUE[2], HUE[3], HUE[6]], WHITE = [246, 242, 236];
-  var OK = [61, 219, 200], WARN = [255, 190, 72], BAD = [255, 84, 84];
+  var OK = [255, 122, 61], WARN = [246, 243, 238], BAD = [136, 150, 174];
   function rgb(c, a) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + clamp(a, 0, 1).toFixed(3) + ')'; }
   function mixc(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
   function hueAt(s) { if (s >= N) return HUE[N]; var i = Math.floor(s); return mixc(HUE[i], HUE[i + 1], ease(s - i)); }
@@ -206,7 +207,7 @@
     ctx.strokeStyle = lg; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(0, Math.round(gy) + .5); ctx.lineTo(W, Math.round(gy) + .5); ctx.stroke();
     var step = .25, k0 = Math.floor((g - ox / sc) / step) - 1, k1 = Math.ceil((g + (W - ox) / sc) / step) + 1;
-    ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.font = '500 13px "Albert Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     for (var k = k0; k <= k1; k++) {
       var x = Math.round(ox + (k * step - g) * sc) + .5, major = k % 4 === 0, edge = Math.min(1, Math.min(x, W - x) / (W * .2));
       ctx.strokeStyle = ink((major ? .28 : .12) * (.35 + .65 * a) * edge);
@@ -235,8 +236,8 @@
   function sensors(J, ox, gy, sc, a) {
     var X = function (p) { return ox + p[0] * sc; }, Y = function (p) { return gy - p[1] * sc; };
     ctx.save();
-    ctx.shadowColor = 'rgba(217,180,122,.9)'; ctx.shadowBlur = 12;
-    ctx.fillStyle = 'rgba(217,180,122,' + clamp(a, 0, 1).toFixed(3) + ')';
+    ctx.shadowColor = 'rgba(255,154,98,.9)'; ctx.shadowBlur = 12;
+    ctx.fillStyle = 'rgba(255,154,98,' + clamp(a, 0, 1).toFixed(3) + ')';
     [J.head, J.sh, J.ne, J.nw, J.hip, J.nk, J.na, J.nt].forEach(function (p) { ctx.beginPath(); ctx.arc(X(p), Y(p), 3.2, 0, TAU); ctx.fill(); });
     ctx.restore();
   }
@@ -305,7 +306,7 @@
     var v = spd.toFixed(2).replace('.', DEC);
     if (lay.mob) {
       // Mobile : une ligne sous le sol.
-      ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.font = '500 13px "Albert Sans", sans-serif';
       ctx.fillStyle = ink(.85 * a); ctx.fillText(v + ' m/s', ox - 60, gy + 12);
       ctx.fillStyle = rgb(col, a); ctx.fillText('● ' + (LBL.states[st] || ''), ox + 50, gy + 12);
       return;
@@ -313,15 +314,15 @@
     var x = ox + Math.tan(C_OUT * R) * C_H * sc + 34, y = gy - 1.62 * sc;
     if (x > W - 190) x = W - 190;
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    var label = function (t, yy) { ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace'; ctx.fillStyle = rgb(HUE[1], .85 * a); ctx.fillText(t.toUpperCase(), x, yy); };
+    var label = function (t, yy) { ctx.font = '500 13px "Albert Sans", sans-serif'; ctx.fillStyle = rgb(HUE[1], .85 * a); ctx.fillText(t, x, yy); };
     // Vitesse
     label(LBL.speed, y);
-    ctx.font = '300 24px Manrope, sans-serif'; ctx.fillStyle = ink(a); ctx.fillText(v, x, y + 26);
+    ctx.font = '300 24px "Albert Sans", sans-serif'; ctx.fillStyle = ink(a); ctx.fillText(v, x, y + 26);
     var w = ctx.measureText(v).width;
-    ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace'; ctx.fillStyle = ink(.6 * a); ctx.fillText('m/s', x + w + 6, y + 26);
+    ctx.font = '500 13px "Albert Sans", sans-serif'; ctx.fillStyle = ink(.6 * a); ctx.fillText('m/s', x + w + 6, y + 26);
     // Cône
     label(LBL.cone, y + 58);
-    ctx.font = '500 15px Manrope, sans-serif'; ctx.fillStyle = rgb(col, a);
+    ctx.font = '500 15px "Albert Sans", sans-serif'; ctx.fillStyle = rgb(col, a);
     ctx.beginPath(); ctx.arc(x + 5, y + 79, 4.5, 0, TAU); ctx.fill();
     ctx.fillText(LBL.states[st] || '', x + 17, y + 84);
     // Effort
@@ -337,7 +338,7 @@
   /* Légende de la frise : sur mobile, « 75 ans · sans suivi » passe sur deux lignes et reste dans l'écran. */
   function caption(t, x, y) {
     var parts = lay.mob ? t.split(/ · |, /) : [t];
-    ctx.font = lay.mob ? '500 9px "IBM Plex Mono", ui-monospace, monospace' : '500 10.5px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.font = lay.mob ? '500 12px "Albert Sans", sans-serif' : '500 13px "Albert Sans", sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     for (var i = 0; i < parts.length; i++) {
       var w = ctx.measureText(parts[i]).width;
@@ -466,7 +467,7 @@
     if (P.trace > .01 && L < 1) trails(ox, gy, sc, P.trace * (1 - L), g);
     if (L > 0) {
       var la = clamp((L - .6) / .4, 0, 1);
-      ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.font = '500 13px "Albert Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       for (var m = 0; m < 4; m++) {
         var Q = STAGES[LINE[m]], Jm = pose(Q, ph, true), xm = lerp(ox, W * lay.slots[m], L), aged = LINE[m] === 5;
         ctx.globalAlpha = appear(m);
@@ -578,7 +579,7 @@
       size(); ctx.clearRect(0, 0, W, H);
       var lw = Math.max(1.15, lay.lsc * .0068);
       ground(W * .5, lay.gy, lay.lsc, 0, 0);
-      ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.font = '500 13px "Albert Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       for (var m = 0; m < 5; m++) {
         var Q = STAGES[LINE[m]], x = W * lay.slots[m], J = pose(Q, .12, true), aged = LINE[m] === 5;
         if (Q.cone) cone(J, x, lay.gy, lay.lsc, .85, headAngle(J), true);

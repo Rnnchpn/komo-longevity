@@ -1,8 +1,8 @@
 // KŌMØ Motion — gabarits de la refonte. Génère toutes les pages (FR, EN, ES) à partir de content.mjs.
 import { readFileSync } from 'node:fs';
-import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES, N_MEASURES } from './content.mjs';
+import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES, N_MEASURES, ONE_URL } from './content.mjs';
 
-export const ASSET_VERSION = '20261209a';
+export const ASSET_VERSION = '20261222one';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -72,7 +72,7 @@ ${pts.map(([x, yy], i) => `<circle class="pt${i === 2 ? ' is-real' : ''}" cx="${
 }
 
 // ── Gabarits communs ─────────────────────────────────────────────────────────────────────────────
-function head(lang, { title, desc, path, alt, canonical, ld, preload }) {
+function head(lang, { title, desc, path, alt, canonical, ld, preload, robots }) {
   const t = T[lang];
   const alts = alt ? Object.entries(alt).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${ORIGIN}${alt.fr}">` : '';
   return `<!doctype html>
@@ -84,8 +84,8 @@ function head(lang, { title, desc, path, alt, canonical, ld, preload }) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${ORIGIN}${canonical || path}">
 ${alts}
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#000000">
+<meta name="robots" content="${robots || 'index, follow, max-image-preview:large'}">
+<meta name="theme-color" content="#07111E">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KŌMØ Longevity">
@@ -100,8 +100,7 @@ ${alts}
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${ORIGIN}/assets/refonte/og-komo-motion.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/refonte/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/refonte/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/refonte/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${preload || ''}<style>${CSS}</style>
 <script>document.documentElement.classList.replace('no-js','js')</script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
@@ -109,18 +108,21 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 </head>`;
 }
 
+// Le signe de KŌMØ ØNE : un demi-soleil posé sur l'horizon, avec son reflet.
+const SIGN = '<svg class="k-sign" viewBox="8 34 84 38" aria-hidden="true"><path d="M46 56A16 16 0 0 1 78 56Z" fill="var(--soleil)"/><path d="M12 56H88" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M51 66H73" stroke="var(--soleil)" stroke-width="4" stroke-linecap="round"/></svg>';
+const LOGO = (href) => `<a class="k-logo" href="${href}">${SIGN}<span>KŌMØ <small>Motion</small></span></a>`;
 const NAV = ['bilan', 'science', 'deroule', 'adresses', 'prestations', 'questions'];
 function header(lang, page, alt) {
   const t = T[lang], R = ROUTES[lang];
   const h = page === 'home' ? '' : R.home;
   const links = NAV.map((id) => [id, t.nav[id]]);
   const langs = LANGS.map((l) => `<a href="${alt[l]}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('');
-  const dark = page === 'home' ? ' is-dark' : '';
+  const dark = page === 'home' || page === 'one' ? ' is-dark' : '';
   return `<a class="k-skip" href="#contenu">${esc(t.skip)}</a>
 <header class="k-header${dark}" data-header>
  <div class="k-wrap k-header__in">
-  <a class="k-logo" href="${R.home}">KŌMØ <small>Motion</small></a>
-  <nav class="k-nav" aria-label="${esc(t.menu)}">${links.map(([id, label]) => `<a href="${h}#${id}" data-nav="${id}">${esc(label)}</a>`).join('')}</nav>
+  ${LOGO(R.home)}
+  <nav class="k-nav" aria-label="${esc(t.menu)}"><a href="${R.one}"${page === 'one' ? ' class="is-here" aria-current="page"' : ''}>${esc(t.one.nav)}</a>${links.map(([id, label]) => `<a href="${h}#${id}" data-nav="${id}">${esc(label)}</a>`).join('')}</nav>
   <div class="k-header__tools">
    <div class="k-lang" aria-label="Langue / Language / Idioma">${langs}</div>
    <a class="k-space" href="${PULSE_URL}">${esc(t.space)}</a>
@@ -134,6 +136,7 @@ function header(lang, page, alt) {
  ${links.map(([id, label], i) => `<a class="k-sheet__big" href="${h}#${id}"><span class="k-mono">${String(i + 1).padStart(2, '0')}</span>${esc(label)}</a>`).join('')}
  <div class="k-sheet__foot">
   <a class="k-btn k-btn--ink" href="${R.book}">${esc(t.book)}</a>
+  <a class="k-sheet__dental" href="${R.one}">${esc(t.one.nav)}<i aria-hidden="true">→</i></a>
   <a class="k-sheet__dental" href="${DENTAL_URL[lang]}">${esc(t.dental.menu)}<i aria-hidden="true">→</i></a>
   <div class="k-sheet__row"><a class="k-link" href="${PULSE_URL}">${esc(t.space)}</a><div class="k-lang">${langs}</div></div>
  </div>
@@ -145,10 +148,10 @@ function footer(lang) {
   return `<footer class="k-footer">
  <div class="k-wrap">
   <div class="k-footer__top">
-   <div class="k-footer__brand"><a class="k-logo" href="${R.home}">KŌMØ <small>Motion</small></a><p>${esc(f.tagline)}</p></div>
+   <div class="k-footer__brand">${LOGO(R.home)}<p>${esc(f.tagline)}</p></div>
    <div><h2>${esc(f.colBilan)}</h2><ul><li><a href="${R.home}#bilan">${esc(f.measures)}</a></li><li><a href="${R.home}#science">${esc(f.science)}</a></li><li><a href="${R.home}#deroule">${esc(f.timeline)}</a></li><li><a href="${R.home}#prestations">${esc(f.offer)}</a></li><li><a href="${R.book}">${esc(f.book)}</a></li></ul></div>
    <div><h2>${esc(f.colPlaces)}</h2><ul><li><a href="${R.monaco}">${esc(t.venues.monaco.city)}</a></li><li><a href="${R.cannes}">${esc(t.venues.cannes.city)}</a></li></ul></div>
-   <div><h2>${esc(f.colKomo)}</h2><ul><li><a href="${PULSE_URL}">${esc(f.pulse)}</a></li><li><a href="${DENTAL_URL[lang]}">KŌMØ Dental</a></li><li><a href="/${lang}/partners/">${esc(f.pros)}</a></li><li><a href="/${lang}/contact/">${esc(f.contact)}</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul></div>
+   <div><h2>${esc(f.colKomo)}</h2><ul><li><a href="${PULSE_URL}">${esc(f.pulse)}</a></li><li><a href="${R.one}">${esc(t.one.nav)}</a></li><li><a href="${DENTAL_URL[lang]}">KŌMØ Dental</a></li><li><a href="/${lang}/partners/">${esc(f.pros)}</a></li><li><a href="/${lang}/contact/">${esc(f.contact)}</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul></div>
    <div><h2>${esc(f.colInfo)}</h2><ul><li><a href="/${lang}/legal/">${esc(f.legal)}</a></li><li><a href="/${lang}/privacy/">${esc(f.privacy)}</a></li><li><a href="/${lang}/cookies/">${esc(f.cookies)}</a></li><li><a href="/${lang}/terms/">${esc(f.terms)}</a></li><li><a href="/${lang}/medical-information/">${esc(f.medical)}</a></li><li><a href="/${lang}/cgv/">${esc(f.cgv)}</a></li></ul></div>
   </div>
   <div class="k-footer__bottom"><p>${esc(f.company)} ${esc(f.disclaimer)}</p><p class="k-mono">© 2026 KŌMØ</p></div>
@@ -226,11 +229,11 @@ function photoHud(t, lang, tall) {
     .map(([x, y, sx, sy]) => `<path d="M${x},${y + sy * L}V${y}H${x + sx * L}"/>`).join('');
   const bones = BONES.map(([a, c]) => `M${pt(a)}L${pt(c)}`).join('');
   const joints = Object.keys(POSE).map((k, i) => `<circle${k === 'head' ? ' class="is-head"' : ''} cx="${POSE[k][0]}" cy="${POSE[k][1]}" r="${k === 'head' ? 11 : 6}" style="--j:${i}"/>`).join('');
-  const label = esc(p.hud).toUpperCase(), note = esc(p.hudNote).toUpperCase(), value = num(lang, 1.24, 2);
+  const label = esc(p.hud), note = esc(p.hudNote), value = num(lang, 1.24, 2);
   // Portrait : étiquette en haut à gauche, dans le ciel ; libellé sur deux lignes.
   const words = label.split(' '), cut = Math.max(1, words.length - 1);
-  // Paysage : l'étiquette s'élargit avec le libellé (IBM Plex Mono 15 px, chasse fixe ≈ 10,8 unités par signe).
-  const tw = Math.max(226, Math.round(label.length * 10.8 + 44));
+  // Paysage : l'étiquette s'élargit avec le libellé (Albert Sans, environ 9,4 unités par signe).
+  const tw = Math.max(226, Math.round(label.length * 9.4 + 44));
   const tag = tall
     ? `<path class="k-hud__lead" d="M1232,520H1060V300"/>
 <g class="k-hud__tag"><rect x="974" y="156" width="190" height="144" rx="18"/><path class="k-hud__bar" d="M992,156H1146"/><text class="k-hud__k" x="992" y="190">${words.slice(0, cut).join(' ')}</text><text class="k-hud__k" x="992" y="211">${words.slice(cut).join(' ')}</text><text class="k-hud__v" x="990" y="256">${value}<tspan class="k-hud__u" dx="6">m/s</tspan></text><text class="k-hud__k is-dim" x="992" y="283">${note}</text></g>`
@@ -280,7 +283,7 @@ export function home(lang, path) {
   const sw = t.statement.split(' ');
   let cut = -1; sw.slice(0, -1).forEach((w, i) => { if (/[.!?]$/.test(w)) cut = i + 1; });
   const hl = (i) => (cut > 0 && i >= cut ? mixHex(['#E0452E', '#C2185B', '#2459D6'], (i - cut) / Math.max(1, sw.length - 1 - cut)) : '');
-  const words = sw.map((w, i) => (hl(i) ? `<span class="w is-hl" style="--c:${hl(i)}">${esc(w)}</span>` : `<span class="w">${esc(w)}</span>`)).join(' ');
+  const words = sw.map((w, i) => (hl(i) ? `<span class="w is-hl">${esc(w)}</span>` : `<span class="w">${esc(w)}</span>`)).join(' ');
   // Bandeaux croisés : les quatre capacités, puis les repères pratiques.
   const sparkle = '<i aria-hidden="true"></i>';
   const band = (list, reps) => { const one = list.map((x) => `<span>${esc(x)}</span>${sparkle}`).join(''); return Array(reps).fill(one).join(''); };
@@ -334,6 +337,7 @@ ${evoSection(t)}
  <div class="k-wrap"><p class="k-statement" data-statement>${words}</p></div>
 </section>
 ${ribbons}
+${oneBand(t, R)}
 
 <section class="k-section" id="bilan" aria-labelledby="k-measures-title">
  <div class="k-wrap">
@@ -469,6 +473,87 @@ ${ribbons}
   return page(lang, { page: 'home', title: t.meta.homeTitle, desc: t.meta.homeDesc, path, canonical: lang === 'fr' ? '/' : R.home, alt: { fr: '/', en: ROUTES.en.home, es: ROUTES.es.home }, ld, preload: HERO_PRELOAD }, body, ['refonte.js', 'evolution.js']);
 }
 
+// ── KŌMØ ØNE : l'application des centres ─────────────────────────────────────────────────────────
+const WORLDS = ['longevity', 'performance', '360'];
+const IMG = (f) => `/assets/refonte/img/one/${f}.webp?v=${ASSET_VERSION}`;
+const sea = (light, sun = 0.72, mobile = false) => `<div class="k-sea" data-sea data-sun="${sun}" aria-hidden="true"><div class="k-sea__in"><img src="${IMG(`mer-${light}`)}" alt="" width="3540" height="1230"${mobile ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"><canvas></canvas></div><i></i></div>`;
+function worldCard(t, id, href) {
+  const u = t.one.universe[id];
+  return `<a class="k-world" href="${href}#${id === '360' ? 'bilan-360' : id}" data-reveal><img src="${IMG(`univers-${id}`)}" alt="" width="820" height="860" loading="lazy" decoding="async"><span class="k-world__t"><strong>${esc(u.name)}</strong><span>${esc(u.line)}</span></span></a>`;
+}
+function oneBand(t, R) {
+  const o = t.one.band;
+  return `<section class="k-section k-one" id="one" aria-labelledby="k-one-title">
+ <div class="k-wrap">
+  <p class="k-eyebrow"><span>${esc(t.one.nav)}</span>${esc(o.eyebrow)}</p>
+  <div class="k-head k-head--split"><h2 class="k-h2" id="k-one-title">${esc(o.title)}</h2><p class="k-lead">${esc(o.lead)}</p></div>
+  <div class="k-worlds">${WORLDS.map((id) => worldCard(t, id, R.one)).join('')}</div>
+  <div class="k-one__cta"><a class="k-btn k-btn--ghost" href="${R.one}">${esc(o.more)}</a><a class="k-link" href="${ONE_URL}">${esc(o.open)}</a></div>
+ </div>
+</section>`;
+}
+export function one(lang) {
+  const t = T[lang], R = ROUTES[lang], o = t.one, w = o.worlds, rd = o.read;
+  const min = 0.4, max = 1.6, at = (v) => (((v - min) / (max - min)) * 100).toFixed(2);
+  const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'KŌMØ ØNE', alternateName: 'KOMO ONE', url: ONE_URL, applicationCategory: 'HealthApplication', operatingSystem: 'iPadOS, iOS, Web', inLanguage: 'fr', description: o.metaDesc, provider: { '@type': 'Organization', name: 'KŌMØ', url: `${ORIGIN}/` } };
+  const body = `
+<section class="k-one-hero" data-hero aria-labelledby="k-one-h1">
+ ${sea('aube', 0.76, true)}
+ <div class="k-wrap k-one-hero__in">
+  <h1 class="k-h1" id="k-one-h1" aria-label="KOMO ONE" data-in="1">KŌMØ ØNE</h1>
+  <p class="k-one-hero__sub" lang="en" data-in="2">${esc(o.hero.sub)}</p>
+  <p class="k-hero__lead" data-in="2">${esc(o.hero.lead)}</p>
+  <div class="k-hero__cta" data-in="3"><a class="k-btn k-btn--light" href="${ONE_URL}">${esc(o.hero.open)}</a><a class="k-link" href="${R.book}">${esc(o.hero.book)}</a></div>
+ </div>
+</section>
+
+<section class="k-section" aria-labelledby="k-worlds-title">
+ <div class="k-wrap">
+  <div class="k-head k-head--split"><h2 class="k-h2" id="k-worlds-title">${esc(w.title)}</h2><p class="k-lead">${esc(w.lead)}</p></div>
+  <div class="k-worlds k-worlds--full">${WORLDS.map((id) => `<article class="k-world" id="${id === '360' ? 'bilan-360' : id}"><img src="${IMG(`univers-${id}`)}" alt="" width="820" height="860" loading="lazy" decoding="async"><div class="k-world__t"><h3>${esc(o.universe[id].name)}</h3><p>${esc(o.universe[id].line)}</p></div><dl>${w[id].map(([n, d]) => `<div><dt>${esc(n)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></article>`).join('')}</div>
+  <p class="k-one__ask">${esc(w.ask)} <a class="k-link" href="mailto:${EMAIL}">${esc(w.write)}</a></p>
+ </div>
+</section>
+
+<section class="k-read" aria-labelledby="k-read-title">
+ ${sea('couchant', 0.7)}
+ <div class="k-wrap k-read__in">
+  <h2 class="k-h2" id="k-read-title">${esc(rd.title)}</h2>
+  <p class="k-lead">${esc(rd.lead)}</p>
+ </div>
+ <div class="k-wrap k-read__rule" role="img" aria-label="${esc(rd.aria)}"><div class="k-read__axis" data-axis style="--v:${at(1.24)}%;--p:${at(1.08)}%">
+  <span class="k-read__end">${num(lang, min, 1)}</span><span class="k-read__end is-max">${num(lang, max, 1)}</span>
+  <span class="k-read__prev"><i></i><em>${esc(rd.before)}<b class="k-num">${num(lang, 1.08, 2)}</b></em></span>
+ </div>
+ <p class="k-read__val"><span>${esc(rd.metric)}. ${esc(rd.today)}</span><b class="k-num">${num(lang, 1.24, 2)}<small>${esc(rd.unit)}</small></b></p></div>
+ <p class="k-wrap k-small k-read__note">${esc(rd.note)}</p>
+</section>
+
+<section class="k-section" aria-labelledby="k-use-title">
+ <div class="k-wrap">
+  <div class="k-head"><h2 class="k-h2" id="k-use-title">${esc(o.steps.title)}</h2></div>
+  <ol class="k-uses">${o.steps.items.map(([a, b, f, alt]) => `<li class="k-use${f.startsWith('ipad') ? ' is-ipad' : ''}"><div class="k-use__t"><h3 class="k-h3">${esc(a)}</h3><p class="k-body">${esc(b)}</p></div><img src="${IMG(f)}" alt="${esc(alt)}" ${f.startsWith('ipad') ? 'width="1770" height="1230"' : 'width="780" height="1688"'} loading="lazy" decoding="async"></li>`).join('')}</ol>
+  <p class="k-small">${esc(o.steps.note)}</p>
+ </div>
+</section>
+
+<section class="k-section k-white" aria-labelledby="k-never-title">
+ <div class="k-wrap">
+  <div class="k-head"><h2 class="k-h2" id="k-never-title">${esc(o.rules.title)}</h2></div>
+  <ul class="k-never">${o.rules.items.map(([a, b]) => `<li><h3 class="k-h3">${esc(a)}</h3><p class="k-body">${esc(b)}</p></li>`).join('')}</ul>
+ </div>
+</section>
+
+<section class="k-section k-one-end" aria-labelledby="k-code-title">
+ <div class="k-wrap">
+  <h2 class="k-h2" id="k-code-title">${esc(o.final.title)}</h2>
+  <p class="k-lead">${esc(o.final.lead)}${o.final.lang ? ` ${esc(o.final.lang)}` : ''}</p>
+  <div class="k-hero__cta"><a class="k-btn k-btn--light" href="${ONE_URL}">${esc(o.hero.open)}</a><a class="k-link" href="${R.book}">${esc(o.hero.book)}</a></div>
+ </div>
+</section>`;
+  return page(lang, { page: 'one', title: o.metaTitle, desc: o.metaDesc, path: R.one, alt: altFor('one'), ld, preload: `<link rel="preload" as="image" type="image/webp" href="${IMG('mer-aube')}" fetchpriority="high">\n` }, body, ['refonte.js', 'one.js']);
+}
+
 // ── Pages lieux ──────────────────────────────────────────────────────────────────────────────────
 export function city(lang, which) {
   const t = T[lang], R = ROUTES[lang], c = t.city, x = c[which], v = t.venues[which];
@@ -571,6 +656,11 @@ export function booking(lang) {
   return page(lang, { page: 'book', title: t.meta.bookTitle, desc: t.meta.bookDesc, path: R.book, alt: altFor('book') }, body, ['refonte.js', 'booking.js']);
 }
 
+// ── Pages de texte : légales et professionnelles, contenu inchangé (voir texte.mjs) ───────────────
+export function textPage(lang, { titre, desc, canonique, robots, corps }, path, alt) {
+  return page(lang, { page: 'text', title: titre, desc, path, canonical: canonique || path, alt, robots }, `<div class="k-wrap k-text">${corps}</div>`);
+}
+
 export function allPages() {
   const out = {};
   for (const lang of LANGS) {
@@ -579,6 +669,7 @@ export function allPages() {
     out[`${R.book.slice(1)}index.html`] = booking(lang);
     out[`${R.monaco.slice(1)}index.html`] = city(lang, 'monaco');
     out[`${R.cannes.slice(1)}index.html`] = city(lang, 'cannes');
+    out[`${R.one.slice(1)}index.html`] = one(lang);
   }
   out['index.html'] = home('fr', '/');
   return out;

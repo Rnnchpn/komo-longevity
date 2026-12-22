@@ -4,6 +4,9 @@
 // Règles éditoriales : pas de diagnostic, pas de promesse, pas de score composite ni d'« âge » du mouvement.
 
 import { stepsForTrack, DEFAULT_TRACK } from '../../pulse-v14-src/motion-protocol.mjs';
+import { ONE, ONE_URL } from './one.mjs';
+
+export { ONE_URL };
 
 export const ORIGIN = 'https://komolongevity.com';
 export const EMAIL = 'contact@komolongevity.com';
@@ -16,9 +19,9 @@ export const MAPS_CANNES = 'https://www.google.com/maps/search/?api=1&query=Mais
 
 export const LANGS = ['fr', 'en', 'es'];
 export const ROUTES = {
-  fr: { home: '/fr/', book: '/fr/reserver/', monaco: '/fr/monaco/', cannes: '/fr/cannes/' },
-  en: { home: '/en/', book: '/en/book/', monaco: '/en/monaco/', cannes: '/en/cannes/' },
-  es: { home: '/es/', book: '/es/reservar/', monaco: '/es/monaco/', cannes: '/es/cannes/' }
+  fr: { home: '/fr/', book: '/fr/reserver/', monaco: '/fr/monaco/', cannes: '/fr/cannes/', one: '/fr/one/' },
+  en: { home: '/en/', book: '/en/book/', monaco: '/en/monaco/', cannes: '/en/cannes/', one: '/en/one/' },
+  es: { home: '/es/', book: '/es/reservar/', monaco: '/es/monaco/', cannes: '/es/cannes/', one: '/es/one/' }
 };
 export const LOCALE = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES' };
 
@@ -1059,4 +1062,4 @@ function numTypo(value) {
   return value;
 }
 
-export const T = { fr: frTypo(fr), en: numTypo(en), es: numTypo(es) };
+export const T = { fr: frTypo({ ...fr, one: ONE.fr }), en: numTypo({ ...en, one: ONE.en }), es: numTypo({ ...es, one: ONE.es }) };

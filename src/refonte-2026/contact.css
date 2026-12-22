@@ -1,0 +1,15 @@
+/* Page Contact professionnel, accordée à KŌMØ ØNE (22/12/2026) : mêmes champs, mêmes textes, couleurs et police de l'application.
+   Chargée après les styles d'origine ; elle réaffecte leurs variables et rien d'autre. */
+@font-face{font-family:"Albert Sans";font-style:normal;font-display:swap;font-weight:100 900;src:url(/assets/refonte/fonts/albert-sans-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Albert Sans";font-style:normal;font-display:swap;font-weight:100 900;src:url(/assets/refonte/fonts/albert-sans-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+1E00-1E9F}
+:root{--pro-black:#07111E;--pro-ink:#07111E;--pro-paper:#F6F3EE;--pro-white:#FFFFFF;--pro-stone:#EDE8E0;--pro-sage:#FF9A62;--pro-sage-dark:#9A3A0E;--pro-beige:#FF7A3D;--pro-muted:#4C5565;--pro-line:rgba(7,17,30,.16);--pro-sans:"Albert Sans",-apple-system,"Segoe UI",sans-serif;--pro-serif:"Albert Sans",-apple-system,"Segoe UI",sans-serif;
+  --kt-ink:#07111E;--kt-paper:#F6F3EE;--kt-warm:#EDE8E0;--kt-sage:#9A3A0E;--kt-sage2:#F3DDCF;--kt-muted:#4C5565;--kt-dark:#07111E;--rvc-ink:#07111E;--rvc-forest:#07111E;--rvc-paper:#F6F3EE;--rvc-stone:#EDE8E0;--rvc-sage:#FF9A62;--rvc-sage-deep:#9A3A0E;--rvc-gold:#FF7A3D}
+body[data-page="contact"],body[data-page="contact"] :is(h1,h2,h3,p,a,button,input,select,textarea,label,small,span,strong,legend,blockquote){font-family:var(--pro-sans)!important}
+body[data-page="contact"] :is(h1,h2){font-weight:300!important;letter-spacing:-.03em!important}
+body[data-page="contact"] .pro-home-top{background:rgba(7,17,30,.95)}
+body[data-page="contact"] .pro-home-pulse{background:#F6F3EE!important;color:#07111E!important}
+body[data-page="contact"] :is(h1,h2,h3) , body[data-page="contact"] .professional-hero-word{font-weight:300!important}
+body[data-page="contact"] .rvc-contact-brief{background:#EDE8E0}
+body[data-page="contact"] .rvc-contact-brief :is(p,span,.rvc-ey,.rvc-contact-note){color:#3F4858!important}
+body[data-page="contact"] .footer{background:#07111E}
+body[data-page="contact"] .footer a,body[data-page="contact"] .footer-bottom,body[data-page="contact"] .footer-bottom :is(a,span,nav){color:rgba(246,243,238,.82)!important}
