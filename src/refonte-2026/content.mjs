@@ -109,7 +109,7 @@ const fr = {
       'Fig. 06 — Vitesse de marche sur 4 m'
     ],
     asym: 'Écart',
-    asymRule: 'Repère : écart gauche-droite ≤ 10 %',
+    asymRule: 'Repère d’usage : écart gauche-droite ≤ 10 %',
     left: 'Gauche',
     right: 'Droite',
     panels: [
@@ -224,11 +224,11 @@ const fr = {
   },
   science: {
     title: 'Pourquoi ces capacités comptent.',
-    lead: 'La recherche les relie, plus que toute autre mesure, à une vie longue et autonome. Voici quelques-uns des travaux sur lesquels repose votre bilan.',
+    lead: 'La recherche les relie à une vie longue et autonome. Voici quelques-uns des travaux sur lesquels repose votre bilan.',
     items: [
       { tag: 'Marche', fig: '−12 %', text: 'de risque de décès pour chaque 0,1 m/s de vitesse de marche en plus.', who: '34 485 personnes de 65 ans et plus, neuf cohortes.', ref: 1 },
       { tag: 'Équilibre', fig: '+84 %', text: 'de risque de décès, sur environ sept ans, chez les personnes qui ne tenaient pas 10 secondes sur un pied.', who: '1 702 personnes de 51 à 75 ans.', ref: 2 },
-      { tag: 'Puissance', fig: '2,6 · 2,1', unit: 'W/kg', text: 'seuils de puissance au lever de chaise, chez l’homme et chez la femme, sous lesquels les limitations de mobilité étaient plus fréquentes.', who: 'Puissance estimée à partir du lever de chaise.', ref: 3 },
+      { tag: 'Puissance', fig: '2,6 · 2,1', unit: 'W/kg', text: 'seuils de puissance au lever de chaise, chez l’homme et chez la femme, sous lesquels les limitations de mobilité étaient plus fréquentes.', who: 'Puissance estimée à partir de cinq levers de chaise.', ref: 3 },
       { tag: 'Agir', fig: '−¼', text: 'de chutes, environ, avec des programmes d’exercice d’équilibre et de renforcement.', who: 'Revue Cochrane d’essais randomisés.', ref: 4 }
     ],
     note: 'Ces chiffres décrivent des associations observées dans de grandes populations. Ils ne prédisent pas un parcours individuel, et la consultation KŌMØ Longévité ne pose pas de diagnostic.',
@@ -447,7 +447,7 @@ const en = {
       'Fig. 06 — Walking speed over 4 m'
     ],
     asym: 'Gap',
-    asymRule: 'Reference: left-right gap ≤ 10%',
+    asymRule: 'Rule of thumb: left-right gap ≤ 10%',
     left: 'Left',
     right: 'Right',
     panels: [
@@ -562,11 +562,11 @@ const en = {
   },
   science: {
     title: 'Why these capacities matter.',
-    lead: 'Research links them, more than any other measurement, to a long and independent life. Here are some of the studies your assessment is built on.',
+    lead: 'Research links them to a long and independent life. Here are some of the studies your assessment is built on.',
     items: [
       { tag: 'Gait', fig: '−12%', text: 'risk of death for every additional 0.1 m/s of walking speed.', who: '34,485 people aged 65 and over, nine cohorts.', ref: 1 },
       { tag: 'Balance', fig: '+84%', text: 'risk of death, over about seven years, in people who could not stand on one leg for 10 seconds.', who: '1,702 people aged 51 to 75.', ref: 2 },
-      { tag: 'Power', fig: '2.6 · 2.1', unit: 'W/kg', text: 'chair-rise power thresholds, in men and in women, below which mobility limitations were more frequent.', who: 'Power estimated from the chair-rise test.', ref: 3 },
+      { tag: 'Power', fig: '2.6 · 2.1', unit: 'W/kg', text: 'chair-rise power thresholds, in men and in women, below which mobility limitations were more frequent.', who: 'Power estimated from five chair rises.', ref: 3 },
       { tag: 'Acting', fig: '−¼', text: 'falls, roughly, with exercise programmes built on balance and strength.', who: 'Cochrane review of randomised trials.', ref: 4 }
     ],
     note: 'These figures describe associations observed in large populations. They do not predict an individual path, and the KŌMØ Longevity consultation does not make a diagnosis.',
@@ -785,7 +785,7 @@ const es = {
       'Fig. 06 — Velocidad de marcha en 4 m'
     ],
     asym: 'Diferencia',
-    asymRule: 'Referencia: diferencia izquierda-derecha ≤ 10 %',
+    asymRule: 'Referencia habitual: diferencia izquierda-derecha ≤ 10 %',
     left: 'Izquierda',
     right: 'Derecha',
     panels: [
@@ -900,11 +900,11 @@ const es = {
   },
   science: {
     title: 'Por qué importan estas capacidades.',
-    lead: 'La investigación las relaciona, más que cualquier otra medición, con una vida larga y autónoma. Estos son algunos de los trabajos en los que se basa tu evaluación.',
+    lead: 'La investigación las relaciona con una vida larga y autónoma. Estos son algunos de los trabajos en los que se basa tu evaluación.',
     items: [
       { tag: 'Marcha', fig: '−12 %', text: 'de riesgo de muerte por cada 0,1 m/s más de velocidad de marcha.', who: '34 485 personas de 65 años o más, nueve cohortes.', ref: 1 },
       { tag: 'Equilibrio', fig: '+84 %', text: 'de riesgo de muerte, en unos siete años, en las personas que no aguantaban 10 segundos sobre un pie.', who: '1702 personas de 51 a 75 años.', ref: 2 },
-      { tag: 'Potencia', fig: '2,6 · 2,1', unit: 'W/kg', text: 'umbrales de potencia al levantarse de la silla, en hombres y en mujeres, por debajo de los cuales las limitaciones de movilidad eran más frecuentes.', who: 'Potencia estimada a partir de la prueba de la silla.', ref: 3 },
+      { tag: 'Potencia', fig: '2,6 · 2,1', unit: 'W/kg', text: 'umbrales de potencia al levantarse de la silla, en hombres y en mujeres, por debajo de los cuales las limitaciones de movilidad eran más frecuentes.', who: 'Potencia estimada a partir de cinco levantadas de la silla.', ref: 3 },
       { tag: 'Actuar', fig: '−¼', text: 'de caídas, aproximadamente, con programas de ejercicio de equilibrio y fuerza.', who: 'Revisión Cochrane de ensayos aleatorizados.', ref: 4 }
     ],
     note: 'Estas cifras describen asociaciones observadas en grandes poblaciones. No predicen un recorrido individual, y la consulta KŌMØ Longevidad no establece ningún diagnóstico.',
