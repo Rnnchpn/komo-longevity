@@ -312,6 +312,8 @@ const scripts = [
   // 25/11/2026 : refonte du site public (accueil, réservation, Monaco, Cannes en FR/EN/ES).
   // Toute dernière passe : remplace les accueils générés par les couches historiques.
   'scripts/komo-refonte-riviera-20261125.mjs',
+  // 14/12/2026 : page KŌMØ 360 sur /360/, vérifiée par le contrôle final ci-dessous.
+  'scripts/komo-360-page-20261214.mjs',
   // 09/12/2026 : contrôle final, le site public ne décrit que la consultation Longévité v4.
   'scripts/komo-consultation-v4-site-qa.mjs',
   // 14/12/2026 : KŌMØ Mesure (auto-mesure, 15 domaines) servie sous pulse.komolongevity.com/mesure/.
