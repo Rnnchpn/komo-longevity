@@ -1,8 +1,9 @@
 // KŌMØ Motion — gabarits de la refonte. Génère toutes les pages (FR, EN, ES) à partir de content.mjs.
 import { readFileSync } from 'node:fs';
 import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES, N_MEASURES, ONE_URL } from './content.mjs';
+import { LIENS, SOURCES, DISCIPLINES } from './performance.mjs';
 
-export const ASSET_VERSION = '20261222one';
+export const ASSET_VERSION = '20261223perf';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -117,12 +118,12 @@ function header(lang, page, alt) {
   const h = page === 'home' ? '' : R.home;
   const links = NAV.map((id) => [id, t.nav[id]]);
   const langs = LANGS.map((l) => `<a href="${alt[l]}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('');
-  const dark = page === 'home' || page === 'one' ? ' is-dark' : '';
+  const dark = page === 'home' || page === 'one' || page === 'performance' ? ' is-dark' : '';
   return `<a class="k-skip" href="#contenu">${esc(t.skip)}</a>
 <header class="k-header${dark}" data-header>
  <div class="k-wrap k-header__in">
   ${LOGO(R.home)}
-  <nav class="k-nav" aria-label="${esc(t.menu)}"><a href="${R.one}"${page === 'one' ? ' class="is-here" aria-current="page"' : ''}>${esc(t.one.nav)}</a>${links.map(([id, label]) => `<a href="${h}#${id}" data-nav="${id}">${esc(label)}</a>`).join('')}</nav>
+  <nav class="k-nav" aria-label="${esc(t.menu)}"><a href="${R.one}"${page === 'one' ? ' class="is-here" aria-current="page"' : ''}>${esc(t.one.nav)}</a><a href="${R.performance}"${page === 'performance' ? ' class="is-here" aria-current="page"' : ''}>${esc(t.perf.nav)}</a>${links.filter(([id]) => id !== 'questions').map(([id, label]) => `<a href="${h}#${id}" data-nav="${id}">${esc(label)}</a>`).join('')}</nav>
   <div class="k-header__tools">
    <div class="k-lang" aria-label="Langue / Language / Idioma">${langs}</div>
    <a class="k-space" href="${PULSE_URL}">${esc(t.space)}</a>
@@ -137,6 +138,7 @@ function header(lang, page, alt) {
  <div class="k-sheet__foot">
   <a class="k-btn k-btn--ink" href="${R.book}">${esc(t.book)}</a>
   <a class="k-sheet__dental" href="${R.one}">${esc(t.one.nav)}<i aria-hidden="true">→</i></a>
+  <a class="k-sheet__dental" href="${R.performance}">KŌMØ ${esc(t.perf.nav)}<i aria-hidden="true">→</i></a>
   <a class="k-sheet__dental" href="${DENTAL_URL[lang]}">${esc(t.dental.menu)}<i aria-hidden="true">→</i></a>
   <div class="k-sheet__row"><a class="k-link" href="${PULSE_URL}">${esc(t.space)}</a><div class="k-lang">${langs}</div></div>
  </div>
@@ -151,7 +153,7 @@ function footer(lang) {
    <div class="k-footer__brand">${LOGO(R.home)}<p>${esc(f.tagline)}</p></div>
    <div><h2>${esc(f.colBilan)}</h2><ul><li><a href="${R.home}#bilan">${esc(f.measures)}</a></li><li><a href="${R.home}#science">${esc(f.science)}</a></li><li><a href="${R.home}#deroule">${esc(f.timeline)}</a></li><li><a href="${R.home}#prestations">${esc(f.offer)}</a></li><li><a href="${R.book}">${esc(f.book)}</a></li></ul></div>
    <div><h2>${esc(f.colPlaces)}</h2><ul><li><a href="${R.monaco}">${esc(t.venues.monaco.city)}</a></li><li><a href="${R.cannes}">${esc(t.venues.cannes.city)}</a></li></ul></div>
-   <div><h2>${esc(f.colKomo)}</h2><ul><li><a href="${PULSE_URL}">${esc(f.pulse)}</a></li><li><a href="${R.one}">${esc(t.one.nav)}</a></li><li><a href="${DENTAL_URL[lang]}">KŌMØ Dental</a></li><li><a href="/${lang}/partners/">${esc(f.pros)}</a></li><li><a href="/${lang}/contact/">${esc(f.contact)}</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul></div>
+   <div><h2>${esc(f.colKomo)}</h2><ul><li><a href="${PULSE_URL}">${esc(f.pulse)}</a></li><li><a href="${R.one}">${esc(t.one.nav)}</a></li><li><a href="${R.performance}">KŌMØ ${esc(t.perf.nav)}</a></li><li><a href="${DENTAL_URL[lang]}">KŌMØ Dental</a></li><li><a href="/${lang}/partners/">${esc(f.pros)}</a></li><li><a href="/${lang}/contact/">${esc(f.contact)}</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul></div>
    <div><h2>${esc(f.colInfo)}</h2><ul><li><a href="/${lang}/legal/">${esc(f.legal)}</a></li><li><a href="/${lang}/privacy/">${esc(f.privacy)}</a></li><li><a href="/${lang}/cookies/">${esc(f.cookies)}</a></li><li><a href="/${lang}/terms/">${esc(f.terms)}</a></li><li><a href="/${lang}/medical-information/">${esc(f.medical)}</a></li><li><a href="/${lang}/cgv/">${esc(f.cgv)}</a></li></ul></div>
   </div>
   <div class="k-footer__bottom"><p>${esc(f.company)} ${esc(f.disclaimer)}</p><p class="k-mono">© 2026 KŌMØ</p></div>
@@ -476,10 +478,10 @@ ${oneBand(t, R)}
 // ── KŌMØ ØNE : l'application des centres ─────────────────────────────────────────────────────────
 const WORLDS = ['longevity', 'performance', '360'];
 const IMG = (f) => `/assets/refonte/img/one/${f}.webp?v=${ASSET_VERSION}`;
-const sea = (light, sun = 0.72, mobile = false) => `<div class="k-sea" data-sea data-sun="${sun}" aria-hidden="true"><div class="k-sea__in"><img src="${IMG(`mer-${light}`)}" alt="" width="3540" height="1230"${mobile ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"><canvas></canvas></div><i></i></div>`;
-function worldCard(t, id, href) {
+const sea = (light, sun = 0.72, mobile = false, sunM = 0) => `<div class="k-sea" data-sea data-sun="${sun}"${sunM ? ` data-sun-m="${sunM}"` : ''} aria-hidden="true"><div class="k-sea__in"><img src="${IMG(`mer-${light}`)}" alt="" width="3540" height="1230"${mobile ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"><canvas></canvas></div><i></i></div>`;
+function worldCard(t, id, href, perf) {
   const u = t.one.universe[id];
-  return `<a class="k-world" href="${href}#${id === '360' ? 'bilan-360' : id}" data-reveal><img src="${IMG(`univers-${id}`)}" alt="" width="820" height="860" loading="lazy" decoding="async"><span class="k-world__t"><strong>${esc(u.name)}</strong><span>${esc(u.line)}</span></span></a>`;
+  return `<a class="k-world" href="${id === 'performance' ? perf : `${href}#${id === '360' ? 'bilan-360' : id}`}" data-reveal><img src="${IMG(`univers-${id}`)}" alt="" width="820" height="860" loading="lazy" decoding="async"><span class="k-world__t"><strong>${esc(u.name)}</strong><span>${esc(u.line)}</span></span></a>`;
 }
 function oneBand(t, R) {
   const o = t.one.band;
@@ -487,7 +489,7 @@ function oneBand(t, R) {
  <div class="k-wrap">
   <p class="k-eyebrow"><span>${esc(t.one.nav)}</span>${esc(o.eyebrow)}</p>
   <div class="k-head k-head--split"><h2 class="k-h2" id="k-one-title">${esc(o.title)}</h2><p class="k-lead">${esc(o.lead)}</p></div>
-  <div class="k-worlds">${WORLDS.map((id) => worldCard(t, id, R.one)).join('')}</div>
+  <div class="k-worlds">${WORLDS.map((id) => worldCard(t, id, R.one, R.performance)).join('')}</div>
   <div class="k-one__cta"><a class="k-btn k-btn--ghost" href="${R.one}">${esc(o.more)}</a><a class="k-link" href="${ONE_URL}">${esc(o.open)}</a></div>
  </div>
 </section>`;
@@ -510,7 +512,7 @@ export function one(lang) {
 <section class="k-section" aria-labelledby="k-worlds-title">
  <div class="k-wrap">
   <div class="k-head k-head--split"><h2 class="k-h2" id="k-worlds-title">${esc(w.title)}</h2><p class="k-lead">${esc(w.lead)}</p></div>
-  <div class="k-worlds k-worlds--full">${WORLDS.map((id) => `<article class="k-world" id="${id === '360' ? 'bilan-360' : id}"><img src="${IMG(`univers-${id}`)}" alt="" width="820" height="860" loading="lazy" decoding="async"><div class="k-world__t"><h3>${esc(o.universe[id].name)}</h3><p>${esc(o.universe[id].line)}</p></div><dl>${w[id].map(([n, d]) => `<div><dt>${esc(n)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></article>`).join('')}</div>
+  <div class="k-worlds k-worlds--full">${WORLDS.map((id) => `<article class="k-world" id="${id === '360' ? 'bilan-360' : id}"><img src="${IMG(`univers-${id}`)}" alt="" width="820" height="860" loading="lazy" decoding="async"><div class="k-world__t"><h3>${esc(o.universe[id].name)}</h3><p>${esc(o.universe[id].line)}</p></div><dl>${w[id].map(([n, d]) => `<div><dt>${esc(n)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>${id === 'performance' ? `<p class="k-world__plus"><a class="k-link" href="${R.performance}">KŌMØ ${esc(t.perf.nav)}</a></p>` : ''}</article>`).join('')}</div>
   <p class="k-one__ask">${esc(w.ask)} <a class="k-link" href="mailto:${EMAIL}">${esc(w.write)}</a></p>
  </div>
 </section>
@@ -552,6 +554,110 @@ export function one(lang) {
  </div>
 </section>`;
   return page(lang, { page: 'one', title: o.metaTitle, desc: o.metaDesc, path: R.one, alt: altFor('one'), ld, preload: `<link rel="preload" as="image" type="image/webp" href="${IMG('mer-aube')}" fetchpriority="high">\n` }, body, ['refonte.js', 'one.js']);
+}
+
+// ── KŌMØ Performance : golf et sports de combat ──────────────────────────────────────────────────
+const json = (id, o) => `<script type="application/json" id="${id}">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+export function performance(lang) {
+  const t = T[lang], R = ROUTES[lang], p = t.perf, h = p.hero, j = p.jump, g = p.golf, c = p.combat, w = p.ways, f = p.form;
+  // Liens avec la vitesse de club : de −0,5 à 1,05 sur l'axe ; sans lien démontré si l'intervalle contient zéro.
+  const at = (v) => (((v + 0.5) / 1.55) * 100).toFixed(2), src = (url, texte) => `<a class="k-link" href="${url}" rel="noopener">${esc(texte)}</a>`;
+  const pour = {}; for (const [d, l] of Object.entries(DISCIPLINES)) for (const x of l) (pour[x] ||= []).push(d);
+  const champ = (k, type, plus = '') => `<div class="k-field"><label for="d-${k}">${esc(f[k])}${k === 'org' ? ` <small data-club>${esc(f.optional)}</small>` : ''}</label><input id="d-${k}" name="${k}" type="${type}" aria-describedby="err-${k}" ${plus}><p class="k-error" id="err-${k}" role="alert"></p></div>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'Service', name: 'KŌMØ Performance', serviceType: p.metaTitle.split(' | ')[0], description: p.metaDesc, url: `${ORIGIN}${R.performance}`, areaServed: ['Cannes', 'Monaco', "Côte d'Azur"], provider: { '@type': 'Organization', name: 'KŌMØ', url: `${ORIGIN}/`, email: EMAIL } };
+  const body = `
+<section class="k-one-hero k-jump-hero" data-hero aria-labelledby="k-perf-h1">
+ ${sea('aube', 0.74, true)}
+ <canvas class="k-jump-hero__cv" data-saut data-place="640" data-place-m="292" aria-hidden="true"></canvas>
+ <div class="k-wrap k-one-hero__in">
+  <h1 class="k-h1" id="k-perf-h1" data-in="1">${esc(h.title)}</h1>
+  <p class="k-hero__lead" data-in="2">${esc(h.lead)}</p>
+  <div class="k-hero__cta" data-in="3"><a class="k-btn k-btn--light" href="#demande" data-type="day">${esc(h.club)}</a><a class="k-link" href="#demande" data-type="solo">${esc(h.solo)}</a></div>
+ </div>
+ <p class="k-wrap k-jump-hero__leg">${esc(h.legend)}</p>
+</section>
+
+<section class="k-section k-lecture" aria-labelledby="k-lire">
+ <div class="k-wrap">
+  <div class="k-head k-head--split"><h2 class="k-h2" id="k-lire">${esc(j.title)}</h2><p class="k-lead">${esc(j.lead)}</p></div>
+  <div data-lecture>
+   <div class="k-lecture__fig"><canvas aria-hidden="true"></canvas>
+    <dl class="k-lecture__v">${[['force', j.force, j.weight], ['height', j.height, 'cm'], ['speed', j.speed, 'm/s']].map(([k, n, u]) => `<div><dt>${esc(n)}</dt><dd><b class="k-num" data-v="${k}">${k === 'force' ? num(lang, 1, 1) : '0'}</b> ${esc(u)}</dd></div>`).join('')}</dl>
+   </div>
+   <div class="k-lecture__c"><button type="button" aria-label="${esc(j.play)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="est-lecture" d="M8 5.5v13l11-6.5z"/><path class="est-pause" d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/></svg></button><input type="range" min="0" max="1000" step="1" value="0" aria-label="${esc(j.range)}"></div>
+   <ol class="k-phases">${j.phases.map(([a, b]) => `<li data-phase><button type="button">${esc(a)}</button><p>${esc(b)}</p></li>`).join('')}</ol>
+  </div>
+  <p class="k-small">${esc(j.note)}</p>
+ </div>
+ ${json('k-saut', { dec: lang === 'en' ? '.' : ',', phases: j.phases.map((x) => x[0]), force: j.force, weight: j.weight, play: j.play, pause: j.pause })}
+</section>
+
+<section class="k-section k-white k-golf" id="golf" aria-labelledby="k-golf-t">
+ <div class="k-wrap">
+  <div class="k-head k-head--split"><h2 class="k-h2" id="k-golf-t">${esc(g.title)}</h2><p class="k-lead">${esc(g.lead)}</p></div>
+  <div class="k-golf__g">
+   <figure class="k-liens" data-reveal>
+    <div class="k-liens__axe" aria-hidden="true"><span style="left:${at(0)}%">${esc(g.none)}</span><span>${esc(g.strong)}</span></div>
+    <ul aria-label="${esc(g.aria)}">${LIENS.map(([k, v, a, b], i) => `<li class="${a > 0 ? '' : 'est-nul'}" style="--n:${i}"><span>${esc(g.rows[k])}</span><i aria-hidden="true" style="--z:${at(0)}%"><s style="left:${at(a)}%;width:${(at(b) - at(a)).toFixed(2)}%"></s><u style="left:${at(v)}%"></u></i><b class="k-num">${num(lang, v, 2).replace('-', '\u2212')}<span class="k-sr"> (${num(lang, a, 2)} / ${num(lang, b, 2)})</span></b></li>`).join('')}</ul>
+    <figcaption class="k-small">${esc(g.legend)} ${src(SOURCES.brennan, g.source)}</figcaption>
+   </figure>
+   <div class="k-geste"><i aria-hidden="true"></i><canvas data-geste="golf" aria-hidden="true"></canvas></div>
+  </div>
+  <div class="k-duo">
+   <div><h3 class="k-h3">${esc(g.train)}</h3><p class="k-body">${esc(g.trainBody)}</p><p class="k-small">${src(SOURCES.entrainement, g.trainSource)}</p></div>
+   <div><h3 class="k-h3">${esc(g.what)}</h3><ul class="k-points">${g.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="k-read k-fight" id="combat" aria-labelledby="k-combat-t">
+ ${sea('couchant', 0.25, false, 0.5)}
+ <canvas class="k-fight__cv" data-geste="combat" aria-hidden="true"></canvas>
+ <div class="k-wrap k-fight__in">
+  <div class="k-fight__t"><h2 class="k-h2" id="k-combat-t">${esc(c.title)}</h2><p class="k-lead">${esc(c.lead)}</p>
+  <div data-disciplines>
+   <fieldset class="k-pick"><legend class="k-sr">${esc(c.pick)}</legend>${Object.keys(DISCIPLINES).map((d, i) => `<label><input type="radio" name="discipline" value="${d}"${i ? '' : ' checked'}><span>${esc(c.names[d])}</span></label>`).join('')}</fieldset>
+   <h3>${esc(c.own)}</h3>
+   <ul class="k-tests" aria-live="polite">${Object.entries(pour).map(([k, l]) => `<li data-pour="${l.join(' ')}"><strong>${esc(c.tests[k][0])}</strong><span>${esc(c.tests[k][1])}</span></li>`).join('')}</ul>
+   <h3>${esc(c.core)}</h3><p class="k-fight__core">${esc(c.coreList)}</p>
+  </div></div>
+ </div>
+</section>
+<section class="k-fight-n"><div class="k-wrap k-duo"><p class="k-body">${esc(c.proof)} ${src(SOURCES.boxe, c.proofSource)}</p><p class="k-body k-garde">${esc(c.safety)}</p></div></section>
+
+<section class="k-section" id="formats" aria-labelledby="k-ways">
+ <div class="k-wrap">
+  <div class="k-head"><h2 class="k-h2" id="k-ways">${esc(w.title)}</h2></div>
+  <ul class="k-ways">${w.items.map(([a, b, k]) => `<li><h3 class="k-h3">${esc(a)}</h3><p class="k-body">${esc(b)}</p><a class="k-link" href="#demande" data-type="${k}">${esc(w.ask)}<span class="k-sr"> : ${esc(a)}</span></a></li>`).join('')}</ul>
+ </div>
+</section>
+
+<section class="k-section k-white" aria-labelledby="k-limites">
+ <div class="k-wrap">
+  <div class="k-head"><h2 class="k-h2" id="k-limites">${esc(p.limits.title)}</h2></div>
+  <ul class="k-never k-never--3">${p.limits.items.map(([a, b]) => `<li><h3 class="k-h3">${esc(a)}</h3><p class="k-body">${esc(b)}</p></li>`).join('')}</ul>
+ </div>
+</section>
+
+<section class="k-section k-demande" id="demande" aria-labelledby="k-dem">
+ <div class="k-wrap k-demande__g">
+  <div><h2 class="k-h2" id="k-dem">${esc(f.title)}</h2><p class="k-lead">${esc(f.lead)}</p><p class="k-demande__m"><a class="k-link" href="mailto:${EMAIL}">${EMAIL}</a></p></div>
+  <div>
+   <form class="k-form" data-demande novalidate>
+    <fieldset class="k-fieldset"><legend>${esc(f.type)}</legend><div class="k-choices k-choices--3">${w.items.map(([a, , k], i) => `<label class="k-choice"><input type="radio" name="type" value="${k}"${i ? '' : ' checked'}><span class="k-choice__box"><strong>${esc(a)}</strong></span></label>`).join('')}</div></fieldset>
+    <div class="k-fields">${champ('first', 'text', 'autocomplete="given-name" maxlength="60" required')}${champ('last', 'text', 'autocomplete="family-name" maxlength="60" required')}${champ('email', 'email', 'autocomplete="email" inputmode="email" maxlength="150" required')}${champ('org', 'text', 'autocomplete="organization" maxlength="120"')}
+     <div class="k-field k-field--full"><label for="d-message">${esc(f.message)} <small>${esc(f.optional)}</small></label><textarea id="d-message" name="message" rows="4" maxlength="1500" placeholder="${esc(f.hint)}"></textarea></div>
+     <div class="k-miel" aria-hidden="true"><label for="d-url">URL</label><input id="d-url" name="companyUrl" type="text" tabindex="-1" autocomplete="off"></div>
+    </div>
+    <div><label class="k-consent"><input type="checkbox" name="consent" required aria-describedby="err-consent"><span>${esc(f.consent)}</span></label><p class="k-error" id="err-consent" role="alert"></p><p class="k-small k-demande__p"><a class="k-link" href="/${lang}/privacy/">${esc(f.privacy)}</a></p></div>
+    <div class="k-submit"><button class="k-btn k-btn--ink" type="submit">${esc(f.submit)}</button></div>
+   </form>
+   <div class="k-suite" data-suite tabindex="-1" role="status" hidden><h3 class="k-h3"></h3><p class="k-body"></p><div class="k-hero__cta"><a class="k-btn k-btn--light" href="mailto:${EMAIL}">${esc(f.open)}</a><button class="k-btn k-btn--ghost" type="button">${esc(f.retry)}</button></div></div>
+  </div>
+ </div>
+ ${json('k-demande', { lang, mail: EMAIL, subject: f.subject, alone: f.alone, types: Object.fromEntries(w.items.map(([a, , k]) => [k, a])), errors: f.errors, sending: f.sending, okTitle: f.okTitle, okBody: f.okBody, failTitle: f.failTitle, failBody: f.failBody })}
+</section>`;
+  return page(lang, { page: 'performance', title: p.metaTitle, desc: p.metaDesc, path: R.performance, alt: altFor('performance'), ld, preload: `<link rel="preload" as="image" type="image/webp" href="${IMG('mer-aube')}" fetchpriority="high">\n` }, body, ['refonte.js', 'one.js', 'performance.js']);
 }
 
 // ── Pages lieux ──────────────────────────────────────────────────────────────────────────────────
@@ -670,6 +776,7 @@ export function allPages() {
     out[`${R.monaco.slice(1)}index.html`] = city(lang, 'monaco');
     out[`${R.cannes.slice(1)}index.html`] = city(lang, 'cannes');
     out[`${R.one.slice(1)}index.html`] = one(lang);
+    out[`${R.performance.slice(1)}index.html`] = performance(lang);
   }
   out['index.html'] = home('fr', '/');
   return out;

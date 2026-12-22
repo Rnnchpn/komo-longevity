@@ -17,7 +17,7 @@ const { ROUTES, LANGS, ORIGIN } = await import(pathToFileURL(join(src, 'content.
 // 1. Ressources
 const assets = join(site, 'assets', 'refonte');
 await mkdir(join(assets, 'fonts'), { recursive: true });
-for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'one.js', 'contact.css', 'og-komo-motion.jpg', 'founder.webp']) await copyFile(join(src, f), join(assets, f));
+for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'one.js', 'performance.js', 'contact.css', 'og-komo-motion.jpg', 'founder.webp']) await copyFile(join(src, f), join(assets, f));
 for (const f of await readdir(join(src, 'fonts'))) await copyFile(join(src, 'fonts', f), join(assets, 'fonts', f));
 await mkdir(join(assets, 'img'), { recursive: true });
 await mkdir(join(assets, 'img', 'one'), { recursive: true });
@@ -61,9 +61,9 @@ for (const pre of ['', 'fr/', 'es/']) {
   let html = await readFile(file, 'utf8');
   if (html.includes('refonte/contact.css')) continue;
   const l = (html.match(/<html lang="(\w\w)/) || [])[1] || 'en', t = T[l], R = ROUTES[l], pro = l === 'en' ? '/partners/' : `/${l}/partners/`;
-  const liens = `<a href="${R.one}">KŌMØ ØNE</a><a href="${R.home}#bilan">${t.nav.bilan}</a><a href="${R.home}#science">${t.nav.science}</a><a href="${R.home}#adresses">${t.nav.adresses}</a><a href="${pro}" aria-current="page">${t.footer.pros}</a>`;
+  const liens = `<a href="${R.one}">KŌMØ ØNE</a><a href="${R.performance}">Performance</a><a href="${R.home}#bilan">${t.nav.bilan}</a><a href="${R.home}#science">${t.nav.science}</a><a href="${R.home}#adresses">${t.nav.adresses}</a><a href="${pro}" aria-current="page">${t.footer.pros}</a>`;
   html = html.replace(/(<nav class="pro-home-nav"[^>]*>)[\s\S]*?<\/nav>/, `$1${liens}</nav>`).replace(/(<details class="pro-home-menu"><summary>[^<]*<\/summary><nav>)[\s\S]*?<\/nav>/, `$1${liens}</nav>`)
-    .replace('</head>', '<link rel="stylesheet" href="/assets/refonte/contact.css?v=20261222one">\n</head>');
+    .replace('</head>', '<link rel="stylesheet" href="/assets/refonte/contact.css?v=20261223perf">\n</head>');
   if (!html.includes(liens)) ecarts.push(`${pre}contact : menu introuvable`);
   await writeFile(file, html, 'utf8');
 }
@@ -74,7 +74,7 @@ if (existsSync(sitemapPath)) {
   let xml = await readFile(sitemapPath, 'utf8');
   const today = new Date().toISOString().slice(0, 10);
   const add = [];
-  for (const l of LANGS) for (const k of ['book', 'monaco', 'cannes', 'one']) {
+  for (const l of LANGS) for (const k of ['book', 'monaco', 'cannes', 'one', 'performance']) {
     const loc = `${ORIGIN}${ROUTES[l][k]}`;
     if (!xml.includes(`<loc>${loc}</loc>`)) add.push(`<url><loc>${loc}</loc><lastmod>${today}</lastmod></url>`);
   }
@@ -111,10 +111,10 @@ for (const [rel, html] of Object.entries(pages)) {
 }
 for (const l of LANGS) {
   const homeHtml = pages[`${l}/index.html`];
-  for (const must of ['data-evo', 'id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="prestations"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', 'id="one"', ROUTES[l].one, ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes])
+  for (const must of ['data-evo', 'id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="prestations"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', 'id="one"', ROUTES[l].one, ROUTES[l].performance, ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes])
     if (!homeHtml.includes(must)) fail.push(`${l}/index.html : manque ${must}`);
 }
-for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp', 'one.js', 'fonts/albert-sans-latin-wght-normal.woff2', 'img/one/mer-aube.webp', 'img/one/ipad-seance.webp', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/cormorant-garamond-latin-500-normal.woff2', 'img/hero-walk-1280.webp', 'img/hero-walk-1280.avif', 'img/hero-walk-portrait.avif'])
+for (const f of ['refonte.css', 'refonte.js', 'evolution.js', 'booking.js', 'og-komo-motion.jpg', 'founder.webp', 'one.js', 'performance.js', 'fonts/albert-sans-latin-wght-normal.woff2', 'img/one/mer-aube.webp', 'img/one/ipad-seance.webp', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/cormorant-garamond-latin-500-normal.woff2', 'img/hero-walk-1280.webp', 'img/hero-walk-1280.avif', 'img/hero-walk-portrait.avif'])
   if (!existsSync(join(assets, f)) || (await stat(join(assets, f))).size < 1000) fail.push(`ressource manquante ${f}`);
 
 if (fail.length) {

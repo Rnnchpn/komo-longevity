@@ -5,6 +5,7 @@
 
 import { stepsForTrack, DEFAULT_TRACK } from '../../pulse-v14-src/motion-protocol.mjs';
 import { ONE, ONE_URL } from './one.mjs';
+import { PERF } from './performance.mjs';
 
 export { ONE_URL };
 
@@ -19,9 +20,9 @@ export const MAPS_CANNES = 'https://www.google.com/maps/search/?api=1&query=Mais
 
 export const LANGS = ['fr', 'en', 'es'];
 export const ROUTES = {
-  fr: { home: '/fr/', book: '/fr/reserver/', monaco: '/fr/monaco/', cannes: '/fr/cannes/', one: '/fr/one/' },
-  en: { home: '/en/', book: '/en/book/', monaco: '/en/monaco/', cannes: '/en/cannes/', one: '/en/one/' },
-  es: { home: '/es/', book: '/es/reservar/', monaco: '/es/monaco/', cannes: '/es/cannes/', one: '/es/one/' }
+  fr: { home: '/fr/', book: '/fr/reserver/', monaco: '/fr/monaco/', cannes: '/fr/cannes/', one: '/fr/one/', performance: '/fr/performance/' },
+  en: { home: '/en/', book: '/en/book/', monaco: '/en/monaco/', cannes: '/en/cannes/', one: '/en/one/', performance: '/en/performance/' },
+  es: { home: '/es/', book: '/es/reservar/', monaco: '/es/monaco/', cannes: '/es/cannes/', one: '/es/one/', performance: '/es/performance/' }
 };
 export const LOCALE = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES' };
 
@@ -1062,4 +1063,4 @@ function numTypo(value) {
   return value;
 }
 
-export const T = { fr: frTypo({ ...fr, one: ONE.fr }), en: numTypo({ ...en, one: ONE.en }), es: numTypo({ ...es, one: ONE.es }) };
+export const T = { fr: frTypo({ ...fr, one: ONE.fr, perf: PERF.fr }), en: numTypo({ ...en, one: ONE.en, perf: PERF.en }), es: numTypo({ ...es, one: ONE.es, perf: PERF.es }) };

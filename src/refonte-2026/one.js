@@ -26,7 +26,7 @@
       var r = sea.getBoundingClientRect(), W = r.width, H = r.height, y, x;
       if (!W || !H) return;
       if (axe) { var a = axe.getBoundingClientRect(); y = a.top - r.top; x = a.left - r.left + a.width * (vu ? pct('--v') : pct('--p')); }
-      else { var bloc = section.querySelector('.k-wrap').getBoundingClientRect(); y = Math.min(H - 90, bloc.bottom - r.top + 84); x = W * parseFloat(sea.getAttribute('data-sun')); }
+      else { var bloc = section.querySelector('.k-wrap').getBoundingClientRect(); y = Math.min(H - 90, bloc.bottom - r.top + 84); x = W * parseFloat((W < 901 && sea.getAttribute('data-sun-m')) || sea.getAttribute('data-sun')); }
       var w = Math.max(2 * W, y / HORIZON * RATIO, (H - y) / (1 - HORIZON) * RATIO), h = w / RATIO;
       lay = { w: w, h: h, bas: Math.min(1, (H - y + HORIZON * h) / h) };
       inner.style.cssText = 'width:' + w + 'px;height:' + h + 'px;top:' + (y - HORIZON * h) + 'px;left:0;transform:translateX(' + (x - w / 2) + 'px)';
