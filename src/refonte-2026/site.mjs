@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES, N_MEASURES, ONE_URL } from './content.mjs';
 import { LIENS, SOURCES, DISCIPLINES } from './performance.mjs';
 
-export const ASSET_VERSION = '20261223perf';
+export const ASSET_VERSION = '20261223one';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -700,7 +700,7 @@ export function city(lang, which) {
 export function booking(lang) {
   const t = T[lang], R = ROUTES[lang], b = t.booking;
   const i18n = {
-    lang, email: EMAIL, dateLocale: b.dateLocale, errors: b.errors, mail: b.mail, toChoose: b.toChoose, copied: b.doneCopied, copy: b.doneCopy,
+    lang, email: EMAIL, dateLocale: b.dateLocale, errors: b.errors, mail: b.mail, toChoose: b.toChoose, copied: b.doneCopied, copy: b.doneCopy, sending: b.sending, done: { okTitle: b.okTitle, okBody: b.okBody, title: b.doneTitle, body: b.doneBody },
     places: { monaco: { label: b.monaco[0], venue: b.monaco[1] }, cannes: { label: b.cannes[0], venue: b.cannes[1] } },
     services: { bilan: { label: b.bilan[0], minutes: DURATIONS.bilan }, controle: { label: b.controle[0], minutes: DURATIONS.controle } },
     slots: b.slots
@@ -736,6 +736,7 @@ export function booking(lang) {
       <div class="k-field"><label for="f-email">${esc(b.email)}</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="150" required aria-describedby="err-email"><p class="k-error" id="err-email"></p></div>
       <div class="k-field"><label for="f-phone">${esc(b.phone)} <small>${esc(b.optional)}</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="35"></div>
      </div>
+     <div class="k-miel" aria-hidden="true"><label for="f-url">URL</label><input id="f-url" name="companyUrl" type="text" tabindex="-1" autocomplete="off"></div>
      <label class="k-consent"><input type="checkbox" name="consent" required aria-describedby="err-consent"><span>${esc(b.consent)}</span></label>
      <p class="k-error" id="err-consent"></p>
     </fieldset>
@@ -744,9 +745,9 @@ export function booking(lang) {
    <div class="k-done" data-done tabindex="-1" aria-live="polite">
     <h2 class="k-h2" style="font-size:clamp(30px,3.6vw,46px)">${esc(b.doneTitle)}</h2>
     <p class="k-lead">${esc(b.doneBody)}</p>
-    <pre data-preview></pre>
-    <div class="k-done__actions"><a class="k-btn k-btn--ink" data-mailto href="mailto:${EMAIL}">${esc(b.doneOpen)}</a><button class="k-btn k-btn--ghost" type="button" data-copy>${esc(b.doneCopy)}</button><button class="k-btn k-btn--ghost" type="button" data-edit>${esc(b.doneEdit)}</button></div>
-    <p class="k-small">${esc(b.doneHelp)}</p>
+    <pre data-preview data-secours></pre>
+    <div class="k-done__actions" data-secours><a class="k-btn k-btn--ink" data-mailto href="mailto:${EMAIL}">${esc(b.doneOpen)}</a><button class="k-btn k-btn--ghost" type="button" data-copy>${esc(b.doneCopy)}</button><button class="k-btn k-btn--ghost" type="button" data-edit>${esc(b.doneEdit)}</button></div>
+    <p class="k-small" data-secours>${esc(b.doneHelp)}</p>
    </div>
   </div>
   <aside class="k-summary" aria-label="${esc(b.summary)}">

@@ -234,13 +234,13 @@
     var montrer = function (ok) { form.hidden = true; suite.hidden = false; suite.className = 'k-suite ' + (ok ? 'is-ok' : 'is-non'); suite.querySelector('h3').textContent = ok ? J.okTitle : J.failTitle; suite.querySelector('p').textContent = ok ? J.okBody : J.failBody; suite.querySelector('div').hidden = ok; suite.focus({ preventScroll: true }); };
     form.addEventListener('submit', function (ev) {
       ev.preventDefault(); if (!valider()) return;
-      var nature = J.types[type()], org = val('org') || J.alone, texte = nature + (val('message') ? '\n\n' + val('message') : ''), libelle = btn.textContent;
+      var nature = J.types[type()], org = val('org') || J.alone, libelle = btn.textContent;
       suite.querySelector('a').href = 'mailto:' + J.mail + '?subject=' + encodeURIComponent(J.subject + ' : ' + nature) + '&body=' + encodeURIComponent([nature, val('first') + ' ' + val('last'), val('email'), org, '', val('message')].join('\n'));
       btn.disabled = true; btn.textContent = J.sending; form.setAttribute('aria-busy', 'true');
       var fini = function (ok) { btn.disabled = false; btn.textContent = libelle; form.removeAttribute('aria-busy'); montrer(ok); };
       var arret = window.AbortController ? new AbortController() : null, delai = setTimeout(function () { if (arret) arret.abort(); }, 12000), q = new URLSearchParams(location.search);
       fetch('/api/professional-contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: arret ? arret.signal : undefined, body: JSON.stringify({
-        firstName: val('first'), lastName: val('last'), email: val('email'), organisation: org, organisationType: 'sport', interests: ['sport'], message: texte, locale: J.lang, consent: true, companyUrl: form.elements.companyUrl.value,
+        firstName: val('first'), lastName: val('last'), email: val('email'), kind: type(), organisation: val('org'), organisationType: 'sport', interests: ['sport'], message: val('message'), locale: J.lang, consent: true, companyUrl: form.elements.companyUrl.value,
         source: location.origin + location.pathname, utmSource: q.get('utm_source'), utmMedium: q.get('utm_medium'), utmCampaign: q.get('utm_campaign') }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return r.ok && b.ok === true; }); }).catch(function () { return false; }).then(function (ok) { clearTimeout(delai); fini(ok); });
     });

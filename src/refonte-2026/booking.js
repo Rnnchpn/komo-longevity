@@ -1,5 +1,5 @@
-/* KŌMØ Motion — demande de rendez-vous. Prépare un e-mail adressé à contact@komolongevity.com.
-   Aucune donnée n'est envoyée à un serveur depuis cette page. */
+/* KŌMØ — demande de rendez-vous. La demande part au serveur du site, qui la range dans KŌMØ ONE.
+   S'il ne répond pas, la même demande est prête dans un e-mail adressé à contact@komolongevity.com. */
 (function () {
   'use strict';
   var d = document, form = d.querySelector('[data-book]');
@@ -8,7 +8,8 @@
   var done = d.querySelector('[data-done]'), pre = d.querySelector('[data-preview]'), mailA = d.querySelector('[data-mailto]');
   var copyBtn = d.querySelector('[data-copy]'), editBtn = d.querySelector('[data-edit]');
   var S = { place: d.querySelector('[data-s="place"]'), service: d.querySelector('[data-s="service"]'), duration: d.querySelector('[data-s="duration"]') };
-  var prepared = '';
+  var prepared = '', submitBtn = form.querySelector('button[type="submit"]'), secours = d.querySelectorAll('[data-secours]');
+  var titre = done.querySelector('h2'), corps = done.querySelector('p');
 
   function iso(dt) { return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }
   var today = iso(new Date());
@@ -96,11 +97,20 @@
     prepared = (I.lang === 'fr' ? 'À : ' : I.lang === 'es' ? 'Para: ' : 'To: ') + I.email + '\n' + (I.lang === 'fr' ? 'Objet : ' : I.lang === 'es' ? 'Asunto: ' : 'Subject: ') + m.subject + '\n\n' + m.body;
     pre.textContent = prepared;
     mailA.href = m.uri;
-    form.classList.add('is-hidden');
-    done.classList.add('is-on');
-    done.focus({ preventScroll: true });
-    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.location.href = m.uri;
+    var label = submitBtn.textContent, q = new URLSearchParams(window.location.search), arret = window.AbortController ? new AbortController() : null;
+    var delai = setTimeout(function () { if (arret) arret.abort(); }, 12000);
+    submitBtn.disabled = true; submitBtn.textContent = I.sending; form.setAttribute('aria-busy', 'true');
+    fetch('/api/professional-contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: arret ? arret.signal : undefined, body: JSON.stringify({
+      kind: 'rdv', firstName: form.first.value.trim(), lastName: form.last.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(), consent: true, locale: I.lang, companyUrl: form.companyUrl.value,
+      details: { lieu: I.places[val('lieu')].label, prestation: I.services[val('prestation')].label, date1: longDate(form.date1.value), date2: form.date2.value ? longDate(form.date2.value) : '', moment: I.slots[+form.slot.value] || I.slots[0] },
+      source: window.location.origin + window.location.pathname, utmSource: q.get('utm_source'), utmMedium: q.get('utm_medium'), utmCampaign: q.get('utm_campaign') }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return r.ok && b.ok === true; }); }).catch(function () { return false; })
+      .then(function (ok) {
+        clearTimeout(delai); submitBtn.disabled = false; submitBtn.textContent = label; form.removeAttribute('aria-busy');
+        titre.textContent = ok ? I.done.okTitle : I.done.title; corps.textContent = ok ? I.done.okBody : I.done.body;
+        Array.prototype.forEach.call(secours, function (x) { x.hidden = ok; });
+        form.classList.add('is-hidden'); done.classList.add('is-on'); done.focus({ preventScroll: true }); done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
   });
 
   copyBtn.addEventListener('click', function () {
