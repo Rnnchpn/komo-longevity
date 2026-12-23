@@ -35,8 +35,8 @@
     var bassin = [-.12 * l + .006, y, 0], penche = .03 + .74 * l, pied = function (z) { return [.1 * (1 - Math.cos(talon)) * (air ? 0 : 1) - .01, cheville, z]; };
     return K.monter(Object.assign({ bassin: bassin, tourBassin: 0, tourEpaules: 0, penche: penche, piedG: pied(-.07), piedD: pied(.07), talonG: talon, talonD: talon, tete: [0, -.12 * l] }, K.HANCHES(bassin)));
   }
-  var VUE = .5;
-  function sauter(x, t, cx, sol, ech, o) { return K.peindre(x, saut(t), { cx: cx, sol: sol, ech: ech, vue: VUE }, Object.assign({ qui: 'rayan', lumiere: CONTRE }, o || {})); }
+  var VUE = -.62;
+  function sauter(x, t, cx, sol, ech, o) { return K.peindre(x, saut(t), { cx: cx, sol: sol, ech: ech, vue: VUE }, Object.assign({ qui: 'rayan', regard: 1, lumiere: CONTRE }, o || {})); }
 
   // Courbe de force : au-dessus de l'horizon, plus que le poids ; au-dessous, moins.
   function courbe(x, pts, sol, bw, reflet) {

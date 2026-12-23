@@ -70,7 +70,7 @@
     var seul = function (a) { return 1 - .95 * Math.pow(borne((a - 25) / 50, 0, 1), 1.9); }, avec = function (a) { var v = borne((a - 50) / 25, 0, 1); return seul(50) + .1 * (1 - Math.exp(-6 * v)) - .27 * Math.pow(v, 1.6); };
     var LUM = [[1, 0, 0], [0, 1, 0], [0, 1, 0], [0, 0, 1], [0, 1, 0]], TEINTE = [[1, .62, .34], [1, .55, .28], [1, .55, .28], [1, .60, .26], [1, .55, .28]], ALLURE = [1, 1.08, 1, .8, 1.02], PAS = [1, 1, .97, .74, .98];
     // Les cheveux grisonnent avec l'âge ; le reste de la tenue ne change pas.
-    var JEUNE = [.17, .115, .09], AGE = [.8, .78, .77], tenue = K.TEINTES.helene.slice(), la = false;
+    var vers = K.viseur(), JEUNE = [.17, .115, .09], AGE = [.8, .78, .77], tenue = K.TEINTES.helene.slice(), la = false;
     var W = 0, H = 0, hy = 0, x0 = 0, x1 = 0, amp = 0, petit = false, court = false, vu = null, dernier = 0, phase = 0, cw = 0, ch = 0, haut = 0, dpr = 1;
     var X = function (a) { return x0 + (a - 25) / 53 * (x1 - x0); }, Y = function (r) { return r * amp; };
     function trace(f, a, b) { var s = ''; for (var k = a; k <= b + .01; k += .5) s += (s ? 'L' : 'M') + X(k).toFixed(1) + ',' + (hy - Y(f(k))).toFixed(1); return s; }
@@ -107,7 +107,7 @@
       // La personne marche au pied du soleil ; son pas ralentit et raccourcit quand la réserve s'amincit.
       phase += dt * vu.al; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, cw, ch); var pied = haut * 1.02, gris = lisse(borne((vu.a - 34) / 42, 0, 1));
       tenue[4] = K.mix(JEUNE, AGE, gris);
-      if (la) K.peindre(cx, K.marche(calme.matches ? .03 : phase, vu.am), { cx: cw / 2, sol: pied + borne(vu.h * .02, 2, 6), ech: vu.h / 1.02, vue: .42 }, { qui: 'helene', teintes: tenue, lumiere: eclairer(0, vu.y / hy), reflet: .4, temps: calme.matches ? 0 : n / 1000 });
+      if (la) K.peindre(cx, K.marche(calme.matches ? .03 : phase, vu.am), { cx: cw / 2, sol: pied + borne(vu.h * .02, 2, 6), ech: vu.h / 1.02, vue: mel(-.95, -.6, vu.recit) }, { qui: 'helene', regard: 1 - .5 * vu.recit, vise: calme.matches ? undefined : vers(vu.x, hy - .9 * vu.h, vu.h), teintes: tenue, lumiere: eclairer(0, vu.y / hy), reflet: .4, temps: calme.matches ? 0 : n / 1000 });
       cv.style.transform = 'translate(' + (vu.x - cw / 2).toFixed(1) + 'px,' + (hy - pied).toFixed(1) + 'px)';
       // Les textes se tiennent sur l'eau, et s'effacent en montant vers l'horizon.
       textes.forEach(function (e, i) { var r = e.getBoundingClientRect(), repos = H * (petit ? .54 : .59), o = 1; if (i) { o = r.top > repos + 4 ? 1 - (r.top - repos) / (H * .2) : 1; var bas = pas[i].getBoundingClientRect().bottom - r.height - repos; if (bas < 0) o = i === textes.length - 1 ? 1 : 1 + bas / (H * .1); } else o = 1 - borne(-mer.getBoundingClientRect().top / (H * .2), 0, 1); o = borne(o, 0, 1); e.style.opacity = o.toFixed(3); e.style.visibility = o < .02 && !e.contains(d.activeElement) ? 'hidden' : ''; });
@@ -122,8 +122,8 @@
   tous('[data-cinq]').forEach(function (bloc) {
     var vue = bloc.querySelector('[data-vue]'), cv = vue.querySelector('canvas'), cartes = tous('[data-bloc]', bloc), noms = cartes.map(function (c) { return c.getAttribute('data-bloc'); });
     // h : horizon ; s : place et taille du soleil ; z : taille du corps ; b : où tombent les pieds, en part de la hauteur ; v : angle du regard, t : instant montré à l'arrêt.
-    var PLAN = { chaise: { h: .8, sx: .62, sy: .6, sr: .2, z: .74, b: .87, v: .4, dx: -.08, t: 1.05 }, unipodal: { h: .8, sx: .42, sy: .46, sr: .15, z: .74, b: .88, v: .6, dx: 0, t: 4 }, marche: { h: .8, sx: .66, sy: .72, sr: .24, z: .74, b: .87, v: .42, dx: 0, t: .03 }, coeur: { h: .84, sx: .6, sy: .42, sr: .27, z: 1.34, b: 1.16, v: .3, dx: -.1, t: .5 }, peau: { h: .82, sx: .56, sy: .4, sr: .33, z: 2.35, b: 2.62, v: .16, dx: -.03, t: 1.6 } };
-    var i = 0, avant = 0, k = 1, x = null, dernier = 0;
+    var PLAN = { chaise: { h: .8, sx: .62, sy: .6, sr: .2, z: .74, b: .87, v: -.55, dx: -.08, t: .8 }, unipodal: { h: .8, sx: .42, sy: .46, sr: .15, z: .74, b: .88, v: -.6, dx: 0, t: 4 }, marche: { h: .8, sx: .66, sy: .72, sr: .24, z: .74, b: .87, v: -.66, dx: 0, t: .03 }, coeur: { h: .84, sx: .6, sy: .42, sr: .27, z: 1.34, b: 1.16, v: -.95, dx: -.06, t: .5 }, peau: { h: .82, sx: .56, sy: .4, sr: .33, z: 2.35, b: 2.62, v: -1.3, dx: 0, t: 1.6 } };
+    var i = 0, avant = 0, k = 1, x = null, dernier = 0, vers = K.viseur();
     // Le brassard se gonfle un peu à chaque battement.
     function battre(n) { var T = calme.matches ? .5 : n * 1.1 % 1; return Math.exp(-Math.pow(((T + .5) % 1 - .5) / .1, 2)); }
     function pose(nom, n) { var t = calme.matches ? PLAN[nom].t : n; return nom === 'coeur' ? K.tension(t, battre(n)) : nom === 'peau' ? K.debout(t, 0) : K.corps(nom, t); }
@@ -133,11 +133,11 @@
       var dt = Math.min(.05, n - dernier || 0); dernier = n; k = calme.matches ? 1 : Math.min(1, k + dt / 1.15);
       var A = noms[avant], B = noms[i], e = K.elan(k), a = PLAN[A], b = PLAN[B], m = function (q) { return mel(a[q], b[q], e); }, base = Math.min(h, w * 1.18), z = m('z') * base;
       var p = k < 1 ? K.passer(pose(A, n), pose(B, n), e) : { corps: pose(B, n), objets: 1 }, lieu = { cx: w / 2 + m('dx') * z, sol: h * .5 + (m('b') - .5) * base, ech: z, vue: m('v') }, lum = eclairer((m('sx') * w - lieu.cx) / (h * .4), (m('h') - m('sy')) * 1.1);
-      var ecran = K.projeter(lieu.cx, lieu.sol, z, lieu.vue), peau = (B === 'peau' ? e : 0), t = calme.matches ? PLAN.peau.t : n, f = .5 - .5 * Math.cos(t * 1.05), T = p.corps.tete, g = ecran([T[0], T[1] + .078 - .165 * f, T[2]]);
+      var cadre = cv.getBoundingClientRect(), ecran = K.projeter(lieu.cx, lieu.sol, z, lieu.vue), peau = (B === 'peau' ? e : 0), t = calme.matches ? PLAN.peau.t : n, f = .5 - .5 * Math.cos(t * 1.05), T = p.corps.tete, g = ecran([T[0], T[1] + .078 - .165 * f, T[2]]);
       // Pour la peau, un anneau de lumière descend le long du visage et l'éclaire à son passage.
       function anneau(devant) { [[.022, .1], [.01, .22], [.0036, 1]].forEach(function (q) { c.globalAlpha = peau * q[1] * (devant ? 1 : .55); c.strokeStyle = devant ? 'rgb(255,214,178)' : 'rgb(255,150,92)'; c.lineWidth = Math.max(1.2, q[0] * z); c.lineCap = 'round'; c.beginPath(); c.ellipse(g[0], g[1], .118 * z, .021 * z, 0, devant ? 0 : Math.PI, devant ? Math.PI : 2 * Math.PI); c.stroke(); }); c.globalAlpha = 1; }
       if (peau) { anneau(false); lum.soleil = K.mix(lum.soleil, [.9, .7 - 1.2 * f, -.12], peau * .9); }
-      if (!K.peindre(c, p.corps, lieu, { qui: 'helene', lumiere: lum, reflet: .32, temps: calme.matches ? 0 : n, objets: p.objets })) return;
+      if (!K.peindre(c, p.corps, lieu, { qui: 'helene', regard: 1, vise: calme.matches ? undefined : vers(cadre.left + lieu.cx, cadre.top + lieu.sol - .9 * z, z), lumiere: lum, reflet: .32, temps: calme.matches ? 0 : n, objets: p.objets })) return;
       if (peau) anneau(true);
       if (B === 'coeur') { // Le cœur bat, et l'onde descend dans le bras jusqu'au brassard.
         var bat = battre(n), s = p.corps.sq, o = ecran(K.plus(K.mix(s.epaules, s.bassin, .2), [1, 0, 0], .026)), lueur = c.createRadialGradient(o[0], o[1], 0, o[0], o[1], z * (.075 + .03 * bat)), fo = e * (.3 + .6 * bat);

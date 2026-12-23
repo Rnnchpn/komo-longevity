@@ -4,7 +4,7 @@ import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIO
 import { ACCUEIL, DOMAINES, ETUDES } from './accueil.mjs';
 import { LIENS, SOURCES, DISCIPLINES } from './performance.mjs';
 
-export const ASSET_VERSION = '20261223corps';
+export const ASSET_VERSION = '20261223match';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
