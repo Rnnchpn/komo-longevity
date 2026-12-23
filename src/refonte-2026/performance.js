@@ -1,10 +1,10 @@
 /* KŌMØ Performance (23/12/2026). Un saut d'exemple, calculé avec les lois du mouvement : la force au sol se déduit de
    l'accélération du corps, et la hauteur du saut de la vitesse au décollage. Rien n'est dessiné à la main.
-   Corps en points de lumière : même modèle que komo-one (src/composants/silhouettes.ts). Aucune dépendance. */
+   Les personnages viennent de corps.js, partagé avec l'application KŌMØ ØNE. */
 (function () {
   'use strict';
   var d = document, calme = matchMedia('(prefers-reduced-motion: reduce)'), G = 9.81, TAILLE = 1.78;
-  var ECUME = '246,243,238', FEU = '255,140,84', NUIT = '7,17,30';
+  var ECUME = '246,243,238', FEU = '255,140,84';
 
   /* ── Mécanique ─────────────────────────────────────────────────────────────────────────── */
   // Trajectoire du centre du corps entre deux instants : position, vitesse et accélération imposées à chaque bout.
@@ -26,17 +26,17 @@
     return { z: r[0], v: r[1], F: F, phase: phase };
   }
 
-  /* ── Corps : le modèle commun est dans corps.js ────────────────────────────────────────── */
-  var K = window.KOMO, monter = K.monter, lisse = K.lisse, borne = K.borne, toile = K.toile, Corps = K.Corps, GESTES = K.GESTES;
-  // Le saut : mains sur les hanches, comme dans le protocole. La hauteur du bassin suit la mécanique ci-dessus.
+  /* ── Le corps suit la mécanique ci-dessus ──────────────────────────────────────────────── */
+  var K = window.KOMO, lisse = K.lisse, borne = K.borne, toile = K.toile, CONTRE = K.lumiereDe('contre'), NUIT = Object.assign(K.lumiereDe('nuit'), { ciel: [.62, .72, .86], mer: [.22, .28, .38], expo: 1.25 });
+  // Le saut : mains sur les hanches, comme dans le protocole. La hauteur du bassin vient de la trajectoire calculée.
   function saut(t) {
-    var e = etat(t), y = .528 + e.z / TAILLE, creux = borne(-e.z / .33, 0, 1), l = lisse(creux), air = e.phase === 4;
-    var cheville = air ? y - .486 : Math.max(.04, y - .489), talon = air ? .75 + .25 * Math.sin(Math.PI * borne((e.z - HAUT) / .33, 0, 1)) : Math.asin(borne((cheville - .04) / .07, 0, 1));
-    var bassin = [-.135 * l + .012, y, 0], pied = function (z) { return [.35 * (cheville - (air ? y - .528 : 0) - .04) * (air ? 0 : 1), cheville, z]; }, penche = .03 + .82 * l;
-    var main = function (z) { return [bassin[0] + .015 + .05 * Math.sin(penche), y + .045, z]; };
-    return monter({ bassin: bassin, tourBassin: 0, tourEpaules: 0, penche: penche, mainG: main(-.082), mainD: main(.082), piedG: pied(-.062), piedD: pied(.062), talonG: talon, talonD: talon, coudes: -.5, ouvre: 1.7 });
+    var e = etat(t), y = .526 + e.z / TAILLE, l = lisse(borne(-e.z / .33, 0, 1)), air = e.phase === 4;
+    var cheville = air ? y - .486 : Math.max(.04, y - .4865), talon = air ? .62 + .3 * Math.sin(Math.PI * borne((e.z - HAUT) / .33, 0, 1)) : Math.asin(borne((cheville - .04) / .1, 0, 1));
+    var bassin = [-.12 * l + .006, y, 0], penche = .03 + .74 * l, pied = function (z) { return [.1 * (1 - Math.cos(talon)) * (air ? 0 : 1) - .01, cheville, z]; };
+    return K.monter(Object.assign({ bassin: bassin, tourBassin: 0, tourEpaules: 0, penche: penche, piedG: pied(-.07), piedD: pied(.07), talonG: talon, talonD: talon, tete: [0, -.12 * l] }, K.HANCHES(bassin)));
   }
-  GESTES.saut = { corps: saut, vue: .5, duree: DUREE, instant: DECOLLE + VOL / 2, large: .7 };
+  var VUE = .5;
+  function sauter(x, t, cx, sol, ech, o) { return K.peindre(x, saut(t), { cx: cx, sol: sol, ech: ech, vue: VUE }, Object.assign({ qui: 'rayan', lumiere: CONTRE }, o || {})); }
 
   // Courbe de force : au-dessus de l'horizon, plus que le poids ; au-dessous, moins.
   function courbe(x, pts, sol, bw, reflet) {
@@ -54,8 +54,8 @@
 
   /* ── Ouverture : le saut sur la mer, sa force en sillage ────────────────────────────────── */
   Array.prototype.forEach.call(d.querySelectorAll('[data-saut]'), function (cv) {
-    var section = cv.closest('section'), corps = new Corps('saut', 1500), debut = performance.now() / 1000 + .2;
-    toile(cv, function (x, w, h, n) {
+    var section = cv.closest('section'), debut = performance.now() / 1000 + .2;
+    toile(cv, ['rayan'], function (x, w, h, n) {
       var s = getComputedStyle(section), hy = parseFloat(s.getPropertyValue('--hy')) || h * .7, cx = parseFloat(s.getPropertyValue('--sx')) || w * .76, mobile = w < 901;
       var t = calme.matches ? DECOLLE + VOL * .5 : n - debut, place = parseFloat(cv.getAttribute(mobile ? 'data-place-m' : 'data-place')), ech = Math.min(hy - 96, place) / 1.3, e = etat(t), bw = mobile ? 30 : 46, vit = mobile ? 92 : 232;
       // Ondes de l'eau, au décollage et à la réception.
@@ -65,15 +65,13 @@
       var pts = [], pas = 1 / 90, long = calme.matches ? DECOLLE + VOL * .5 : Math.min(t, (cx + 20) / vit);
       for (var q = 0; q <= long; q += pas) { var px = cx - q * vit; pts.push([px, etat(t - q).F, Math.pow(borne(1 - q / ((cx + 20) / vit), 0, 1), .8) * (calme.matches ? .9 : 1)]); }
       courbe(x, pts, hy, bw, true); courbe(x, pts, hy, bw, false);
-      corps.dessiner(x, t, cx, hy, ech, { force: .34, part: 3, miroir: true, temps: n });
-      if (!calme.matches && e.phase > 1 && e.phase < 6) for (var g = 3; g >= 1; g--) corps.dessiner(x, t - g * .06, cx, hy, ech, { force: .2 * (1 - g / 4.4), part: 4 });
-      corps.dessiner(x, t, cx, hy, ech, { force: .95, ombre: 1, marques: true });
+      sauter(x, t, cx, hy + 6, ech, { reflet: .42, temps: calme.matches ? 0 : n });
     });
   });
 
   /* ── Lire un saut : chronophotographie, courbe et curseur ───────────────────────────────── */
   Array.prototype.forEach.call(d.querySelectorAll('[data-lecture]'), function (bloc) {
-    var cv = bloc.querySelector('canvas'), I = JSON.parse(d.getElementById('k-saut').textContent), rg = bloc.querySelector('input[type=range]'), bt = bloc.querySelector('button'), corps = new Corps('saut', 1100);
+    var cv = bloc.querySelector('canvas'), I = JSON.parse(d.getElementById('k-saut').textContent), rg = bloc.querySelector('input[type=range]'), bt = bloc.querySelector('button');
     var li = bloc.querySelectorAll('[data-phase]'), vF = bloc.querySelector('[data-v=force]'), vH = bloc.querySelector('[data-v=height]'), vV = bloc.querySelector('[data-v=speed]');
     var D0 = .45, D1 = FIN - .15, LONG = D1 - D0, POSES = [.62, 1.08, 1.3, 1.46, 1.62, DECOLLE + VOL / 2, TOUCHE - .06, TOUCHE + .2, TOUCHE + .62];
     var t = calme.matches ? 1.46 : D0, joue = !calme.matches, vu = false, dernier = 0, phase = -1, pause = 0;
@@ -85,20 +83,27 @@
       rg.setAttribute('aria-valuetext', I.phases[e.phase] + ', ' + I.force + ' ' + nb(e.F, 1) + ' ' + I.weight);
     }
     function bouton() { bloc.classList.toggle('joue', joue); bt.setAttribute('aria-label', joue ? I.pause : I.play); bt.title = joue ? I.pause : I.play; }
-    var c = toile(cv, function (x, w, h, n) {
+    // Les neuf poses ne changent pas : chacune est photographiée une fois, puis posée en transparence.
+    var photos = [], prises = '';
+    function photographier(ech, r) {
+      var cle = Math.round(ech * r); if (prises === cle) return true;
+      photos = POSES.map(function (s) { var p = d.createElement('canvas'), q = p.getContext('2d'); p.width = Math.ceil(ech * r); p.height = Math.ceil(ech * 1.36 * r); q.setTransform(r, 0, 0, r, 0, 0); return sauter(q, s, ech / 2, ech * 1.3, ech, { lumiere: NUIT }) ? p : null; });
+      if (photos.indexOf(null) > -1) return false; prises = cle; return true;
+    }
+    var c = toile(cv, ['rayan'], function (x, w, h, n) {
       var dt = Math.min(.05, n - dernier); dernier = n;
       if (joue && vu) { if (pause > 0) { pause -= dt; if (pause <= 0) t = D0; } else { t += dt * .5; if (t >= D1) { t = D1; pause = 1.4; } } ecrire(); }
-      var marge = w < 640 ? 26 : 70, X = function (s) { return marge + (s - D0) / LONG * (w - 2 * marge); }, sol = h * .6, bas = h * .87, ech = Math.min(sol / 1.34, w < 640 ? (w - 2 * marge) / 2.6 : (w - 2 * marge) / 4.3), bw = Math.min(56, h * .1);
+      var marge = w < 640 ? 26 : 70, X = function (s) { return marge + (s - D0) / LONG * (w - 2 * marge); }, sol = h * .6, bas = h * .87, ech = Math.min(sol / 1.34, w < 640 ? (w - 2 * marge) / 2.1 : (w - 2 * marge) / 4.3), bw = Math.min(56, h * .1);
       // Le sol des corps, puis l'horizon de la courbe : le poids.
       [sol, bas].forEach(function (y, i) { var l = x.createLinearGradient(0, 0, w, 0); l.addColorStop(0, 'rgba(' + ECUME + ',0)'); l.addColorStop(.12, 'rgba(' + ECUME + ',' + (i ? .5 : .28) + ')'); l.addColorStop(.88, 'rgba(' + ECUME + ',' + (i ? .5 : .28) + ')'); l.addColorStop(1, 'rgba(' + ECUME + ',0)'); x.fillStyle = l; x.fillRect(0, y, w, 1); });
-      POSES.forEach(function (s, i) { if (w < 640 && i % 2) return; var pres = Math.exp(-Math.pow((s - t) / .09, 2)); corps.dessiner(x, s, X(s), sol, ech, { force: .62 * (1 - pres), part: 2, ombre: .5 * (1 - pres), teinte: '26,42,64' }); });
+      if (photographier(ech, x.getTransform().a)) POSES.forEach(function (s, i) { if (w < 640 && i % 2) return; x.globalAlpha = .55 * (1 - Math.exp(-Math.pow((s - t) / .09, 2))); x.drawImage(photos[i], X(s) - ech / 2, sol - ech * 1.3, ech, ech * 1.36); }); x.globalAlpha = 1;
       var tout = [], fait = []; for (var s = D0; s <= D1; s += .008) { tout.push([X(s), etat(s).F, .3]); if (s <= t) fait.push([X(s), etat(s).F, 1]); }
       x.strokeStyle = 'rgb(' + ECUME + ')'; x.lineWidth = 1.2; x.globalAlpha = .34; x.setLineDash([3, 5]); x.beginPath(); tout.forEach(function (p, i) { x[i ? 'lineTo' : 'moveTo'](p[0], bas - (p[1] - 1) * bw); }); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
       courbe(x, fait, bas, bw, false);
       var e = etat(t), px = X(t), py = bas - (e.F - 1) * bw;
       var f = x.createLinearGradient(0, sol, 0, bas + bw); f.addColorStop(0, 'rgba(' + FEU + ',0)'); f.addColorStop(.2, 'rgba(' + FEU + ',.6)'); f.addColorStop(1, 'rgba(' + FEU + ',.6)'); x.fillStyle = f; x.fillRect(px - .5, sol + 4, 1, bas + bw - sol - 4);
       x.fillStyle = 'rgb(' + FEU + ')'; x.globalAlpha = .22; x.beginPath(); x.arc(px, py, 15, 0, 7); x.fill(); x.globalAlpha = 1; x.beginPath(); x.arc(px, py, 6, 0, 7); x.fill();
-      corps.dessiner(x, t, px, sol, ech, { force: 1.15, ombre: 1, teinte: '38,58,86', marques: true });
+      sauter(x, t, px, sol, ech, { lumiere: NUIT });
     });
     if (!c) return;
     var arret = function () { joue = false; bouton(); };
@@ -114,13 +119,8 @@
 
   /* ── Golf et combat : le geste devant le soleil ─────────────────────────────────────────── */
   Array.prototype.forEach.call(d.querySelectorAll('[data-geste]'), function (cv) {
-    var nom = cv.getAttribute('data-geste'), o = GESTES[nom], corps = new Corps(nom, 1500), debut = performance.now() / 1000 - o.duree * .3;
-    toile(cv, function (x, w, h, n) {
-      var t = calme.matches ? o.instant : (n - debut) % o.duree, sol = h * .82, ech = Math.min(sol * .94 / (nom === 'golf' ? 1.2 : 1.02), w / o.large), cx = w / 2 - (nom === 'combat' ? .09 * ech : 0);
-      if (!calme.matches) for (var k = 4; k >= 1; k--) corps.dessiner(x, (t - k * .075 + o.duree) % o.duree, cx, sol, ech, { force: .2 * (1 - k / 5.5), part: 4 });
-      corps.dessiner(x, t, cx, sol, ech, { force: .3, part: 3, miroir: true, temps: n });
-      corps.dessiner(x, t, cx, sol, ech, { force: .92, ombre: 1, marques: true, trace: true });
-    });
+    var nom = cv.getAttribute('data-geste'), o = K.camera(nom), debut = performance.now() / 1000 - o.duree * .3;
+    toile(cv, [K.quiFait(nom)], function (x, w, h, n) { var t = calme.matches ? o.instant : n - debut, sol = h * .82, ech = Math.min(sol * .95 / o.haut, w / o.large); K.jouer(x, nom, t, { cx: w / 2 + o.dx * ech, sol: sol + 5, ech: ech }, { reflet: .36, temps: calme.matches ? 0 : n, soleil: [.1, .3, -.8] }); });
   });
 
   /* ── Combat : choisir sa discipline ─────────────────────────────────────────────────────── */

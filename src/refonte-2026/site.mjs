@@ -4,7 +4,7 @@ import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIO
 import { ACCUEIL, DOMAINES, ETUDES } from './accueil.mjs';
 import { LIENS, SOURCES, DISCIPLINES } from './performance.mjs';
 
-export const ASSET_VERSION = '20261223mer';
+export const ASSET_VERSION = '20261223corps';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -249,7 +249,7 @@ export function home(lang, path) {
  <picture><source media="(max-aspect-ratio: 3/4)" type="image/avif" srcset="/assets/refonte/img/hero-walk-portrait.avif"><source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="/assets/refonte/img/hero-walk-portrait.webp"><source type="image/avif" srcset="${heroSet('avif')}" sizes="100vw"><img src="/assets/refonte/img/hero-walk-1280.webp" srcset="${heroSet('webp')}" sizes="100vw" alt="${esc(a.photo)}" width="1672" height="941" loading="lazy" decoding="async"></picture>
  <div class="k-wrap k-fin__t" data-reveal><h2 class="k-h1" id="k-fin">${esc(a.final.title)}</h2><p class="k-lead">${esc(a.final.lead)}</p><a class="k-btn k-btn--light" href="${R.book}">${esc(a.hero.cta)}</a></div>
 </section>`;
-  const preload = PRE('aube');
+  const preload = `${PRE('aube')}<link rel="preload" as="fetch" href="${A('personnages/helene.txt')}" crossorigin>\n`;
   return page(lang, { page: 'home', title: t.meta.homeTitle, desc: t.meta.homeDesc, path, canonical: lang === 'fr' ? '/' : R.home, alt: { fr: '/', en: ROUTES.en.home, es: ROUTES.es.home }, ld, preload }, body, ['refonte.js', 'corps.js', 'accueil.js']);
 }
 

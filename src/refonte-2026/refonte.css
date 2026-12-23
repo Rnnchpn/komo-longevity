@@ -95,6 +95,8 @@ h1,h2,h3,p,dl,dd,ol,ul{margin:0}
 .k-mer__sol{position:absolute;top:42%;height:2px;margin-top:-1px;border-radius:2px;background:var(--tx);opacity:0}
 .k-mer__age{position:absolute;top:calc(42% + 9px);transform:translateX(-50%);color:var(--tx);font-size:16px;font-weight:600;white-space:nowrap;opacity:0;font-variant-numeric:tabular-nums}
 .k-mer__corps{position:absolute;left:0;top:0;max-width:none;pointer-events:none}
+/* La personne apparaît en douceur, une fois arrivée. */
+.k-mer__corps,.k-cinq__vue canvas,.k-perf canvas,.k-geste canvas,.k-fight__cv{opacity:0;transition:opacity .9s var(--ease)}canvas.est-la{opacity:1!important}
 .k-mer__pas{position:relative;height:100vh;height:100svh}
 .k-mer__pas--un{margin-top:-100vh;margin-top:-100svh;display:flex;align-items:flex-end;padding-bottom:clamp(28px,6vh,64px)}
 .k-mer__txt{position:sticky;top:59vh;top:59svh}
