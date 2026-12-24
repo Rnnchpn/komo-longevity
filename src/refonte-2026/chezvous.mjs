@@ -9,24 +9,25 @@ export const consultation = (o) => `${ONE_URL}consultation?o=${o}`;
 export const CHEZVOUS = {
   nav: 'Chez vous',
   titre: 'Bilan de forme chez soi, gratuit, avec votre téléphone | KŌMØ',
-  desc: 'Réflexes, souffle, audition, vue, équilibre, marche : 8 domaines à mesurer chez vous avec votre téléphone. 25 minutes, sans compte, et votre rapport à garder.',
-  carte: { titre: 'Commencez chez vous.', texte: 'Huit domaines, de vos réflexes à votre équilibre. Un téléphone suffit, et c’est gratuit.', lien: 'Voir le bilan chez soi' },
-  tete: { h1: 'Votre bilan, chez vous.', lead: 'Huit domaines, de vos réflexes à votre équilibre. Un téléphone, vingt-cinq minutes, et votre rapport au bout. Gratuit et sans compte.', cta: 'Commencer mon bilan', essai: 'Essayer un test ici' },
+  desc: 'Réflexes, souffle, audition, vue, peau, équilibre, marche : 9 domaines à mesurer chez vous avec votre téléphone. 25 minutes, sans compte, et votre rapport à garder.',
+  carte: { titre: 'Commencez chez vous.', texte: 'Neuf domaines, de vos réflexes à votre équilibre. Un téléphone suffit, et c’est gratuit.', lien: 'Voir le bilan chez soi' },
+  tete: { h1: 'Votre bilan, chez vous.', lead: 'Neuf domaines, de vos réflexes à votre équilibre. Un téléphone, vingt-cinq minutes, et votre rapport au bout. Gratuit et sans compte.', cta: 'Commencer mon bilan', essai: 'Essayer un test ici' },
   essai: {
     titre: 'Vos réflexes, tout de suite.', lead: 'Le soleil va sortir de l’eau. Touchez l’écran dès que vous le voyez. Trois essais.',
     pret: 'Toucher pour commencer', attendre: 'Attendez le soleil…', maintenant: 'Maintenant !', tot: 'Un peu tôt. Touchez pour reprendre.', encore: 'Touchez pour l’essai suivant.', fini: 'en moyenne sur trois essais', reprendre: 'Recommencer',
-    suite: 'Un aperçu, fait en trois essais. Dans le bilan, un entraînement précède la mesure, et votre rapport garde le chiffre pour la prochaine fois.', cta: 'Faire les huit domaines', aria: 'Essai de vos réflexes'
+    suite: 'Un aperçu, fait en trois essais. Dans le bilan, un entraînement précède la mesure, et votre rapport garde le chiffre pour la prochaine fois.', cta: 'Faire les neuf domaines', aria: 'Essai de vos réflexes'
   },
   domaines: {
-    titre: 'Huit domaines, trois tests chacun.', lead: 'L’essentiel prend un test par domaine : 25 minutes. Le bilan complet prend les 24 : 1 h 10. Vous passez de l’un à l’autre sans rien refaire.',
+    titre: 'Neuf domaines, trois tests chacun.', lead: 'L’essentiel prend un test par domaine : 25 minutes. Le bilan complet prend les 27 : 1 h 15. Vous passez de l’un à l’autre sans rien refaire.',
     liste: [
       ['mental', 'Mental', 'Réagir, choisir, retenir.', 'Une personne assise touche l’écran de son téléphone'],
       ['souffle', 'Cœur, souffle', 'Le pouls, la respiration au calme, le souffle qui tient.', 'Une personne assise, le téléphone posé contre la poitrine'],
       ['mains', 'Mains', 'La vitesse des doigts, le calme des mains, la justesse du trait.', 'Une personne à table suit une spirale du doigt'],
       ['audition', 'Audition', 'Une voix dans le bruit, deux oreilles, un silence minuscule.', 'Une personne écoute avec un casque'],
       ['vision', 'Vision', 'Lire de près, voir les contrastes, voir les couleurs.', 'Une personne assise cache un œil et tend son téléphone'],
-      ['corps', 'Corps', 'Le tour de taille, les épaules, la peau.', 'Une personne lève les deux bras au ciel'],
-      ['equilibre', 'Équilibre', 'Sur un pied, les yeux fermés, sur une ligne.', 'Une personne tient debout sur un pied'],
+      ['peau', 'Peau', 'Le visage, les grains de beauté, une zone à suivre.', 'Une personne se photographie le visage avec son téléphone'],
+      ['corps', 'Corps', 'Les épaules, la nuque, le dos.', 'Une personne lève les deux bras au ciel'],
+      ['equilibre', 'Équilibre', 'Sur un pied, les yeux fermés, en tournant.', 'Une personne tient debout sur un pied'],
       ['mouvement', 'Mouvement', 'Se lever, marcher, tenir deux minutes.', 'Une personne marche au bord de l’eau']
     ]
   },
@@ -41,11 +42,11 @@ export const CHEZVOUS = {
   },
   avant: {
     titre: 'Avant de commencer',
-    prevoir: ['Ce qu’il vous faut', ['Un iPhone, un iPad ou un téléphone récent, chargé', 'Des écouteurs et une pièce silencieuse', 'Une chaise stable et un mur à portée de main', 'Quatre mètres dégagés', 'Un mètre ruban et une carte au format carte bancaire']],
+    prevoir: ['Ce qu’il vous faut', ['Un iPhone, un iPad ou un téléphone récent, chargé', 'Des écouteurs et une pièce silencieuse', 'Une chaise stable et un mur à portée de main', 'Quatre mètres dégagés', 'Une fenêtre et la lumière du jour, pour les photos de peau', 'Un mètre ruban et une carte au format carte bancaire, pour la vue']],
     seul: ['Quand ne pas le faire seul', 'Une douleur dans la poitrine, un malaise ou une chute récente, une opération de moins de trois mois, des vertiges : l’application vous pose la question au début. Un seul oui, et les tests debout ou à l’effort restent fermés. Parlez-en à votre médecin.']
   },
   centre: {
-    titre: 'Ce qu’un téléphone ne voit pas.', texte: 'La force d’une main, le mouvement en trois dimensions, la tension, la peau de près : ces mesures demandent des appareils et quelqu’un à vos côtés. Un bilan au centre dure 90 minutes, à Cannes ou à Monaco.',
+    titre: 'Ce qu’un téléphone ne voit pas.', texte: 'La force d’une main, le mouvement en trois dimensions, la tension, la peau sous plusieurs lumières : ces mesures demandent des appareils et quelqu’un à vos côtés. Un bilan au centre dure 90 minutes, à Cannes ou à Monaco.',
     cta: 'Demander un rendez-vous', lien: 'Voir ce que nous mesurons'
   },
   faq: {
@@ -59,7 +60,9 @@ export const CHEZVOUS = {
       ['Comment me comparer la fois suivante ?', 'Gardez le rapport PDF. Le mois suivant, touchez « Reprendre avec mon rapport » et choisissez ce fichier : vos chiffres d’avant reviennent, et se posent à côté des nouveaux.'],
       ['Et si le réseau coupe ?', 'Une fois le bilan commencé, il continue sans réseau, jusqu’au rapport.'],
       ['Mes mesures servent-elles si je viens au centre ?', 'Oui. Venez avec votre rapport : avec votre accord, vos chiffres entrent dans votre dossier, dans une série à part.'],
-      ['Pourquoi demander la caméra ou le micro ?', 'Le pouls se lit avec la caméra, le souffle avec le micro, l’équilibre avec le capteur de mouvement. Votre téléphone vous demande votre accord à chaque fois, et rien n’est envoyé.']
+      ['Pourquoi demander la caméra ou le micro ?', 'Le pouls se lit avec la caméra, le souffle avec le micro, l’équilibre avec le capteur de mouvement. Votre téléphone vous demande votre accord à chaque fois, et rien n’est envoyé.'],
+      ['Que deviennent mes photos de peau ?', 'Elles restent sur votre appareil. Vous pouvez les garder dans un carnet, l’envoyer vous-même à votre dermatologue, ou tout effacer. Elles ne partent jamais seules.'],
+      ['Que vaut l’outil pour la peau ?', 'C’est un outil d’évaluation et de suivi de la peau : vous photographiez, vous comparez, vous voyez ce qui change. Ce n’est ni une analyse médicale, ni un outil d’urgence, et il ne permet pas de diagnostic. La consultation d’un dermatologue prévaut toujours. Une tache change vite, saigne ou fait mal : voyez un médecin sans attendre.']
     ]
   },
   fin: { titre: 'Vingt-cinq minutes, et vous savez d’où vous partez.', lead: 'Gardez votre rapport. Le mois prochain, vous verrez ce qui a bougé.' },
