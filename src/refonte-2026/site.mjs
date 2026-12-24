@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs';
 import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES, N_MEASURES, ONE_URL } from './content.mjs';
 import { ACCUEIL, DOMAINES, ETUDES } from './accueil.mjs';
 import { LIENS, SOURCES, DISCIPLINES } from './performance.mjs';
+import { CHEZ, CHEZVOUS, consultation } from './chezvous.mjs';
 
-export const ASSET_VERSION = '20261223match';
+export const ASSET_VERSION = '20261224chez';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -43,9 +44,9 @@ function coastSvg(t, highlight = '', light = false) {
 
 
 // ── Gabarits communs ─────────────────────────────────────────────────────────────────────────────
-function head(lang, { title, desc, path, alt, canonical, ld, preload, robots }) {
-  const t = T[lang];
-  const alts = alt ? Object.entries(alt).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${ORIGIN}${alt.fr}">` : '';
+function head(lang, { title, desc, path, alt, canonical, ld, preload, robots, seule, image }) {
+  const t = T[lang], og = `${ORIGIN}/assets/refonte/${image || 'og-komo.jpg'}`;
+  const alts = alt && !seule ? Object.entries(alt).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${ORIGIN}${alt.fr}">` : '';
   return `<!doctype html>
 <html lang="${lang}" class="no-js">
 <head>
@@ -64,12 +65,12 @@ ${alts}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${ORIGIN}${canonical || path}">
-<meta property="og:image" content="${ORIGIN}/assets/refonte/og-komo.jpg">
+<meta property="og:image" content="${og}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${ORIGIN}/assets/refonte/og-komo.jpg">
+<meta name="twitter:image" content="${og}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/refonte/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${preload || ''}<style>${CSS}</style>
@@ -86,7 +87,8 @@ const NAV = ['pourquoi', 'bilan', 'deroule', 'adresses'];
 function header(lang, page, alt) {
   const t = T[lang], a = ACCUEIL[lang], R = ROUTES[lang], h = page === 'home' ? '' : R.home;
   const langs = LANGS.map((l) => `<a href="${alt[l]}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('');
-  const perf = (cls) => `<a${cls ? ` class="${cls}"` : page === 'performance' ? ' class="is-here"' : ''} href="${R.performance}"${page === 'performance' ? ' aria-current="page"' : ''}>${esc(t.perf.nav)}</a>`;
+  const vers = (cle, href, nom, cls) => `<a${cls ? ` class="${cls}"` : page === cle ? ' class="is-here"' : ''} href="${href}"${page === cle ? ' aria-current="page"' : ''}>${esc(nom)}</a>`;
+  const perf = (cls) => `${vers('performance', R.performance, t.perf.nav, cls)}${lang === 'fr' ? vers('chez', CHEZ, CHEZVOUS.nav, cls) : ''}`;
   return `<a class="k-skip" href="#contenu">${esc(t.skip)}</a>
 <header class="k-header" data-header>
  <div class="k-header__in">
@@ -116,7 +118,7 @@ function footer(lang) {
  <div class="k-wrap">
   <div class="k-footer__top">
    <div class="k-footer__brand">${LOGO(R.home)}<p>${esc(a.hero.title)}</p></div>
-   ${col(a.footer.visit, [[`${R.home}#pourquoi`, a.footer.why], [`${R.home}#bilan`, a.footer.measures], [`${R.home}#deroule`, a.footer.how], [R.monaco, t.venues.monaco.city], [R.cannes, t.venues.cannes.city], [R.book, f.book]])}
+   ${col(a.footer.visit, [[`${R.home}#pourquoi`, a.footer.why], [`${R.home}#bilan`, a.footer.measures], [`${R.home}#deroule`, a.footer.how], [R.monaco, t.venues.monaco.city], [R.cannes, t.venues.cannes.city], [R.book, f.book], ...(lang === 'fr' ? [[CHEZ, 'Bilan chez soi']] : [])])}
    ${col('KŌMØ', [[R.performance, `KŌMØ ${t.perf.nav}`], [R.one, t.one.nav], [DENTAL_URL[lang], 'KŌMØ Dental'], [PULSE_URL, f.pulse], [`/${lang}/partners/`, f.pros], [`/${lang}/contact/`, f.contact], [`mailto:${EMAIL}`, EMAIL]])}
    ${col(f.colInfo, [[`/${lang}/legal/`, f.legal], [`/${lang}/privacy/`, f.privacy], [`/${lang}/cookies/`, f.cookies], [`/${lang}/terms/`, f.terms], [`/${lang}/medical-information/`, f.medical], [`/${lang}/cgv/`, f.cgv]])}
   </div>
@@ -209,7 +211,9 @@ export function home(lang, path) {
  </div>
 </section>
 
-<section class="k-section k-sable" id="one" aria-labelledby="k-res">
+${lang === 'fr' ? `<section class="k-section--tight k-chez-bande" aria-labelledby="k-chez-t"><div class="k-wrap"><a class="k-chez" href="${CHEZ}" data-reveal><picture><source media="(max-width:900px)" srcset="${A('img/chez/mental.webp')}"><img src="${A('img/chez/large.webp')}" alt="" width="1800" height="900" loading="lazy" decoding="async"></picture><span class="k-chez__t"><strong id="k-chez-t">${esc(CHEZVOUS.carte.titre)}</strong><span>${esc(CHEZVOUS.carte.texte)}</span><em>${esc(CHEZVOUS.carte.lien)}</em></span></a></div></section>
+
+` : ''}<section class="k-section k-sable" id="one" aria-labelledby="k-res">
  <div class="k-wrap">
   <div class="k-head"><h2 class="k-h2" id="k-res">${esc(r.title)}</h2><p class="k-lead">${esc(r.lead)}</p></div>
   ${lire(lang)}
@@ -498,11 +502,70 @@ export function booking(lang) {
    <div class="k-srow"><span>${esc(b.service)}</span><b data-s="service">${esc(b.toChoose)}</b></div>
    <div class="k-summary__total"><span>${esc(b.duration)}</span><b class="k-num" data-s="duration">—</b></div>
    <p>${esc(b.payNote)}</p>
+   ${lang === 'fr' ? `<p class="k-summary__chez"><strong>${esc(CHEZVOUS.reserver.titre)}</strong> ${esc(CHEZVOUS.reserver.texte)} <a class="k-link" href="${CHEZ}">${esc(CHEZVOUS.reserver.lien)}</a></p>` : ''}
   </aside>
  </div>
 </section>
 <script type="application/json" id="k-i18n">${JSON.stringify(i18n).replace(/</g, '\\u003c')}</script>`;
   return page(lang, { page: 'book', title: t.meta.bookTitle, desc: t.meta.bookDesc, path: R.book, alt: altFor('book') }, body, ['refonte.js', 'booking.js']);
+}
+
+// ── Chez vous : le bilan gratuit à faire seul, en français seulement ──────────────────────────────
+export function chezVous() {
+  const lang = 'fr', R = ROUTES.fr, c = CHEZVOUS, e = c.essai, go = consultation('site-chez-vous');
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebApplication', name: 'Bilan KŌMØ, chez vous', alternateName: 'KOMO', url: `${ORIGIN}${CHEZ}`, applicationCategory: 'HealthApplication', operatingSystem: 'iOS, iPadOS, Android, Web', browserRequirements: 'Caméra, micro et capteur de mouvement', inLanguage: 'fr', isAccessibleForFree: true, description: c.desc, provider: { '@type': 'Organization', name: 'KŌMØ', url: `${ORIGIN}/`, email: EMAIL } },
+    { '@type': 'FAQPage', mainEntity: c.faq.items.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) }
+  ] };
+  const image = (f, alt, w, h) => `<img src="${A(`img/${f}.webp`)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+  const body = `
+${tete('aube', 0.74, 0.14, `<h1 class="k-h1" id="k-chez-h1">${esc(c.tete.h1)}</h1><p class="k-tete__sous">${esc(c.tete.lead)}</p><div class="k-hero__cta"><a class="k-btn k-btn--light" href="${go}">${esc(c.tete.cta)}</a><a class="k-link" href="#essai">${esc(c.tete.essai)}</a></div>`, 'k-chez-h1')}
+
+<div class="k-feuille">
+<section class="k-section k-essai" id="essai" aria-labelledby="k-essai-t">
+ <div class="k-wrap k-essai__g">
+  <div class="k-essai__t"><h2 class="k-h2" id="k-essai-t">${esc(e.titre)}</h2><p class="k-lead">${esc(e.lead)}</p></div>
+  <button class="k-reflexe" type="button" data-reflexe data-etat="pret">
+   <span class="k-sr">${esc(e.aria)}. </span>
+   <span class="k-reflexe__ciel" aria-hidden="true"><i></i></span><span class="k-reflexe__eau" aria-hidden="true"></span>
+   <span class="k-reflexe__val"><b class="k-num" data-val></b><small data-unite></small></span>
+   <span class="k-reflexe__dit" data-dit aria-live="polite">${esc(e.pret)}</span>
+   <span class="k-reflexe__points" data-points aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  <div class="k-essai__suite" data-reflexe-suite hidden><p class="k-body">${esc(e.suite)}</p><div class="k-hero__cta"><a class="k-btn" href="${consultation('site-reflexes')}">${esc(e.cta)}</a><button class="k-lien" type="button" data-reprendre>${esc(e.reprendre)}</button></div></div>
+ </div>
+ ${json('k-reflexe', { pret: e.pret, attendre: e.attendre, maintenant: e.maintenant, tot: e.tot, encore: e.encore, fini: e.fini })}
+</section>
+
+<section class="k-section k-sable" id="domaines" aria-labelledby="k-dom-t">
+ <div class="k-wrap">
+  <div class="k-head"><h2 class="k-h2" id="k-dom-t">${esc(c.domaines.titre)}</h2><p class="k-lead">${esc(c.domaines.lead)}</p></div>
+  <ul class="k-huit">${c.domaines.liste.map(([f, n, x, alt]) => `<li data-reveal>${image(`chez/${f}`, alt, 720, 860)}<h3 class="k-h3">${esc(n)}</h3><p>${esc(x)}</p></li>`).join('')}</ul>
+ </div>
+</section>
+
+<section class="k-section" id="deroule" aria-labelledby="k-pas-t">
+ <div class="k-wrap">
+  <div class="k-head"><h2 class="k-h2" id="k-pas-t">${esc(c.pas.titre)}</h2></div>
+  <ol class="k-uses k-uses--tel">${c.pas.liste.map(([a, b, f, alt]) => `<li class="k-use"><div class="k-use__t"><h3 class="k-h3">${esc(a)}</h3><p class="k-body">${esc(b)}</p></div>${image(f, alt, 780, 1688)}</li>`).join('')}</ol>
+  <p class="k-small">${esc(c.pas.note)}</p>
+  <div class="k-duo"><div><h3 class="k-h3">${esc(c.avant.prevoir[0])}</h3><ul class="k-points">${c.avant.prevoir[1].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3 class="k-h3">${esc(c.avant.seul[0])}</h3><p class="k-body">${esc(c.avant.seul[1])}</p></div></div>
+ </div>
+</section>
+
+<section class="k-section k-lagon" aria-labelledby="k-centre-t">
+ <div class="k-wrap k-centre"><h2 class="k-h2" id="k-centre-t">${esc(c.centre.titre)}</h2><p class="k-lead">${esc(c.centre.texte)}</p><div class="k-hero__cta"><a class="k-btn k-btn--clair" href="${R.book}">${esc(c.centre.cta)}</a><a class="k-link" href="${R.home}#bilan">${esc(c.centre.lien)}</a></div></div>
+</section>
+
+<section class="k-section" id="questions" aria-labelledby="k-chez-faq">
+ <div class="k-wrap k-qr"><h2 class="k-h2" id="k-chez-faq">${esc(c.faq.titre)}</h2><div class="k-faq">${c.faq.items.map(([q, x]) => `<details><summary>${esc(q)}<i aria-hidden="true"></i></summary><div class="k-faq__a"><p>${esc(x)}</p></div></details>`).join('')}</div></div>
+</section>
+
+<section class="k-section k-one-end" aria-labelledby="k-chez-fin">
+ <div class="k-wrap"><h2 class="k-h2" id="k-chez-fin">${esc(c.fin.titre)}</h2><p class="k-lead">${esc(c.fin.lead)}</p><div class="k-hero__cta"><a class="k-btn k-btn--light" href="${go}">${esc(c.tete.cta)}</a></div></div>
+</section>
+</div>`;
+  return page(lang, { page: 'chez', title: c.titre, desc: c.desc, path: CHEZ, alt: { fr: CHEZ, en: ROUTES.en.home, es: ROUTES.es.home }, seule: true, image: 'og-chez.jpg', ld, preload: PRE('aube') }, body, ['refonte.js', 'corps.js', 'accueil.js', 'chezvous.js']);
 }
 
 // ── Pages de texte : légales et professionnelles, contenu inchangé (voir texte.mjs) ───────────────
@@ -521,6 +584,7 @@ export function allPages() {
     out[`${R.one.slice(1)}index.html`] = one(lang);
     out[`${R.performance.slice(1)}index.html`] = performance(lang);
   }
+  out[`${CHEZ.slice(1)}index.html`] = chezVous();
   out['index.html'] = home('fr', '/');
   return out;
 }

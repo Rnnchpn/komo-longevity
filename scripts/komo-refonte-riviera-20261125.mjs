@@ -17,14 +17,14 @@ const { ROUTES, LANGS, ORIGIN } = await import(pathToFileURL(join(src, 'content.
 // 1. Ressources
 const assets = join(site, 'assets', 'refonte');
 await mkdir(join(assets, 'fonts'), { recursive: true });
-for (const f of ['refonte.css', 'refonte.js', 'corps.js', 'accueil.js', 'booking.js', 'one.js', 'performance.js', 'contact.css', 'og-komo.jpg', 'founder.webp']) await copyFile(join(src, f), join(assets, f));
+for (const f of ['refonte.css', 'refonte.js', 'corps.js', 'accueil.js', 'booking.js', 'one.js', 'performance.js', 'chezvous.js', 'contact.css', 'og-komo.jpg', 'og-chez.jpg', 'founder.webp']) await copyFile(join(src, f), join(assets, f));
 for (const f of await readdir(join(src, 'fonts'))) await copyFile(join(src, 'fonts', f), join(assets, 'fonts', f));
 await mkdir(join(assets, 'personnages'), { recursive: true });
 for (const f of await readdir(join(src, 'personnages'))) await copyFile(join(src, 'personnages', f), join(assets, 'personnages', f));
 await mkdir(join(assets, 'img'), { recursive: true });
-for (const d of ['one', 'mer']) await mkdir(join(assets, 'img', d), { recursive: true });
+for (const d of ['one', 'mer', 'chez']) await mkdir(join(assets, 'img', d), { recursive: true });
 for (const e of await readdir(join(src, 'img'), { withFileTypes: true })) if (e.isFile()) await copyFile(join(src, 'img', e.name), join(assets, 'img', e.name));
-for (const d of ['one', 'mer']) for (const f of await readdir(join(src, 'img', d))) await copyFile(join(src, 'img', d, f), join(assets, 'img', d, f));
+for (const d of ['one', 'mer', 'chez']) for (const f of await readdir(join(src, 'img', d))) await copyFile(join(src, 'img', d, f), join(assets, 'img', d, f));
 
 // 2. Pages
 const pages = allPages();
@@ -81,6 +81,8 @@ if (existsSync(sitemapPath)) {
     const loc = `${ORIGIN}${ROUTES[l][k]}`;
     if (!xml.includes(`<loc>${loc}</loc>`)) add.push(`<url><loc>${loc}</loc><lastmod>${today}</lastmod></url>`);
   }
+  const { CHEZ } = await import(pathToFileURL(join(src, 'chezvous.mjs')).href);
+  if (!xml.includes(`<loc>${ORIGIN}${CHEZ}</loc>`)) add.push(`<url><loc>${ORIGIN}${CHEZ}</loc><lastmod>${today}</lastmod></url>`);
   // Pages désormais redirigées vers l'accueil ou la réservation (voir vercel.json).
   const before = xml;
   for (const gone of ['/fr/motion/', '/motion/', '/es/motion/', '/fr/reserver-motion-cannes/', '/motion-cannes/', '/partners/motion/', '/fr/partners/motion/', '/es/partners/motion/'])
