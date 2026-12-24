@@ -5,7 +5,7 @@ import { ACCUEIL, DOMAINES, ETUDES } from './accueil.mjs';
 import { LIENS, SOURCES, DISCIPLINES } from './performance.mjs';
 import { CHEZ, CHEZVOUS, consultation } from './chezvous.mjs';
 
-export const ASSET_VERSION = '20261224chez';
+export const ASSET_VERSION = '20261224suite';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();

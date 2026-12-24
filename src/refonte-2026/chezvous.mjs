@@ -35,7 +35,7 @@ export const CHEZVOUS = {
     liste: [
       ['Vous ouvrez le lien', 'Rien à installer. Sur un ordinateur, un code à photographier vous amène au bilan sur votre téléphone.', 'chez/entree', 'L’entrée du bilan KŌMØ sur téléphone'],
       ['On vous montre le geste', 'Avant chaque test, une personne fait le mouvement devant vous. Vous pouvez vous arrêter et reprendre plus tard.', 'chez/geste', 'Le guide du test d’équilibre sur téléphone'],
-      ['Votre rapport est prêt', 'Un document à garder, à montrer à votre médecin si vous le souhaitez, et à comparer dans trois mois.', 'chez/rapport', 'Le rapport du bilan sur téléphone']
+      ['Votre rapport est prêt', 'Un document à garder, à montrer à votre médecin si vous le souhaitez, et à rouvrir le mois prochain : vos chiffres reviennent, à côté des nouveaux.', 'chez/rapport', 'Le rapport du bilan sur téléphone']
     ],
     note: 'Écrans réels, personne et valeurs fictives.'
   },
@@ -55,10 +55,13 @@ export const CHEZVOUS = {
       ['Qui voit mes résultats ?', 'Vous seul. Vos réponses et vos mesures restent sur votre téléphone : nous ne les recevons pas. Vous pouvez les effacer quand vous voulez, ou envoyer votre rapport à la personne de votre choix.'],
       ['Est-ce une consultation médicale ?', 'Non. Ces mesures ne posent aucun diagnostic et ne remplacent pas votre médecin. Elles vous donnent un point de départ, pour vous comparer à vous-même.'],
       ['Est-ce que je recevrai une note ou un âge ?', 'Non. Chaque domaine donne sa propre réponse. Nous ne calculons ni score global, ni âge biologique.'],
-      ['Faut-il tout faire d’un coup ?', 'Non. Fermez quand vous voulez : le bilan reprend où vous en étiez, sur le même téléphone.'],
+      ['Faut-il tout faire d’un coup ?', 'Non. Fermez quand vous voulez : le bilan reprend où vous en étiez, sur le même téléphone, dans la semaine.'],
+      ['Comment me comparer la fois suivante ?', 'Gardez le rapport PDF. Le mois suivant, touchez « Reprendre avec mon rapport » et choisissez ce fichier : vos chiffres d’avant reviennent, et se posent à côté des nouveaux.'],
+      ['Et si le réseau coupe ?', 'Une fois le bilan commencé, il continue sans réseau, jusqu’au rapport.'],
+      ['Mes mesures servent-elles si je viens au centre ?', 'Oui. Venez avec votre rapport : avec votre accord, vos chiffres entrent dans votre dossier, dans une série à part.'],
       ['Pourquoi demander la caméra ou le micro ?', 'Le pouls se lit avec la caméra, le souffle avec le micro, l’équilibre avec le capteur de mouvement. Votre téléphone vous demande votre accord à chaque fois, et rien n’est envoyé.']
     ]
   },
-  fin: { titre: 'Vingt-cinq minutes, et vous savez d’où vous partez.', lead: 'Gardez votre rapport. Dans trois mois, vous verrez ce qui a bougé.' },
+  fin: { titre: 'Vingt-cinq minutes, et vous savez d’où vous partez.', lead: 'Gardez votre rapport. Le mois prochain, vous verrez ce qui a bougé.' },
   reserver: { titre: 'Pas encore décidé ?', texte: 'Faites d’abord un bilan chez vous, gratuitement, avec votre téléphone.', lien: 'Commencer chez vous' }
 };

@@ -87,6 +87,10 @@ if (existsSync(sitemapPath)) {
   const before = xml;
   for (const gone of ['/fr/motion/', '/motion/', '/es/motion/', '/fr/reserver-motion-cannes/', '/motion-cannes/', '/partners/motion/', '/fr/partners/motion/', '/es/partners/motion/'])
     xml = xml.replace(new RegExp(`\\s*<url>(?:(?!</url>)[\\s\\S])*?<loc>${ORIGIN.replace(/\./g, '\\.')}${gone}</loc>[\\s\\S]*?</url>`, 'g'), '');
+  // Une adresse qui renvoie ailleurs n'a rien à faire dans le plan : Google la signale comme une erreur.
+  const renvois = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8')).redirects.filter((r) => !r.has && !r.missing && r.source !== '/:path*')
+    .map((r) => new RegExp(`^${r.source.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/:\w+\*/g, '.*').replace(/:\w+/g, '[^/]+').replace(/\/$/, '')}/?$`));
+  xml = xml.replace(/\s*<url>(?:(?!<\/url>)[\s\S])*?<loc>([^<]*)<\/loc>[\s\S]*?<\/url>/g, (tout, loc) => (renvois.some((r) => r.test(loc.replace(ORIGIN, '') || '/')) ? '' : tout));
   if (add.length) xml = xml.replace('</urlset>', add.join('\n') + '\n</urlset>');
   if (add.length || xml !== before) await writeFile(sitemapPath, xml, 'utf8');
 }
