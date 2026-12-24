@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES, N_MEASURES, ONE_URL } from './content.mjs';
 import { ACCUEIL, DOMAINES, ETUDES } from './accueil.mjs';
 import { LIENS, SOURCES, DISCIPLINES } from './performance.mjs';
-import { CHEZ, CHEZVOUS, consultation } from './chezvous.mjs';
+import { CHEZ, CHEZVOUS, HOME, assessment, consultation } from './chezvous.mjs';
+/** Le bilan chez soi : une page en français, un lien direct en anglais, rien en espagnol. */
+const chezSoi = (lang, o) => (lang === 'fr' ? { ...CHEZVOUS, pied: 'Bilan chez soi', href: CHEZ } : lang === 'en' ? { ...HOME, href: assessment(o) } : null);
 
 export const ASSET_VERSION = '20261224suite';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
@@ -118,7 +120,7 @@ function footer(lang) {
  <div class="k-wrap">
   <div class="k-footer__top">
    <div class="k-footer__brand">${LOGO(R.home)}<p>${esc(a.hero.title)}</p></div>
-   ${col(a.footer.visit, [[`${R.home}#pourquoi`, a.footer.why], [`${R.home}#bilan`, a.footer.measures], [`${R.home}#deroule`, a.footer.how], [R.monaco, t.venues.monaco.city], [R.cannes, t.venues.cannes.city], [R.book, f.book], ...(lang === 'fr' ? [[CHEZ, 'Bilan chez soi']] : [])])}
+   ${col(a.footer.visit, [[`${R.home}#pourquoi`, a.footer.why], [`${R.home}#bilan`, a.footer.measures], [`${R.home}#deroule`, a.footer.how], [R.monaco, t.venues.monaco.city], [R.cannes, t.venues.cannes.city], [R.book, f.book], ...(chezSoi(lang) ? [[chezSoi(lang, 'site-footer').href, chezSoi(lang).pied]] : [])])}
    ${col('KŌMØ', [[R.performance, `KŌMØ ${t.perf.nav}`], [R.one, t.one.nav], [DENTAL_URL[lang], 'KŌMØ Dental'], [PULSE_URL, f.pulse], [`/${lang}/partners/`, f.pros], [`/${lang}/contact/`, f.contact], [`mailto:${EMAIL}`, EMAIL]])}
    ${col(f.colInfo, [[`/${lang}/legal/`, f.legal], [`/${lang}/privacy/`, f.privacy], [`/${lang}/cookies/`, f.cookies], [`/${lang}/terms/`, f.terms], [`/${lang}/medical-information/`, f.medical], [`/${lang}/cgv/`, f.cgv]])}
   </div>
@@ -211,7 +213,7 @@ export function home(lang, path) {
  </div>
 </section>
 
-${lang === 'fr' ? `<section class="k-section--tight k-chez-bande" aria-labelledby="k-chez-t"><div class="k-wrap"><a class="k-chez" href="${CHEZ}" data-reveal><picture><source media="(max-width:900px)" srcset="${A('img/chez/mental.webp')}"><img src="${A('img/chez/large.webp')}" alt="" width="1800" height="900" loading="lazy" decoding="async"></picture><span class="k-chez__t"><strong id="k-chez-t">${esc(CHEZVOUS.carte.titre)}</strong><span>${esc(CHEZVOUS.carte.texte)}</span><em>${esc(CHEZVOUS.carte.lien)}</em></span></a></div></section>
+${chezSoi(lang) ? `<section class="k-section--tight k-chez-bande" aria-labelledby="k-chez-t"><div class="k-wrap"><a class="k-chez" href="${chezSoi(lang, 'site-home').href}" data-reveal><picture><source media="(max-width:900px)" srcset="${A('img/chez/mental.webp')}"><img src="${A('img/chez/large.webp')}" alt="" width="1800" height="900" loading="lazy" decoding="async"></picture><span class="k-chez__t"><strong id="k-chez-t">${esc(chezSoi(lang).carte.titre)}</strong><span>${esc(chezSoi(lang).carte.texte)}</span><em>${esc(chezSoi(lang).carte.lien)}</em></span></a></div></section>
 
 ` : ''}<section class="k-section k-sable" id="one" aria-labelledby="k-res">
  <div class="k-wrap">
@@ -502,7 +504,7 @@ export function booking(lang) {
    <div class="k-srow"><span>${esc(b.service)}</span><b data-s="service">${esc(b.toChoose)}</b></div>
    <div class="k-summary__total"><span>${esc(b.duration)}</span><b class="k-num" data-s="duration">—</b></div>
    <p>${esc(b.payNote)}</p>
-   ${lang === 'fr' ? `<p class="k-summary__chez"><strong>${esc(CHEZVOUS.reserver.titre)}</strong> ${esc(CHEZVOUS.reserver.texte)} <a class="k-link" href="${CHEZ}">${esc(CHEZVOUS.reserver.lien)}</a></p>` : ''}
+   ${chezSoi(lang) ? `<p class="k-summary__chez"><strong>${esc(chezSoi(lang).reserver.titre)}</strong> ${esc(chezSoi(lang).reserver.texte)} <a class="k-link" href="${chezSoi(lang, 'site-book').href}">${esc(chezSoi(lang).reserver.lien)}</a></p>` : ''}
   </aside>
  </div>
 </section>

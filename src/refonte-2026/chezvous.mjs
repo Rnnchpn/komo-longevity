@@ -1,10 +1,18 @@
-// Le bilan à faire chez soi (24/12/2026) : la porte d'entrée des particuliers. En français seulement, comme la consultation elle-même.
+// Le bilan à faire chez soi (24/12/2026) : la porte d'entrée des particuliers. La page est en français ; en anglais, la carte et le pied de page mènent droit au bilan anglais (`/assessment`).
 // Les nombres viennent de komo-one (src/config/roue.ts, src/parcours/taille.ts) : les corriger ici si la liste change là-bas.
 import { ONE_URL } from './one.mjs';
 
 export const CHEZ = '/fr/chez-vous/';
 /** `o` : d'où vient la personne. L'application le garde jusqu'à une demande de rendez-vous. */
 export const consultation = (o) => `${ONE_URL}consultation?o=${o}`;
+
+/** L'anglais : pas de page à part, un lien direct vers le bilan en anglais. */
+export const assessment = (o) => `${ONE_URL}assessment?o=${o}`;
+export const HOME = {
+  carte: { titre: 'Start at home.', texte: 'Nine areas, from your reflexes to your balance. All you need is a phone, and it is free.', lien: 'Take the assessment at home' },
+  pied: 'Assessment at home',
+  reserver: { titre: 'Not decided yet?', texte: 'Take a first assessment at home, free, with your phone.', lien: 'Start at home' }
+};
 
 export const CHEZVOUS = {
   nav: 'Chez vous',
