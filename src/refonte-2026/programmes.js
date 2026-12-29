@@ -120,7 +120,7 @@
       var reste = Math.round((c - auj) / JOUR), fin = plus(c, -Math.min(6, Math.max(2, reste - 3))), debut = plus(c, -Math.min(56, reste - 3)), milieu = new Date((debut.getTime() + fin.getTime()) / 2), peu = reste < 26, l = [debut, milieu, fin, c], T0 = debut.getTime(), T = c.getTime() - T0;
       if (reste < 12) l[0] = null; if (peu) l[1] = null; court.hidden = !peu;
       li.forEach(function (x, i) { x.hidden = !l[i]; if (!l[i]) return; x.style.setProperty('--x', borne((l[i].getTime() - T0) / T, 0, 1)); var q = x.querySelector('time'); q.textContent = dire(l[i]); q.dateTime = iso(l[i]); });
-      var pas = l.slice(0, 3).filter(Boolean); resume = J.resume.replace('{d}', dire(c, true)).replace('{p}', pas.map(function (x) { return dire(x); }).join(', ')); details = { prestation: 'Combat', date1: iso(pas[0]) }; if (pas[1]) details.date2 = iso(pas[1]);
+      var pas = l.slice(0, 3).filter(Boolean); resume = J.resume.replace('{d}', dire(c, true)).replace('{p}', pas.map(function (x) { return dire(x); }).join(', ').replace(/\.$/, '')); details = { prestation: 'Combat', date1: iso(pas[0]) }; if (pas[1]) details.date2 = iso(pas[1]);
     }
     e.addEventListener('input', faire); bt.addEventListener('click', function () { demander('fight', resume, details); }); faire();
   });
