@@ -19,7 +19,7 @@ const fail = [], app = await readFile(join(out, 'app.mjs'), 'utf8'), vercel = JS
 if (!/name="robots" content="noindex/.test(html)) fail.push('la console doit rester hors des moteurs de recherche');
 for (const m of (html + app).matchAll(/(?:href|src)="(\/(?:assets|console)\/[^"?$]+)/g)) if (!m[1].endsWith('/') && !existsSync(join(site, m[1]))) fail.push(`fichier introuvable ${m[1]}`);
 if (/localStorage|service_role|sb_secret/.test(app)) fail.push('rien de durable ni de secret dans la console');
-for (const s of ['/console', '/console/:path*']) { const h = vercel.headers.find((x) => x.source === s); if (!h || !h.headers.some((y) => y.key === 'Cache-Control' && y.value.includes('no-store')) || !h.headers.some((y) => y.key === 'X-Robots-Tag')) fail.push(`vercel.json : en-têtes de ${s} manquants`); }
+for (const s of ['/console', '/console/', '/console/:path*']) { const h = vercel.headers.find((x) => x.source === s); if (!h || !h.headers.some((y) => y.key === 'Cache-Control' && y.value.includes('no-store')) || !h.headers.some((y) => y.key === 'X-Robots-Tag')) fail.push(`vercel.json : en-têtes de ${s} manquants`); }
 for (const f of ['sitemap.xml']) if (existsSync(join(site, f)) && (await readFile(join(site, f), 'utf8')).includes('/console')) fail.push(`${f} cite la console`);
 if (fail.length) { console.error('[console] ÉCHEC\n  ' + [...new Set(fail)].join('\n  ')); process.exit(1); }
 console.log('[console] PASS · /console/ prête (non référencée), règles testées, exemple aux chiffres inventés');
