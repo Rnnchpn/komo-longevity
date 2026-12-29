@@ -17,7 +17,7 @@ const { ROUTES, LANGS, ORIGIN } = await import(pathToFileURL(join(src, 'content.
 // 1. Ressources
 const assets = join(site, 'assets', 'refonte');
 await mkdir(join(assets, 'fonts'), { recursive: true });
-for (const f of ['refonte.css', 'refonte.js', 'corps.js', 'accueil.js', 'booking.js', 'one.js', 'performance.js', 'chezvous.js', 'contact.css', 'og-komo.jpg', 'og-chez.jpg', 'founder.webp']) await copyFile(join(src, f), join(assets, f));
+for (const f of ['refonte.css', 'refonte.js', 'corps.js', 'accueil.js', 'booking.js', 'one.js', 'performance.js', 'banc.js', 'programmes.js', 'chezvous.js', 'contact.css', 'og-komo.jpg', 'og-chez.jpg', 'founder.webp']) await copyFile(join(src, f), join(assets, f));
 for (const f of await readdir(join(src, 'fonts'))) await copyFile(join(src, 'fonts', f), join(assets, 'fonts', f));
 await mkdir(join(assets, 'personnages'), { recursive: true });
 for (const f of await readdir(join(src, 'personnages'))) await copyFile(join(src, 'personnages', f), join(assets, 'personnages', f));
@@ -58,13 +58,14 @@ Object.assign(pages, reprises);
 // 2 ter. Contact professionnel : formulaire inchangé, couleurs et police de KŌMØ ØNE, menu vers les sections qui existent.
 const { T } = await import(pathToFileURL(join(src, 'content.mjs')).href);
 const { ACCUEIL } = await import(pathToFileURL(join(src, 'accueil.mjs')).href);
+const { PROG } = await import(pathToFileURL(join(src, 'programmes.mjs')).href);
 for (const pre of ['', 'fr/', 'es/']) {
   const file = join(site, `${pre}contact/index.html`);
   if (!existsSync(file)) continue;
   let html = await readFile(file, 'utf8');
   if (html.includes('refonte/contact.css')) continue;
   const l = (html.match(/<html lang="(\w\w)/) || [])[1] || 'en', t = T[l], R = ROUTES[l], pro = l === 'en' ? '/partners/' : `/${l}/partners/`;
-  const liens = `${['pourquoi', 'bilan', 'deroule', 'adresses'].map((id) => `<a href="${R.home}#${id}">${ACCUEIL[l].nav[id]}</a>`).join('')}<a href="${R.performance}">Performance</a><a href="${pro}" aria-current="page">${t.footer.pros}</a>`;
+  const liens = `${['longevite', 'golf', 'combat', 'mesures'].map((k) => `<a href="${R[k]}">${PROG[l].nav[k]}</a>`).join('')}<a href="${R.home}#adresses">${ACCUEIL[l].nav.adresses}</a><a href="${pro}" aria-current="page">${t.footer.pros}</a>`;
   html = html.replace(/(<nav class="pro-home-nav"[^>]*>)[\s\S]*?<\/nav>/, `$1${liens}</nav>`).replace(/(<details class="pro-home-menu"><summary>[^<]*<\/summary><nav>)[\s\S]*?<\/nav>/, `$1${liens}</nav>`)
     .replace('</head>', '<link rel="stylesheet" href="/assets/refonte/contact.css?v=20261223mer">\n</head>');
   if (!html.includes(liens)) ecarts.push(`${pre}contact : menu introuvable`);
@@ -77,7 +78,7 @@ if (existsSync(sitemapPath)) {
   let xml = await readFile(sitemapPath, 'utf8');
   const today = new Date().toISOString().slice(0, 10);
   const add = [];
-  for (const l of LANGS) for (const k of ['book', 'monaco', 'cannes', 'one', 'performance']) {
+  for (const l of LANGS) for (const k of ['book', 'monaco', 'cannes', 'one', 'performance', 'longevite', 'golf', 'combat', 'mesures']) {
     const loc = `${ORIGIN}${ROUTES[l][k]}`;
     if (!xml.includes(`<loc>${loc}</loc>`)) add.push(`<url><loc>${loc}</loc><lastmod>${today}</lastmod></url>`);
   }
@@ -120,10 +121,10 @@ for (const [rel, html] of Object.entries(pages)) {
 }
 for (const l of LANGS) {
   const homeHtml = pages[`${l}/index.html`];
-  for (const must of ['data-mer', 'data-cinq', 'data-lire', 'id="pourquoi"', 'id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="prestations"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', 'id="one"', ROUTES[l].one, ROUTES[l].performance, ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes])
+  for (const must of ['data-mer', 'data-cinq', 'data-lire', 'id="pourquoi"', 'id="bilan"', 'id="science"', 'id="deroule"', 'id="adresses"', 'id="prestations"', 'id="questions"', 'Clinique HIRO', 'Maison Epigenetic', 'id="one"', ROUTES[l].one, ROUTES[l].performance, ROUTES[l].book, ROUTES[l].monaco, ROUTES[l].cannes, ROUTES[l].longevite, ROUTES[l].golf, ROUTES[l].combat, ROUTES[l].mesures])
     if (!homeHtml.includes(must)) fail.push(`${l}/index.html : manque ${must}`);
 }
-for (const f of ['refonte.css', 'refonte.js', 'corps.js', 'personnages/helene.txt', 'personnages/philippe.txt', 'personnages/rayan.txt', 'accueil.js', 'booking.js', 'og-komo.jpg', 'img/mer/aube.webp', 'img/mer/jour-m.webp', 'img/mer/couchant.webp', 'founder.webp', 'one.js', 'performance.js', 'fonts/albert-sans-latin-wght-normal.woff2', 'img/one/mer-aube.webp', 'img/one/ipad-seance.webp', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/cormorant-garamond-latin-500-normal.woff2', 'img/hero-walk-1280.webp', 'img/hero-walk-1280.avif', 'img/hero-walk-portrait.avif'])
+for (const f of ['refonte.css', 'refonte.js', 'corps.js', 'personnages/helene.txt', 'personnages/philippe.txt', 'personnages/rayan.txt', 'accueil.js', 'booking.js', 'og-komo.jpg', 'img/mer/aube.webp', 'img/mer/jour-m.webp', 'img/mer/couchant.webp', 'founder.webp', 'one.js', 'performance.js', 'banc.js', 'programmes.js', 'fonts/albert-sans-latin-wght-normal.woff2', 'img/one/mer-aube.webp', 'img/one/ipad-seance.webp', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/cormorant-garamond-latin-500-normal.woff2', 'img/hero-walk-1280.webp', 'img/hero-walk-1280.avif', 'img/hero-walk-portrait.avif'])
   if (!existsSync(join(assets, f)) || (await stat(join(assets, f))).size < 1000) fail.push(`ressource manquante ${f}`);
 
 if (fail.length) {

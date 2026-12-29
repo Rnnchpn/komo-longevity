@@ -119,8 +119,8 @@
 
   /* ── Golf et combat : le geste devant le soleil ─────────────────────────────────────────── */
   Array.prototype.forEach.call(d.querySelectorAll('[data-geste]'), function (cv) {
-    var nom = cv.getAttribute('data-geste'), o = K.camera(nom), debut = performance.now() / 1000 - o.duree * .3;
-    toile(cv, [K.quiFait(nom)], function (x, w, h, n) { var t = calme.matches ? o.instant : n - debut, sol = h * .82, ech = Math.min(sol * .95 / o.haut, w / o.large); K.jouer(x, nom, t, { cx: w / 2 + o.dx * ech, sol: sol + 5, ech: ech }, { reflet: .36, temps: calme.matches ? 0 : n, soleil: [.1, .3, -.8] }); });
+    var nom = cv.getAttribute('data-geste'), o = K.camera(nom), pied = parseFloat(cv.getAttribute('data-sol')) || .82, reflet = cv.hasAttribute('data-nu') ? .3 : .36, ample = parseFloat(cv.getAttribute('data-ample')) || 1, debut = performance.now() / 1000 - o.duree * .3;
+    toile(cv, [K.quiFait(nom)], function (x, w, h, n) { var t = calme.matches ? o.instant : n - debut, sol = h * pied, ech = Math.min(sol * .95 / Math.max(o.haut, 1.04), w * ample / o.large); K.jouer(x, nom, t, { cx: w / 2 + o.dx * ech, sol: sol + 5, ech: ech }, { reflet: reflet, temps: calme.matches ? 0 : n, soleil: [.1, .3, -.8] }); });
   });
 
   /* ── Combat : choisir sa discipline ─────────────────────────────────────────────────────── */
@@ -153,11 +153,11 @@
       var fini = function (ok) { btn.disabled = false; btn.textContent = libelle; form.removeAttribute('aria-busy'); montrer(ok); };
       var arret = window.AbortController ? new AbortController() : null, delai = setTimeout(function () { if (arret) arret.abort(); }, 12000), q = new URLSearchParams(location.search);
       fetch('/api/professional-contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: arret ? arret.signal : undefined, body: JSON.stringify({
-        firstName: val('first'), lastName: val('last'), email: val('email'), kind: type(), organisation: val('org'), organisationType: 'sport', interests: ['sport'], message: val('message'), locale: J.lang, consent: true, companyUrl: form.elements.companyUrl.value,
+        firstName: val('first'), lastName: val('last'), email: val('email'), kind: type(), organisation: val('org'), organisationType: 'sport', interests: ['sport'], message: val('message'), details: Object.assign({ prestation: form.getAttribute('data-programme') || '' }, form.komoDetails || {}), locale: J.lang, consent: true, companyUrl: form.elements.companyUrl.value,
         source: location.origin + location.pathname, utmSource: q.get('utm_source'), utmMedium: q.get('utm_medium'), utmCampaign: q.get('utm_campaign') }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return r.ok && b.ok === true; }); }).catch(function () { return false; }).then(function (ok) { clearTimeout(delai); fini(ok); });
     });
     suite.querySelector('button').addEventListener('click', function () { suite.hidden = true; form.hidden = false; btn.focus(); });
   }
-  window.KOMO_SAUT = { etat: etat, duree: DUREE, decolle: DECOLLE, touche: TOUCHE };
+  window.KOMO_SAUT = { etat: etat, duree: DUREE, decolle: DECOLLE, touche: TOUCHE, corps: saut, vue: VUE };
 })();

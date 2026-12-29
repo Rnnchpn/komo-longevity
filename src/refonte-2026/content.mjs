@@ -20,9 +20,9 @@ export const MAPS_CANNES = 'https://www.google.com/maps/search/?api=1&query=Mais
 
 export const LANGS = ['fr', 'en', 'es'];
 export const ROUTES = {
-  fr: { home: '/fr/', book: '/fr/reserver/', monaco: '/fr/monaco/', cannes: '/fr/cannes/', one: '/fr/one/', performance: '/fr/performance/' },
-  en: { home: '/en/', book: '/en/book/', monaco: '/en/monaco/', cannes: '/en/cannes/', one: '/en/one/', performance: '/en/performance/' },
-  es: { home: '/es/', book: '/es/reservar/', monaco: '/es/monaco/', cannes: '/es/cannes/', one: '/es/one/', performance: '/es/performance/' }
+  fr: { home: '/fr/', book: '/fr/reserver/', monaco: '/fr/monaco/', cannes: '/fr/cannes/', one: '/fr/one/', performance: '/fr/performance/', longevite: '/fr/longevite/', golf: '/fr/golf/', combat: '/fr/combat/', mesures: '/fr/mesures/' },
+  en: { home: '/en/', book: '/en/book/', monaco: '/en/monaco/', cannes: '/en/cannes/', one: '/en/one/', performance: '/en/performance/', longevite: '/en/longevity/', golf: '/en/golf/', combat: '/en/combat/', mesures: '/en/measurements/' },
+  es: { home: '/es/', book: '/es/reservar/', monaco: '/es/monaco/', cannes: '/es/cannes/', one: '/es/one/', performance: '/es/performance/', longevite: '/es/longevidad/', golf: '/es/golf/', combat: '/es/combate/', mesures: '/es/mediciones/' }
 };
 export const LOCALE = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES' };
 

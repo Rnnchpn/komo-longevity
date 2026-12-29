@@ -497,6 +497,76 @@
   ],
   "redirects": [
     {
+      "source": "/performance",
+      "destination": "/fr/performance/",
+      "permanent": false
+    },
+    {
+      "source": "/performance/",
+      "destination": "/fr/performance/",
+      "permanent": false
+    },
+    {
+      "source": "/longevite",
+      "destination": "/fr/longevite/",
+      "permanent": false
+    },
+    {
+      "source": "/longevite/",
+      "destination": "/fr/longevite/",
+      "permanent": false
+    },
+    {
+      "source": "/golf",
+      "destination": "/fr/golf/",
+      "permanent": false
+    },
+    {
+      "source": "/golf/",
+      "destination": "/fr/golf/",
+      "permanent": false
+    },
+    {
+      "source": "/combat",
+      "destination": "/fr/combat/",
+      "permanent": false
+    },
+    {
+      "source": "/combat/",
+      "destination": "/fr/combat/",
+      "permanent": false
+    },
+    {
+      "source": "/mesures",
+      "destination": "/fr/mesures/",
+      "permanent": false
+    },
+    {
+      "source": "/mesures/",
+      "destination": "/fr/mesures/",
+      "permanent": false
+    },
+    {
+      "source": "/longevity",
+      "destination": "/en/longevity/",
+      "permanent": false
+    },
+    {
+      "source": "/longevity/",
+      "destination": "/en/longevity/",
+      "permanent": false
+    },
+    {
+      "source": "/measurements",
+      "destination": "/en/measurements/",
+      "permanent": false
+    },
+    {
+      "source": "/measurements/",
+      "destination": "/en/measurements/",
+      "permanent": false
+    },
+    {
       "source": "/pulse-v12",
       "destination": "https://pulse.komolongevity.com/",
       "permanent": false

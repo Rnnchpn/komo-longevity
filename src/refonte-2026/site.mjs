@@ -2,12 +2,13 @@
 import { readFileSync } from 'node:fs';
 import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES, N_MEASURES, ONE_URL } from './content.mjs';
 import { ACCUEIL, DOMAINES, ETUDES } from './accueil.mjs';
-import { LIENS, SOURCES, DISCIPLINES } from './performance.mjs';
+import { PROG } from './programmes.mjs';
+import { creer } from './pages-programmes.mjs';
 import { CHEZ, CHEZVOUS, HOME, assessment, consultation } from './chezvous.mjs';
 /** Le bilan chez soi : une page en français, un lien direct en anglais, rien en espagnol. */
 const chezSoi = (lang, o) => (lang === 'fr' ? { ...CHEZVOUS, pied: 'Bilan chez soi', href: CHEZ } : lang === 'en' ? { ...HOME, href: assessment(o) } : null);
 
-export const ASSET_VERSION = '20261224suite';
+export const ASSET_VERSION = '20261229trois';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -85,17 +86,19 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 // Le signe : un demi-soleil posé sur l'horizon, avec son reflet.
 const SIGN = '<svg class="k-sign" viewBox="8 34 84 38" aria-hidden="true"><path d="M46 56A16 16 0 0 1 78 56Z" fill="var(--soleil)"/><path d="M12 56H88" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M51 66H73" stroke="var(--soleil)" stroke-width="4" stroke-linecap="round"/></svg>';
 const LOGO = (href) => `<a class="k-logo" href="${href}">${SIGN}<span>KŌMØ</span></a>`;
-const NAV = ['pourquoi', 'bilan', 'deroule', 'adresses'];
+// Menu : les trois programmes, les mesures, puis les adresses. Le reste de l'accueil se trouve en pied de page.
+const PROGRAMMES = ['longevite', 'golf', 'combat', 'mesures'];
 function header(lang, page, alt) {
   const t = T[lang], a = ACCUEIL[lang], R = ROUTES[lang], h = page === 'home' ? '' : R.home;
   const langs = LANGS.map((l) => `<a href="${alt[l]}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('');
   const vers = (cle, href, nom, cls) => `<a${cls ? ` class="${cls}"` : page === cle ? ' class="is-here"' : ''} href="${href}"${page === cle ? ' aria-current="page"' : ''}>${esc(nom)}</a>`;
-  const perf = (cls) => `${vers('performance', R.performance, t.perf.nav, cls)}${lang === 'fr' ? vers('chez', CHEZ, CHEZVOUS.nav, cls) : ''}`;
+  const nom = (k) => (k === 'mesures' ? { fr: 'Mesures', en: 'Measurements', es: 'Mediciones' }[lang] : PROG[lang].nav[k]);
+  const menu = (cls) => `${PROGRAMMES.map((k) => vers(k, R[k], nom(k), cls)).join('')}<a${cls ? ` class="${cls}"` : ''} href="${h}#adresses" data-nav="adresses">${esc(a.nav.adresses)}</a>${lang === 'fr' ? vers('chez', CHEZ, CHEZVOUS.nav, cls) : ''}`;
   return `<a class="k-skip" href="#contenu">${esc(t.skip)}</a>
 <header class="k-header" data-header>
  <div class="k-header__in">
   ${LOGO(R.home)}
-  <nav class="k-nav" aria-label="${esc(t.menu)}">${NAV.map((id) => `<a href="${h}#${id}" data-nav="${id}">${esc(a.nav[id])}</a>`).join('')}${perf('')}</nav>
+  <nav class="k-nav" aria-label="${esc(t.menu)}">${menu('')}</nav>
   <div class="k-header__tools">
    <div class="k-lang" aria-label="Langue / Language / Idioma">${langs}</div>
    <a class="k-space" href="${PULSE_URL}">${esc(t.space)}</a>
@@ -105,7 +108,7 @@ function header(lang, page, alt) {
  </div>
 </header>
 <div class="k-sheet" id="k-sheet" data-sheet hidden>
- ${NAV.map((id) => `<a class="k-sheet__big" href="${h}#${id}">${esc(a.nav[id])}</a>`).join('')}${perf('k-sheet__big')}
+ ${menu('k-sheet__big')}
  <div class="k-sheet__foot">
   <a class="k-btn k-btn--light" href="${R.book}">${esc(a.hero.cta)}</a>
   <div class="k-sheet__row"><a class="k-link" href="${PULSE_URL}">${esc(t.space)}</a><div class="k-lang">${langs}</div></div>
@@ -121,7 +124,7 @@ function footer(lang) {
   <div class="k-footer__top">
    <div class="k-footer__brand">${LOGO(R.home)}<p>${esc(a.hero.title)}</p></div>
    ${col(a.footer.visit, [[`${R.home}#pourquoi`, a.footer.why], [`${R.home}#bilan`, a.footer.measures], [`${R.home}#deroule`, a.footer.how], [R.monaco, t.venues.monaco.city], [R.cannes, t.venues.cannes.city], [R.book, f.book], ...(chezSoi(lang) ? [[chezSoi(lang, 'site-footer').href, chezSoi(lang).pied]] : [])])}
-   ${col('KŌMØ', [[R.performance, `KŌMØ ${t.perf.nav}`], [R.one, t.one.nav], [DENTAL_URL[lang], 'KŌMØ Dental'], [PULSE_URL, f.pulse], [`/${lang}/partners/`, f.pros], [`/${lang}/contact/`, f.contact], [`mailto:${EMAIL}`, EMAIL]])}
+   ${col('KŌMØ', [[R.longevite, PROG[lang].nav.longevite], [R.golf, PROG[lang].nav.golf], [R.combat, PROG[lang].nav.combat], [R.mesures, PROG[lang].nav.mesures], [R.performance, `KŌMØ ${t.perf.nav}`], [R.one, t.one.nav], [DENTAL_URL[lang], 'KŌMØ Dental'], [PULSE_URL, f.pulse], [`/${lang}/partners/`, f.pros], [`/${lang}/contact/`, f.contact], [`mailto:${EMAIL}`, EMAIL]])}
    ${col(f.colInfo, [[`/${lang}/legal/`, f.legal], [`/${lang}/privacy/`, f.privacy], [`/${lang}/cookies/`, f.cookies], [`/${lang}/terms/`, f.terms], [`/${lang}/medical-information/`, f.medical], [`/${lang}/cgv/`, f.cgv]])}
   </div>
   <div class="k-footer__bottom"><p>${esc(f.company)} ${esc(f.disclaimer)}</p><p>© 2026 KŌMØ</p></div>
@@ -131,7 +134,7 @@ function footer(lang) {
 
 function page(lang, opts, body, scripts = ['refonte.js']) {
   return `${head(lang, opts)}
-<body class="k-page--${opts.page}">
+<body class="k-page--${opts.page}${opts.theme ? ` k-page--${opts.theme}` : ''}">
 ${header(lang, opts.page, opts.alt)}
 <main id="contenu">
 ${body}
@@ -202,7 +205,9 @@ export function home(lang, path) {
  </div>
 </section>
 
-<section class="k-section k-plage" id="bilan" data-section="bilan" aria-labelledby="k-bilan">
+<section class="k-section k-plage k-trois-portes" id="programmes" aria-labelledby="k-portes">${P.portes(lang, ['longevite', 'golf', 'combat'])}</section>
+
+<section class="k-section" id="bilan" data-section="bilan" aria-labelledby="k-bilan">
  <div class="k-wrap">
   <div class="k-head"><h2 class="k-h2" id="k-bilan">${esc(m.title)}</h2><p class="k-lead">${esc(m.lead)}</p></div>
   <div class="k-cinq" data-cinq data-actif="chaise">
@@ -229,7 +234,6 @@ ${chezSoi(lang) ? `<section class="k-section--tight k-chez-bande" aria-labelledb
   <div class="k-head"><h2 class="k-h2" id="k-how">${esc(h.title)}</h2></div>
   <ol class="k-temps" id="prestations" data-reveal>${h.steps.map(([x, z], i) => `<li style="--n:${i}"><i aria-hidden="true"></i><h3 class="k-h3">${esc(x)}</h3><p>${esc(z)}</p></li>`).join('')}</ol>
   <div class="k-temps__fin"><a class="k-btn k-btn--light" href="${R.book}">${esc(a.hero.cta)}</a><p>${esc(h.note)}</p></div>
-  <a class="k-perf" href="${R.performance}" data-reveal><img src="${A('img/mer/couchant-m.webp')}" alt="" width="1500" height="938" loading="lazy" decoding="async"><i class="k-perf__soleil" aria-hidden="true"></i><canvas data-geste="golf" aria-hidden="true"></canvas><span class="k-perf__t"><strong>${esc(a.perf.title)}</strong><span>${esc(a.perf.text)}</span><em>${esc(a.perf.link)}</em></span></a>
  </div>
 </section>
 
@@ -312,11 +316,7 @@ ${tete('jour', 0.74, 0.16, `<h1 class="k-h1" id="k-one-h1" aria-label="KOMO ONE"
 // ── KŌMØ Performance : golf et sports de combat ──────────────────────────────────────────────────
 const json = (id, o) => `<script type="application/json" id="${id}">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 export function performance(lang) {
-  const t = T[lang], R = ROUTES[lang], p = t.perf, h = p.hero, j = p.jump, g = p.golf, c = p.combat, w = p.ways, f = p.form;
-  // Liens avec la vitesse de club : de −0,5 à 1,05 sur l'axe ; sans lien démontré si l'intervalle contient zéro.
-  const at = (v) => (((v + 0.5) / 1.55) * 100).toFixed(2), src = (url, texte) => `<a class="k-link" href="${url}" rel="noopener">${esc(texte)}</a>`;
-  const pour = {}; for (const [d, l] of Object.entries(DISCIPLINES)) for (const x of l) (pour[x] ||= []).push(d);
-  const champ = (k, type, plus = '') => `<div class="k-field"><label for="d-${k}">${esc(f[k])}${k === 'org' ? ` <small data-club>${esc(f.optional)}</small>` : ''}</label><input id="d-${k}" name="${k}" type="${type}" aria-describedby="err-${k}" ${plus}><p class="k-error" id="err-${k}" role="alert"></p></div>`;
+  const t = T[lang], R = ROUTES[lang], p = t.perf, h = p.hero, j = p.jump, w = p.ways;
   const ld = { '@context': 'https://schema.org', '@type': 'Service', name: 'KŌMØ Performance', serviceType: p.metaTitle.split(' | ')[0], description: p.metaDesc, url: `${ORIGIN}${R.performance}`, areaServed: ['Cannes', 'Monaco', "Côte d'Azur"], provider: { '@type': 'Organization', name: 'KŌMØ', url: `${ORIGIN}/`, email: EMAIL } };
   const body = `
 <section class="k-one-hero k-jump-hero" data-hero aria-labelledby="k-perf-h1">
@@ -345,38 +345,7 @@ export function performance(lang) {
  ${json('k-saut', { dec: lang === 'en' ? '.' : ',', phases: j.phases.map((x) => x[0]), force: j.force, weight: j.weight, play: j.play, pause: j.pause })}
 </section>
 
-<section class="k-section k-white k-golf" id="golf" aria-labelledby="k-golf-t">
- <div class="k-wrap">
-  <div class="k-head k-head--split"><h2 class="k-h2" id="k-golf-t">${esc(g.title)}</h2><p class="k-lead">${esc(g.lead)}</p></div>
-  <div class="k-golf__g">
-   <figure class="k-liens" data-reveal>
-    <div class="k-liens__axe" aria-hidden="true"><span style="left:${at(0)}%">${esc(g.none)}</span><span>${esc(g.strong)}</span></div>
-    <ul aria-label="${esc(g.aria)}">${LIENS.map(([k, v, a, b], i) => `<li class="${a > 0 ? '' : 'est-nul'}" style="--n:${i}"><span>${esc(g.rows[k])}</span><i aria-hidden="true" style="--z:${at(0)}%"><s style="left:${at(a)}%;width:${(at(b) - at(a)).toFixed(2)}%"></s><u style="left:${at(v)}%"></u></i><b class="k-num">${num(lang, v, 2).replace('-', '\u2212')}<span class="k-sr"> (${num(lang, a, 2)} / ${num(lang, b, 2)})</span></b></li>`).join('')}</ul>
-    <figcaption class="k-small">${esc(g.legend)} ${src(SOURCES.brennan, g.source)}</figcaption>
-   </figure>
-   <div class="k-geste"><i aria-hidden="true"></i><canvas data-geste="golf" aria-hidden="true"></canvas></div>
-  </div>
-  <div class="k-duo">
-   <div><h3 class="k-h3">${esc(g.train)}</h3><p class="k-body">${esc(g.trainBody)}</p><p class="k-small">${src(SOURCES.entrainement, g.trainSource)}</p></div>
-   <div><h3 class="k-h3">${esc(g.what)}</h3><ul class="k-points">${g.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-  </div>
- </div>
-</section>
-
-<section class="k-read k-fight" id="combat" aria-labelledby="k-combat-t">
- ${sea('couchant', 0.25, false, 0.5)}
- <canvas class="k-fight__cv" data-geste="combat" aria-hidden="true"></canvas>
- <div class="k-wrap k-fight__in">
-  <div class="k-fight__t"><h2 class="k-h2" id="k-combat-t">${esc(c.title)}</h2><p class="k-lead">${esc(c.lead)}</p>
-  <div data-disciplines>
-   <fieldset class="k-pick"><legend class="k-sr">${esc(c.pick)}</legend>${Object.keys(DISCIPLINES).map((d, i) => `<label><input type="radio" name="discipline" value="${d}"${i ? '' : ' checked'}><span>${esc(c.names[d])}</span></label>`).join('')}</fieldset>
-   <h3>${esc(c.own)}</h3>
-   <ul class="k-tests" aria-live="polite">${Object.entries(pour).map(([k, l]) => `<li data-pour="${l.join(' ')}"><strong>${esc(c.tests[k][0])}</strong><span>${esc(c.tests[k][1])}</span></li>`).join('')}</ul>
-   <h3>${esc(c.core)}</h3><p class="k-fight__core">${esc(c.coreList)}</p>
-  </div></div>
- </div>
-</section>
-<section class="k-fight-n"><div class="k-wrap k-duo"><p class="k-body">${esc(c.proof)} ${src(SOURCES.boxe, c.proofSource)}</p><p class="k-body k-garde">${esc(c.safety)}</p></div></section>
+<section class="k-section k-white" id="programmes" aria-labelledby="k-portes">${P.portes(lang, ['golf', 'combat'], PROG[lang].portes.deux)}</section>
 
 <section class="k-section" id="formats" aria-labelledby="k-ways">
  <div class="k-wrap">
@@ -392,24 +361,7 @@ export function performance(lang) {
  </div>
 </section>
 
-<section class="k-section k-demande" id="demande" aria-labelledby="k-dem">
- <div class="k-wrap k-demande__g">
-  <div><h2 class="k-h2" id="k-dem">${esc(f.title)}</h2><p class="k-lead">${esc(f.lead)}</p><p class="k-demande__m"><a class="k-link" href="mailto:${EMAIL}">${EMAIL}</a></p></div>
-  <div>
-   <form class="k-form" data-demande novalidate>
-    <fieldset class="k-fieldset"><legend>${esc(f.type)}</legend><div class="k-choices k-choices--3">${w.items.map(([a, , k], i) => `<label class="k-choice"><input type="radio" name="type" value="${k}"${i ? '' : ' checked'}><span class="k-choice__box"><strong>${esc(a)}</strong></span></label>`).join('')}</div></fieldset>
-    <div class="k-fields">${champ('first', 'text', 'autocomplete="given-name" maxlength="60" required')}${champ('last', 'text', 'autocomplete="family-name" maxlength="60" required')}${champ('email', 'email', 'autocomplete="email" inputmode="email" maxlength="150" required')}${champ('org', 'text', 'autocomplete="organization" maxlength="120"')}
-     <div class="k-field k-field--full"><label for="d-message">${esc(f.message)} <small>${esc(f.optional)}</small></label><textarea id="d-message" name="message" rows="4" maxlength="1500" placeholder="${esc(f.hint)}"></textarea></div>
-     <div class="k-miel" aria-hidden="true"><label for="d-url">URL</label><input id="d-url" name="companyUrl" type="text" tabindex="-1" autocomplete="off"></div>
-    </div>
-    <div><label class="k-consent"><input type="checkbox" name="consent" required aria-describedby="err-consent"><span>${esc(f.consent)}</span></label><p class="k-error" id="err-consent" role="alert"></p><p class="k-small k-demande__p"><a class="k-link" href="/${lang}/privacy/">${esc(f.privacy)}</a></p></div>
-    <div class="k-submit"><button class="k-btn k-btn--ink" type="submit">${esc(f.submit)}</button></div>
-   </form>
-   <div class="k-suite" data-suite tabindex="-1" role="status" hidden><h3 class="k-h3"></h3><p class="k-body"></p><div class="k-hero__cta"><a class="k-btn k-btn--light" href="mailto:${EMAIL}">${esc(f.open)}</a><button class="k-btn k-btn--ghost" type="button">${esc(f.retry)}</button></div></div>
-  </div>
- </div>
- ${json('k-demande', { lang, mail: EMAIL, subject: f.subject, alone: f.alone, types: Object.fromEntries(w.items.map(([a, , k]) => [k, a])), errors: f.errors, sending: f.sending, okTitle: f.okTitle, okBody: f.okBody, failTitle: f.failTitle, failBody: f.failBody })}
-</section>`;
+${P.demande(lang, 'performance')}`;
   return page(lang, { page: 'performance', title: p.metaTitle, desc: p.metaDesc, path: R.performance, alt: altFor('performance'), ld, preload: `<link rel="preload" as="image" type="image/webp" href="${IMG('mer-aube')}" fetchpriority="high">\n` }, body, ['refonte.js', 'one.js', 'corps.js', 'performance.js']);
 }
 
@@ -575,6 +527,9 @@ export function textPage(lang, { titre, desc, canonique, robots, corps }, path, 
   return page(lang, { page: 'text', title: titre, desc, path, canonical: canonique || path, alt, robots }, `<div class="k-wrap k-text">${corps}</div>`);
 }
 
+// ── Programmes : Longévité, Golf, Combat, Mesures ────────────────────────────────────────────────
+const P = creer({ esc, num, json, sea, A, IMG, MER, page, altFor, ACCUEIL });
+
 export function allPages() {
   const out = {};
   for (const lang of LANGS) {
@@ -585,6 +540,7 @@ export function allPages() {
     out[`${R.cannes.slice(1)}index.html`] = city(lang, 'cannes');
     out[`${R.one.slice(1)}index.html`] = one(lang);
     out[`${R.performance.slice(1)}index.html`] = performance(lang);
+    for (const k of PROGRAMMES) out[`${R[k].slice(1)}index.html`] = P[k](lang);
   }
   out[`${CHEZ.slice(1)}index.html`] = chezVous();
   out['index.html'] = home('fr', '/');
