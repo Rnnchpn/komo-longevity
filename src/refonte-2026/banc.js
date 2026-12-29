@@ -131,9 +131,10 @@
       if (!seul) { if (b.genre === 'appui') appui(x, b, t, z, actif); else trace(x, b, t, z, actif, w < 560); }
       if (o.suivi) o.suivi(t, b, b.genre === 'appui' ? [borne(t - TENUE[0], 0, TENUE[1] - TENUE[0])] : b.f(t));
     });
-    var une = function () { if (c) c.une(); };
+    var une = function () { if (c) c.une(); }, encore = function () { if (calme.matches) [250, 900, 2200, 4500, 9000].forEach(function (ms) { setTimeout(une, ms); }); }; // Mouvement réduit : l'image fixe se repeint quand le personnage a fini de charger.
+    encore();
     return {
-      choisir: function (k) { b = preparer(k); actif = null; pause = 0; t = calme.matches ? repos() : 0; une(); return b; },
+      choisir: function (k) { b = preparer(k); actif = null; pause = 0; t = calme.matches ? repos() : 0; une(); encore(); return b; },
       montrer: function (m) { actif = m; if (m) { joue = false; pause = 0; t = m.t !== undefined ? m.t : m.z[1]; } une(); },
       aller: function (r) { joue = false; pause = 0; t = borne(r, 0, 1) * b.T; une(); }, lire: function (oui) { joue = oui && !calme.matches; if (oui) { actif = null; if (t >= b.T - .01) t = 0; pause = 0; } une(); return joue; },
       joue: function () { return joue; }, banc: function () { return b; }, part: function () { return t / b.T; }

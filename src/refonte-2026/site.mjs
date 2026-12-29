@@ -8,7 +8,7 @@ import { CHEZ, CHEZVOUS, HOME, assessment, consultation } from './chezvous.mjs';
 /** Le bilan chez soi : une page en français, un lien direct en anglais, rien en espagnol. */
 const chezSoi = (lang, o) => (lang === 'fr' ? { ...CHEZVOUS, pied: 'Bilan chez soi', href: CHEZ } : lang === 'en' ? { ...HOME, href: assessment(o) } : null);
 
-export const ASSET_VERSION = '20261229trois';
+export const ASSET_VERSION = '20261229seance';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();

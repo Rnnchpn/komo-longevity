@@ -96,10 +96,10 @@ export function priorites(lecture) {
     const sous = x.mesures.filter((m) => m.lecture.bon === false), recul = x.mesures.filter((m) => m.lecture.suite === 'En recul');
     if (sous.length) l.push({ id: x.id, poids: 3, domaine: x.domaine, titre: x.test.nom, fait: `${sous.map((m) => `${m.champ.cote ? `${m.champ.nom.toLowerCase()} ` : ''}${nb(m.valeur, m.champ.dec)} ${m.champ.unite}`).join(', ')}. Repère publié : ${x.test.repere.texte}.`, travail: TRAVAIL[x.domaine] });
     else if (recul.length) l.push({ id: x.id, poids: 2, domaine: x.domaine, titre: x.test.nom, fait: `${recul.map((m) => `${m.champ.cote ? `${m.champ.nom.toLowerCase()} ` : ''}de ${nb(m.avant, m.champ.dec)} à ${nb(m.valeur, m.champ.dec)} ${m.champ.unite}`).join(', ')}. L’écart dépasse la marge de mesure.`, travail: TRAVAIL[x.domaine] });
-    else if (x.ecart?.net) l.push({ id: x.id, poids: 1 + Math.min(0.9, x.ecart.points / 100), domaine: x.domaine, titre: x.test.nom, fait: `${x.ecart.points} ${x.ecart.unite === '%' ? '%' : 'degrés'} d’écart, côté ${x.ecart.faible} plus faible. À surveiller : un écart ne prédit pas une blessure.`, travail: TRAVAIL[x.domaine] });
+    else if (x.ecart?.net) l.push({ id: x.id, poids: 1 + Math.min(0.9, x.ecart.points / 100), domaine: x.domaine, titre: x.test.nom, fait: `${x.ecart.points} ${x.ecart.unite === '%' ? '%' : 'degrés'} d’écart, côté ${x.ecart.faible} plus faible.`, ecart: true, travail: TRAVAIL[x.domaine] });
   }
   const vus = new Set();
-  return l.sort((a, b) => b.poids - a.poids).filter((x) => !vus.has(x.domaine) && vus.add(x.domaine)).slice(0, 3);
+  return l.sort((a, b) => b.poids - a.poids).filter((x) => !vus.has(x.domaine) && vus.add(x.domaine)).slice(0, 3).map((x) => ({ ...x, fait: x.fait[0].toUpperCase() + x.fait.slice(1) }));
 }
 /** Ce qui va bien : un repère tenu ou un progrès au-delà de la marge. Trois au plus. */
 export function appuis(lecture) {

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Séance KŌMØ | démonstration</title>
+<meta name="description" content="Outil de séance KŌMØ : Longévité, Golf et Combat. Démonstration avec des personnes inventées.">
+<meta name="theme-color" content="#F6F3EE">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/refonte/refonte.css?v=%V%">
+<link rel="stylesheet" href="seance.css?v=%V%">
+</head>
+<body class="s-page">
+<a class="k-skip" href="#contenu">Aller au contenu</a>
+<header class="s-tete">
+ <button class="k-logo" type="button" data-aller="accueil" aria-label="KŌMØ, retour à l’accueil"><svg class="k-sign" viewBox="8 34 84 38" aria-hidden="true"><path d="M46 56A16 16 0 0 1 78 56Z" fill="#FF7A3D"/><path d="M12 56H88" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M51 66H73" stroke="#FF7A3D" stroke-width="4" stroke-linecap="round"/></svg><span>KŌMØ</span></button>
+ <nav class="s-nav" aria-label="Étapes de la séance" data-nav-seance hidden></nav>
+ <p class="s-demo">Démonstration<span>, personnes inventées</span></p>
+</header>
+<main id="contenu" tabindex="-1">
+ <section data-ecran="accueil"></section>
+ <section data-ecran="avant" hidden></section>
+ <section data-ecran="tests" hidden>
+  <div class="s-tests">
+   <nav class="s-liste" aria-label="Tests de la séance" data-liste></nav>
+   <div class="s-scene k-scene"><canvas aria-hidden="true"></canvas><p class="k-scene__val" aria-hidden="true"><b class="k-num" data-vif></b> <span data-vif-u></span></p></div>
+   <div class="s-saisie" data-saisie></div>
+  </div>
+ </section>
+ <section data-ecran="resultats" hidden></section>
+ <section data-ecran="metriques" hidden></section>
+ <section data-ecran="rendu" hidden></section>
+</main>
+<p class="s-dit" role="status" aria-live="polite" data-dit></p>
+<noscript><p class="s-non">Cet outil a besoin de JavaScript.</p></noscript>
+<script src="/assets/refonte/corps.js?v=%V%"></script>
+<script src="/assets/refonte/performance.js?v=%V%"></script>
+<script src="/assets/refonte/banc.js?v=%V%"></script>
+<script type="module" src="app.mjs?v=%V%"></script>
+</body>
+</html>
