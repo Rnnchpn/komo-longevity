@@ -314,6 +314,8 @@ const scripts = [
   'scripts/komo-refonte-riviera-20261125.mjs',
   // 29/12/2026 : séance des trois programmes, dans PULSE : pulse.komolongevity.com/bilans/ (démonstration, personnes inventées).
   'scripts/komo-bilans-20261229.mjs',
+  // 29/12/2026 : la console de Renan, /console/ (non référencée).
+  'scripts/komo-console-20261229.mjs',
   // 09/12/2026 : contrôle final, le site public ne décrit que la consultation Longévité v4.
   'scripts/komo-consultation-v4-site-qa.mjs',
   // 14/12/2026 : KŌMØ Mesure (auto-mesure, 15 domaines) servie sous pulse.komolongevity.com/mesure/.
