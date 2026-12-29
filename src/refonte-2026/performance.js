@@ -144,7 +144,7 @@
       ['first', 'last', 'email', 'org', 'consent'].forEach(function (k) { if (!erreur(k, bons[k] ? '' : J.errors[k]) && !premier) premier = form.elements[k]; });
       if (premier) premier.focus(); return !premier;
     };
-    var montrer = function (ok) { form.hidden = true; suite.hidden = false; suite.className = 'k-suite ' + (ok ? 'is-ok' : 'is-non'); suite.querySelector('h3').textContent = ok ? J.okTitle : J.failTitle; suite.querySelector('p').textContent = ok ? J.okBody : J.failBody; suite.querySelector('div').hidden = ok; suite.focus({ preventScroll: true }); };
+    var montrer = function (ok) { form.hidden = true; suite.hidden = false; suite.className = 'k-suite ' + (ok ? 'is-ok' : 'is-non'); suite.querySelector('h3').textContent = ok ? J.okTitle : J.failTitle; suite.querySelector('p').textContent = ok ? J.okBody : J.failBody; suite.querySelector('div').hidden = ok; suite.focus({ preventScroll: true }); var z = suite.getBoundingClientRect(); if (z.top < 90 || z.bottom > innerHeight - 20) scrollTo({ top: Math.max(0, scrollY + z.top - Math.max(90, (innerHeight - z.height) / 2)), behavior: 'auto' }); };
     form.addEventListener('submit', function (ev) {
       ev.preventDefault(); if (!valider()) return;
       var nature = J.types[type()], org = val('org') || J.alone, libelle = btn.textContent;
