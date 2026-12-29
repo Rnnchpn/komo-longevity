@@ -20,9 +20,9 @@ export const MAPS_CANNES = 'https://www.google.com/maps/search/?api=1&query=Mais
 
 export const LANGS = ['fr', 'en', 'es'];
 export const ROUTES = {
-  fr: { home: '/fr/', book: '/fr/reserver/', monaco: '/fr/monaco/', cannes: '/fr/cannes/', one: '/fr/one/', performance: '/fr/performance/', longevite: '/fr/longevite/', golf: '/fr/golf/', combat: '/fr/combat/', mesures: '/fr/mesures/' },
-  en: { home: '/en/', book: '/en/book/', monaco: '/en/monaco/', cannes: '/en/cannes/', one: '/en/one/', performance: '/en/performance/', longevite: '/en/longevity/', golf: '/en/golf/', combat: '/en/combat/', mesures: '/en/measurements/' },
-  es: { home: '/es/', book: '/es/reservar/', monaco: '/es/monaco/', cannes: '/es/cannes/', one: '/es/one/', performance: '/es/performance/', longevite: '/es/longevidad/', golf: '/es/golf/', combat: '/es/combate/', mesures: '/es/mediciones/' }
+  fr: { home: '/fr/', book: '/fr/reserver/', monaco: '/fr/monaco/', cannes: '/fr/cannes/', one: '/fr/one/', performance: '/fr/performance/', longevite: '/fr/longevite/', golf: '/fr/golf/', combat: '/fr/combat/', mesures: '/fr/mesures/', espace: '/fr/mon-espace/' },
+  en: { home: '/en/', book: '/en/book/', monaco: '/en/monaco/', cannes: '/en/cannes/', one: '/en/one/', performance: '/en/performance/', longevite: '/en/longevity/', golf: '/en/golf/', combat: '/en/combat/', mesures: '/en/measurements/', espace: '/en/my-account/' },
+  es: { home: '/es/', book: '/es/reservar/', monaco: '/es/monaco/', cannes: '/es/cannes/', one: '/es/one/', performance: '/es/performance/', longevite: '/es/longevidad/', golf: '/es/golf/', combat: '/es/combate/', mesures: '/es/mediciones/', espace: '/es/mi-espacio/' }
 };
 export const LOCALE = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES' };
 
@@ -72,7 +72,7 @@ const fr = {
     tagline: 'Mesurer, comprendre et préserver le mouvement, tout au long de la vie.',
     colBilan: 'Le bilan', colPlaces: 'Adresses', colKomo: 'KŌMØ', colInfo: 'Informations',
     measures: 'Les mesures', science: 'La science', timeline: 'Le déroulé', offer: 'Prestations', book: 'Réserver',
-    pulse: 'Mon espace PULSE', pros: 'Professionnels', contact: 'Contact',
+    pulse: 'Mon espace', pros: 'Professionnels', contact: 'Contact',
     legal: 'Mentions légales', privacy: 'Confidentialité', cookies: 'Cookies', terms: 'Conditions d’utilisation', medical: 'Informations médicales', cgv: 'Conditions générales de vente',
     company: 'KŌMØ SAS, 45 boulevard de la Croisette, 06400 Cannes.',
     disclaimer: 'La consultation KŌMØ Longévité est un bilan de prévention. Elle ne constitue pas un diagnostic médical.'
@@ -165,7 +165,7 @@ const en = {
     tagline: 'Measuring, understanding and preserving movement, throughout life.',
     colBilan: 'The assessment', colPlaces: 'Locations', colKomo: 'KŌMØ', colInfo: 'Information',
     measures: 'Measurements', science: 'The science', timeline: 'How it works', offer: 'Services', book: 'Book',
-    pulse: 'My PULSE account', pros: 'Professionals', contact: 'Contact',
+    pulse: 'My account', pros: 'Professionals', contact: 'Contact',
     legal: 'Legal notice', privacy: 'Privacy', cookies: 'Cookies', terms: 'Terms of use', medical: 'Medical information', cgv: 'Terms of sale',
     company: 'KŌMØ SAS, 45 boulevard de la Croisette, 06400 Cannes, France.',
     disclaimer: 'The KŌMØ Longevity consultation is a prevention check. It is not a medical diagnosis.'
@@ -258,7 +258,7 @@ const es = {
     tagline: 'Medir, comprender y preservar el movimiento, a lo largo de la vida.',
     colBilan: 'La evaluación', colPlaces: 'Direcciones', colKomo: 'KŌMØ', colInfo: 'Información',
     measures: 'Las mediciones', science: 'La ciencia', timeline: 'Cómo funciona', offer: 'Servicios', book: 'Reservar',
-    pulse: 'Mi espacio PULSE', pros: 'Profesionales', contact: 'Contacto',
+    pulse: 'Mi espacio', pros: 'Profesionales', contact: 'Contacto',
     legal: 'Aviso legal', privacy: 'Privacidad', cookies: 'Cookies', terms: 'Condiciones de uso', medical: 'Información médica', cgv: 'Condiciones de venta',
     company: 'KŌMØ SAS, 45 boulevard de la Croisette, 06400 Cannes, Francia.',
     disclaimer: 'La consulta KŌMØ Longevidad es una revisión de prevención. No constituye un diagnóstico médico.'

@@ -17,16 +17,16 @@ export const HOME = {
 export const CHEZVOUS = {
   nav: 'Chez vous',
   titre: 'Bilan de forme chez soi, gratuit, avec votre téléphone | KŌMØ',
-  desc: 'Réflexes, souffle, audition, vue, peau, équilibre, marche : 9 domaines à mesurer chez vous avec votre téléphone. 25 minutes, sans compte, et votre rapport à garder.',
+  desc: 'Réflexes, souffle, audition, vue, peau, équilibre, marche : 9 domaines à mesurer chez vous avec votre téléphone. 25 minutes, un compte gratuit, et votre rapport à garder.',
   carte: { titre: 'Commencez chez vous.', texte: 'Neuf domaines, de vos réflexes à votre équilibre. Un téléphone suffit, et c’est gratuit.', lien: 'Voir le bilan chez soi' },
-  tete: { h1: 'Votre bilan, chez vous.', lead: 'Neuf domaines, de vos réflexes à votre équilibre. Un téléphone, vingt-cinq minutes, et votre rapport au bout. Gratuit et sans compte.', cta: 'Commencer mon bilan', essai: 'Essayer un test ici' },
+  tete: { h1: 'Votre bilan, chez vous.', lead: 'Neuf domaines, de vos réflexes à votre équilibre. Un téléphone, vingt-cinq minutes, et votre rapport au bout. Gratuit, avec un compte créé en une minute.', cta: 'Commencer mon bilan', essai: 'Essayer un test ici' },
   essai: {
     titre: 'Vos réflexes, tout de suite.', lead: 'Le soleil va sortir de l’eau. Touchez l’écran dès que vous le voyez. Trois essais.',
     pret: 'Toucher pour commencer', attendre: 'Attendez le soleil…', maintenant: 'Maintenant !', tot: 'Un peu tôt. Touchez pour reprendre.', encore: 'Touchez pour l’essai suivant.', fini: 'en moyenne sur trois essais', reprendre: 'Recommencer',
     suite: 'Un aperçu, fait en trois essais. Dans le bilan, un entraînement précède la mesure, et votre rapport garde le chiffre pour la prochaine fois.', cta: 'Faire les neuf domaines', aria: 'Essai de vos réflexes'
   },
   domaines: {
-    titre: 'Neuf domaines, trois tests chacun.', lead: 'L’essentiel prend un test par domaine : 25 minutes. Le bilan complet prend les 27 : 1 h 15. Vous passez de l’un à l’autre sans rien refaire.',
+    titre: 'Neuf domaines, trois tests chacun.', lead: 'L’essentiel prend un test par domaine : 25 minutes. Le bilan complet prend les 27 : 1 h 20. Vous passez de l’un à l’autre sans rien refaire.',
     liste: [
       ['mental', 'Mental', 'Réagir, choisir, retenir.', 'Une personne assise touche l’écran de son téléphone'],
       ['souffle', 'Cœur, souffle', 'Le pouls, la respiration au calme, le souffle qui tient.', 'Une personne assise, le téléphone posé contre la poitrine'],
@@ -42,7 +42,7 @@ export const CHEZVOUS = {
   pas: {
     titre: 'Un guide, du premier geste au rapport.',
     liste: [
-      ['Vous ouvrez le lien', 'Rien à installer. Sur un ordinateur, un code à photographier vous amène au bilan sur votre téléphone.', 'chez/entree', 'L’entrée du bilan KŌMØ sur téléphone'],
+      ['Vous ouvrez le lien', 'Un compte gratuit, et rien à installer. Sur un ordinateur, un code à photographier vous amène au bilan sur votre téléphone.', 'chez/entree', 'L’entrée du bilan KŌMØ sur téléphone'],
       ['On vous montre le geste', 'Avant chaque test, une personne fait le mouvement devant vous. Vous pouvez vous arrêter et reprendre plus tard.', 'chez/geste', 'Le guide du test d’équilibre sur téléphone'],
       ['Votre rapport est prêt', 'Un document à garder, à montrer à votre médecin si vous le souhaitez, et à rouvrir le mois prochain : vos chiffres reviennent, à côté des nouveaux.', 'chez/rapport', 'Le rapport du bilan sur téléphone']
     ],
@@ -60,7 +60,7 @@ export const CHEZVOUS = {
   faq: {
     titre: 'Vos questions',
     items: [
-      ['Est-ce vraiment gratuit ?', 'Oui. Sans compte, sans carte bancaire et sans application à installer.'],
+      ['Est-ce vraiment gratuit ?', 'Oui. Vous créez un compte gratuit en une minute, sans carte bancaire et sans rien installer.'],
       ['Qui voit mes résultats ?', 'Vous seul. Vos réponses et vos mesures restent sur votre téléphone : nous ne les recevons pas. Vous pouvez les effacer quand vous voulez, ou envoyer votre rapport à la personne de votre choix.'],
       ['Est-ce une consultation médicale ?', 'Non. Ces mesures ne posent aucun diagnostic et ne remplacent pas votre médecin. Elles vous donnent un point de départ, pour vous comparer à vous-même.'],
       ['Est-ce que je recevrai une note ou un âge ?', 'Non. Chaque domaine donne sa propre réponse. Nous ne calculons ni score global, ni âge biologique.'],

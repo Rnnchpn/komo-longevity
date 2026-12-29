@@ -1,5 +1,6 @@
 // KŌMØ — gabarits du site public (FR, EN, ES). Accueil refait le 23/12/2026 autour d'une seule question : pourquoi mesurer.
 import { readFileSync } from 'node:fs';
+import { ESPACE } from './espace.mjs';
 import { T, ROUTES, LANGS, LOCALE, ORIGIN, EMAIL, PULSE_URL, DENTAL_URL, DURATIONS, MAPS_CANNES, N_MEASURES, ONE_URL } from './content.mjs';
 import { ACCUEIL, DOMAINES, ETUDES } from './accueil.mjs';
 import { PROG } from './programmes.mjs';
@@ -8,7 +9,7 @@ import { CHEZ, CHEZVOUS, HOME, assessment, consultation } from './chezvous.mjs';
 /** Le bilan chez soi : une page en français, un lien direct en anglais, rien en espagnol. */
 const chezSoi = (lang, o) => (lang === 'fr' ? { ...CHEZVOUS, pied: 'Bilan chez soi', href: CHEZ } : lang === 'en' ? { ...HOME, href: assessment(o) } : null);
 
-export const ASSET_VERSION = '20261229b';
+export const ASSET_VERSION = '20261229c';
 // Feuille de style intégrée à chaque page, allégée : aucune requête ne bloque le premier rendu.
 const CSS = readFileSync(new URL('./refonte.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim();
@@ -101,7 +102,7 @@ function header(lang, page, alt) {
   <nav class="k-nav" aria-label="${esc(t.menu)}">${menu('')}</nav>
   <div class="k-header__tools">
    <div class="k-lang" aria-label="Langue / Language / Idioma">${langs}</div>
-   <a class="k-space" href="${PULSE_URL}">${esc(t.space)}</a>
+   <a class="k-space${page === 'espace' ? ' is-here' : ''}" href="${R.espace}"${page === 'espace' ? ' aria-current="page"' : ''}>${esc(t.space)}</a>
    <a class="k-btn" href="${R.book}">${esc(t.book)}</a>
    <button class="k-menu-btn" type="button" aria-expanded="false" aria-controls="k-sheet" data-menu><span class="k-sr">${esc(t.menu)}</span><i></i><i></i></button>
   </div>
@@ -111,7 +112,7 @@ function header(lang, page, alt) {
  ${menu('k-sheet__big')}
  <div class="k-sheet__foot">
   <a class="k-btn k-btn--light" href="${R.book}">${esc(a.hero.cta)}</a>
-  <div class="k-sheet__row"><a class="k-link" href="${PULSE_URL}">${esc(t.space)}</a><div class="k-lang">${langs}</div></div>
+  <div class="k-sheet__row"><a class="k-link" href="${R.espace}">${esc(t.space)}</a><div class="k-lang">${langs}</div></div>
  </div>
 </div>`;
 }
@@ -124,7 +125,7 @@ function footer(lang) {
   <div class="k-footer__top">
    <div class="k-footer__brand">${LOGO(R.home)}<p>${esc(a.hero.title)}</p></div>
    ${col(a.footer.visit, [[`${R.home}#pourquoi`, a.footer.why], [`${R.home}#bilan`, a.footer.measures], [`${R.home}#deroule`, a.footer.how], [R.monaco, t.venues.monaco.city], [R.cannes, t.venues.cannes.city], [R.book, f.book], ...(chezSoi(lang) ? [[chezSoi(lang, 'site-footer').href, chezSoi(lang).pied]] : [])])}
-   ${col('KŌMØ', [[R.longevite, PROG[lang].nav.longevite], [R.golf, PROG[lang].nav.golf], [R.combat, PROG[lang].nav.combat], [R.mesures, PROG[lang].nav.mesures], [R.performance, `KŌMØ ${t.perf.nav}`], [R.one, t.one.nav], [DENTAL_URL[lang], 'KŌMØ Dental'], [PULSE_URL, f.pulse], [`/${lang}/partners/`, f.pros], [`/${lang}/contact/`, f.contact], [`mailto:${EMAIL}`, EMAIL]])}
+   ${col('KŌMØ', [[R.longevite, PROG[lang].nav.longevite], [R.golf, PROG[lang].nav.golf], [R.combat, PROG[lang].nav.combat], [R.mesures, PROG[lang].nav.mesures], [R.performance, `KŌMØ ${t.perf.nav}`], [R.one, t.one.nav], [DENTAL_URL[lang], 'KŌMØ Dental'], [R.espace, f.pulse], [`/${lang}/partners/`, f.pros], [`/${lang}/contact/`, f.contact], [`mailto:${EMAIL}`, EMAIL]])}
    ${col(f.colInfo, [[`/${lang}/legal/`, f.legal], [`/${lang}/privacy/`, f.privacy], [`/${lang}/cookies/`, f.cookies], [`/${lang}/terms/`, f.terms], [`/${lang}/medical-information/`, f.medical], [`/${lang}/cgv/`, f.cgv]])}
   </div>
   <div class="k-footer__bottom"><p>${esc(f.company)} ${esc(f.disclaimer)}</p><p>© 2026 KŌMØ</p></div>
@@ -263,36 +264,27 @@ ${chezSoi(lang) ? `<section class="k-section--tight k-chez-bande" aria-labelledb
   return page(lang, { page: 'home', title: t.meta.homeTitle, desc: t.meta.homeDesc, path, canonical: lang === 'fr' ? '/' : R.home, alt: { fr: '/', en: ROUTES.en.home, es: ROUTES.es.home }, ld, preload }, body, ['refonte.js', 'corps.js', 'accueil.js']);
 }
 
-// ── KŌMØ ØNE : l'application des centres ─────────────────────────────────────────────────────────
-const WORLDS = ['longevity', 'performance', '360'];
+// ── KŌMØ ØNE : le bilan chez soi, les programmes, le Club ─────────────────────────────────────────────────────────
 const IMG = (f) => `/assets/refonte/img/one/${f}.webp?v=${ASSET_VERSION}`;
 const sea = (light, sun = 0.72, mobile = false, sunM = 0) => `<div class="k-sea" data-sea data-sun="${sun}"${sunM ? ` data-sun-m="${sunM}"` : ''} aria-hidden="true"><div class="k-sea__in"><img src="${IMG(`mer-${light}`)}" alt="" width="3540" height="1230"${mobile ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"><canvas></canvas></div><i></i></div>`;
 export function one(lang) {
-  const t = T[lang], R = ROUTES[lang], o = t.one, w = o.worlds, rd = o.read;
-  const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'KŌMØ ØNE', alternateName: 'KOMO ONE', url: ONE_URL, applicationCategory: 'HealthApplication', operatingSystem: 'iPadOS, iOS, Web', inLanguage: 'fr', description: o.metaDesc, provider: { '@type': 'Organization', name: 'KŌMØ', url: `${ORIGIN}/` } };
+  const t = T[lang], R = ROUTES[lang], o = t.one, chez = chezSoi(lang, 'site-one');
+  const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'KŌMØ ØNE', alternateName: 'KOMO ONE', url: ONE_URL, applicationCategory: 'HealthApplication', operatingSystem: 'iOS, Android, Web', inLanguage: ['fr', 'en'], isAccessibleForFree: true, description: o.metaDesc, provider: { '@type': 'Organization', name: 'KŌMØ', url: `${ORIGIN}/` } };
   const body = `
-${tete('jour', 0.74, 0.16, `<h1 class="k-h1" id="k-one-h1" aria-label="KOMO ONE">KŌMØ ØNE</h1><p class="k-tete__sous">${esc(o.hero.lead)}</p><div class="k-hero__cta"><a class="k-btn k-btn--light" href="${ONE_URL}">${esc(o.hero.open)}</a><a class="k-link" href="${R.book}">${esc(o.hero.book)}</a></div>`, 'k-one-h1')}
+${tete('jour', 0.74, 0.16, `<h1 class="k-h1" id="k-one-h1"><span aria-label="KOMO ONE">KŌMØ ØNE</span></h1><p class="k-tete__sous"><strong>${esc(o.hero.title)}</strong> ${esc(o.hero.lead)}</p><div class="k-hero__cta"><a class="k-btn k-btn--light" href="${ONE_URL}">${esc(o.hero.open)}</a>${chez ? `<a class="k-link" href="${chez.href}">${esc(o.hero.more)}</a>` : ''}</div>`, 'k-one-h1')}
 
-<section class="k-section k-feuille" aria-labelledby="k-worlds-title">
+<section class="k-section k-feuille" aria-labelledby="k-use-title">
  <div class="k-wrap">
-  <div class="k-head"><h2 class="k-h2" id="k-worlds-title">${esc(w.title)}</h2><p class="k-lead">${esc(w.lead)}</p></div>
-  <div class="k-worlds k-worlds--full">${WORLDS.map((id) => `<article class="k-world" id="${id === '360' ? 'bilan-360' : id}"><img src="${IMG(`univers-${id}`)}" alt="" width="820" height="860" loading="lazy" decoding="async"><div class="k-world__t"><h3>${esc(o.universe[id].name)}</h3><p>${esc(o.universe[id].line)}</p></div><dl>${w[id].map(([n, d]) => `<div><dt>${esc(n)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>${id === 'performance' ? `<p class="k-world__plus"><a class="k-link" href="${R.performance}">KŌMØ ${esc(t.perf.nav)}</a></p>` : ''}</article>`).join('')}</div>
-  <p class="k-one__ask">${esc(w.ask)} <a class="k-link" href="mailto:${EMAIL}">${esc(w.write)}</a></p>
+  <div class="k-head"><h2 class="k-h2" id="k-use-title">${esc(o.steps.title)}</h2></div>
+  <ol class="k-uses k-uses--tel">${o.steps.items.map(([a, b, alt, f]) => `<li class="k-use"><div class="k-use__t"><h3 class="k-h3">${esc(a)}</h3><p class="k-body">${esc(b)}</p></div><img src="${A(`img/${f}.webp`)}" alt="${esc(alt)}" width="780" height="1688" loading="lazy" decoding="async"></li>`).join('')}</ol>
+  <p class="k-small">${esc(o.steps.note)}</p>
  </div>
 </section>
 
 <section class="k-section k-sable" aria-labelledby="k-read-title">
  <div class="k-wrap">
-  <div class="k-head"><h2 class="k-h2" id="k-read-title">${esc(rd.title)}</h2><p class="k-lead">${esc(rd.lead)}</p></div>
+  <div class="k-head"><h2 class="k-h2" id="k-read-title">${esc(o.read.title)}</h2><p class="k-lead">${esc(o.read.lead)}</p></div>
   ${lire(lang)}
- </div>
-</section>
-
-<section class="k-section" aria-labelledby="k-use-title">
- <div class="k-wrap">
-  <div class="k-head"><h2 class="k-h2" id="k-use-title">${esc(o.steps.title)}</h2></div>
-  <ol class="k-uses">${o.steps.items.map(([a, b, f, alt]) => `<li class="k-use${f.startsWith('ipad') ? ' is-ipad' : ''}"><div class="k-use__t"><h3 class="k-h3">${esc(a)}</h3><p class="k-body">${esc(b)}</p></div><img src="${IMG(f)}" alt="${esc(alt)}" ${f.startsWith('ipad') ? 'width="1770" height="1230"' : 'width="780" height="1688"'} loading="lazy" decoding="async"></li>`).join('')}</ol>
-  <p class="k-small">${esc(o.steps.note)}</p>
  </div>
 </section>
 
@@ -307,10 +299,29 @@ ${tete('jour', 0.74, 0.16, `<h1 class="k-h1" id="k-one-h1" aria-label="KOMO ONE"
  <div class="k-wrap">
   <h2 class="k-h2" id="k-code-title">${esc(o.final.title)}</h2>
   <p class="k-lead">${esc(o.final.lead)}${o.final.lang ? ` ${esc(o.final.lang)}` : ''}</p>
-  <div class="k-hero__cta"><a class="k-btn k-btn--light" href="${ONE_URL}">${esc(o.hero.open)}</a><a class="k-link" href="${R.book}">${esc(o.hero.book)}</a></div>
+  <div class="k-hero__cta"><a class="k-btn k-btn--light" href="${PULSE_URL}#connexion">${esc(o.final.cta)}</a><a class="k-link" href="${R.book}">${esc(ESPACE[lang].reserver)}</a></div>
  </div>
 </section>`;
   return page(lang, { page: 'one', title: o.metaTitle, desc: o.metaDesc, path: R.one, alt: altFor('one'), ld, preload: PRE('jour') }, body, ['refonte.js', 'corps.js', 'accueil.js']);
+}
+
+// ── Mon espace : le bilan au centre dans PULSE, le bilan chez soi dans ØNE ───────────────────────
+export function espace(lang) {
+  const R = ROUTES[lang], e = ESPACE[lang], chez = chezSoi(lang, 'site-espace');
+  const porte = (cle, x, href, img) => `<a class="k-porte2 k-porte2--${cle}" href="${href}"><img src="${A(`img/${img}.webp`)}" alt="" width="820" height="860" fetchpriority="high" decoding="async"><span class="k-porte2__t"><strong>${esc(x.nom)}</strong><b>${esc(x.ou)}</b><span>${esc(x.texte)}</span><em>${esc(x.lien)}</em><small>${esc(x.app)}</small></span></a>`;
+  const body = `
+<section class="k-page-hero k-espace">
+ <div class="k-wrap"><h1 class="k-h1">${esc(e.h1)}</h1><p class="k-lead">${esc(e.lead)}</p>
+  <div class="k-portes2">${porte('centre', e.centre, `${PULSE_URL}#connexion`, 'one/univers-longevity')}${porte('chez', e.chez, `${ONE_URL}#entrer`, 'chez/mental')}</div>
+ </div>
+</section>
+<section class="k-suite-page" aria-label="${esc(e.aide[0][0])}">
+ <div class="k-wrap">
+  <dl class="k-aide">${e.aide.map(([q, r], i) => `<div><dt>${esc(q)}</dt><dd>${esc(r)}${i === 2 ? `<span class="k-aide__l"><a class="k-link" href="${R.book}">${esc(e.reserver)}</a><a class="k-link" href="${chez ? chez.href : ONE_URL}">${esc(e.commencer)}</a></span>` : ''}</dd></div>`).join('')}</dl>
+  <p class="k-small k-espace__perdu">${esc(e.perdu)} <a class="k-link" href="mailto:${EMAIL}">${esc(e.ecrire)}</a></p>
+ </div>
+</section>`;
+  return page(lang, { page: 'espace', title: e.title, desc: e.desc, path: R.espace, alt: altFor('espace') }, body);
 }
 
 // ── KŌMØ Performance : golf et sports de combat ──────────────────────────────────────────────────
@@ -539,6 +550,7 @@ export function allPages() {
     out[`${R.monaco.slice(1)}index.html`] = city(lang, 'monaco');
     out[`${R.cannes.slice(1)}index.html`] = city(lang, 'cannes');
     out[`${R.one.slice(1)}index.html`] = one(lang);
+    out[`${R.espace.slice(1)}index.html`] = espace(lang);
     out[`${R.performance.slice(1)}index.html`] = performance(lang);
     for (const k of PROGRAMMES) out[`${R[k].slice(1)}index.html`] = P[k](lang);
   }

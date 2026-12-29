@@ -78,7 +78,7 @@ if (existsSync(sitemapPath)) {
   let xml = await readFile(sitemapPath, 'utf8');
   const today = new Date().toISOString().slice(0, 10);
   const add = [];
-  for (const l of LANGS) for (const k of ['book', 'monaco', 'cannes', 'one', 'performance', 'longevite', 'golf', 'combat', 'mesures']) {
+  for (const l of LANGS) for (const k of ['book', 'monaco', 'cannes', 'one', 'performance', 'longevite', 'golf', 'combat', 'mesures', 'espace']) {
     const loc = `${ORIGIN}${ROUTES[l][k]}`;
     if (!xml.includes(`<loc>${loc}</loc>`)) add.push(`<url><loc>${loc}</loc><lastmod>${today}</lastmod></url>`);
   }

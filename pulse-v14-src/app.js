@@ -383,12 +383,12 @@ async function openMotionLivePatient(){
 function patientLobby(){
   const first=esc(S.profile?.first_name||S.profile?.display_name?.split(' ')[0]||S.user?.email?.split('@')[0]||'');
   $('#view').innerHTML=`<div class="pulse-patient-lobby">
-    <div class="pulse-lobby-intro"><span>KŌMØ PULSE · BILAN MOTION</span><h1>Bienvenue ${first}.</h1><p>Le bilan KŌMØ Motion se réalise en cabinet. Votre espace personnel reste sécurisé.</p></div>
+    <div class="pulse-lobby-intro"><h1>Bonjour ${first}.</h1><p>Aucun bilan fait au centre n’est encore relié à ce compte.</p></div>
     <div class="pulse-lobby-options">
-      <article class="pulse-lobby-option"><div class="pulse-lobby-type"><small>01 · BEAUSOLEIL</small><strong>HIRO</strong></div><h2>Clinique HIRO</h2><p>Du bilan sanguin à la marche : cœur, peau, posture, équilibre, force. Votre praticien crée votre dossier lors de la consultation.</p><a href="https://komolongevity.com/fr/contact/" class="pulse-lobby-action" target="_blank" rel="noopener noreferrer">Nous contacter <span>→</span></a></article>
-      <article class="pulse-lobby-option"><div class="pulse-lobby-type"><small>02 · CANNES</small><strong>Maison Epigenetic</strong></div><h2>Maison Epigenetic</h2><p>Le même protocole et les mêmes appareils, avec un contrôle à 6 et 12 semaines.</p><a href="https://komolongevity.com/fr/reserver-motion-cannes/" class="pulse-lobby-action" target="_blank" rel="noopener noreferrer">Demander un créneau <span>→</span></a></article>
+      <article class="pulse-lobby-option"><h2>Un bilan fait chez vous ?</h2><p>Il vous attend dans KŌMØ ØNE. Le même e-mail et le même mot de passe l’ouvrent.</p><a href="https://one.komolongevity.com/#entrer" class="pulse-lobby-action" data-vers-one>Ouvrir <span aria-label="KOMO ONE">KŌMØ ØNE</span></a></article>
+      <article class="pulse-lobby-option"><h2>Un bilan au centre ?</h2><p>Clinique HIRO à Beausoleil, Maison Epigenetic à Cannes. 90 minutes avec un praticien.</p><a href="https://komolongevity.com/fr/reserver/" class="pulse-lobby-action">Demander un créneau</a></article>
     </div>
-    <p class="pulse-lobby-footnote">Vos résultats vous sont remis par votre praticien à la fin du bilan.</p>
+    <p class="pulse-lobby-footnote">Vous êtes déjà venu au centre ? Ouvrez le lien ou le code QR remis par votre praticien, ou <a href="mailto:contact@komolongevity.com">écrivez-nous</a> : nous relions votre dossier à ce compte.</p>
   </div>`;
 }
 function patientHome(){
@@ -407,7 +407,8 @@ function patientHome(){
   const profileImage=S.profilePhotoUrl?`<img src="${esc(S.profilePhotoUrl)}" alt="Photo de profil" decoding="async" loading="lazy">`:'';
   const heroPhoto=S.profilePhotoUrl?`<aside class="p-overview-side p-overview-photo"><img src="${esc(S.profilePhotoUrl)}" alt="" decoding="async" loading="lazy"></aside>`:
     '<aside class="p-overview-side p-overview-empty" aria-hidden="true"><div class="p-side-mini">KŌMØ</div></aside>';
-  const bookingUrl='https://app.acuityscheduling.com/schedule.php?owner=40696577';
+  // 29/12/2026 : une seule réservation, celle du site.
+  const bookingUrl='https://komolongevity.com/fr/reserver/';
   const label=appointment?'VOTRE PROCHAIN RENDEZ-VOUS':hasOnline?'VOTRE SÉANCE EN LIGNE':published?'VOTRE DERNIER BILAN':'VOTRE PROCHAINE ÉTAPE';
   const title=appointment?friendlyAppointmentType(appointment.appointment_type):hasOnline?'Votre bilan Online':published?'Votre bilan est disponible':'Aucun rendez-vous à venir';
   const status=appointment?(['scheduled','pending'].includes(appointment.status)?'En attente':inProgress?'En cours':'Confirmé'):hasOnline?'À réaliser':published?'Publié':'À organiser';
@@ -429,7 +430,6 @@ function patientHome(){
     '<button type="button" class="p-tertiary" data-p-open="history">Voir l’historique</button>':
     appointment?'<button type="button" class="p-tertiary" data-p-open="preparation">Détails du rendez-vous</button>':
     published?`<a class="p-tertiary" href="${bookingUrl}">Prendre un nouveau rendez-vous</a>`:'';
-  const scoreValue=published?Number(score()?.overall_score):null;
   const scoredDomains=published?domains().filter(([, ,v])=>Number.isFinite(v)).sort((a,b)=>a[2]-b[2]):[];
   const strength=scoredDomains.at(-1),priority=scoredDomains[0];
   const resultTitle=published?'Compte rendu validé':appointment?'Bilan à venir':'Aucun résultat publié';
@@ -452,7 +452,7 @@ function patientHome(){
       </div>
       ${heroPhoto}
     </section>
-    <section class="p-live-cta"><div><span class="p-card-kicker">CONSULTATION LONGÉVITÉ · EN CABINET</span><h3>Prêt pour votre consultation ?</h3><p>Le professionnel mène la consultation avec la caméra 3D HumanTrak, un dynamomètre et l’analyseur de peau VISIA. Apportez le compte rendu de votre prise de sang ; votre téléphone n’est pas nécessaire.</p></div><button type="button" class="p-primary" id="pulseHomeLiveStart">Informations sur le bilan <span>→</span></button></section>
+    ${published?'':`<section class="p-live-cta"><div><h3>Avant de venir</h3><p>Une tenue confortable et le compte rendu de votre prise de sang, si vous l’avez. Votre praticien s’occupe du reste.</p></div><a class="p-tertiary" href="https://komolongevity.com/fr/longevite/" target="_blank" rel="noopener noreferrer">Voir le déroulé</a></section>`}
     <div class="p-section-label"><h3>Votre dossier</h3></div>
     <div class="p-two-cards">
       <section class="p-info-card"><div class="p-card-top"><span class="p-card-kicker">RÉSULTATS</span>
@@ -475,8 +475,7 @@ function patientHome(){
       ${['scheduled','pending'].includes(appointment.status)?'<p>Ce rendez-vous est en attente de confirmation.</p>':''}
     </section>`:''}
     ${published?`<section class="p-info-card p-expanded" id="p-result" hidden><h5>Votre dernier bilan publié</h5>
-      <div class="p-score">${Math.round(scoreValue)} <small>/ 100 · Motion Score</small></div>
-      <p>Ce score décrit un état fonctionnel mesuré et ne prédit pas votre espérance de vie.</p>
+      <p>Votre praticien a relu et publié ce bilan. Chaque mesure donne sa propre réponse : il n’y a pas de note globale.</p>
       ${strength?`<div class="p-expanded-row"><b>Point fort</b><span>${esc(strength[0])}</span></div>`:''}
       ${priority?`<div class="p-expanded-row"><b>Priorité</b><span>${esc(priority[0])}</span></div>`:''}
       <p>Ce résultat est votre dernière publication et n’est pas nécessairement lié au rendez-vous affiché plus haut.</p>
@@ -486,9 +485,9 @@ function patientHome(){
       ${otherUpcoming.map(a=>`<div class="p-expanded-row"><b>${esc(friendlyAppointmentType(a.appointment_type))}</b><span>${esc(fmtShort(a.scheduled_start))} · À venir</span></div>`).join('')}
       ${history.map(a=>`<div class="p-expanded-row"><b>${esc(friendlyAppointmentType(a.appointment_type))}</b><span>${esc(fmtShort(a.scheduled_start))} · Passé</span></div>`).join('')}
     </section>`:''}
-    <div class="p-footer"><span>Compte personnel sécurisé · KŌMØ Pulse</span>
+    <section class="p-one"><div><h3>Votre bilan fait chez vous</h3><p>Il vit à une autre adresse, avec vos programmes et votre Club. Le même e-mail et le même mot de passe l’ouvrent.</p></div><a class="p-tertiary" data-vers-one href="https://one.komolongevity.com/#entrer">Ouvrir <span aria-label="KOMO ONE">KŌMØ ØNE</span></a></section>
+    <div class="p-footer"><span>Compte personnel · KŌMØ PULSE</span>
     <a href="mailto:contact@komolongevity.com">Besoin d’aide ? Contactez-nous</a></div>`;
-  $('#pulseHomeLiveStart')?.addEventListener('click',()=>openMotionLivePatient());
   document.querySelectorAll('[data-p-open]').forEach(b=>b.addEventListener('click',()=>{
     const target=$('#p-'+b.dataset.pOpen);if(!target)return;
     target.hidden=false;target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
@@ -790,6 +789,7 @@ function consultationHub(){
  const tracks=ACTIVE_TRACK_IDS.map(id=>TRACKS[id]);
  $('#view').innerHTML=`<div class="op-live-dashboard">
   <a class="op-ipad-entry" href="./consultation/"><span><b>Ouvrir la consultation · ${esc(PROTOCOL.label)}</b><small>${tracks.map(t=>esc(t.label)+' '+esc(t.duration)).join(' · ')}. Dossier, consentement, tests, questionnaires et rapport sur l’iPad.</small></span><span class="button">Ouvrir</span></a>
+  <a class="op-ipad-entry op-ipad-entry--essai" href="./bilans/"><span><b>Longévité, Golf, Combat · démonstration</b><small>La séance VALD des trois programmes, avec des personnes inventées. Rien n’est enregistré.</small></span><span class="button">Essayer</span></a>
   <section class="op-prep" aria-label="Préparer la salle"><div class="op-prep-head"><h3>Salle prête ?</h3><span id="opPrepCount"></span></div>
    <p>Ordre de la consultation : biologie, constantes et composition, peau, posture et équilibre, force, lever de chaise et marche.</p>
    <ul class="op-prep-list">${CONSULT_PREP.map(([id,label])=>'<li><label><input type="checkbox" data-prep="'+id+'"><span>'+label+'</span></label></li>').join('')}</ul>

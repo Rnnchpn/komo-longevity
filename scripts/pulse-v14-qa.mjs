@@ -38,7 +38,7 @@ const checks=[
  ['luxury motion animations',css.includes('pulseSculptureFloat')&&css.includes('pulseCardReveal')&&css.includes('pulseTimelineGrow')],
  ['accessible reduced motion',css.includes('@media(prefers-reduced-motion:reduce)')],
  ['pulse javascript syntax',appSyntax.status===0],
- ['onsite request promise precise',app.includes('Une demande de créneau ne vaut pas réservation')&&maisonJs.includes('reserver-motion-cannes')],
+ ['onsite request promise precise',app.includes('Une demande de créneau ne vaut pas réservation')&&maisonJs.includes('komolongevity.com/fr/reserver/')&&maisonJs.includes('Une demande de créneau ne vaut pas réservation')],
  ['existing login preserved',app.includes('pulseShowLogin')&&app.includes('signInWithPassword')],
  ['admin patient mode uses only own linked records',app.includes('S.ownPatients=own.filter(p=>p.patient_user_id===S.user.id)')&&app.includes('loadPatientContext(S.ownPatient)')&&app.includes("S.mode=saved==='patient'&&Boolean(S.ownPatient)?'patient':'pro'")],
  ['patient/team switch remains accessible',app.includes('p-team-link')&&app.includes("localStorage.setItem('komo_v14_mode','pro')")&&app.includes('history.replaceState(null,')],
@@ -49,6 +49,8 @@ const checks=[
  ['patient title',html.includes('Votre santé en mouvement')],
  ['Maison choice and login script validates',maisonSyntax.status===0&&maisonJs.includes('data-maison-choice="hiro"')&&maisonJs.includes('data-maison-choice="cannes"')&&maisonJs.includes('id="maisonChooseMotion"')&&maisonJs.includes('sessionStorage')&&maisonCss.includes('.maison-choice')],
  ['consultation console reads the standard protocol',app.includes("from './motion-protocol.mjs")&&app.includes('function consultationHub')&&app.includes("href=\"./consultation/\"")&&!app.includes('motion-live-operator-consult')&&app.includes("['live','Consultation']")],
+ // 29/12/2026 : l'entrée de PULSE oriente vers KŌMØ ØNE pour un bilan fait chez soi, et l'accueil sans dossier aussi.
+ ['one address per assessment',maisonJs.includes('data-vers-one')&&app.includes('data-vers-one')&&maisonCss.includes('#entree')],
  ['canonical app plus isolated Maison patient entry',(html.match(/<script/g)||[]).length===2&&html.includes('src="./maison-entry-v1.js')&&html.includes('src="./app.js')],
  ['approved patient stylesheet loaded after mobile overrides',html.indexOf('pulse-patient-editorial-v1.css')>html.indexOf('pulse-mobile-first-v3.css')],
 

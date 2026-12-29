@@ -549,3 +549,5 @@ body:has(.app-shell-pro){background:var(--pw-canvas)}
 .app-shell-pro .op-ipad-entry b{display:block;font-family:var(--n-sans);font-size:24px;font-weight:500}
 .app-shell-pro .op-ipad-entry small{display:block;color:#C6C7C7;font-size:14px;margin-top:2px;max-width:62ch}
 .app-shell-pro .op-ipad-entry .button{flex:none}
+.app-shell-pro .op-live-dashboard>.op-ipad-entry{grid-column:1/-1}
+.app-shell-pro .op-ipad-entry--essai b{font-size:19px}
